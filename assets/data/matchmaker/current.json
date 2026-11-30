@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-11-30T10:27:03.505Z"
+      "checkedAt": "2026-11-30T23:36:11.569Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-11-30T10:27:48.509Z",
+      "checkedAt": "2026-11-30T23:36:52.681Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -25877,7 +25877,13 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": null,
+      "booking": {
+        "event": "Adesanya vs Magomedov",
+        "date": "2026-12-05",
+        "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+        "opponent": "Robert Bryczek",
+        "opponentId": "robert-bryczek"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -172449,7 +172455,7 @@
     {
       "id": "jun-yong-park",
       "name": "Jun Yong Park",
-      "active": true,
+      "active": false,
       "source": "https://www.ufc.com/athlete/jun-yong-park",
       "aliases": [],
       "profileStatus": "Active",
@@ -172981,17 +172987,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": {
-        "event": "Adesanya vs Magomedov",
-        "date": "2026-12-05",
-        "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
-        "opponent": "Marco Tulio",
-        "opponentId": "marco-tulio"
-      },
+      "booking": null,
       "rosterEligibility": {
-        "reason": "ufc-active-roster",
+        "reason": "absent-from-ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-        "checkedAt": "2026-11-30T01:23:20.642Z"
+        "checkedAt": "2026-11-30T23:36:11.569Z"
       },
       "imageSource": "UFC.com athlete profile",
       "imagePage": "https://www.ufc.com/athlete/jun-yong-park",
@@ -281844,7 +281844,13 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": null,
+      "booking": {
+        "event": "Adesanya vs Magomedov",
+        "date": "2026-12-05",
+        "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+        "opponent": "Anvarbek Daniyalbekov",
+        "opponentId": "anvarbek-daniyalbekov"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -367939,7 +367945,7 @@
   ],
   "coverage": {
     "profileFailures": 28,
-    "activeFighters": 1003,
+    "activeFighters": 1002,
     "participantHistoriesRequested": 420,
     "verifiedParticipantHistories": 420,
     "ufcStatsNameMisses": 1,
