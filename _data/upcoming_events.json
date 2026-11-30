@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T18:56:53.576Z",
+  "generated_at": "2026-11-30T01:17:36.820Z",
   "events": [
     {
       "id": "ufc-fight-night-2026-12-05-fight-card",
@@ -170,14 +170,7 @@
               ],
               "odds_source": "BestFightOdds",
               "odds_provider": "FanDuel"
-            }
-          ]
-        },
-        {
-          "kind": "prelims",
-          "title": "Prelims",
-          "time": "10:00 AM ET",
-          "bouts": [
+            },
             {
               "order": 7,
               "label": "",
@@ -189,7 +182,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/RILEY_LUKE_L_07-11.png?itok=9z-sLv0w",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "-148"
+                  "moneyline": "-140"
                 },
                 {
                   "name": "Gabriel Santos",
@@ -197,12 +190,19 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-01/SANTOS_GABRIEL_L_09-07.png?itok=W6SRM8iV",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "+116"
+                  "moneyline": "+110"
                 }
               ],
               "odds_source": "BestFightOdds",
               "odds_provider": "FanDuel"
-            },
+            }
+          ]
+        },
+        {
+          "kind": "prelims",
+          "title": "Prelims",
+          "time": "10:00 AM ET",
+          "bouts": [
             {
               "order": 8,
               "label": "",

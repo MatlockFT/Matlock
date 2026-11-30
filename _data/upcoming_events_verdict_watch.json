@@ -14,12 +14,12 @@
       "verdict_url": "https://verdictmma.com/event/1998",
       "verdict_date": "2026-12-05",
       "local_fight_count": 14,
-      "verdict_fight_count": 14,
-      "local_main_count": 6,
+      "verdict_fight_count": 13,
+      "local_main_count": 7,
       "verdict_main_count": 6,
-      "local_prelim_count": 8,
-      "verdict_prelim_count": 8,
-      "confirmed_local_bouts": 13
+      "local_prelim_count": 7,
+      "verdict_prelim_count": 7,
+      "confirmed_local_bouts": 12
     },
     {
       "event_id": "ufc-335-2026-12-12-fight-card",
@@ -82,12 +82,12 @@
       "verdict_url": "https://verdictmma.com/event/2001",
       "verdict_date": "2027-01-23",
       "local_fight_count": 11,
-      "verdict_fight_count": null,
+      "verdict_fight_count": 11,
       "local_main_count": 11,
-      "verdict_main_count": null,
+      "verdict_main_count": 5,
       "local_prelim_count": 0,
-      "verdict_prelim_count": null,
-      "confirmed_local_bouts": 1
+      "verdict_prelim_count": 6,
+      "confirmed_local_bouts": 11
     },
     {
       "event_id": "ufc-336-2027-01-30-fight-card",
@@ -302,6 +302,13 @@
       "verdict_prelim_count": 7
     },
     {
+      "type": "bout_count_mismatch",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "verdict_event_id": "1998",
+      "local_fight_count": 14,
+      "verdict_fight_count": 13
+    },
+    {
       "type": "local_bout_not_found_on_verdict",
       "event_id": "ufc-fight-night-2026-12-05-fight-card",
       "verdict_event_id": "1998",
@@ -310,6 +317,25 @@
         "Pavel Andrusca",
         "Mahammadali Osmanli"
       ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "verdict_event_id": "1998",
+      "order": 4,
+      "fighters": [
+        "Serghei Spivac",
+        "Mario Pinto"
+      ]
+    },
+    {
+      "type": "section_count_mismatch",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "verdict_event_id": "1998",
+      "local_main_count": 7,
+      "verdict_main_count": 6,
+      "local_prelim_count": 7,
+      "verdict_prelim_count": 7
     },
     {
       "type": "section_count_mismatch",
@@ -321,104 +347,13 @@
       "verdict_prelim_count": 8
     },
     {
-      "type": "local_bout_not_found_on_verdict",
+      "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-01-23-fight-card",
       "verdict_event_id": "2001",
-      "order": 10,
-      "fighters": [
-        "Ty Miller",
-        "Christopher Alvidrez"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "order": 11,
-      "fighters": [
-        "Smilla Sundell",
-        "Melissa Mullins"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "order": 2,
-      "fighters": [
-        "Pat Sabatini",
-        "Vinicius Oliveira"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "order": 3,
-      "fighters": [
-        "Neil Magny",
-        "Daniil Donchenko"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "order": 4,
-      "fighters": [
-        "Azamat Bekoev",
-        "Eric McConico"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "order": 5,
-      "fighters": [
-        "Yadier del Valle",
-        "Ezra Elliot"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "order": 6,
-      "fighters": [
-        "Trent Miller",
-        "Nick Klein"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "order": 7,
-      "fighters": [
-        "Ramon Taveras",
-        "Roman Puga"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "order": 8,
-      "fighters": [
-        "Jamall Emmers",
-        "Ramiro Jimenez"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "order": 9,
-      "fighters": [
-        "Anna Melisano",
-        "Marina Spasić"
-      ]
+      "local_main_count": 11,
+      "verdict_main_count": 5,
+      "local_prelim_count": 0,
+      "verdict_prelim_count": 6
     },
     {
       "type": "bout_count_mismatch",
