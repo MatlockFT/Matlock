@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-11-29T20:41:17.598Z",
+  "generatedAt": "2026-11-30T02:15:24.673Z",
   "engineVersion": 2,
   "mode": "temporal-historical-universe-v5",
   "lookbackDays": 730,
@@ -19,16 +19,16 @@
   },
   "rankingSnapshotCoverage": {
     "archiveStart": "2026-09-10",
-    "archiveEnd": "2026-11-29",
-    "snapshotsAvailable": 71,
+    "archiveEnd": "2026-11-30",
+    "snapshotsAvailable": 72,
     "sampledCasesWithSnapshot": 5,
     "sampledCasesWithoutSnapshot": 115,
     "maxSnapshotAgeDays": 14
   },
   "temporalStateCoverage": {
     "archiveStart": "2026-09-15",
-    "archiveEnd": "2026-11-29",
-    "snapshotsAvailable": 59,
+    "archiveEnd": "2026-11-30",
+    "snapshotsAvailable": 60,
     "sampledCasesWithSnapshot": 3,
     "sampledCasesWithoutSnapshot": 117,
     "maxSnapshotAgeDays": 7

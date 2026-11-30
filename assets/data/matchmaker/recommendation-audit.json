@@ -1,38 +1,38 @@
 {
-  "generatedAt": "2026-11-29T20:41:17.598Z",
+  "generatedAt": "2026-11-30T02:15:24.673Z",
   "engineVersion": 2,
-  "subjects": 436,
-  "publishedRecommendations": 1099,
+  "subjects": 438,
+  "publishedRecommendations": 1105,
   "recommendationSlots": {
     "0": 68,
     "1": 1,
     "2": 3,
-    "3": 364
+    "3": 366
   },
   "caseCounts": {
     "rebound-pairing": 447,
-    "rising-vs-rising": 278,
-    "step-up-vs-rebound": 184,
+    "rising-vs-rising": 280,
+    "step-up-vs-rebound": 187,
     "rankings-progression": 60,
-    "ranking-opportunity": 50,
+    "ranking-opportunity": 51,
     "divisional-sorting": 31,
     "title-case": 19,
     "title-eliminator": 18,
     "prospect-test": 12
   },
   "confidenceCounts": {
-    "high": 1022,
+    "high": 1028,
     "low": 41,
     "medium": 36
   },
-  "averageRecentOpponentLinkCoverage": 0.9037,
+  "averageRecentOpponentLinkCoverage": 0.9038,
   "sameCardRecommendations": 42,
-  "sameCardRecommendationRatio": 0.0382,
-  "asymmetricTopThreeRecommendations": 363,
+  "sameCardRecommendationRatio": 0.038,
+  "asymmetricTopThreeRecommendations": 365,
   "asymmetricTopThreeRatio": 0.3303,
-  "publicPublishedRecommendations": 1075,
-  "publicAsymmetricTopThreeRecommendations": 282,
-  "publicAsymmetricTopThreeRatio": 0.2623,
+  "publicPublishedRecommendations": 1081,
+  "publicAsymmetricTopThreeRecommendations": 286,
+  "publicAsymmetricTopThreeRatio": 0.2646,
   "engineGenericDivisionalSortingRecommendations": 31,
   "genericDivisionalSortingRecommendations": 0,
   "publicSafetyFailures": [],
@@ -40,8 +40,8 @@
     "id": "ufc-fight-night-november-21-2026",
     "title": "UFC Fight Night: Prochazka vs Stirling",
     "date": "2026-11-21",
-    "subjects": 22,
-    "publicRecommendations": 65,
+    "subjects": 24,
+    "publicRecommendations": 71,
     "noClearMatchupSubjects": 0
   },
   "eventPublicSummary": [
@@ -49,8 +49,8 @@
       "id": "ufc-fight-night-november-21-2026",
       "title": "UFC Fight Night: Prochazka vs Stirling",
       "date": "2026-11-21",
-      "subjects": 22,
-      "publicRecommendations": 65,
+      "subjects": 24,
+      "publicRecommendations": 71,
       "noClearMatchupSubjects": 0
     },
     {
@@ -553,6 +553,56 @@
     },
     {
       "event": "UFC Fight Night: Prochazka vs Stirling",
+      "fighter": "Shamil Gaziev",
+      "opponent": "Anthony Wint",
+      "pairScore": 86,
+      "case": "step-up-vs-rebound",
+      "fighterRank": "Alternative",
+      "opponentTopThree": [
+        {
+          "opponent": "Allen Frye Jr.",
+          "score": 95,
+          "case": "rising-vs-rising"
+        },
+        {
+          "opponent": "Sean Sharaf",
+          "score": 91,
+          "case": "rising-vs-rising"
+        },
+        {
+          "opponent": "Robelis Despaigne",
+          "score": 90,
+          "case": "rising-vs-rising"
+        }
+      ]
+    },
+    {
+      "event": "UFC Fight Night: Prochazka vs Stirling",
+      "fighter": "Shamil Gaziev",
+      "opponent": "Allen Frye Jr.",
+      "pairScore": 87,
+      "case": "step-up-vs-rebound",
+      "fighterRank": "Another option",
+      "opponentTopThree": [
+        {
+          "opponent": "Anthony Wint",
+          "score": 95,
+          "case": "rising-vs-rising"
+        },
+        {
+          "opponent": "Joel Faglier",
+          "score": 95,
+          "case": "rising-vs-rising"
+        },
+        {
+          "opponent": "Jovan Leka",
+          "score": 95,
+          "case": "rising-vs-rising"
+        }
+      ]
+    },
+    {
+      "event": "UFC Fight Night: Prochazka vs Stirling",
       "fighter": "Alessandro Costa",
       "opponent": "Nyamjargal Tumendemberel",
       "pairScore": 89,
@@ -871,7 +921,7 @@
         },
         {
           "opponent": "Julianna Pena",
-          "score": 83,
+          "score": 84,
           "case": "step-up-vs-rebound"
         }
       ]
@@ -898,56 +948,6 @@
           "opponent": "Julianna Pena",
           "score": 82,
           "case": "step-up-vs-rebound"
-        }
-      ]
-    },
-    {
-      "event": "Polymarket UFC 334: Gane vs Hokit",
-      "fighter": "Amanda Nunes",
-      "opponent": "Luana Santos",
-      "pairScore": 78,
-      "case": "step-up-vs-rebound",
-      "fighterRank": "Another option",
-      "opponentTopThree": [
-        {
-          "opponent": "Ailin Perez",
-          "score": 95,
-          "case": "title-eliminator"
-        },
-        {
-          "opponent": "Bia Mesquita",
-          "score": 84,
-          "case": "rankings-progression"
-        },
-        {
-          "opponent": "Julianna Pena",
-          "score": 83,
-          "case": "step-up-vs-rebound"
-        }
-      ]
-    },
-    {
-      "event": "Polymarket UFC 334: Gane vs Hokit",
-      "fighter": "Yousri Belgaroui",
-      "opponent": "Cam Rowston",
-      "pairScore": 93,
-      "case": "rebound-pairing",
-      "fighterRank": "Alternative",
-      "opponentTopThree": [
-        {
-          "opponent": "Nursulton Ruziboev",
-          "score": 94,
-          "case": "rebound-pairing"
-        },
-        {
-          "opponent": "Donte Johnson",
-          "score": 93,
-          "case": "rebound-pairing"
-        },
-        {
-          "opponent": "Ryan Loder",
-          "score": 93,
-          "case": "rebound-pairing"
         }
       ]
     }
