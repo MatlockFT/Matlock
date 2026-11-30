@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T09:59:04.002Z",
+  "generated_at": "2026-11-30T23:19:31.069Z",
   "source": "UFC.com + BestFightOdds",
   "events": [
     {
@@ -40,12 +40,12 @@
           "provider": "FanDuel",
           "fighters": [
             {
-              "name": "Levan Chokheli",
-              "moneyline": "+148"
+              "name": "Luke Riley",
+              "moneyline": "-140"
             },
             {
-              "name": "Islam Dulatov",
-              "moneyline": "-192"
+              "name": "Gabriel Santos",
+              "moneyline": "+110"
             }
           ]
         },
@@ -68,12 +68,26 @@
           "provider": "FanDuel",
           "fighters": [
             {
+              "name": "Levan Chokheli",
+              "moneyline": "+136"
+            },
+            {
+              "name": "Islam Dulatov",
+              "moneyline": "-174"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "FanDuel",
+          "fighters": [
+            {
               "name": "Mairon Santos",
-              "moneyline": "+230"
+              "moneyline": "+220"
             },
             {
               "name": "Akbar Abdullaev",
-              "moneyline": "-310"
+              "moneyline": "-295"
             }
           ]
         },
@@ -96,12 +110,54 @@
           "provider": "FanDuel",
           "fighters": [
             {
-              "name": "Luke Riley",
-              "moneyline": "-140"
+              "name": "Uran Satybaldiev",
+              "moneyline": "-146"
             },
             {
-              "name": "Gabriel Santos",
-              "moneyline": "+110"
+              "name": "Ivan Gnizditskiy",
+              "moneyline": "+114"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "FanDuel",
+          "fighters": [
+            {
+              "name": "Abdul Hussein",
+              "moneyline": "-188"
+            },
+            {
+              "name": "Hecher Sosa",
+              "moneyline": "+146"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "FanDuel",
+          "fighters": [
+            {
+              "name": "Mateusz Rębecki",
+              "moneyline": "-148"
+            },
+            {
+              "name": "Elves Brener",
+              "moneyline": "+116"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "FanDuel",
+          "fighters": [
+            {
+              "name": "Modestino Rodrigues",
+              "moneyline": "+118"
+            },
+            {
+              "name": "Matthieu Duclos",
+              "moneyline": "-150"
             }
           ]
         },
@@ -124,34 +180,6 @@
           "provider": "FanDuel",
           "fighters": [
             {
-              "name": "Uran Satybaldiev",
-              "moneyline": "-146"
-            },
-            {
-              "name": "Ivan Gnizditskiy",
-              "moneyline": "+114"
-            }
-          ]
-        },
-        {
-          "source": "BestFightOdds",
-          "provider": "FanDuel",
-          "fighters": [
-            {
-              "name": "Marco Tulio",
-              "moneyline": "-184"
-            },
-            {
-              "name": "JunYong Park",
-              "moneyline": "+142"
-            }
-          ]
-        },
-        {
-          "source": "BestFightOdds",
-          "provider": "FanDuel",
-          "fighters": [
-            {
               "name": "Pavel Andrusca",
               "moneyline": "-140"
             },
@@ -166,40 +194,12 @@
           "provider": "FanDuel",
           "fighters": [
             {
-              "name": "Modestino Rodrigues",
-              "moneyline": "+116"
-            },
-            {
-              "name": "Matthieu Duclos",
-              "moneyline": "-148"
-            }
-          ]
-        },
-        {
-          "source": "BestFightOdds",
-          "provider": "FanDuel",
-          "fighters": [
-            {
-              "name": "Abdul Hussein",
+              "name": "Marco Tulio",
               "moneyline": "-184"
             },
             {
-              "name": "Hecher Sosa",
+              "name": "JunYong Park",
               "moneyline": "+142"
-            }
-          ]
-        },
-        {
-          "source": "BestFightOdds",
-          "provider": "FanDuel",
-          "fighters": [
-            {
-              "name": "Mateusz Rębecki",
-              "moneyline": "-148"
-            },
-            {
-              "name": "Elves Brener",
-              "moneyline": "+116"
             }
           ]
         }

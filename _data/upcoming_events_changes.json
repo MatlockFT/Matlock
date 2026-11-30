@@ -1,7 +1,198 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T01:18:37.203Z",
+  "generated_at": "2026-11-30T23:22:12.466Z",
   "changes": [
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|1",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Luke Riley vs Gabriel Santos moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 7,
+        "to_order": 3,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|2",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Levan Chokheli vs Islam Dulatov moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 3,
+        "to_order": 5,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|3",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Mairon Santos vs Akbar Abdullaev moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 5,
+        "to_order": 6,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|4",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Magomed Tuchalov vs Ion Cutelaba moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 6,
+        "to_order": 7,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|5",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Uran Satybaldiev vs Ivan Gnizditskiy moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 9,
+        "to_order": 8,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|6",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Abdul Hussein vs Hecher Sosa moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 13,
+        "to_order": 9,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|7",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Mateusz Rębecki vs Elves Brener moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 14,
+        "to_order": 10,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|8",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Modestino Rodrigues vs Matthieu Duclos moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 12,
+        "to_order": 11,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|9",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Bruno Silva vs Jafel Filho moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 8,
+        "to_order": 12,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|10",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Pavel Andrusca vs Mahammadali Osmanli moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 11,
+        "to_order": 13,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|11",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Marco Tulio vs JunYong Park moved on Adesanya vs Magomedov.",
+      "details": {
+        "from_order": 10,
+        "to_order": 14,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_added|12",
+      "at": "2026-11-30T23:22:12.466Z",
+      "type": "bout_added",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Magomedov",
+      "event_date": "2026-12-05",
+      "summary": "Anvarbek Daniyalbekov vs Robert Bryczek added to Adesanya vs Magomedov.",
+      "details": {
+        "order": 15,
+        "section": "Prelims",
+        "weight_class": "Middleweight Bout"
+      }
+    },
     {
       "id": "2026-11-30T01:18:37.203Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|1",
       "at": "2026-11-30T01:18:37.203Z",
@@ -4416,176 +4607,6 @@
       "details": {
         "from": "Welterweight Bout",
         "to": "Poids mi-moyens"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-10-31-fight-card|bout_weight_changed|9",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-10-31-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Moicano vs Nolan",
-      "event_date": "2026-10-31",
-      "summary": "Francis Marshall vs Dakota Hope weight/class changed.",
-      "details": {
-        "from": "Featherweight Bout",
-        "to": "Poids plume"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-10-31-fight-card|bout_weight_changed|10",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-10-31-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Moicano vs Nolan",
-      "event_date": "2026-10-31",
-      "summary": "Rodrigo Sezinando vs Theodor Berggren weight/class changed.",
-      "details": {
-        "from": "Welterweight Bout",
-        "to": "Poids mi-moyens"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-10-31-fight-card|bout_weight_changed|11",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-10-31-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Moicano vs Nolan",
-      "event_date": "2026-10-31",
-      "summary": "Julian Erosa vs JeongYeong Lee weight/class changed.",
-      "details": {
-        "from": "Featherweight Bout",
-        "to": "Poids plume"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-10-31-fight-card|bout_weight_changed|12",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-10-31-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Moicano vs Nolan",
-      "event_date": "2026-10-31",
-      "summary": "Zachary Reese vs Mickey Gall weight/class changed.",
-      "details": {
-        "from": "Middleweight Bout",
-        "to": "Poids moyens"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-10-31-fight-card|bout_weight_changed|13",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-10-31-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Moicano vs Nolan",
-      "event_date": "2026-10-31",
-      "summary": "Nick Klein vs Joseph Kropschot weight/class changed.",
-      "details": {
-        "from": "Middleweight Bout",
-        "to": "Poids moyens"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-10-31-fight-card|bout_weight_changed|14",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-10-31-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Moicano vs Nolan",
-      "event_date": "2026-10-31",
-      "summary": "Talita Alencar vs Piera Rodriguez weight/class changed.",
-      "details": {
-        "from": "Women's Strawweight Bout",
-        "to": "Poids paille féminins"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-10-31-fight-card|bout_weight_changed|15",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-10-31-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Moicano vs Nolan",
-      "event_date": "2026-10-31",
-      "summary": "Lucia Szabova vs Tainara Lisboa weight/class changed.",
-      "details": {
-        "from": "Women's Flyweight Bout",
-        "to": "Poids mouche féminins"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-11-07-fight-card|broadcast_changed|16",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "broadcast_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Bonfim vs Brady",
-      "event_date": "2026-11-07",
-      "summary": "UFC Fight Night Bonfim vs Brady: broadcast changed.",
-      "details": {
-        "from": "Paramount+ · UFC Fight Pass",
-        "to": "UFC Fight Pass"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-11-07-fight-card|start_time_changed|17",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "start_time_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Bonfim vs Brady",
-      "event_date": "2026-11-07",
-      "summary": "UFC Fight Night Bonfim vs Brady: Main Card start time changed.",
-      "details": {
-        "section": "Main Card",
-        "from": "8:00 PM ET",
-        "to": "Time TBA"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-11-07-fight-card|start_time_changed|18",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "start_time_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Bonfim vs Brady",
-      "event_date": "2026-11-07",
-      "summary": "UFC Fight Night Bonfim vs Brady: Prelims start time changed.",
-      "details": {
-        "section": "Prelims",
-        "from": "5:00 PM ET",
-        "to": "Time TBA"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-11-07-fight-card|bout_weight_changed|19",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Bonfim vs Brady",
-      "event_date": "2026-11-07",
-      "summary": "Gabriel Bonfim vs Sean Brady weight/class changed.",
-      "details": {
-        "from": "Welterweight Bout",
-        "to": "Poids mi-moyens"
-      }
-    },
-    {
-      "id": "2026-10-28T01:41:37.878Z|ufc-fight-night-2026-11-07-fight-card|bout_weight_changed|20",
-      "at": "2026-10-28T01:41:37.878Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Bonfim vs Brady",
-      "event_date": "2026-11-07",
-      "summary": "Tatiana Suarez vs Virna Jandiroba weight/class changed.",
-      "details": {
-        "from": "Women's Strawweight Bout",
-        "to": "Poids paille féminins"
       }
     }
   ]
