@@ -1,5 +1,5 @@
 {
-  "version": 72,
+  "version": 73,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -36185,9 +36185,396 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Diego Lopes": {
+      "slug": "diego-lopes",
+      "name": "Diego Lopes",
+      "subtitle": "Career chronology",
+      "record": "28-8-0",
+      "ufcRecord": "7-3-0",
+      "division": "Lightweight",
+      "items": [
+        {
+          "date": "Childhood–2012",
+          "label": "Jiu-jitsu background in Manaus",
+          "kind": "training",
+          "detail": "Raised in Manaus, Brazil, Lopes trained and competed in Brazilian jiu-jitsu before turning to professional MMA at 17. UFC lists him as a second-degree black belt; exact promotion dates are not established.",
+          "source": "https://www.ufc.com/athlete/diego-lopes?language_content_entity=en",
+          "sourceLabel": "UFC · athlete background and belt rank"
+        },
+        {
+          "date": "Sep. 8, 2012",
+          "label": "WIN · Francivaldo Arauvo · It's Time Combat",
+          "kind": "win",
+          "detail": "TKO (punches), round 2 (exact finish time unverified). Professional debut at 17. Professional: 1-0.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Feb. 1, 2013",
+          "label": "WIN · Raniel da Costa · It's Time Combat 2",
+          "kind": "win",
+          "detail": "TKO (punches), round 2 (exact finish time unverified). Professional: 2-0.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Jul. 13, 2013",
+          "label": "WIN · Luiz Carlos Silva · It's Time Combat 3",
+          "kind": "win",
+          "detail": "Submission (armbar), round 1 (exact finish time unverified). Professional: 3-0.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Nov. 8, 2013",
+          "label": "LOSS · Thiago Silva · Big Way Fight 3",
+          "kind": "loss",
+          "detail": "Split decision, round 3 at 5:00. First professional defeat. Professional: 3-1.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Apr. 16, 2014",
+          "label": "LOSS · Rodrigo Praia · It's Time Combat 4",
+          "kind": "loss",
+          "detail": "TKO, round 2 (exact finish time unverified). Second consecutive defeat. Professional: 3-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "2014",
+          "label": "Moves from Manaus to São Paulo",
+          "kind": "camp",
+          "detail": "Joined Revira Black Team under Vinicius Reviravolta after his first two defeats, training while struggling to afford housing and meals.",
+          "source": "https://www.mmafighting.com/2025/4/9/24398105/8-cent-meals-bucket-shower-mexican-dream-improbable-rise-diego-lopes",
+          "sourceLabel": "MMA Fighting · firsthand career interview"
+        },
+        {
+          "date": "Jul. 27, 2014",
+          "label": "WIN · Isaque Silva · Pro Fight MMA Brasil",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke), round 2 at 2:44. First victory after moving to São Paulo. Event numbering differs between databases. Professional: 4-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Nov. 15, 2014",
+          "label": "WIN · Jose Roberto dos Santos · MMA Super Heroes 7",
+          "kind": "win",
+          "detail": "TKO (retirement), round 1 at 2:28. Professional: 5-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Apr. 11, 2015",
+          "label": "WIN · Duda Sales · Thunder Fight 3",
+          "kind": "win",
+          "detail": "Submission (heel hook), round 1 at 3:42. Professional: 6-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Sep. 19, 2015",
+          "label": "WIN · Gilberto dos Santos Pantoja · Elite Fight Night",
+          "kind": "win",
+          "detail": "Submission (triangle choke), round 2 at 2:19. Final recorded Brazilian bout before moving to Mexico. Professional: 7-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Sep. 22, 2015",
+          "label": "Relocates to Mexico to teach jiu-jitsu",
+          "kind": "camp",
+          "detail": "Took a coaching job in Playa del Carmen and later moved to Puebla with Alessandro Costa, a fellow Brazilian fighter. They continued training despite financial difficulties.",
+          "source": "https://www.mmafighting.com/2025/4/9/24398105/8-cent-meals-bucket-shower-mexican-dream-improbable-rise-diego-lopes",
+          "sourceLabel": "MMA Fighting · interview and relocation date"
+        },
+        {
+          "date": "Apr. 16, 2016",
+          "label": "WIN · Luis Torres · Coatza Fight Night 5",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 1:15. First recorded professional win in Mexico. Professional: 8-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Early years in Mexico (exact date unverified)",
+          "label": "Breakthrough on the Mexican grappling circuit",
+          "kind": "grappling",
+          "detail": "Lopes recalled winning five matches at a local submission-incentive tournament, four by submission. The performance led to more coaching and seminar opportunities; tournament name and date are not confirmed.",
+          "source": "https://www.mmafighting.com/2025/4/9/24398105/8-cent-meals-bucket-shower-mexican-dream-improbable-rise-diego-lopes",
+          "sourceLabel": "MMA Fighting · firsthand recollection"
+        },
+        {
+          "date": "Nov. 26, 2016",
+          "label": "WIN · Paul Marquez · JFL 14",
+          "kind": "win",
+          "detail": "Submission (armbar), round 1 at 4:46. Professional: 9-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Mar. 18, 2017",
+          "label": "WIN · Carlos Canada · JFL 15",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke), round 1 at 3:37. Professional: 10-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Apr. 21, 2017",
+          "label": "WIN · Raul Najera Ocampo · XFL 34",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 3:37. Professional: 11-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Aug. 23, 2017",
+          "label": "WIN · Isaac Ruelas · JFL 17",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke), round 1 at 2:23. JFL featherweight title. Sherdog and FightMatrix date this event August 23; other ledgers list September 23. Professional: 12-2.",
+          "source": "https://www.sherdog.com/events/JFL-17-Jasaji-Fighting-League-17-63635",
+          "sourceLabel": "Sherdog · JFL 17 event ledger"
+        },
+        {
+          "date": "Jan. 13, 2018",
+          "label": "LOSS · Amir Elzhurkaev · ACB 78",
+          "kind": "loss",
+          "detail": "KO (punches), round 2 at 3:06. Ended a nine-fight winning streak. Professional: 12-3.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Jun. 1, 2018",
+          "label": "WIN · Antonio Hernandez · XFL 38",
+          "kind": "win",
+          "detail": "Submission (armbar), round 1 at 1:21. Won the XFL featherweight championship. Professional: 13-3.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Aug. 17, 2018",
+          "label": "WIN · Rogelio Meneses · Roca Fighting League 2",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 3:31. Professional: 14-3.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Oct. 5, 2018",
+          "label": "WIN · Luis Guerrero · LUX 003",
+          "kind": "win",
+          "detail": "Submission (armbar), round 1 at 1:38. LUX debut. Event ledger gives 1:38; some secondary listings give 2:48. Professional: 15-3.",
+          "source": "https://www.sherdog.com/events/LUX-003-CDMX-71413",
+          "sourceLabel": "Sherdog · LUX 003 event ledger"
+        },
+        {
+          "date": "Mar. 15, 2019",
+          "label": "WIN · Rony Mariano Bezerra · LUX 004",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Defeated former UFC fighter Rony Jason. Professional: 16-3.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Aug. 30, 2019",
+          "label": "WIN · Alejandro Solano Rodriguez · LUX 006",
+          "kind": "win",
+          "detail": "Unanimous decision, round 5 at 5:00. Won LUX featherweight championship. Professional: 17-3.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Nov. 29, 2019",
+          "label": "WIN · Marco Beltran · LUX 007",
+          "kind": "win",
+          "detail": "Submission (kneebar), round 1 at 3:35. Defended LUX featherweight title against the promotion's bantamweight champion. Event ledger lists 3:35; some secondary listings give 1:35. Professional: 18-3.",
+          "source": "https://www.sherdog.com/events/LUX-007-Monterrey-82925",
+          "sourceLabel": "Sherdog · LUX 007 event ledger"
+        },
+        {
+          "date": "Mar. 12, 2021",
+          "label": "WIN · Masio Fullen · LUX 012",
+          "kind": "win",
+          "detail": "Submission (armbar), round 3 at 3:06. Second LUX featherweight title defense. Professional: 19-3.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Aug. 31, 2021",
+          "label": "LOSS · Joanderson Brito · Dana White's Contender Series",
+          "kind": "loss",
+          "detail": "Unanimous technical decision, round 3 at 0:10. An accidental eye poke left Lopes unable to continue; the bout went to the judges. No contract awarded to Lopes. Professional result, not an official UFC bout. Professional: 19-4.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Oct. 17, 2021",
+          "label": "LOSS · Nate Richardson · Fury FC 52",
+          "kind": "loss",
+          "detail": "Split decision, round 5 at 5:00. Professional: 19-5.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Feb. 11, 2022",
+          "label": "WIN · Kenn Glenn · Fury FC 57",
+          "kind": "win",
+          "detail": "KO (punches), round 3 at 4:39. Professional: 20-5.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Nov. 18, 2022",
+          "label": "WIN · Angel Rodriguez · LUX 028",
+          "kind": "win",
+          "detail": "TKO (punches), round 2 at 0:40. Professional: 21-5.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Mar. 4, 2023",
+          "label": "Corners Alexa Grasso for UFC title victory",
+          "kind": "milestone",
+          "detail": "As part of Lobo Gym's coaching team, Lopes helped prepare Grasso's grappling for her championship win over Valentina Shevchenko at UFC 285. UFC lists his teams as Brazilian Warriors and Lobo Gym; his work with Francisco Grasso and Alexa Grasso is distinct from his own fight record.",
+          "source": "https://www.sherdog.com/news/news/Diego-Lopes-Recalls-Move-to-Mexico-Early-in-MMA-Career-194918/amp",
+          "sourceLabel": "Sherdog · coaching and Mexico interview"
+        },
+        {
+          "date": "May 6, 2023",
+          "label": "LOSS · Movsar Evloev · UFC 288",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. Replaced Bryce Mitchell on short notice; earned Fight of the Night in his UFC debut. Professional: 21-6. UFC: 0-1.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Aug. 5, 2023",
+          "label": "WIN · Gavin Tucker · UFC on ESPN 50",
+          "kind": "win",
+          "detail": "Submission (armbar), round 1 at 1:38. First UFC victory and Performance of the Night. Professional: 22-6. UFC: 1-1.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Nov. 11, 2023",
+          "label": "WIN · Pat Sabatini · UFC 295",
+          "kind": "win",
+          "detail": "KO (punches), round 1 at 1:30. Performance of the Night. Professional: 23-6. UFC: 2-1.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "End of 2023",
+          "label": "Recognized for breakout UFC rookie season",
+          "kind": "milestone",
+          "detail": "UFC coverage recognized his rapid rise after a competitive short-notice debut and two first-round finishes in 2023.",
+          "source": "https://www.ufc.com/news/diego-lopes-a-star-in-the-making-ufc-306",
+          "sourceLabel": "UFC · career retrospective"
+        },
+        {
+          "date": "Apr. 13, 2024",
+          "label": "WIN · Sodiq Yusuff · UFC 300",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 1:29. Third straight first-round UFC finish. Professional: 24-6. UFC: 3-1.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "May 31, 2024",
+          "label": "Nevada commission issues cage-exit fine",
+          "kind": "note",
+          "detail": "Following his UFC 300 win, Lopes climbed out of the cage despite commission instructions. A $5,000 purse withholding was resolved with a $2,500 fine plus fees; Dana White agreed to cover the fine. The fight result was unchanged.",
+          "source": "https://www.sherdog.com/news/news/NSAC-Withholds-Portion-of-Mayra-Bueno-Silvas-Purse-for-Jumping-Cage-at-UFC-303-194498",
+          "sourceLabel": "Sherdog · subsequent commission reporting"
+        },
+        {
+          "date": "Jun. 29, 2024",
+          "label": "WIN · Dan Ige · UFC 303",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Originally booked against Brian Ortega at featherweight, then moved to lightweight at Ortega's request. Ortega withdrew ill on fight day and Ige accepted a 165-pound catchweight contest on hours' notice. Professional: 25-6. UFC: 4-1.",
+          "source": "https://www.mmafighting.com/2024/6/29/24189090/brian-ortega-out-dan-ige-steps-in-to-face-diego-lopes-in-new-ufc-303-co-main-event",
+          "sourceLabel": "MMA Fighting · same-day replacement; result cross-checked against career ledger"
+        },
+        {
+          "date": "Sep. 14, 2024",
+          "label": "WIN · Brian Ortega · UFC 306",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Won the rescheduled matchup at Sphere, his fifth consecutive UFC victory. Professional: 26-6. UFC: 5-1.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Apr. 12, 2025",
+          "label": "LOSS · Alexander Volkanovski · UFC 314",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 5 at 5:00. Lost the vacant featherweight championship bout. Professional: 26-7. UFC: 5-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Sep. 13, 2025",
+          "label": "WIN · Jean Silva · Noche UFC",
+          "kind": "win",
+          "detail": "TKO (spinning back elbow and punches), round 2 at 4:48. Earned both Fight of the Night and Performance of the Night. Professional: 27-7. UFC: 6-2.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Jan. 31, 2026",
+          "label": "LOSS · Alexander Volkanovski · UFC 325",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 5 at 5:00. Second featherweight title challenge. Event occurred February 1 in Sydney local time. Professional: 27-8. UFC: 6-3.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Feb. 1–2, 2026",
+          "label": "Fractures in both feet after UFC 325",
+          "kind": "injury",
+          "detail": "Lopes reported that hospital examinations showed fractures in both feet. He said surgery was not required and that he expected to use protective boots and crutches for several weeks.",
+          "source": "https://www.mmafighting.com/ufc/469690/ill-be-using-boots-and-crutches-for-a-few-weeks-diego-lopes-provides-injury-update-after-ufc-325-loss-to-alexander-volkanovski",
+          "sourceLabel": "MMA Fighting · Lopes's injury update"
+        },
+        {
+          "date": "Jun. 13, 2026",
+          "label": "Weighs in twice as White House backup",
+          "kind": "milestone",
+          "detail": "Made featherweight for Steve Garcia and then weighed 154 lb as the alternate for the lightweight main event. The backup assignment was not activated and did not count as a fight.",
+          "source": "https://www.mmafighting.com/ufc/493892/ufc-white-house-video-diego-lopes-weighs-in-for-2-fights-including-main-event-backup-spot",
+          "sourceLabel": "MMA Fighting · official weigh-in coverage"
+        },
+        {
+          "date": "Jun. 14, 2026",
+          "label": "WIN · Steve Garcia · UFC Freedom 250",
+          "kind": "win",
+          "detail": "KO (punches), round 2 at 2:42. Returned to winning form on the White House card. Professional: 28-8. UFC: 7-3.",
+          "source": "https://www.fightatlasmma.com/fighters/diego-lopes",
+          "sourceLabel": "Fight Atlas · professional bout ledger"
+        },
+        {
+          "date": "Oct. 2026",
+          "label": "Booked for BMF title fight at lightweight",
+          "kind": "booking",
+          "detail": "UFC announced a December 12 main event against Charles Oliveira. This is his first scheduled UFC bout at the standard lightweight limit, distinct from his 165-pound catchweight fight with Ige.",
+          "source": "https://www.mmafighting.com/ufc/514844/diego-lopes-welcomes-bmf-style-war-with-charles-oliveira-at-ufc-335-lets-see-who-goes-down-first",
+          "sourceLabel": "MMA Fighting · October 12 booking interview"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Charles Oliveira · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled to challenge Oliveira for the BMF title at T-Mobile Arena in Las Vegas. Enters 28-8 professionally and 7-3 in official UFC competition; result pending.",
+          "source": "https://www.ufc.com/news/oliveira-defends-bmf-title-against-lopes-pereira-faces-pavlovich-ufc-335",
+          "sourceLabel": "UFC · event announcement"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified.",
   "lastReviewed": "2026-12-01"
 }
