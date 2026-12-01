@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:19:31.069Z",
+  "generated_at": "2026-12-01T11:57:09.340Z",
   "source": "UFC.com + BestFightOdds",
   "events": [
     {
@@ -46,20 +46,6 @@
             {
               "name": "Gabriel Santos",
               "moneyline": "+110"
-            }
-          ]
-        },
-        {
-          "source": "BestFightOdds",
-          "provider": "FanDuel",
-          "fighters": [
-            {
-              "name": "Serghei Spivac",
-              "moneyline": "+260"
-            },
-            {
-              "name": "Mario Pinto",
-              "moneyline": "-360"
             }
           ]
         },
@@ -326,6 +312,27 @@
             {
               "name": "Robert Whittaker",
               "moneyline": "-150"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ufc-fight-night-2027-02-13-fight-card",
+      "date": "2027-02-13",
+      "official_url": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+      "fights": [
+        {
+          "source": "UFC.com",
+          "provider": "UFC.com",
+          "fighters": [
+            {
+              "name": "Joe Pyfer",
+              "moneyline": "-200"
+            },
+            {
+              "name": "Bo Nickal",
+              "moneyline": "+165"
             }
           ]
         }

@@ -13,9 +13,9 @@
       "verdict_event_id": "1998",
       "verdict_url": "https://verdictmma.com/event/1998",
       "verdict_date": "2026-12-05",
-      "local_fight_count": 15,
+      "local_fight_count": 14,
       "verdict_fight_count": 14,
-      "local_main_count": 7,
+      "local_main_count": 6,
       "verdict_main_count": 6,
       "local_prelim_count": 8,
       "verdict_prelim_count": 8,
@@ -318,40 +318,14 @@
       "verdict_prelim_count": 7
     },
     {
-      "type": "bout_count_mismatch",
-      "event_id": "ufc-fight-night-2026-12-05-fight-card",
-      "verdict_event_id": "1998",
-      "local_fight_count": 15,
-      "verdict_fight_count": 14
-    },
-    {
       "type": "local_bout_not_found_on_verdict",
       "event_id": "ufc-fight-night-2026-12-05-fight-card",
       "verdict_event_id": "1998",
-      "order": 13,
+      "order": 12,
       "fighters": [
         "Pavel Andrusca",
         "Mahammadali Osmanli"
       ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2026-12-05-fight-card",
-      "verdict_event_id": "1998",
-      "order": 4,
-      "fighters": [
-        "Serghei Spivac",
-        "Mario Pinto"
-      ]
-    },
-    {
-      "type": "section_count_mismatch",
-      "event_id": "ufc-fight-night-2026-12-05-fight-card",
-      "verdict_event_id": "1998",
-      "local_main_count": 7,
-      "verdict_main_count": 6,
-      "local_prelim_count": 8,
-      "verdict_prelim_count": 8
     },
     {
       "type": "section_count_mismatch",
