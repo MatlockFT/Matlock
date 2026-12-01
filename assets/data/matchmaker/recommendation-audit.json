@@ -1,39 +1,39 @@
 {
-  "generatedAt": "2026-12-01T03:07:25.371Z",
+  "generatedAt": "2026-12-01T23:06:52.787Z",
   "engineVersion": 2,
   "subjects": 438,
-  "publishedRecommendations": 1102,
+  "publishedRecommendations": 1108,
   "recommendationSlots": {
-    "0": 69,
+    "0": 67,
     "1": 1,
     "2": 3,
-    "3": 365
+    "3": 367
   },
   "caseCounts": {
     "rebound-pairing": 444,
-    "rising-vs-rising": 280,
-    "step-up-vs-rebound": 187,
+    "rising-vs-rising": 281,
+    "step-up-vs-rebound": 189,
     "rankings-progression": 60,
-    "ranking-opportunity": 51,
-    "divisional-sorting": 31,
+    "ranking-opportunity": 53,
+    "divisional-sorting": 32,
     "title-case": 19,
     "title-eliminator": 18,
     "prospect-test": 12
   },
   "confidenceCounts": {
-    "high": 1026,
-    "low": 41,
+    "high": 1031,
+    "low": 42,
     "medium": 35
   },
   "averageRecentOpponentLinkCoverage": 0.9038,
   "sameCardRecommendations": 41,
-  "sameCardRecommendationRatio": 0.0372,
-  "asymmetricTopThreeRecommendations": 365,
-  "asymmetricTopThreeRatio": 0.3312,
-  "publicPublishedRecommendations": 1078,
-  "publicAsymmetricTopThreeRecommendations": 287,
-  "publicAsymmetricTopThreeRatio": 0.2662,
-  "engineGenericDivisionalSortingRecommendations": 31,
+  "sameCardRecommendationRatio": 0.037,
+  "asymmetricTopThreeRecommendations": 369,
+  "asymmetricTopThreeRatio": 0.333,
+  "publicPublishedRecommendations": 1083,
+  "publicAsymmetricTopThreeRecommendations": 289,
+  "publicAsymmetricTopThreeRatio": 0.2669,
+  "engineGenericDivisionalSortingRecommendations": 32,
   "genericDivisionalSortingRecommendations": 0,
   "publicSafetyFailures": [],
   "latestEventPublic": {
@@ -138,8 +138,8 @@
       "title": "UFC Fight Night: Hooker vs Parnasse",
       "date": "2026-09-05",
       "subjects": 28,
-      "publicRecommendations": 58,
-      "noClearMatchupSubjects": 8
+      "publicRecommendations": 61,
+      "noClearMatchupSubjects": 7
     },
     {
       "id": "ufc-fight-night-august-29-2026",
@@ -154,8 +154,8 @@
       "title": "UFC Fight Night: Hernandez vs Rodrigues",
       "date": "2026-08-22",
       "subjects": 26,
-      "publicRecommendations": 62,
-      "noClearMatchupSubjects": 5
+      "publicRecommendations": 64,
+      "noClearMatchupSubjects": 4
     },
     {
       "id": "ufc-330",
@@ -603,6 +603,31 @@
     },
     {
       "event": "UFC Fight Night: Prochazka vs Stirling",
+      "fighter": "Tallison Teixeira",
+      "opponent": "Thomas Petersen",
+      "pairScore": 89,
+      "case": "rising-vs-rising",
+      "fighterRank": "Alternative",
+      "opponentTopThree": [
+        {
+          "opponent": "Tyrell Fortune",
+          "score": 93,
+          "case": "ranking-opportunity"
+        },
+        {
+          "opponent": "Ante Delija",
+          "score": 89,
+          "case": "ranking-opportunity"
+        },
+        {
+          "opponent": "Mario Pinto",
+          "score": 89,
+          "case": "rising-vs-rising"
+        }
+      ]
+    },
+    {
+      "event": "UFC Fight Night: Prochazka vs Stirling",
       "fighter": "Alessandro Costa",
       "opponent": "Nyamjargal Tumendemberel",
       "pairScore": 89,
@@ -922,31 +947,6 @@
         {
           "opponent": "Julianna Pena",
           "score": 84,
-          "case": "step-up-vs-rebound"
-        }
-      ]
-    },
-    {
-      "event": "Polymarket UFC 334: Gane vs Hokit",
-      "fighter": "Kayla Harrison",
-      "opponent": "Ailin Perez",
-      "pairScore": 76,
-      "case": "title-case",
-      "fighterRank": "Another option",
-      "opponentTopThree": [
-        {
-          "opponent": "Luana Santos",
-          "score": 95,
-          "case": "title-eliminator"
-        },
-        {
-          "opponent": "Yana Santos",
-          "score": 88,
-          "case": "step-up-vs-rebound"
-        },
-        {
-          "opponent": "Julianna Pena",
-          "score": 82,
           "case": "step-up-vs-rebound"
         }
       ]

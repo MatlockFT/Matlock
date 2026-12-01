@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "generatedAt": "2026-12-01T03:07:25.371Z",
+  "generatedAt": "2026-12-01T23:06:52.787Z",
   "engineVersion": 2,
   "mode": "temporal-historical-universe-v5",
   "lookbackDays": 730,
@@ -8,9 +8,9 @@
   "availableCases": 580,
   "sampledCases": 120,
   "historicalUniverseCoverage": {
-    "currentDatasetFighters": 1022,
+    "currentDatasetFighters": 1023,
     "historicalOnlyFighters": 2026,
-    "combinedCandidateUniverse": 3048,
+    "combinedCandidateUniverse": 3049,
     "trackedFights": 9004,
     "fightersWithTrackedHistory": 2774,
     "unresolvedFightSides": 64,
