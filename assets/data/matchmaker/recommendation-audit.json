@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-30T08:57:46.198Z",
+  "generatedAt": "2026-12-01T03:07:25.371Z",
   "engineVersion": 2,
   "subjects": 438,
-  "publishedRecommendations": 1105,
+  "publishedRecommendations": 1102,
   "recommendationSlots": {
-    "0": 68,
+    "0": 69,
     "1": 1,
     "2": 3,
-    "3": 366
+    "3": 365
   },
   "caseCounts": {
-    "rebound-pairing": 447,
+    "rebound-pairing": 444,
     "rising-vs-rising": 280,
     "step-up-vs-rebound": 187,
     "rankings-progression": 60,
@@ -21,18 +21,18 @@
     "prospect-test": 12
   },
   "confidenceCounts": {
-    "high": 1028,
+    "high": 1026,
     "low": 41,
-    "medium": 36
+    "medium": 35
   },
   "averageRecentOpponentLinkCoverage": 0.9038,
-  "sameCardRecommendations": 42,
-  "sameCardRecommendationRatio": 0.038,
+  "sameCardRecommendations": 41,
+  "sameCardRecommendationRatio": 0.0372,
   "asymmetricTopThreeRecommendations": 365,
-  "asymmetricTopThreeRatio": 0.3303,
-  "publicPublishedRecommendations": 1081,
-  "publicAsymmetricTopThreeRecommendations": 286,
-  "publicAsymmetricTopThreeRatio": 0.2646,
+  "asymmetricTopThreeRatio": 0.3312,
+  "publicPublishedRecommendations": 1078,
+  "publicAsymmetricTopThreeRecommendations": 287,
+  "publicAsymmetricTopThreeRatio": 0.2662,
   "engineGenericDivisionalSortingRecommendations": 31,
   "genericDivisionalSortingRecommendations": 0,
   "publicSafetyFailures": [],
@@ -114,8 +114,8 @@
       "title": "UFC Fight Night: Rosas Jr. vs Barcelos",
       "date": "2026-09-26",
       "subjects": 24,
-      "publicRecommendations": 63,
-      "noClearMatchupSubjects": 3
+      "publicRecommendations": 60,
+      "noClearMatchupSubjects": 4
     },
     {
       "id": "cryptocom-ufc-331",
@@ -207,9 +207,9 @@
     {
       "event": "UFC Fight Night: Cortes Acosta vs Walker",
       "fighter": "Priscila Cachoeira",
-      "opponent": "Macy Chiasson",
-      "score": 39,
-      "rationale": "Priscila Cachoeira and Macy Chiasson occupy a comparable competitive tier, and the matchup would clarify their position in the division without forcing an artificial leap up or down."
+      "opponent": "Nora Cornolle",
+      "score": 40,
+      "rationale": "Priscila Cachoeira and Nora Cornolle occupy a comparable competitive tier, and the matchup would clarify their position in the division without forcing an artificial leap up or down."
     },
     {
       "event": "UFC Fight Night: Cortes Acosta vs Walker",
