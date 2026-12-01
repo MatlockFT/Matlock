@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-11-30T23:36:11.569Z"
+      "checkedAt": "2026-12-01T12:17:57.375Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-11-30T23:36:52.681Z",
+      "checkedAt": "2026-12-01T12:18:39.236Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -216888,13 +216888,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": {
-        "event": "Adesanya vs Magomedov",
-        "date": "2026-12-05",
-        "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
-        "opponent": "Serghei Spivac",
-        "opponentId": "serghei-spivac"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -299154,13 +299148,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": {
-        "event": "Adesanya vs Magomedov",
-        "date": "2026-12-05",
-        "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
-        "opponent": "Mario Pinto",
-        "opponentId": "mario-pinto"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
