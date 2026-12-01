@@ -1,5 +1,5 @@
 {
-  "version": 82,
+  "version": 83,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -39487,9 +39487,284 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Michelle Montague": {
+      "slug": "michelle-montague",
+      "name": "Michelle Montague",
+      "subtitle": "Career chronology",
+      "record": "8-0-0",
+      "ufcRecord": "2-0-0",
+      "division": "Women's Bantamweight",
+      "items": [
+        {
+          "date": "Nov. 25, 1993",
+          "label": "Born in New Zealand",
+          "kind": "background",
+          "detail": "From Matamata; birth date listed by Sherdog.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · birth date; UFCalendar · birthplace"
+        },
+        {
+          "date": "Before MMA",
+          "label": "Rugby and transition to martial arts",
+          "kind": "training",
+          "detail": "Former rugby player who transitioned to wrestling, Brazilian jiu-jitsu and MMA; UFC profile credits seeing Ronda Rousey at age 20 as an inspiration.",
+          "source": "https://www.ufc.com/athlete/michelle-montague",
+          "sourceLabel": "UFC · athlete Q&A; IMMAF · background"
+        },
+        {
+          "date": "Nov. 21, 2015",
+          "label": "AMATEUR WIN · Tahlia Lawrence",
+          "kind": "amateur",
+          "detail": "Submission; event, round and time not established. Secondary ledger only.",
+          "source": "https://www.ufcalendar.com/fighters/michelle-montague",
+          "sourceLabel": "UFCalendar · amateur ledger"
+        },
+        {
+          "date": "Jul. 30, 2016",
+          "label": "AMATEUR WIN · Bridget Lords",
+          "kind": "amateur",
+          "detail": "Submission; event, round and time not established. Secondary ledger only.",
+          "source": "https://www.ufcalendar.com/fighters/michelle-montague",
+          "sourceLabel": "UFCalendar · amateur ledger"
+        },
+        {
+          "date": "2016–2019",
+          "label": "Recovers from two leg fractures",
+          "kind": "injury",
+          "detail": "PFL reports two fractures during this period; the 2018 ankle fracture is independently documented. Exact date of the other injury remains unverified.",
+          "source": "https://pflmma.com/news/michelle-montague-makes-it-look-easy-with-another-submission-win",
+          "sourceLabel": "PFL · career background"
+        },
+        {
+          "date": "Dec. 2017",
+          "label": "Commonwealth Wrestling Championship",
+          "kind": "milestone",
+          "detail": "Fourth place at 68 kg according to secondary wrestling results; separate from MMA.",
+          "source": "https://wrestlehero.com/wrestler/michelle-yvonne-montague",
+          "sourceLabel": "WrestleHero · wrestling results"
+        },
+        {
+          "date": "Apr. 2018",
+          "label": "Withdraws from Commonwealth Games",
+          "kind": "injury",
+          "detail": "Fractured ankle in training in Canada; did not compete at Gold Coast 2018.",
+          "source": "https://www.olympicwrestlingnz.com/newsarticle/60693",
+          "sourceLabel": "NZ Olympic Wrestling Union · withdrawal announcement"
+        },
+        {
+          "date": "By 2019",
+          "label": "National grappling and wrestling achievements",
+          "kind": "milestone",
+          "detail": "Gym and IMMAF sources identify national BJJ championships, Oceania wrestling championship and international wrestling participation; individual dates and brackets incomplete.",
+          "source": "https://www.coremma.co.nz/athletes/michelle-montague-1",
+          "sourceLabel": "CORE MMA · achievements; IMMAF · athlete background"
+        },
+        {
+          "date": "Apr. 14, 2019",
+          "label": "AMATEUR WIN · Mel Webster · 2019 IMMAF Oceania Open final",
+          "kind": "amateur",
+          "detail": "Kneebar, R1 1:30. Oceania gold. Documented combined ledger: 3-0; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Nov. 13, 2019",
+          "label": "AMATEUR WIN · Olga Rusina · 2019 IMMAF World Championships",
+          "kind": "amateur",
+          "detail": "TKO (punches), R3 1:12. Documented combined ledger: 4-0; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Nov. 14, 2019",
+          "label": "AMATEUR WIN · Sandra Meneses · 2019 IMMAF World Championships",
+          "kind": "amateur",
+          "detail": "Guillotine choke, R1 0:49. Documented combined ledger: 5-0; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Nov. 16, 2019",
+          "label": "AMATEUR WIN · Mel Webster · 2019 IMMAF World Championships final",
+          "kind": "amateur",
+          "detail": "Armbar, R1 1:39. Lightweight world champion. Documented combined ledger: 6-0; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Mar. 7, 2020",
+          "label": "AMATEUR WIN · Kelsey Schroder · 2020 IMMAF Oceania Open",
+          "kind": "amateur",
+          "detail": "Armbar, R1 1:48. Documented combined ledger: 7-0; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Mar. 8, 2020",
+          "label": "AMATEUR WIN · Jenni Kivioja · 2020 IMMAF Oceania Open final",
+          "kind": "amateur",
+          "detail": "Armbar, R2 1:38. Second Oceania gold. Documented combined ledger: 8-0; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Jun. 26, 2021",
+          "label": "AMATEUR WIN · Erin Carter · Shuriken Fight Series",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R5 3:00. Documented combined ledger: 9-0; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Aug. 18, 2021",
+          "label": "AMATEUR WIN · Elena Vetrova · 2021 IMMAF European Open",
+          "kind": "amateur",
+          "detail": "TKO, R2 1:58. Documented combined ledger: 10-0; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Aug. 19, 2021",
+          "label": "AMATEUR LOSS · Sabrinna de Sousa · 2021 IMMAF European Open semifinal",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. First documented amateur defeat. Documented combined ledger: 10-1; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "By Oct. 2021",
+          "label": "Trains with Kayla Harrison at American Top Team",
+          "kind": "camp",
+          "detail": "IMMAF documented her training alongside Harrison in Florida after previously representing City Kickboxing.",
+          "source": "https://immaf.org/2021/10/20/pfl-champion-and-olympic-gold-medalist-kayla-harrison-impressed-by-immaf-star-michelle-montague/",
+          "sourceLabel": "IMMAF · training report"
+        },
+        {
+          "date": "Jan. 26, 2022",
+          "label": "AMATEUR WIN · Nina Kharinova · 2021 IMMAF World Championships (held in 2022)",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R2 2:29. Documented combined ledger: 11-1; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Jan. 27, 2022",
+          "label": "AMATEUR LOSS · Sabrinna de Sousa · 2021 IMMAF World Championships (held in 2022)",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Documented combined ledger: 11-2; includes two early secondary-source bouts.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · amateur results; IMMAF · tournament context"
+        },
+        {
+          "date": "Mar. 4, 2022",
+          "label": "WIN · Olivia Parker · PFL Challenger Series 3",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 3:57. Professional debut. Professional: 1-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Aug. 2022",
+          "label": "Commonwealth Games wrestling debut",
+          "kind": "milestone",
+          "detail": "Represented New Zealand in Birmingham after missing the 2018 Games; separate from MMA.",
+          "source": "https://olympic.org.nz/athletes/michelle-montague",
+          "sourceLabel": "New Zealand Olympic Team · athlete record"
+        },
+        {
+          "date": "Oct. 14, 2022",
+          "label": "WIN · Danielle Wynn · iKon FC 5",
+          "kind": "win",
+          "detail": "Rear-naked choke, R3 2:50. Professional: 2-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Feb. 3, 2023",
+          "label": "WIN · Shaquita Woods · PFL Challenger Series 2023 Week 2",
+          "kind": "win",
+          "detail": "Rear-naked choke, R2 4:45. Professional: 3-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Aug. 23, 2023",
+          "label": "WIN · Abigail Montes · PFL 9: 2023 Playoffs",
+          "kind": "win",
+          "detail": "Rear-naked choke, R2 3:38. Professional: 4-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Jun. 22, 2024",
+          "label": "WIN · Karolina Sobek · Bellator Champions Series Dublin",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 2:41. Professional: 5-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Aug. 16, 2024",
+          "label": "WIN · Marilia Morais · PFL 8: 2024 Playoffs",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 1:44. Sixth consecutive submission victory. Professional: 6-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Before Sep. 2025",
+          "label": "Signs with UFC",
+          "kind": "milestone",
+          "detail": "First New Zealand woman signed to the UFC according to her gym. Exact signing date not established.",
+          "source": "https://www.coremma.co.nz/athletes/michelle-montague-1",
+          "sourceLabel": "CORE MMA · signing and debut"
+        },
+        {
+          "date": "Sep. 27, 2025",
+          "label": "WIN · Luana Carolina · UFC Fight Night 260",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. UFC bantamweight debut; local Perth date September 28. Professional: 7-0. UFC: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Apr. 25, 2026",
+          "label": "WIN · Mayra Bueno Silva · UFC Fight Night 274",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Professional: 8-0. UFC: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Oct. 29, 2026",
+          "label": "Jacqueline Cavalcanti announced for UFC Qatar",
+          "kind": "booking",
+          "detail": "Ranked bantamweight matchup originally set for November 21.",
+          "source": "https://www.mmafighting.com/ufc/518366/ranked-bantamweights-announced-for-ufc-qatar",
+          "sourceLabel": "MMA Fighting · booking"
+        },
+        {
+          "date": "Nov. 2, 2026",
+          "label": "Cavalcanti matchup postponed",
+          "kind": "booking",
+          "detail": "Moved to December 12 in Las Vegas; reason not established.",
+          "source": "https://www.sherdog.com/news/news/Report-Jacqueline-Cavalcanti-vs-Michelle-Montague-postponed-to-UFC-335-on-Dec-12-203452",
+          "sourceLabel": "Sherdog · rescheduling report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Jacqueline Cavalcanti · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled bantamweight bout; enters 8-0 overall and 2-0 UFC. Result pending.",
+          "source": "https://www.sherdog.com/fighter/Michelle-Montague-326995",
+          "sourceLabel": "Sherdog · upcoming bout"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation.",
   "lastReviewed": "2026-12-01"
 }
