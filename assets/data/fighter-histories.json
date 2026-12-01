@@ -1,5 +1,5 @@
 {
-  "version": 87,
+  "version": 88,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -41022,9 +41022,492 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Chris Gutierrez": {
+      "slug": "chris-gutierrez",
+      "name": "Chris Gutierrez",
+      "subtitle": "Career chronology",
+      "record": "22-7-2",
+      "ufcRecord": "10-4-1",
+      "division": "Bantamweight",
+      "items": [
+        {
+          "date": "Apr. 22, 1991",
+          "label": "Born in Greenville, Texas",
+          "kind": "background",
+          "detail": "Birth date agrees across Sherdog and FightMatrix; Greenville is listed in secondary profiles.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · birth date; UFCalendar · birthplace"
+        },
+        {
+          "date": "Age 16",
+          "label": "Begins MMA training",
+          "kind": "training",
+          "detail": "Started in Greenville at Chop Shop MMA under Robert Stucker.",
+          "source": "https://en.wikipedia.org/wiki/Chris_Guti%C3%A9rrez",
+          "sourceLabel": "Career background · cited interview"
+        },
+        {
+          "date": "Amateur years",
+          "label": "Reported six amateur titles",
+          "kind": "milestone",
+          "detail": "UFC athlete Q&A reports four bantamweight and two featherweight amateur belts; not all individual title bouts can be independently confirmed.",
+          "source": "https://www.ufc.com/athlete/chris-gutierrez",
+          "sourceLabel": "UFC · athlete Q&A"
+        },
+        {
+          "date": "Feb. 5, 2010",
+          "label": "AMATEUR WIN · Kashif Solarin · Supreme Warrior Championship",
+          "kind": "amateur",
+          "detail": "Decision. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 1-0-0.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Apr. 3, 2010",
+          "label": "AMATEUR DRAW · Unknown opponent · Texas regional event",
+          "kind": "amateur",
+          "detail": "Draw. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 1-0-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Apr. 17, 2010",
+          "label": "AMATEUR WIN · Unknown opponent · Arkansas regional event",
+          "kind": "amateur",
+          "detail": "Decision. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 2-0-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Jun. 18, 2010",
+          "label": "AMATEUR LOSS · Unknown opponent · Arkansas regional event",
+          "kind": "amateur",
+          "detail": "Submission. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 2-1-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Aug. 21, 2010",
+          "label": "AMATEUR LOSS · Gilbert Moore · Ring Rulers",
+          "kind": "amateur",
+          "detail": "Armbar, R1 1:57. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 2-2-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Nov. 19, 2010",
+          "label": "AMATEUR WIN · Unknown opponent · Louisiana regional event",
+          "kind": "amateur",
+          "detail": "TKO. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 3-2-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Jan. 22, 2011",
+          "label": "AMATEUR LOSS · David Frix · Oklahoma regional event",
+          "kind": "amateur",
+          "detail": "Decision. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 3-3-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Mar. 19, 2011",
+          "label": "AMATEUR LOSS · Klayton Mai · Texas regional event",
+          "kind": "amateur",
+          "detail": "Decision. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 3-4-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Apr. 2, 2011",
+          "label": "AMATEUR WIN · Kale Westover · Oklahoma regional event",
+          "kind": "amateur",
+          "detail": "TKO. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 4-4-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Jul. 16, 2011",
+          "label": "AMATEUR LOSS · David Bosnick · GFA 13",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Sherdog corroborates this result. Documented amateur ledger: 4-5-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Oct. 28, 2011",
+          "label": "AMATEUR WIN · Dillon Cowart · Rumble at the Rodeo 12",
+          "kind": "amateur",
+          "detail": "Submission, R3 2:05. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 5-5-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Jan. 21, 2012",
+          "label": "AMATEUR WIN · Cole Nalley · Ascend Combat",
+          "kind": "amateur",
+          "detail": "TKO; listed amateur title bout. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 6-5-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Mar. 31, 2012",
+          "label": "AMATEUR WIN · Ariel Juarez · Felix's Fighting Championships",
+          "kind": "amateur",
+          "detail": "Decision. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 7-5-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Jul. 28, 2012",
+          "label": "AMATEUR WIN · Erick Rodriguez · Paradise FC",
+          "kind": "amateur",
+          "detail": "Method unavailable. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 8-5-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Sep. 8, 2012",
+          "label": "AMATEUR WIN · John Lane · Sugar Creek Showdown 13",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R3 2:33; listed amateur title bout. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 9-5-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Oct. 13, 2012",
+          "label": "AMATEUR WIN · James Wallace · Bang FC 15",
+          "kind": "amateur",
+          "detail": "Guillotine choke, R1 1:03; listed amateur title bout. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 10-5-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Nov. 3, 2012",
+          "label": "AMATEUR WIN · Johnnie Roades · Missouri regional event",
+          "kind": "amateur",
+          "detail": "Submission. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 11-5-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Apr. 6, 2013",
+          "label": "AMATEUR WIN · Bryle Martin · Sugar Creek Showdown 16",
+          "kind": "amateur",
+          "detail": "TKO (doctor stoppage), R1 3:00; listed amateur title bout. Sherdog corroborates this result. Documented amateur ledger: 12-5-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "May 11, 2013",
+          "label": "AMATEUR WIN · Brent Bourgeois · Ascend Combat",
+          "kind": "amateur",
+          "detail": "KO/TKO, R1 1:54. Secondary ledger; independent confirmation incomplete. Documented amateur ledger: 13-5-1.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · amateur ledger (provisional)"
+        },
+        {
+          "date": "Jun. 15, 2013",
+          "label": "WIN · Dawond Pickney · Ring Rulers: Spa City Stomp Out Hunger",
+          "kind": "win",
+          "detail": "TKO (punches), R3 1:51. Professional debut; June 15 is supported by Sherdog and FightMatrix, whereas another listing gives May 15. Professional: 1-0-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Aug. 17, 2013",
+          "label": "WIN · Tristan Grimsley · XKO 19",
+          "kind": "win",
+          "detail": "TKO (punches), R2 0:19. Professional: 2-0-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Oct. 12, 2013",
+          "label": "LOSS · Jake Constant · C3 Fights: Fall Brawl",
+          "kind": "loss",
+          "detail": "Split decision, R3 5:00. First professional loss; omitted from some inconsistent record totals. Professional: 2-1-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Nov. 23, 2013",
+          "label": "DRAW · Brandon Seyler · XKO 20",
+          "kind": "draw",
+          "detail": "Majority draw, R3 3:00. Opponent also listed as Branden Seyler. Professional: 2-1-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Mar. 7, 2014",
+          "label": "WIN · Justin McNally · Bellator 111",
+          "kind": "win",
+          "detail": "TKO (punches), R1 2:50. Bellator debut. Professional: 3-1-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Apr. 5, 2014",
+          "label": "WIN · Evan Woolsey · Battle at the Fort 9",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Professional: 4-1-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Aug. 16, 2014",
+          "label": "MUAY THAI WIN · Jimmy Flick · Lemelle vs Hall",
+          "kind": "milestone",
+          "detail": "Unanimous decision, R4 3:00 per Combat Edge; separate from MMA. Secondary-source result.",
+          "source": "https://combat-edge.com/fighter/chris-gutierrez-4281/",
+          "sourceLabel": "Combat Edge · striking ledger"
+        },
+        {
+          "date": "Oct. 3, 2014",
+          "label": "WIN · Tyler Shinn · BattleGrounds MMA 5",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. Professional: 5-1-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Nov. 15, 2014",
+          "label": "WIN · Craig Ross · Sugar Creek Showdown 23",
+          "kind": "win",
+          "detail": "TKO (punches), R1 0:42. Won vacant SCS bantamweight title. Professional: 6-1-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Feb. 28, 2015",
+          "label": "WIN · Aaron Phillips · WFC 35",
+          "kind": "win",
+          "detail": "TKO (retirement), R3 5:00. Won vacant WFC bantamweight title. Professional: 7-1-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Aug. 22, 2015",
+          "label": "WIN · Bendy Casimir · Sugar Creek Showdown 27",
+          "kind": "win",
+          "detail": "Unanimous decision, R5 5:00. Defended SCS bantamweight title. Professional: 8-1-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Feb. 20, 2016",
+          "label": "WIN · Timur Valiev · WSOF 28",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. WSOF debut; seventh consecutive MMA win. Professional: 9-1-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Oct. 7, 2016",
+          "label": "LOSS · Timur Valiev · WSOF 33",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Lost rematch. Professional: 9-2-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Jan. 28, 2017",
+          "label": "KICKBOXING WIN · Kory Vialet · XKO 34",
+          "kind": "milestone",
+          "detail": "TKO, R3 0:10; separate from MMA. Secondary-source result.",
+          "source": "https://www.ufcalendar.com/fighters/chris-gutierrez",
+          "sourceLabel": "UFCalendar · striking ledger"
+        },
+        {
+          "date": "Jul. 22, 2017",
+          "label": "LOSS · Jerrod Sanders · C3 Fights: Fight Night",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Professional: 9-3-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Sep. 8, 2017",
+          "label": "WIN · Mario Israel · LFA 22",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. 140-pound catchweight. Professional: 10-3-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "By 2018",
+          "label": "Training at Factory X",
+          "kind": "training",
+          "detail": "After his Texas gym closed, relocated his training to Factory X in Colorado under Marc Montoya; UFC camp report confirms affiliation in 2018.",
+          "source": "https://www.ufc.com.br/news/camp-update-factory-x",
+          "sourceLabel": "UFC · camp report"
+        },
+        {
+          "date": "Apr. 6, 2018",
+          "label": "WIN · Jimmy Flick · Xtreme Fight Night 347",
+          "kind": "win",
+          "detail": "TKO (leg kicks), R3 2:59. Professional: 11-3-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Oct. 19, 2018",
+          "label": "WIN · Ray Rodriguez · LFA 52",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 4:47. Final regional MMA bout before UFC signing. Professional: 12-3-1. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Nov. 30, 2018",
+          "label": "LOSS · Raoni Barcelos · TUF 28 Finale",
+          "kind": "loss",
+          "detail": "Rear-naked choke, R2 4:12. Official UFC debut; not a TUF exhibition. Professional: 12-4-1. UFC: 0-1-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Mar. 23, 2019",
+          "label": "WIN · Ryan MacDonald · UFC Fight Night 148",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. First UFC win. Professional: 13-4-1. UFC: 1-1-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Aug. 10, 2019",
+          "label": "WIN · Geraldo de Freitas · UFC Fight Night 156",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. Professional: 14-4-1. UFC: 2-1-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "May 30, 2020",
+          "label": "WIN · Vince Morales · UFC on ESPN 9",
+          "kind": "win",
+          "detail": "TKO (leg kicks), R2 4:27. Featherweight bout. Professional: 15-4-1. UFC: 3-1-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Aug. 1, 2020",
+          "label": "DRAW · Cody Durden · UFC Fight Night 173",
+          "kind": "draw",
+          "detail": "Unanimous draw, R3 5:00. Durden replaced Luke Sanders; all judges awarded Durden a 10-8 first round. Professional: 15-4-2. UFC: 3-1-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Feb. 13, 2021",
+          "label": "WIN · Andre Ewell · UFC 258",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. 140-pound catchweight. Professional: 16-4-2. UFC: 4-1-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Oct. 9, 2021",
+          "label": "WIN · Felipe Colares · UFC Fight Night 194",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. Professional: 17-4-2. UFC: 5-1-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Mar. 26, 2022",
+          "label": "WIN · Batgerel Danaa · UFC on ESPN 33",
+          "kind": "win",
+          "detail": "TKO (spinning backfist and elbows), R2 2:34. Replaced Montel Jackson; Performance of the Night. Professional: 18-4-2. UFC: 6-1-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Nov. 12, 2022",
+          "label": "WIN · Frankie Edgar · UFC 281",
+          "kind": "win",
+          "detail": "KO (knee), R1 2:01. Edgar's retirement bout; eighth straight UFC bout without a loss (7-0-1). Professional: 19-4-2. UFC: 7-1-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Apr. 15, 2023",
+          "label": "LOSS · Pedro Munhoz · UFC on ESPN 44",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Ended UFC unbeaten run. Professional: 19-5-2. UFC: 7-2-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Oct. 14, 2023",
+          "label": "WIN · Alatengheili · UFC Fight Night 230",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Replaced original opponent Montel Jackson; moved from Oct. 7. Professional: 20-5-2. UFC: 8-2-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Dec. 9, 2023",
+          "label": "LOSS · Song Yadong · UFC Fight Night 233",
+          "kind": "loss",
+          "detail": "Unanimous decision, R5 5:00. First UFC main event; replaced injured Petr Yan. Professional: 20-6-2. UFC: 8-3-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Aug. 10, 2024",
+          "label": "WIN · Quang Le · UFC on ESPN 61",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Le replaced injured Javid Basharat after the original bout moved from Aug. 3. Professional: 21-6-2. UFC: 9-3-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Mar. 8, 2025",
+          "label": "UFC 313 bout canceled",
+          "kind": "booking",
+          "detail": "Jean Matsumoto was reassigned to fight Rob Font; replacement John Castaneda withdrew on fight day due to reported illness. Their contest was rescheduled for April 26.",
+          "source": "https://en.wikipedia.org/wiki/Chris_Guti%C3%A9rrez",
+          "sourceLabel": "Career chronology · cited booking reports"
+        },
+        {
+          "date": "Apr. 26, 2025",
+          "label": "WIN · John Castaneda · UFC on ESPN 66",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. Rescheduled featherweight bout. Professional: 22-6-2. UFC: 10-3-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Oct. 4, 2025",
+          "label": "LOSS · Farid Basharat · UFC 320",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Returned to bantamweight. Full ledger corrects stale 22-6-2 overall and 10-3-1 UFC figures. Professional: 22-7-2. UFC: 10-4-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · record cross-check"
+        },
+        {
+          "date": "Nov. 25, 2026",
+          "label": "Cody Haddon matchup announced",
+          "kind": "booking",
+          "detail": "UFC Australia/New Zealand announced the pairing for UFC 335. Most listings identify bantamweight; one MMA Junkie report describes featherweight.",
+          "source": "https://middleeasy.com/mma-news/cody-haddon-chris-gutierrez-ufc335-bantamweight-booking/",
+          "sourceLabel": "MiddleEasy · promotion announcement"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Cody Haddon · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled contest; enters 22-7-2 overall and 10-4-1 UFC. Result pending.",
+          "source": "https://www.sherdog.com/fighter/Chris-Gutierrez-59736",
+          "sourceLabel": "Sherdog · upcoming matchup"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete. UFC 335 stage 17: Chris Gutierrez complete 31-bout professional ledger, 19 provisionally documented amateur bouts, two documented striking bouts, regional titles, Factory X affiliation, UFC bonus, canceled booking and Haddon matchup added. Amateur identities and timings incomplete; conflicting debut date and booking weight qualified. Corrected stale professional and UFC records.",
   "lastReviewed": "2026-12-01"
 }
