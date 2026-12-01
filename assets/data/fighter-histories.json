@@ -1,5 +1,5 @@
 {
-  "version": 73,
+  "version": 74,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -36572,9 +36572,316 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Sergei Pavlovich": {
+      "slug": "sergei-pavlovich",
+      "name": "Sergei Pavlovich",
+      "subtitle": "Career chronology",
+      "record": "21-3-0",
+      "ufcRecord": "9-3-0",
+      "division": "Heavyweight",
+      "items": [
+        {
+          "date": "Around 1997",
+          "label": "Begins Greco-Roman wrestling",
+          "kind": "training",
+          "detail": "Pavlovich began wrestling at five under Alexander Fedorovich Aloyan in Russia and continued through his school years. The starting year is approximate.",
+          "source": "https://mma-official.com/en/combattants/sergei-pavlovich/",
+          "sourceLabel": "MMA Official · early wrestling background"
+        },
+        {
+          "date": "Before professional MMA",
+          "label": "Military service and transition to combat sambo",
+          "kind": "training",
+          "detail": "After military service Pavlovich trained in combat sambo. His pre-MMA combat sports background also includes wushu sanda; exact competition dates are not established.",
+          "source": "https://mma-official.com/en/combattants/sergei-pavlovich/",
+          "sourceLabel": "MMA Official · combat sports background"
+        },
+        {
+          "date": "Before UFC career (dates unverified)",
+          "label": "Universal Fighting championships",
+          "kind": "background",
+          "detail": "Pavlovich identifies himself as a Universal Fighting world and European champion in his UFC athlete questionnaire. Individual tournament names, dates and results have not been independently established; these are not counted as professional MMA bouts.",
+          "source": "https://www.ufc.com/athlete/sergei-pavlovich",
+          "sourceLabel": "UFC · athlete questionnaire"
+        },
+        {
+          "date": "Dec. 20, 2014",
+          "label": "WIN · Alexander Derevyanko · Fight Nights: Battle of Moscow 18",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 3:52. Professional debut at age 22. Professional: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Mar. 21, 2015",
+          "label": "WIN · Sergey Buinachev · Fight Nights: Cup of Moscow",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 0:20. Professional: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "May 30, 2015",
+          "label": "WIN · Ilja Skondric · Full Fight 1",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 1:15. Professional: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Jul. 31, 2015",
+          "label": "WIN · Vladimir Daineko · Fight Nights: Sochi",
+          "kind": "win",
+          "detail": "KO (punch), round 1 at 0:24. Professional: 4-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Sep. 25, 2015",
+          "label": "WIN · Sultan Murtazaliev · Fight Nights: Dagestan",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 0:59. Professional: 5-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Dec. 11, 2015",
+          "label": "WIN · Ruben Wolf · Fight Nights: Moscow",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 2:02. Six first-round finishes in his first six professional bouts. Professional: 6-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Apr. 29, 2016",
+          "label": "WIN · Magomedbag Agaev · Fight Nights Global 46",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. First professional decision. Professional: 7-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Jun. 17, 2016",
+          "label": "WIN · Chaban Ka · EFN 50",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 1:54. Professional: 8-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Sep. 25, 2016",
+          "label": "WIN · Akhmedshaikh Gelegaev · Fight Nights Global 51",
+          "kind": "win",
+          "detail": "TKO (knee and punches), round 1 at 3:35. Professional: 9-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Nov. 16, 2016",
+          "label": "WIN · Alexei Kudin · Fight Nights Global 54",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Professional: 10-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Jun. 2, 2017",
+          "label": "WIN · Mikhail Mokhnatkin · Fight Nights Global 68",
+          "kind": "win",
+          "detail": "Unanimous decision, round 5 at 5:00. Won the inaugural Fight Nights Global heavyweight championship. Professional: 11-0.",
+          "source": "https://www.sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Sergei-Pavlovich-188755",
+          "sourceLabel": "Sherdog · inaugural title and career retrospective"
+        },
+        {
+          "date": "Nov. 19, 2017",
+          "label": "WIN · Kirill Sidelnikov · Fight Nights Global 79",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 2:45. Successfully defended the Fight Nights Global heavyweight title. Left the regional circuit unbeaten at 12-0. Professional: 12-0.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Nov. 2018",
+          "label": "Signs with the UFC after regional title run",
+          "kind": "milestone",
+          "detail": "Entered the UFC undefeated after winning and defending the Fight Nights Global heavyweight championship. UFC's pre-debut profile highlighted his wrestling background and regional record.",
+          "source": "https://www.ufc.com/news/sergei-pavlovich-isnt-your-average-ufc-rookie",
+          "sourceLabel": "UFC · pre-debut profile"
+        },
+        {
+          "date": "Nov. 24, 2018",
+          "label": "LOSS · Alistair Overeem · UFC Fight Night 141",
+          "kind": "loss",
+          "detail": "TKO (punches), round 1 at 4:21. UFC debut in Beijing and first professional loss. Professional: 12-1. UFC: 0-1.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Apr. 20, 2019",
+          "label": "WIN · Marcelo Golm · UFC Fight Night 149",
+          "kind": "win",
+          "detail": "KO (punch), round 1 at 1:06. First UFC victory. Professional: 13-1. UFC: 1-1.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Oct. 26, 2019",
+          "label": "WIN · Maurice Greene · UFC Fight Night 162",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 2:11. Last completed fight until March 2022. Professional: 14-1. UFC: 2-1.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Jul. 2020",
+          "label": "Knee injury cancels Ciryl Gane bout",
+          "kind": "injury",
+          "detail": "Pavlovich withdrew from a scheduled August 8 contest against Ciryl Gane; contemporaneous reporting identified a knee injury. No completed bout or result.",
+          "source": "https://www.fightful.com/mma/report-sergei-pavlovich-not-fighting-august-8-ciryl-gane-vs-shamil-abdurakhimov-ufc-253/",
+          "sourceLabel": "Fightful · July 2020 withdrawal report"
+        },
+        {
+          "date": "Aug.–Sep. 2021",
+          "label": "Visa issues prevent Tom Aspinall fight",
+          "kind": "booking",
+          "detail": "Removed from the September 4 Brunson–Till card because of visa problems. Serghei Spivac replaced him.",
+          "source": "https://www.ufc.com/news/updates-ufc-fight-night-brunson-vs-till",
+          "sourceLabel": "UFC · official card change"
+        },
+        {
+          "date": "Late Nov. 2021",
+          "label": "Tanner Boser bout canceled over travel issues",
+          "kind": "booking",
+          "detail": "Travel complications prevented the heavyweight matchup scheduled for December 4. This was the third documented cancellation during his extended absence.",
+          "source": "https://www.sherdog.com/news/news/Travel-Issues-Force-Cancellation-of-Tanner-Boser-vs-Sergei-Pavlovich-at-UFC-on-ESPN-31-182910",
+          "sourceLabel": "Sherdog · cancellation report"
+        },
+        {
+          "date": "Mar. 19, 2022",
+          "label": "WIN · Shamil Abdurakhimov · UFC Fight Night 204",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 4:03. Returned after approximately 29 months without competing. Professional: 15-1. UFC: 3-1.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Jul. 30, 2022",
+          "label": "WIN · Derrick Lewis · UFC 277",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 0:55. Referee Dan Miragliotta's stoppage was disputed, including by Dana White; Pavlovich defended the decision. Official result unchanged. Professional: 16-1. UFC: 4-1.",
+          "source": "https://www.mmafighting.com/2022/7/31/23285702/sergei-pavlovich-and-dana-white-disagree-on-controversial-stoppage-of-derrick-lewis-at-ufc-277",
+          "sourceLabel": "MMA Fighting · stoppage dispute"
+        },
+        {
+          "date": "Dec. 3, 2022",
+          "label": "WIN · Tai Tuivasa · UFC on ESPN 42",
+          "kind": "win",
+          "detail": "KO (punches), round 1 at 0:54. Fifth consecutive first-round UFC victory. Professional: 17-1. UFC: 5-1.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Apr. 22, 2023",
+          "label": "WIN · Curtis Blaydes · UFC Fight Night 222",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 3:08. First UFC main event. Sixth consecutive UFC first-round knockout or TKO victory. Professional: 18-1. UFC: 6-1.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Oct. 2023",
+          "label": "UFC 295 backup becomes interim title challenger",
+          "kind": "booking",
+          "detail": "Pavlovich was preparing as the reserve for Jon Jones versus Stipe Miocic. After Jones withdrew injured, the UFC booked Pavlovich and Aspinall for an interim championship fight on short notice.",
+          "source": "https://www.ufc.com/news/sergei-pavlovich-knew-day-would-come-heavyweight-ufc-295-msg",
+          "sourceLabel": "UFC · pre-fight interview and replacement context"
+        },
+        {
+          "date": "Nov. 11, 2023",
+          "label": "LOSS · Tom Aspinall · UFC 295",
+          "kind": "loss",
+          "detail": "KO (punches), round 1 at 1:09. Fought for the interim heavyweight title after the original Jones–Miocic bout was removed; six-fight winning streak ended. Professional: 18-2. UFC: 6-2.",
+          "source": "https://www.ufc.com/news/sergei-pavlovich-knew-day-would-come-heavyweight-ufc-295-msg",
+          "sourceLabel": "UFC · interim title context; result from career ledger"
+        },
+        {
+          "date": "Winter 2023–2024",
+          "label": "Recovery following Aspinall knockout",
+          "kind": "layoff",
+          "detail": "Pavlovich later told UFC he spent three to four months recovering before gradually returning to regular training. He attributed a lesson from the loss to accepting a short-notice opponent change.",
+          "source": "https://us.ufcespanol.com/news/sergei-pavlovich-okay-fighting-acquaintance-volkov-saturday-ufc-saudi-arabia",
+          "sourceLabel": "UFC · June 2024 interview"
+        },
+        {
+          "date": "Jun. 22, 2024",
+          "label": "LOSS · Alexander Volkov · UFC on ABC 6",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. First professional decision defeat, against a former training partner. Professional: 18-3. UFC: 6-3.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Jun. 24, 2024",
+          "label": "Addresses emotional aftermath of Volkov defeat",
+          "kind": "note",
+          "detail": "Pavlovich publicly discussed his emotions following the defeat. Volkov separately disputed the circumstances of how their matchup was arranged. Their past training relationship was documented; competing accounts are not treated as established misconduct.",
+          "source": "https://www.mmafighting.com/2024/6/24/24184836/sergei-pavlovich-issues-statement-after-emotional-loss-to-alexander-volkov-at-ufc-saudi-arabia",
+          "sourceLabel": "MMA Fighting · post-fight statement"
+        },
+        {
+          "date": "Feb. 1, 2025",
+          "label": "WIN · Jairzinho Rozenstruik · UFC Fight Night 250",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. First UFC decision victory, ending a two-fight losing streak. Professional: 19-3. UFC: 7-3.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "Aug. 2025",
+          "label": "Rebuilding after consecutive losses",
+          "kind": "training",
+          "detail": "In the lead-up to his Shanghai bout, Pavlovich discussed the process of returning to contention after the Aspinall and Volkov defeats. No permanent coaching change is asserted.",
+          "source": "https://www.ufc.com/news/rebuilding-sergei-pavlovich-ready-show-his-level-ufc-shanghai",
+          "sourceLabel": "UFC · Shanghai pre-fight profile"
+        },
+        {
+          "date": "Aug. 23, 2025",
+          "label": "WIN · Waldo Cortes-Acosta · UFC Fight Night 257",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Second consecutive decision win. Professional: 20-3. UFC: 8-3.",
+          "source": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051",
+          "sourceLabel": "Sherdog · professional bout ledger"
+        },
+        {
+          "date": "May 30, 2026",
+          "label": "WIN · Tallison Teixeira · UFC Fight Night 277",
+          "kind": "win",
+          "detail": "KO (punches), round 1 at 0:39. Returned to finishing form in Macau, extending his winning streak to three. Called for another title opportunity afterward. Professional: 21-3. UFC: 9-3.",
+          "source": "https://www.mmafighting.com/ufc/491369/ufc-macau-video-sergei-pavlovich-calls-for-title-fight-after-39-second-knockout-win",
+          "sourceLabel": "MMA Fighting · Macau result and title callout"
+        },
+        {
+          "date": "Oct. 3, 2026",
+          "label": "Booked against Alex Pereira at UFC 335",
+          "kind": "booking",
+          "detail": "The UFC announced a five-round heavyweight co-main event against former middleweight and light heavyweight champion Alex Pereira. It is a non-title contest.",
+          "source": "https://www.mmafighting.com/ufc/513609/alex-pereira-faces-sergei-pavlovich-in-5-round-co-main-event-at-ufc-335",
+          "sourceLabel": "MMA Fighting · October 3 booking"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Alex Pereira · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled five-round heavyweight co-main event at T-Mobile Arena in Las Vegas. Enters 21-3 overall and 9-3 in UFC competition, with 16 first-round knockout or TKO victories across his professional career. Result pending.",
+          "source": "https://www.ufc.com/event/ufc-335",
+          "sourceLabel": "UFC · event listing"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted.",
   "lastReviewed": "2026-12-01"
 }
