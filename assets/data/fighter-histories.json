@@ -1,5 +1,5 @@
 {
-  "version": 86,
+  "version": 87,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -40779,9 +40779,252 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Shanelle Dyer": {
+      "slug": "shanelle-dyer",
+      "name": "Shanelle Dyer",
+      "subtitle": "Career chronology",
+      "record": "8-1-0",
+      "ufcRecord": "2-0-0",
+      "division": "Women's Strawweight",
+      "items": [
+        {
+          "date": "Apr. 23, 2001",
+          "label": "Born in England",
+          "kind": "background",
+          "detail": "Raised in London. Sherdog and FightMatrix list April 23; Muay Thai Records lists May 5, 2001, so exact birth date is not independently resolved.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · birth date; Muay Thai Records · conflicting date"
+        },
+        {
+          "date": "Age 9",
+          "label": "Begins Muay Thai training",
+          "kind": "training",
+          "detail": "Developed a striking base in Muay Thai and K-1; gym reports more than 100 contests.",
+          "source": "https://www.gbtt.co.uk/our-team/amateur-fighters/shanelle-dyer/",
+          "sourceLabel": "Great Britain Top Team · athlete background"
+        },
+        {
+          "date": "Before professional MMA",
+          "label": "Reported amateur striking championships",
+          "kind": "milestone",
+          "detail": "Dyer reports 35 amateur Muay Thai belts, including five world titles and several European titles; sanctioning bodies and individual title dates remain incomplete.",
+          "source": "https://www.ufc.com/athlete/shanelle-dyer",
+          "sourceLabel": "UFC · athlete Q&A"
+        },
+        {
+          "date": "Apr. 13, 2019",
+          "label": "AMATEUR WIN · Tori Svendsen · Cage Warriors Academy South East 23",
+          "kind": "amateur",
+          "detail": "TKO (punches), R1 2:40. Amateur MMA debut. Amateur MMA: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "May 4, 2019",
+          "label": "MUAY THAI LOSS · Sammy Luxton · Roar Combat League 14",
+          "kind": "milestone",
+          "detail": "Decision loss; separate from MMA. Round and classification not established.",
+          "source": "https://muaythairecords.com/fighters/shanelle-dyer",
+          "sourceLabel": "Muay Thai Records · bout ledger"
+        },
+        {
+          "date": "Jun. 28, 2019",
+          "label": "AMATEUR WIN · Eivor Hovde Hoff · Evolution Combat MMA 3",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Amateur MMA: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Oct. 19, 2019",
+          "label": "AMATEUR WIN · Bezhan Mahmudi · Cage Warriors Academy South East 24",
+          "kind": "amateur",
+          "detail": "TKO (punches), R2 2:51 per Sherdog; alternate ledger lists round 3. Amateur MMA: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Mar. 7, 2020",
+          "label": "AMATEUR LOSS · Ivana Petrovic · Cage Warriors Academy South East 25",
+          "kind": "amateur",
+          "detail": "TKO (punches), R3 1:44. Amateur MMA: 3-1.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Jun. 26, 2021",
+          "label": "AMATEUR WIN · Mim Wamsley · GTFP Fight Night 15",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Amateur MMA: 4-1.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Jul. 24, 2021",
+          "label": "MUAY THAI WIN · Hannah Turner · Roar Combat League 19",
+          "kind": "milestone",
+          "detail": "Decision win; separate from MMA.",
+          "source": "https://muaythairecords.com/fighters/shanelle-dyer",
+          "sourceLabel": "Muay Thai Records · bout ledger"
+        },
+        {
+          "date": "Aug. 21, 2021",
+          "label": "AMATEUR LOSS · Indy Briar · Retribution FC: London's Calling",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R3; reliable elapsed time unavailable. Amateur MMA: 4-2.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Oct. 9, 2021",
+          "label": "AMATEUR WIN · Rosmunda Avagliano · Cage Warriors Academy South East 26",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Amateur MMA: 5-2.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Dec. 12, 2021",
+          "label": "AMATEUR LOSS · Shauna Bannon · Cage Legacy 14",
+          "kind": "amateur",
+          "detail": "TKO (punches), R3; reliable elapsed time unavailable. Amateur MMA: 5-3.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Mar. 12, 2022",
+          "label": "AMATEUR WIN · Kelly Staddon · Cage Warriors Academy South East 27",
+          "kind": "amateur",
+          "detail": "TKO (punches), R3 2:31. Amateur MMA: 6-3.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Apr. 23, 2022",
+          "label": "MUAY THAI WIN · Rebecca Garside · Victory 8",
+          "kind": "milestone",
+          "detail": "Decision win at 56 kg; separate from MMA.",
+          "source": "https://muaythairecords.com/fighters/shanelle-dyer",
+          "sourceLabel": "Muay Thai Records · bout ledger"
+        },
+        {
+          "date": "Jul. 2, 2022",
+          "label": "AMATEUR WIN · Caroline Plumley · EMMAA Four Nations Championships",
+          "kind": "amateur",
+          "detail": "KO, R1 0:44. Amateur MMA: 7-3.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Jul. 3, 2022",
+          "label": "AMATEUR WIN · Sineadh Ni Nuallain · EMMAA Four Nations Championships final",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Final documented amateur MMA bout. Amateur MMA: 8-3.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        },
+        {
+          "date": "Mar. 11, 2023",
+          "label": "WIN · Weronika Eszer · Hexagone MMA 7",
+          "kind": "win",
+          "detail": "KO (spinning backfist), R1 4:56. Professional debut. Professional: 1-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · professional ledger; UFC · debut context"
+        },
+        {
+          "date": "Mar. 25, 2023",
+          "label": "WIN · Kamila Simkova · Full Contact Contender 33",
+          "kind": "win",
+          "detail": "TKO (punches), R1; reliable elapsed time unavailable. Professional: 2-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · professional ledger; UFC · debut context"
+        },
+        {
+          "date": "Sep. 30, 2023",
+          "label": "WIN · Luisa Fernanda Cifuentes · PFL Europe 3: 2023 Playoffs",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. PFL debut. Professional: 3-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · professional ledger; UFC · debut context"
+        },
+        {
+          "date": "Dec. 15, 2023",
+          "label": "WIN · Liliya Kazak · ARES FC 18",
+          "kind": "win",
+          "detail": "TKO (punches), R3 1:08. Professional: 4-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · professional ledger; UFC · debut context"
+        },
+        {
+          "date": "Jun. 8, 2024",
+          "label": "WIN · Mariam Torchinava · PFL Europe 2",
+          "kind": "win",
+          "detail": "KO (head kick), R1 3:53. Advances in flyweight tournament. Professional: 5-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · professional ledger; UFC · debut context"
+        },
+        {
+          "date": "Sep. 28, 2024",
+          "label": "WIN · Valentina Scatizzi · PFL Europe 3: 2024 Playoffs",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. Qualifies for flyweight final. Professional: 6-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · professional ledger; UFC · debut context"
+        },
+        {
+          "date": "Dec. 14, 2024",
+          "label": "PFL Europe final missed",
+          "kind": "injury",
+          "detail": "Scheduled to face Paulina Wisniewska but withdrew with a reported injury; Scatizzi replaced her. Diagnosis not established.",
+          "source": "https://en.wikipedia.org/wiki/PFL_Europe_4_(2024)",
+          "sourceLabel": "Secondary event chronology; PFL · replacement result"
+        },
+        {
+          "date": "Sep. 9, 2025",
+          "label": "LOSS · Carol Foro · DWCS season 9 week 5",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. First professional loss; both fighters received UFC contracts. Not an official UFC bout. Professional: 6-1. UFC: 0-0.",
+          "source": "https://www.ufc.com/news/week-5-results-scorecards-fight-recaps-contract-winners-interviews-dana-whites-contender-series-season-9",
+          "sourceLabel": "UFC · result and contract awards"
+        },
+        {
+          "date": "Mar. 21, 2026",
+          "label": "WIN · Ravena Oliveira · UFC Fight Night 270",
+          "kind": "win",
+          "detail": "TKO (knee and punches), R2 1:17. London UFC debut; Performance of the Night. Professional: 7-1. UFC: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · professional ledger; UFC · debut context"
+        },
+        {
+          "date": "Aug. 22, 2026",
+          "label": "WIN · Elise Reed · UFC Fight Night 285",
+          "kind": "win",
+          "detail": "TKO (punches), R3 1:42. Second UFC win. Professional: 8-1. UFC: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · professional ledger; UFC · debut context"
+        },
+        {
+          "date": "Oct. 24, 2026",
+          "label": "Angela Hill matchup announced",
+          "kind": "booking",
+          "detail": "Scheduled strawweight contest at UFC 335.",
+          "source": "https://sports.yahoo.com/articles/ufc-335-adds-angela-hill-162347664.html",
+          "sourceLabel": "MMA Junkie via Yahoo Sports · booking"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Angela Hill · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled strawweight contest; enters 8-1 overall and 2-0 UFC. Result pending.",
+          "source": "https://www.sherdog.com/fighter/Shanelle-Dyer-333733",
+          "sourceLabel": "Sherdog · MMA ledger"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete.",
   "lastReviewed": "2026-12-01"
 }
