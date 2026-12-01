@@ -1,5 +1,5 @@
 {
-  "version": 71,
+  "version": 72,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -35678,9 +35678,516 @@
         }
       ],
       "lastReviewed": "2026-11-13"
+    },
+    "Charles Oliveira": {
+      "slug": "charles-oliveira",
+      "name": "Charles Oliveira",
+      "subtitle": "Career chronology",
+      "record": "37-11-0 (1 NC)",
+      "ufcRecord": "25-11-0 (1 NC)",
+      "division": "Lightweight",
+      "items": [
+        {
+          "date": "Around 2000–2001",
+          "label": "Childhood illness interrupts sports",
+          "kind": "illness",
+          "detail": "Oliveira spent time in hospital as a child in Guarujá, Brazil, with serious health problems affecting his ability to walk and play soccer. He resumed sports after discharge at age 11, despite medical restrictions, and continued receiving prescribed injections until age 18, according to his family's account.",
+          "source": "https://www.mmafighting.com/2021/5/11/22400102/your-son-may-never-walk-again-charles-oliveira-beat-the-odds-ufc-262",
+          "sourceLabel": "MMA Fighting · family interviews"
+        },
+        {
+          "date": "Around 2001–2002",
+          "label": "Begins Brazilian jiu-jitsu at Bronx's Gold Team",
+          "kind": "training",
+          "detail": "Ericson Cardoso offered Oliveira and his brother free jiu-jitsu lessons in Guarujá. His father recalled early local tournament gold medals; the precise competition dates are not documented.",
+          "source": "https://www.mmafighting.com/2021/5/11/22400102/your-son-may-never-walk-again-charles-oliveira-beat-the-odds-ufc-262",
+          "sourceLabel": "MMA Fighting · early coaching and family interviews"
+        },
+        {
+          "date": "Around 2005–2006",
+          "label": "Visits Chute Boxe in Curitiba",
+          "kind": "training",
+          "detail": "At age 16 Oliveira accompanied Cardoso on a training visit arranged through Jorge Patino. He practiced at Chute Boxe while still primarily focused on jiu-jitsu; this was a visit, not his later permanent training change.",
+          "source": "https://www.mmafighting.com/2021/5/11/22400102/your-son-may-never-walk-again-charles-oliveira-beat-the-odds-ufc-262",
+          "sourceLabel": "MMA Fighting · Cardoso interview"
+        },
+        {
+          "date": "Nov. 3, 2007",
+          "label": "AMATEUR WIN · Rui Machado",
+          "kind": "amateur",
+          "detail": "Won by first-round armbar at Circuito Nacional de Vale-Tudo Amador. The database lists 0:00, so the actual finish time is unverified. This bout is excluded from his professional record.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Mar. 15, 2008",
+          "label": "WIN · Jakson Pontes · Predador FC 9",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke) (Round 1, 2:11) at Predador FC 9. Professional debut, first bout of a one-night welterweight tournament; entered as a replacement for injured teammate Flavio Alvaro. Professional: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Mar. 15, 2008",
+          "label": "WIN · Viscardi Andrade · Predador FC 9",
+          "kind": "win",
+          "detail": "TKO (punches) (Round 2, 2:47) at Predador FC 9. Second tournament victory on the same night. Professional: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Mar. 15, 2008",
+          "label": "WIN · Diego Braga Alves · Predador FC 9",
+          "kind": "win",
+          "detail": "TKO (punches) (Round 1, 2:30) at Predador FC 9. Won the welterweight grand prix with three finishes in one evening. Professional: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Dec. 13, 2008",
+          "label": "WIN · Mehdi Baghdad · Kawai Arena 1",
+          "kind": "win",
+          "detail": "TKO (punches) (Round 1; exact finish time unverified) at Kawai Arena 1. Professional: 4-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Dec. 29, 2008",
+          "label": "WIN · Daniel Fernandes · Korea Fight 1",
+          "kind": "win",
+          "detail": "KO (Round and finish time unverified) at Korea Fight 1. First of two recorded wins that night. Professional: 5-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Dec. 29, 2008",
+          "label": "WIN · Elieni Silva · Korea Fight 1",
+          "kind": "win",
+          "detail": "TKO (knee and punches) (Round 2; exact finish time unverified) at Korea Fight 1. Second win of the one-night tournament. Professional: 6-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Mar. 21, 2009",
+          "label": "WIN · Carlos Soares · Jungle Fight 12",
+          "kind": "win",
+          "detail": "Submission (triangle armbar) (Round 1, 2:48) at Jungle Fight 12. Professional: 7-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Apr. 17, 2009",
+          "label": "WIN · Dom Stanco · Ring of Combat 24",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke) (Round 1, 3:33) at Ring of Combat 24. Professional: 8-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Sep. 18, 2009",
+          "label": "WIN · Alexandre Bezerra · First Class Fight 3",
+          "kind": "win",
+          "detail": "Submission (anaconda choke) (Round 2, 1:11) at First Class Fight 3. Professional: 9-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Sep. 26, 2009",
+          "label": "WIN · Eduardo Pachu · Eagle Fighting Championship",
+          "kind": "win",
+          "detail": "Split decision (Round 3, 5:00) at Eagle Fighting Championship. First professional decision win. Professional: 10-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Feb. 14, 2010",
+          "label": "WIN · Rosenildo Rocha · Warriors Challenge 5",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke) (Round 1, 1:21) at Warriors Challenge 5. Professional: 11-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Feb. 14, 2010",
+          "label": "WIN · Diego Battaglia · Warriors Challenge 5",
+          "kind": "win",
+          "detail": "KO (slam) (Round 1; exact finish time unverified) at Warriors Challenge 5. Second win that night; entered the UFC unbeaten at 12-0. Professional: 12-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Aug. 1, 2010",
+          "label": "WIN · Darren Elkins · UFC Live 2",
+          "kind": "win",
+          "detail": "Submission (armbar) (Round 1, 0:41) at UFC Live 2. UFC debut at lightweight. Professional: 13-0. UFC: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Sep. 15, 2010",
+          "label": "WIN · Efrain Escudero · UFC Fight Night 22",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke) (Round 3, 2:25) at UFC Fight Night 22. Professional: 14-0. UFC: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Dec. 11, 2010",
+          "label": "LOSS · Jim Miller · UFC 124",
+          "kind": "loss",
+          "detail": "Submission (kneebar) (Round 1, 1:59) at UFC 124. First professional loss. Professional: 14-1. UFC: 2-1.",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Jun. 26, 2011",
+          "label": "NO CONTEST · Nik Lentz · UFC Live 4",
+          "kind": "nc",
+          "detail": "No contest (Round 2, 1:48) at UFC Live 4. Initially won by submission; Pennsylvania commission overturned the result June 29 after an illegal knee to a grounded Lentz. Professional: 14-1 (1 NC). UFC: 2-1 (1 NC).",
+          "source": "https://www.ufc.com/news/oliveira-lentz-result-changed-no-contest",
+          "sourceLabel": "UFC · official ruling"
+        },
+        {
+          "date": "Aug. 14, 2011",
+          "label": "LOSS · Donald Cerrone · UFC Live 5",
+          "kind": "loss",
+          "detail": "TKO (punches) (Round 1, 3:01) at UFC Live 5. Professional: 14-2 (1 NC). UFC: 2-2 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Jan. 28, 2012",
+          "label": "WIN · Eric Wisely · UFC on Fox 2",
+          "kind": "win",
+          "detail": "Submission (calf slicer) (Round 1, 1:43) at UFC on Fox 2. UFC featherweight debut. Professional: 15-2 (1 NC). UFC: 3-2 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Jun. 1, 2012",
+          "label": "WIN · Jonathan Brookins · The Ultimate Fighter 15 Finale",
+          "kind": "win",
+          "detail": "Submission (guillotine choke) (Round 2, 2:42) at The Ultimate Fighter 15 Finale. Professional: 16-2 (1 NC). UFC: 4-2 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Sep. 22, 2012",
+          "label": "LOSS · Cub Swanson · UFC 152",
+          "kind": "loss",
+          "detail": "KO (punch) (Round 1, 2:40) at UFC 152. Professional: 16-3 (1 NC). UFC: 4-3 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Jul. 6, 2013",
+          "label": "LOSS · Frankie Edgar · UFC 162",
+          "kind": "loss",
+          "detail": "Unanimous decision (Round 3, 5:00) at UFC 162. Professional: 16-4 (1 NC). UFC: 4-4 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Feb. 15, 2014",
+          "label": "WIN · Andy Ogle · UFC Fight Night 36",
+          "kind": "win",
+          "detail": "Submission (triangle choke) (Round 3, 2:40) at UFC Fight Night 36. Professional: 17-4 (1 NC). UFC: 5-4 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Jun. 28, 2014",
+          "label": "WIN · Hatsu Hioki · UFC Fight Night 43",
+          "kind": "win",
+          "detail": "Submission (anaconda choke) (Round 2, 4:32) at UFC Fight Night 43. Professional: 18-4 (1 NC). UFC: 6-4 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Sep. 5, 2014",
+          "label": "Nik Lentz rematch canceled",
+          "kind": "illness",
+          "detail": "Oliveira missed featherweight after reporting illness and was not medically cleared to compete. Their rematch was eventually held in May 2015.",
+          "source": "https://www.ufc.com/news/oliveira-ill-pulled-lentz-bout",
+          "sourceLabel": "UFC · medical withdrawal"
+        },
+        {
+          "date": "Dec. 12, 2014",
+          "label": "WIN · Jeremy Stephens · The Ultimate Fighter 20 Finale",
+          "kind": "win",
+          "detail": "Unanimous decision (Round 3, 5:00) at The Ultimate Fighter 20 Finale. Professional: 19-4 (1 NC). UFC: 7-4 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "May 30, 2015",
+          "label": "WIN · Nik Lentz · UFC Fight Night 67",
+          "kind": "win",
+          "detail": "Submission (guillotine choke) (Round 3, 1:10) at UFC Fight Night 67. First official win over Lentz after their 2011 no contest. Professional: 20-4 (1 NC). UFC: 8-4 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Aug. 23, 2015",
+          "label": "LOSS · Max Holloway · UFC Fight Night 74",
+          "kind": "loss",
+          "detail": "TKO (injury) (Round 1, 1:39) at UFC Fight Night 74. Unable to continue after an attempted takedown. Initially reported as an esophageal injury; later preliminary tests found no major injury and the precise diagnosis remains unresolved. Professional: 20-5 (1 NC). UFC: 8-5 (1 NC).",
+          "source": "https://www.mmafighting.com/ufc/471571/a-decade-later-charles-oliveiras-injury-suffered-against-max-holloway-remains-a-mystery-nobody-knows-what-actually-happened",
+          "sourceLabel": "MMA Fighting · retrospective injury investigation"
+        },
+        {
+          "date": "Dec. 19, 2015",
+          "label": "WIN · Myles Jury · UFC on Fox 17",
+          "kind": "win",
+          "detail": "Submission (guillotine choke) (Round 1, 3:05) at UFC on Fox 17. Professional: 21-5 (1 NC). UFC: 9-5 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Aug. 27, 2016",
+          "label": "LOSS · Anthony Pettis · UFC on Fox 21",
+          "kind": "loss",
+          "detail": "Submission (guillotine choke) (Round 3, 1:49) at UFC on Fox 21. Professional: 21-6 (1 NC). UFC: 9-6 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Nov. 5, 2016",
+          "label": "LOSS · Ricardo Lamas · UFC Fight Night 98",
+          "kind": "loss",
+          "detail": "Submission (guillotine choke) (Round 2, 2:13) at UFC Fight Night 98. Professional: 21-7 (1 NC). UFC: 9-7 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Apr. 8, 2017",
+          "label": "WIN · Will Brooks · UFC 210",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke) (Round 1, 2:30) at UFC 210. Returned to lightweight. Professional: 22-7 (1 NC). UFC: 10-7 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Dec. 2, 2017",
+          "label": "LOSS · Paul Felder · UFC 218",
+          "kind": "loss",
+          "detail": "TKO (elbows) (Round 2, 4:06) at UFC 218. Last defeat before an eleven-fight winning streak. Professional: 22-8 (1 NC). UFC: 10-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "2018",
+          "label": "Increases training at Chute Boxe Diego Lima",
+          "kind": "camp",
+          "detail": "Oliveira later credited daily work at Chute Boxe under Diego Lima with his development after the Felder loss. The exact date of the change is not established.",
+          "source": "https://www.sherdog.com/news/articles/Charles-Oliveira-Catching-Up-with-the-Champ-183446",
+          "sourceLabel": "Sherdog · Oliveira interview"
+        },
+        {
+          "date": "Jun. 9, 2018",
+          "label": "WIN · Clay Guida · UFC 225",
+          "kind": "win",
+          "detail": "Submission (guillotine choke) (Round 1, 2:18) at UFC 225. Professional: 23-8 (1 NC). UFC: 11-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Sep. 22, 2018",
+          "label": "WIN · Christos Giagos · UFC Fight Night 137",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke) (Round 2, 3:22) at UFC Fight Night 137. Professional: 24-8 (1 NC). UFC: 12-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Dec. 15, 2018",
+          "label": "WIN · Jim Miller · UFC on Fox 31",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke) (Round 1, 1:15) at UFC on Fox 31. Avenged the first loss of his professional career. Professional: 25-8 (1 NC). UFC: 13-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Feb. 2, 2019",
+          "label": "WIN · David Teymur · UFC Fight Night 144",
+          "kind": "win",
+          "detail": "Submission (anaconda choke) (Round 2, 0:55) at UFC Fight Night 144. Professional: 26-8 (1 NC). UFC: 14-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "May 18, 2019",
+          "label": "WIN · Nik Lentz · UFC Fight Night 152",
+          "kind": "win",
+          "detail": "TKO (punches) (Round 2, 2:11) at UFC Fight Night 152. Third meeting with Lentz. Professional: 27-8 (1 NC). UFC: 15-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Nov. 16, 2019",
+          "label": "WIN · Jared Gordon · UFC Fight Night 164",
+          "kind": "win",
+          "detail": "KO (punches) (Round 1, 1:26) at UFC Fight Night 164. Professional: 28-8 (1 NC). UFC: 16-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Mar. 14, 2020",
+          "label": "WIN · Kevin Lee · UFC Fight Night 170",
+          "kind": "win",
+          "detail": "Submission (guillotine choke) (Round 3, 0:28) at UFC Fight Night 170. Professional: 29-8 (1 NC). UFC: 17-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Dec. 12, 2020",
+          "label": "WIN · Tony Ferguson · UFC 256",
+          "kind": "win",
+          "detail": "Unanimous decision (Round 3, 5:00) at UFC 256. Eighth consecutive victory. Professional: 30-8 (1 NC). UFC: 18-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "May 15, 2021",
+          "label": "WIN · Michael Chandler · UFC 262",
+          "kind": "win",
+          "detail": "TKO (punches) (Round 2, 0:19) at UFC 262. Won the vacant UFC lightweight championship. Professional: 31-8 (1 NC). UFC: 19-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Dec. 11, 2021",
+          "label": "WIN · Dustin Poirier · UFC 269",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke) (Round 3, 1:02) at UFC 269. Successfully defended the UFC lightweight championship. Professional: 32-8 (1 NC). UFC: 20-8 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "May 7, 2022",
+          "label": "WIN · Justin Gaethje · UFC 274",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke) (Round 1, 3:22) at UFC 274. Missed championship weight by 0.5 lb and lost his title when the bout began. Only Gaethje was eligible to win the belt; Oliveira's victory left the title vacant and extended his streak to eleven. Professional: 33-8 (1 NC). UFC: 21-8 (1 NC).",
+          "source": "https://us.ufcespanol.com/news/update-ufc-274-main-event-lightweight-charles-oliveira-justin-gaethje",
+          "sourceLabel": "UFC · official ruling"
+        },
+        {
+          "date": "Oct. 22, 2022",
+          "label": "LOSS · Islam Makhachev · UFC 280",
+          "kind": "loss",
+          "detail": "Submission (arm-triangle choke) (Round 2, 3:16) at UFC 280. Vacant lightweight championship bout; ended his eleven-fight win streak. Professional: 33-9 (1 NC). UFC: 21-9 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Apr. 2023",
+          "label": "Injury delays Beneil Dariush matchup",
+          "kind": "injury",
+          "detail": "An injury forced Oliveira out of the planned May 6 UFC 288 bout. The matchup was rescheduled for UFC 289 in June.",
+          "source": "https://www.mmafighting.com/2023/4/17/23687020/charles-oliveira-explains-decision-withdraw-ufc-288-fight-beneil-dariush",
+          "sourceLabel": "MMA Fighting · withdrawal interview"
+        },
+        {
+          "date": "Jun. 10, 2023",
+          "label": "WIN · Beneil Dariush · UFC 289",
+          "kind": "win",
+          "detail": "TKO (punches) (Round 1, 4:10) at UFC 289. Professional: 34-9 (1 NC). UFC: 22-9 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Oct. 2023",
+          "label": "Withdraws from Makhachev rematch at UFC 294",
+          "kind": "injury",
+          "detail": "A training cut forced Oliveira out of his scheduled title rematch. Alexander Volkanovski replaced him.",
+          "source": "https://www.ufc.com/index.php/news/charles-oliveira-out-alexander-volkanovski-against-islam-makhachev-ufc-294",
+          "sourceLabel": "UFC · official replacement announcement"
+        },
+        {
+          "date": "Apr. 13, 2024",
+          "label": "LOSS · Arman Tsarukyan · UFC 300",
+          "kind": "loss",
+          "detail": "Split decision (Round 3, 5:00) at UFC 300. Professional: 34-10 (1 NC). UFC: 22-10 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Nov. 16, 2024",
+          "label": "WIN · Michael Chandler · UFC 309",
+          "kind": "win",
+          "detail": "Unanimous decision (Round 5, 5:00) at UFC 309. Won their rematch over five rounds. Professional: 35-10 (1 NC). UFC: 23-10 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Jun. 28, 2025",
+          "label": "LOSS · Ilia Topuria · UFC 317",
+          "kind": "loss",
+          "detail": "KO (punches) (Round 1, 2:27) at UFC 317. Vacant lightweight championship bout. Professional: 35-11 (1 NC). UFC: 23-11 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Sep. 23, 2025",
+          "label": "Mateusz Gamrot replaces Rafael Fiziev for UFC Rio",
+          "kind": "booking",
+          "detail": "Fiziev withdrew injured and Gamrot accepted the October 11 main event on short notice.",
+          "source": "https://www.sherdog.com/news/news/Mateusz-Gamrot-Steps-in-to-Save-UFC-Rio-Main-Event-198459",
+          "sourceLabel": "Sherdog · replacement announcement"
+        },
+        {
+          "date": "Oct. 11, 2025",
+          "label": "WIN · Mateusz Gamrot · UFC Fight Night 261",
+          "kind": "win",
+          "detail": "Submission (Round 2, 2:48) at UFC Fight Night 261. Gamrot replaced Rafael Fiziev after Fiziev suffered a knee injury. Professional: 36-11 (1 NC). UFC: 24-11 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "Mar. 7, 2026",
+          "label": "WIN · Max Holloway · UFC 326",
+          "kind": "win",
+          "detail": "Unanimous decision (Round 5, 5:00) at UFC 326. Won the BMF title in a rematch of their 2015 featherweight main event. Professional: 37-11 (1 NC). UFC: 25-11 (1 NC).",
+          "source": "https://www.sherdog.com/fighter/Charles-Oliveira-30300",
+          "sourceLabel": "Sherdog · professional fight ledger"
+        },
+        {
+          "date": "May 2026",
+          "label": "Signs new eight-fight UFC contract",
+          "kind": "milestone",
+          "detail": "MMA Fighting reported a new eight-fight agreement following his BMF championship victory.",
+          "source": "https://www.mmafighting.com/ufc/485520/charles-oliveira-signs-new-8-fight-deal-with-ufc",
+          "sourceLabel": "MMA Fighting · contract report"
+        },
+        {
+          "date": "Nov. 2026",
+          "label": "Booked to defend BMF title against Diego Lopes",
+          "kind": "booking",
+          "detail": "The UFC announced Oliveira would defend the BMF title against former featherweight challenger Lopes at UFC 335.",
+          "source": "https://www.ufc.com/news/oliveira-defends-bmf-title-against-lopes-pereira-faces-pavlovich-ufc-335",
+          "sourceLabel": "UFC · event announcement"
+        },
+        {
+          "date": "Nov. 27, 2026",
+          "label": "Apparent eyebrow cut before UFC 335",
+          "kind": "note",
+          "detail": "Livestream footage circulated showing an apparent cut above Oliveira's eyebrow. Its severity and effect on the scheduled fight had not been established as of December 1; no withdrawal is recorded.",
+          "source": "https://www.mmamania.com/ufc-news/489217/charles-oliveira-cut-ufc-335-headliner-against-diego-lopes",
+          "sourceLabel": "MMA Mania · reporting on livestream footage"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Diego Lopes · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled BMF title defense at lightweight at T-Mobile Arena in Las Vegas. Oliveira enters 37-11 with one no contest, including 25-11 with one no contest in the UFC. Result pending.",
+          "source": "https://www.ufc.com/news/oliveira-defends-bmf-title-against-lopes-pereira-faces-pavlovich-ufc-335",
+          "sourceLabel": "UFC · official event announcement"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
-  "updatedAt": "2026-11-05",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved.",
-  "lastReviewed": "2026-11-13"
+  "updatedAt": "2026-12-01",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified.",
+  "lastReviewed": "2026-12-01"
 }
