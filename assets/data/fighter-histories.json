@@ -1,5 +1,5 @@
 {
-  "version": 78,
+  "version": 79,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -38563,9 +38563,260 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Ethyn Ewing": {
+      "slug": "ethyn-ewing",
+      "name": "Ethyn Ewing",
+      "subtitle": "Career chronology",
+      "record": "10-2-0",
+      "ufcRecord": "2-0-0",
+      "division": "Bantamweight",
+      "items": [
+        {
+          "date": "Feb. 16, 1998",
+          "label": "Born in Fountain Valley, California",
+          "kind": "background",
+          "detail": "UFC lists his birthplace as Fountain Valley; King University lists Anaheim Hills as his hometown.",
+          "source": "https://wheretowatchmma.com/fighters/ethyn-ewing/",
+          "sourceLabel": "UFC athlete profile data via WhereToWatchMMA; King University · hometown"
+        },
+        {
+          "date": "Mar. 2016",
+          "label": "Places eighth at California state wrestling championships",
+          "kind": "milestone",
+          "detail": "Representing Canyon High School as a senior, Ewing finished eighth at 138 pounds.",
+          "source": "https://www.tech-fall.com/2016HighSchool/2016CIFplaceTeamresults.html",
+          "sourceLabel": "Tech-Fall · published tournament placings"
+        },
+        {
+          "date": "Apr. 29, 2016",
+          "label": "Wins Western Junior freestyle regional championship",
+          "kind": "grappling",
+          "detail": "Won the 145-pound division, defeating Gabriel Dinette 13–11 in the final.",
+          "source": "https://www.themat.com/sitecore/content/home/usa-wrestling/semifinals-set-in-junior-greco-roman-nationals/2016/april/29/hovis-named-ow-at-western-junior-freestyle",
+          "sourceLabel": "USA Wrestling · regional results"
+        },
+        {
+          "date": "2016–17",
+          "label": "Wrestles at King University",
+          "kind": "training",
+          "detail": "Competed at 149 pounds as a redshirt. King's official roster records a 13–14 season, including two pins and four major decisions.",
+          "source": "https://kingtornado.com/sports/wrestling/roster/ethyn-ewing/3133",
+          "sourceLabel": "King University · official roster"
+        },
+        {
+          "date": "Nov. 12, 2016",
+          "label": "Places fifth at Kaufman/Brand Open",
+          "kind": "grappling",
+          "detail": "Reached the semifinals and placed fifth at 149 pounds.",
+          "source": "https://kingtornado.com/news/2016/11/12/11_12_2016_4474.aspx",
+          "sourceLabel": "King University · tournament recap"
+        },
+        {
+          "date": "Nov. 20, 2016",
+          "label": "Wins King Open",
+          "kind": "grappling",
+          "detail": "Won the 149-pound title, defeating Bret Shurina 6–1 in the final.",
+          "source": "https://kingtornado.com/news/2016/11/20/11_20_2016_4475.aspx",
+          "sourceLabel": "King University · tournament recap"
+        },
+        {
+          "date": "Dec. 2, 2016",
+          "label": "Named ECAC Rookie of the Month",
+          "kind": "milestone",
+          "detail": "Recognized for his early collegiate wrestling results.",
+          "source": "https://kingtornado.com/sports/wrestling/roster/ethyn-ewing/3133",
+          "sourceLabel": "King University · official roster and honors"
+        },
+        {
+          "date": "Oct. 20, 2018",
+          "label": "AMATEUR WIN · Manuel Flores · I.E. Fight Night",
+          "kind": "amateur",
+          "detail": "Unanimous decision, round 3 at 2:00. First bout recorded by California's amateur registry; absent from Sherdog. Amateur: 1-0.",
+          "source": "https://camomma.org/Users/ethynewing",
+          "sourceLabel": "CAMO · sanctioned amateur ledger; detailed methods cross-checked with Sherdog"
+        },
+        {
+          "date": "Jan. 5, 2019",
+          "label": "AMATEUR WIN · Rick Sakamoto · Spar Star Fight Night 42",
+          "kind": "amateur",
+          "detail": "Submission (guillotine choke), round 1 at 0:52. Amateur: 2-0.",
+          "source": "https://camomma.org/Users/ethynewing",
+          "sourceLabel": "CAMO · sanctioned amateur ledger; detailed methods cross-checked with Sherdog"
+        },
+        {
+          "date": "Mar. 23, 2019",
+          "label": "AMATEUR WIN · Elijah Perez · Spar Star Fight Night 43",
+          "kind": "amateur",
+          "detail": "Unanimous decision, round 3 at 2:00. Amateur: 3-0.",
+          "source": "https://camomma.org/Users/ethynewing",
+          "sourceLabel": "CAMO · sanctioned amateur ledger; detailed methods cross-checked with Sherdog"
+        },
+        {
+          "date": "Sep. 14, 2019",
+          "label": "AMATEUR WIN · David Acuna · Knockout Promotions",
+          "kind": "amateur",
+          "detail": "Submission, round 3 at 1:47. Amateur: 4-0.",
+          "source": "https://camomma.org/Users/ethynewing",
+          "sourceLabel": "CAMO · sanctioned amateur ledger; detailed methods cross-checked with Sherdog"
+        },
+        {
+          "date": "Nov. 2, 2019",
+          "label": "AMATEUR WIN · Bryan Banquells · Knockout Promotions",
+          "kind": "amateur",
+          "detail": "Submission, round 1 at 1:16. Amateur: 5-0.",
+          "source": "https://camomma.org/Users/ethynewing",
+          "sourceLabel": "CAMO · sanctioned amateur ledger; detailed methods cross-checked with Sherdog"
+        },
+        {
+          "date": "Jan. 11, 2020",
+          "label": "AMATEUR WIN · Quintel Brooks · Spar Star Fight Night 46",
+          "kind": "amateur",
+          "detail": "TKO (punches), round 1 at 1:19. Final documented amateur appearance. Amateur: 6-0.",
+          "source": "https://camomma.org/Users/ethynewing",
+          "sourceLabel": "CAMO · sanctioned amateur ledger; detailed methods cross-checked with Sherdog"
+        },
+        {
+          "date": "Oct. 30, 2020",
+          "label": "LOSS · Edwin Cooper Jr. · LFA 94",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. Professional debut. Professional: 0-1.",
+          "source": "https://www.sherdog.com/fighter/Ethyn-Ewing-312049",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Mar. 4, 2022",
+          "label": "LOSS · Roberto Hernandez · Cage Warriors 133",
+          "kind": "loss",
+          "detail": "Submission (heel hook), round 1 at 1:44. Fell to 0-2. Professional: 0-2.",
+          "source": "https://www.sherdog.com/fighter/Ethyn-Ewing-312049",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jan. 28, 2023",
+          "label": "WIN · James Acosta · Up Next Fighting 4",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 0:15. First professional victory. Professional: 1-2.",
+          "source": "https://www.sherdog.com/fighter/Ethyn-Ewing-312049",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Aug. 24, 2023",
+          "label": "WIN · Elijah Ozuna · Fight Club OC",
+          "kind": "win",
+          "detail": "TKO (punches), round 2 at 1:52. Professional: 2-2.",
+          "source": "https://www.sherdog.com/fighter/Ethyn-Ewing-312049",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Oct. 7, 2023",
+          "label": "WIN · Ulysses Molina · LXF 11",
+          "kind": "win",
+          "detail": "Technical submission (brabo choke), round 2 at 2:15. First professional submission victory. Professional: 3-2.",
+          "source": "https://www.sherdog.com/fighter/Ethyn-Ewing-312049",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Nov. 18, 2023",
+          "label": "WIN · Anthony Parham · LXF 12",
+          "kind": "win",
+          "detail": "TKO (punches), round 2 at 3:46. Professional: 4-2.",
+          "source": "https://www.sherdog.com/fighter/Ethyn-Ewing-312049",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jul. 27, 2024",
+          "label": "WIN · Brandon Gonzalez · LXF 18",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. First professional decision win. Professional: 5-2.",
+          "source": "https://www.sherdog.com/fighter/Ethyn-Ewing-312049",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Oct. 26, 2024",
+          "label": "WIN · Brandon Carrillo · LXF 20",
+          "kind": "win",
+          "detail": "TKO (punches), round 3 at 2:14. Professional: 6-2.",
+          "source": "https://www.sherdog.com/fighter/Ethyn-Ewing-312049",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jan. 25, 2025",
+          "label": "WIN · Santos Verdinez · LFA 200",
+          "kind": "win",
+          "detail": "KO (head kick), round 1 at 1:47. Professional: 7-2.",
+          "source": "https://www.sherdog.com/fighter/Ethyn-Ewing-312049",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Nov. 7, 2025",
+          "label": "WIN · Billy Brand · A1 Combat 32",
+          "kind": "win",
+          "detail": "KO (punch), round 1 at 4:13. Won the A1 Combat bantamweight championship; eighth consecutive professional win. Professional: 8-2.",
+          "source": "https://a1combat.com/eventdetail?id=692c0e3b1ca7187ddf28be5c",
+          "sourceLabel": "A1 Combat · title result; Sherdog · round and time"
+        },
+        {
+          "date": "Nov. 13, 2025",
+          "label": "Signs with UFC as short-notice replacement",
+          "kind": "booking",
+          "detail": "Replaced injured Cody Haddon against Malcolm Wellmaker at UFC 322. The contest was moved to featherweight because of the limited preparation time.",
+          "source": "https://www.mmafighting.com/ufc/456002/ufc-322-malcolm-wellmaker-gets-new-opponent-on-just-2-days-notice",
+          "sourceLabel": "MMA Fighting · booking announcement"
+        },
+        {
+          "date": "Nov. 15, 2025",
+          "label": "WIN · Malcolm Wellmaker · UFC 322",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. UFC debut at featherweight on two days' notice; handed Wellmaker his first professional loss eight days after winning the A1 title. Professional: 9-2. UFC: 1-0.",
+          "source": "https://www.mmafighting.com/ufc/456895/ethyn-ewing-details-wild-48-hours-ahead-of-upset-win-at-ufc-322",
+          "sourceLabel": "MMA Fighting · debut context; Sherdog · result"
+        },
+        {
+          "date": "Apr. 3, 2026",
+          "label": "Estevam misses bantamweight limit",
+          "kind": "weight",
+          "detail": "Estevam weighed 136.5 pounds, half a pound above the non-title limit, and forfeited 20% of his purse; bout proceeded at catchweight.",
+          "source": "https://www.mmafighting.com/ufc/480210/ufc-vegas-115-weigh-in-results-undefeated-bantamweight-misses-for-3rd-time",
+          "sourceLabel": "MMA Fighting · weigh-in report"
+        },
+        {
+          "date": "Apr. 4, 2026",
+          "label": "WIN · Rafael Estevam · UFC Fight Night 272",
+          "kind": "win",
+          "detail": "KO (body punch), round 3 at 1:44. Handed Estevam his first professional loss. Tenth consecutive victory. Professional: 10-2. UFC: 2-0.",
+          "source": "https://www.mmafighting.com/ufc/480609/ufc-vegas-115-ethyn-ewing-brutalizes-rafael-estevam-finishes-with-nasty-body-shot-knockout",
+          "sourceLabel": "MMA Fighting · result"
+        },
+        {
+          "date": "Jun. 29, 2026",
+          "label": "Withdraws from Farid Basharat matchup",
+          "kind": "injury",
+          "detail": "Originally slated for June 20 and moved to UFC 329 on July 11, the bout was canceled for Ewing due to an undisclosed injury. No completed contest.",
+          "source": "https://www.sherdog.com/news/news/UFC-329-loses-upandcoming-prospect-due-to-injury-201690",
+          "sourceLabel": "Sherdog · injury report; UFC · official card update"
+        },
+        {
+          "date": "Nov. 16, 2026",
+          "label": "Booked against Kyler Phillips at UFC 335",
+          "kind": "booking",
+          "detail": "Bantamweight matchup announced for the December 12 main card.",
+          "source": "https://mmasucka.com/news/kyler-phillips-vs-ethyn-ewing-added-to-ufc-335-main-card/",
+          "sourceLabel": "MMA Sucka · booking report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Kyler Phillips · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled bantamweight bout in Las Vegas. Enters 10-2 professionally, 2-0 in the UFC and on a ten-fight winning streak. Result pending.",
+          "source": "https://www.ufc.com/event/ufc-335",
+          "sourceLabel": "UFC · event listing"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted.",
   "lastReviewed": "2026-12-01"
 }
