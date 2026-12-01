@@ -1,5 +1,5 @@
 {
-  "version": 75,
+  "version": 76,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -37386,9 +37386,412 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Brandon Moreno": {
+      "slug": "brandon-moreno",
+      "name": "Brandon Moreno",
+      "subtitle": "Career chronology",
+      "record": "24-10-2",
+      "ufcRecord": "12-7-2",
+      "division": "Flyweight",
+      "items": [
+        {
+          "date": "Dec. 7, 1993",
+          "label": "Born in Tijuana, Mexico",
+          "kind": "background",
+          "detail": "Raised in Tijuana, Baja California; his family operated a piñata business.",
+          "source": "https://www.gq.com.mx/deportes/articulo/brandon-moreno-quien-es-biografia-y-carrera-del-luchador-mexicano-de-la-ufc",
+          "sourceLabel": "GQ México · early life"
+        },
+        {
+          "date": "Around 2006 (age 12–13)",
+          "label": "Begins training at Entram Gym",
+          "kind": "training",
+          "detail": "Joined Raúl Arvizu's gym in Tijuana as a youngster, initially to lose weight. Accounts differ on whether he was 12 or 13.",
+          "source": "https://www.gq.com.mx/deportes/articulo/brandon-moreno-quien-es-biografia-y-carrera-del-luchador-mexicano-de-la-ufc",
+          "sourceLabel": "GQ México · training background; coach recalls age 13"
+        },
+        {
+          "date": "Before professional debut",
+          "label": "Amateur combat sports experience",
+          "kind": "amateur",
+          "detail": "Arvizu estimated that Moreno accumulated roughly 40 amateur contests across kickboxing, boxing and jiu-jitsu. Individual dates and results are not established; this is not an amateur MMA record.",
+          "source": "https://sports.yahoo.com/kids-classes-tijuana-ufc-champ-134045994.html",
+          "sourceLabel": "MMA Junkie · interview with Raúl Arvizu"
+        },
+        {
+          "date": "Apr. 30, 2011",
+          "label": "WIN · Atiq Jihad · UWC Mexico 9.5",
+          "kind": "win",
+          "detail": "Submission (triangle choke), round 1 at 2:30. Professional debut at age 17. Professional: 1-0-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jun. 25, 2011",
+          "label": "LOSS · Marco Beristain · UWC Mexico 10",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. First professional defeat. Professional: 1-1-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jan. 29, 2012",
+          "label": "WIN · Luis Garcia · UWC Mexico: New Blood 1",
+          "kind": "win",
+          "detail": "Submission (armbar), round 1 at 2:21. Professional: 2-1-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Mar. 3, 2012",
+          "label": "LOSS · Ron Scolesdang · MEZ Sports: Pandemonium 6",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 3:00. Professional: 2-2-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "May 19, 2012",
+          "label": "WIN · Jonathan Carter · Xplode Fight Series: Hunted",
+          "kind": "win",
+          "detail": "Submission (armbar), round 1 at 1:15. Professional: 3-2-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jul. 28, 2012",
+          "label": "LOSS · Brenson Hansen · CITC 11",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 3:00. Fell to 3-3 before a long winning streak. Professional: 3-3-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Sep. 22, 2012",
+          "label": "WIN · Jesse Cruz · Xplode Fight Series: Anarchy",
+          "kind": "win",
+          "detail": "Split decision, round 3 at 5:00. Professional: 4-3-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Mar. 23, 2013",
+          "label": "WIN · Jason Carbajal · MEZ Sports: Pandemonium 8",
+          "kind": "win",
+          "detail": "TKO (punches), round 3 at 1:52. Professional: 5-3-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jul. 26, 2013",
+          "label": "WIN · Paul Amaro · MEZ Sports: Pandemonium 9",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke), round 2 at 3:01. Professional: 6-3-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jun. 28, 2014",
+          "label": "WIN · Alex Contreras · WFF 14",
+          "kind": "win",
+          "detail": "Submission (triangle choke), round 3 at 1:04. First of five consecutive WFF wins. Professional: 7-3-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Sep. 20, 2014",
+          "label": "WIN · C.J. Soliven · WFF 16",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke), round 1 at 0:58. Won the vacant WFF flyweight title. Professional: 8-3-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Feb. 7, 2015",
+          "label": "WIN · Matt Betzold · WFF 18",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Retained the WFF title. Professional: 9-3-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jul. 25, 2015",
+          "label": "WIN · Tyler Bialecki · WFF 22",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke), round 1 at 3:09. Retained the WFF title. Professional: 10-3-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Apr. 16, 2016",
+          "label": "WIN · Isaac Camarillo · WFF 27",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke), round 1 at 1:53. Third WFF title defense; eighth consecutive professional win. Professional: 11-3-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Summer 2016",
+          "label": "Selected for The Ultimate Fighter 24",
+          "kind": "milestone",
+          "detail": "Entered the flyweight tournament as the WFF champion and No. 16 seed on Team Benavidez. The show brought together champions from regional organizations.",
+          "source": "https://www.ufc.com/news/the-ultimate-fighter-flashback-brandon-moreno-ufc-flyweight-read",
+          "sourceLabel": "UFC · TUF retrospective"
+        },
+        {
+          "date": "Jul. 13, 2016 (filmed)",
+          "label": "EXHIBITION LOSS · Alexandre Pantoja · TUF 24",
+          "kind": "exhibition",
+          "detail": "Rear-naked choke, round 2 at 3:44. Eliminated in the opening round by the No. 1 seed. Episode aired August 31, 2016. Excluded from professional and UFC records.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · exhibition ledger; UFC · filming date"
+        },
+        {
+          "date": "Oct. 1, 2016",
+          "label": "WIN · Louis Smolka · UFC Fight Night 96",
+          "kind": "win",
+          "detail": "Submission (guillotine choke), round 1 at 2:23. Short-notice UFC debut as replacement for Sergio Pettis. Professional: 12-3-0. UFC: 1-0-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Dec. 3, 2016",
+          "label": "WIN · Ryan Benoit · TUF 24 Finale",
+          "kind": "win",
+          "detail": "Split decision, round 3 at 5:00. Official UFC bout, unlike his exhibition on the show. Professional: 13-3-0. UFC: 2-0-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Apr. 22, 2017",
+          "label": "WIN · Dustin Ortiz · UFC Fight Night 108",
+          "kind": "win",
+          "detail": "Technical submission (rear-naked choke), round 2 at 4:06. Third consecutive UFC victory and eleventh consecutive professional win. Professional: 14-3-0. UFC: 3-0-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Aug. 5, 2017",
+          "label": "LOSS · Sergio Pettis · UFC Fight Night 114",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 5 at 5:00. First UFC main event; ended his winning streak in Mexico City. Professional: 14-4-0. UFC: 3-1-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "May 19, 2018",
+          "label": "LOSS · Alexandre Pantoja · UFC Fight Night 129",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. First official professional meeting after their TUF exhibition. Professional: 14-5-0. UFC: 3-2-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Late 2018",
+          "label": "Released by the UFC",
+          "kind": "milestone",
+          "detail": "Let go after consecutive defeats while the future of UFC's flyweight division was uncertain. Moreno later placed the release around November or December; he had gone 3-2 in his first stint.",
+          "source": "https://www.mmafighting.com/2019/4/29/18523064/brandon-moreno-opens-up-about-departure-from-ufc-future-in-mma",
+          "sourceLabel": "MMA Fighting · Moreno interview"
+        },
+        {
+          "date": "Jun. 7, 2019",
+          "label": "WIN · Maikel Pérez · LFA 69",
+          "kind": "win",
+          "detail": "TKO (punches), round 4 at 1:54. Won the LFA flyweight title in his first fight after leaving the UFC. Professional: 15-5-0.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Summer 2019",
+          "label": "Rejoins UFC following LFA title win",
+          "kind": "return",
+          "detail": "The LFA championship led to a new UFC opportunity; his second stint began in September.",
+          "source": "https://www.ufc.com/news/brandon-moreno-took-long-road-title",
+          "sourceLabel": "UFC · career retrospective"
+        },
+        {
+          "date": "Sep. 21, 2019",
+          "label": "DRAW · Askar Askarov · UFC Fight Night 159",
+          "kind": "draw",
+          "detail": "Split draw, round 3 at 5:00. First bout of his second UFC stint. Professional: 15-5-1. UFC: 3-2-1.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Dec. 14, 2019",
+          "label": "WIN · Kai Kara-France · UFC 245",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. First victory since rejoining UFC. Professional: 16-5-1. UFC: 4-2-1.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Mar. 14, 2020",
+          "label": "WIN · Jussier Formiga · UFC Fight Night 170",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Professional: 17-5-1. UFC: 5-2-1.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Nov. 21, 2020",
+          "label": "WIN · Brandon Royval · UFC 255",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 4:59. Secured a title opportunity on the same card as the champion's defense. Professional: 18-5-1. UFC: 6-2-1.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Dec. 12, 2020",
+          "label": "DRAW · Deiveson Figueiredo · UFC 256",
+          "kind": "draw",
+          "detail": "Majority draw, round 5 at 5:00. First UFC title challenge, three weeks after UFC 255. Figueiredo retained the title after a point deduction for a low blow. Professional: 18-5-2. UFC: 6-2-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jun. 12, 2021",
+          "label": "WIN · Deiveson Figueiredo · UFC 263",
+          "kind": "win",
+          "detail": "Submission (rear-naked choke), round 3 at 2:26. Won the undisputed flyweight title and became the first Mexico-born UFC champion. Professional: 19-5-2. UFC: 7-2-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jan. 22, 2022",
+          "label": "LOSS · Deiveson Figueiredo · UFC 270",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 5 at 5:00. Lost the flyweight title in their third meeting. Professional: 19-6-2. UFC: 7-3-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jul. 30, 2022",
+          "label": "WIN · Kai Kara-France · UFC 277",
+          "kind": "win",
+          "detail": "TKO (body kick and punches), round 3 at 4:34. Won the interim UFC flyweight title. Professional: 20-6-2. UFC: 8-3-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Dec. 2022",
+          "label": "Changes coaches ahead of fourth Figueiredo fight",
+          "kind": "camp",
+          "detail": "After James Krause was suspended, Moreno worked with Fortis MMA head coach Sayif Saud and trained at Xtreme Couture for UFC 283.",
+          "source": "https://www.mmafighting.com/2023/1/12/23550771/brandon-moreno-how-james-krause-situation-affected-training-camp-it-was-hard-when-everything-started",
+          "sourceLabel": "MMA Fighting · training camp interview"
+        },
+        {
+          "date": "Jan. 21, 2023",
+          "label": "WIN · Deiveson Figueiredo · UFC 283",
+          "kind": "win",
+          "detail": "TKO (doctor stoppage), round 3 at 5:00. Unified the titles in Rio de Janeiro after Figueiredo's eye swelled shut. Finished their four-fight series 2-1-1. Professional: 21-6-2. UFC: 9-3-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jul. 8, 2023",
+          "label": "LOSS · Alexandre Pantoja · UFC 290",
+          "kind": "loss",
+          "detail": "Split decision, round 5 at 5:00. Lost the undisputed title in their second professional meeting. Professional: 21-7-2. UFC: 9-4-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Feb. 24, 2024",
+          "label": "LOSS · Brandon Royval · UFC Fight Night 237",
+          "kind": "loss",
+          "detail": "Split decision, round 5 at 5:00. Rematch in Mexico City; second consecutive defeat. Professional: 21-8-2. UFC: 9-5-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Mar. 25, 2024",
+          "label": "Announces temporary break from MMA",
+          "kind": "layoff",
+          "detail": "After the Royval defeat, Moreno said he needed time away from competition but was not retiring. Returned in November 2024.",
+          "source": "https://www.mmafighting.com/2024/3/25/24112040/brandon-moreno-announces-break-from-mma-ive-reached-a-limit-in-my-mind",
+          "sourceLabel": "MMA Fighting · break announcement"
+        },
+        {
+          "date": "Nov. 2, 2024",
+          "label": "WIN · Amir Albazi · UFC Fight Night 246",
+          "kind": "win",
+          "detail": "Unanimous decision, round 5 at 5:00. Returned from a break and earned his first win since regaining the title in 2023. Professional: 22-8-2. UFC: 10-5-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Mar. 29, 2025",
+          "label": "WIN · Steve Erceg · UFC on ESPN 64",
+          "kind": "win",
+          "detail": "Unanimous decision, round 5 at 5:00. First professional victory in Mexico City. Professional: 23-8-2. UFC: 11-5-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Dec. 6, 2025",
+          "label": "LOSS · Tatsuro Taira · UFC 323",
+          "kind": "loss",
+          "detail": "TKO (punches), round 2 at 2:24. First stoppage loss in professional MMA. Professional: 23-9-2. UFC: 11-6-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jan. 8, 2026",
+          "label": "Booked to headline against Asu Almabayev",
+          "kind": "booking",
+          "detail": "The original February 28 Mexico City main event was announced as Moreno versus Almabayev.",
+          "source": "https://www.reuters.com/sports/brandon-moreno-asu-almabayev-headline-ufcs-mexico-city-return--flm-2026-01-08/",
+          "sourceLabel": "Reuters · original booking"
+        },
+        {
+          "date": "Feb. 4, 2026",
+          "label": "Lone'er Kavanagh replaces injured Almabayev",
+          "kind": "booking",
+          "detail": "The UFC confirmed the replacement after Almabayev withdrew with an injury; the original matchup did not take place.",
+          "source": "https://www.ufc.com/index.php/news/loneer-kavanagh-steps-opposite-brandon-moreno-february-28",
+          "sourceLabel": "UFC · opponent change"
+        },
+        {
+          "date": "Feb. 28, 2026",
+          "label": "LOSS · Lone'er Kavanagh · UFC Fight Night 268",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 5 at 5:00. Kavanagh replaced Asu Almabayev in the Mexico City main event. Professional: 23-10-2. UFC: 11-7-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Sep. 12, 2026",
+          "label": "WIN · Joseph Morales · UFC Fight Night 288: Noche UFC 4",
+          "kind": "win",
+          "detail": "Split decision, round 3 at 5:00. Ended a two-fight losing streak. Professional: 24-10-2. UFC: 12-7-2.",
+          "source": "https://www.sherdog.com/fighter/Brandon-Moreno-80173",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Sep. 24, 2026",
+          "label": "UFC 335 matchup with Charles Johnson reported",
+          "kind": "booking",
+          "detail": "MMA Fighting reported plans for the December bout; subsequently confirmed in October.",
+          "source": "https://www.mmafighting.com/ufc/512316/brandon-moreno-vs-charles-johnson-in-the-works-for-ufc-335",
+          "sourceLabel": "MMA Fighting · booking report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Charles Johnson · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled flyweight bout at T-Mobile Arena in Las Vegas. Enters 24-10-2 overall and 12-7-2 in UFC competition. Result pending.",
+          "source": "https://www.ufc.com/event/ufc-335",
+          "sourceLabel": "UFC · event listing"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified.",
   "lastReviewed": "2026-12-01"
 }
