@@ -1,5 +1,5 @@
 {
-  "version": 88,
+  "version": 89,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -41505,9 +41505,244 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Cody Haddon": {
+      "slug": "cody-haddon",
+      "name": "Cody Haddon",
+      "subtitle": "Career chronology",
+      "record": "9-1-0",
+      "ufcRecord": "2-0-0",
+      "division": "Bantamweight",
+      "items": [
+        {
+          "date": "Sep. 8, 1998",
+          "label": "Born in Australia",
+          "kind": "background",
+          "detail": "Raised in the Perth area. Birth date matches Sherdog and FightMatrix.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · athlete profile; FightMatrix · birth date"
+        },
+        {
+          "date": "Age 6",
+          "label": "Begins martial arts journey",
+          "kind": "training",
+          "detail": "Developed an interest in UFC and combat sports as a child; trained across striking and grappling disciplines.",
+          "source": "https://www.ufc.com/news/cody-haddon-living-dream",
+          "sourceLabel": "UFC · athlete interview"
+        },
+        {
+          "date": "Schoolboy and junior years",
+          "label": "Three Australian amateur boxing titles",
+          "kind": "milestone",
+          "detail": "Won two national schoolboy championships and one junior championship. Individual bout dates and full boxing ledger remain unverified.",
+          "source": "https://www.sherdog.com/news/articles/Sherdogs-Prospect-Watch-Cody-Haddon-177627",
+          "sourceLabel": "Sherdog · prospect interview; UFC · athlete Q&A"
+        },
+        {
+          "date": "Before 2018",
+          "label": "Four reported Pan Pacific BJJ gold medals",
+          "kind": "milestone",
+          "detail": "Reported four IBJJF Pan Pacific gold medals in grappling; individual divisions and dates not established.",
+          "source": "https://www.sherdog.com/news/articles/Sherdogs-Prospect-Watch-Cody-Haddon-177627",
+          "sourceLabel": "Sherdog · prospect interview"
+        },
+        {
+          "date": "2017",
+          "label": "World No-Gi competition",
+          "kind": "milestone",
+          "detail": "Reported travel to California for the World No-Gi Brazilian Jiu-Jitsu Championship; placing and match results not verified.",
+          "source": "https://www.sherdog.com/news/articles/Sherdogs-Prospect-Watch-Cody-Haddon-177627",
+          "sourceLabel": "Sherdog · prospect interview"
+        },
+        {
+          "date": "May 26, 2018",
+          "label": "AMATEUR WIN · Danial Williams · Eternal MMA 34",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R1 0:44. Amateur MMA debut. Amateur MMA: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · amateur ledger; UFC · five-fight amateur run"
+        },
+        {
+          "date": "Sep. 22, 2018",
+          "label": "AMATEUR WIN · Connor Small · Eternal MMA 37",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R1 2:45. Amateur MMA: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · amateur ledger; UFC · five-fight amateur run"
+        },
+        {
+          "date": "Dec. 8, 2018",
+          "label": "AMATEUR WIN · Jake Newton · Eternal MMA 40",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R1 1:18. Amateur MMA: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · amateur ledger; UFC · five-fight amateur run"
+        },
+        {
+          "date": "Mar. 2, 2019",
+          "label": "AMATEUR WIN · Naveed Hassanzada · Eternal MMA 41",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R3 1:53. Amateur MMA: 4-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · amateur ledger; UFC · five-fight amateur run"
+        },
+        {
+          "date": "Sep. 7, 2019",
+          "label": "AMATEUR WIN · John Calderon · Eternal MMA 47",
+          "kind": "amateur",
+          "detail": "TKO (punches), R2 1:46. Final documented amateur MMA bout. Amateur MMA: 5-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · amateur ledger; UFC · five-fight amateur run"
+        },
+        {
+          "date": "By 2020",
+          "label": "Luistro Combat Academy",
+          "kind": "training",
+          "detail": "Perth training affiliation documented in prospect coverage and fighter profiles; exact start date not established.",
+          "source": "https://www.sherdog.com/news/articles/Sherdogs-Prospect-Watch-Cody-Haddon-177627",
+          "sourceLabel": "Sherdog · prospect interview"
+        },
+        {
+          "date": "Oct. 10, 2020",
+          "label": "WIN · Shantaram Maharaj · Eternal MMA 53",
+          "kind": "win",
+          "detail": "TKO (punches), R1 1:08. Professional debut. Professional: 1-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Feb. 13, 2021",
+          "label": "WIN · Mark Familiari · Eternal MMA 56",
+          "kind": "win",
+          "detail": "TKO (punches), R2 1:27. Professional: 2-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Jun. 5, 2021",
+          "label": "LOSS · Steve Erceg · Eternal MMA 60",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. First professional loss; opponent later fought for the UFC flyweight title. Professional: 2-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "May 29, 2022",
+          "label": "WIN · Jarrett Wilbraham · Eternal MMA 66",
+          "kind": "win",
+          "detail": "TKO (elbows), R3 0:30. Returned to winning form. Professional: 3-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Sep. 30, 2022",
+          "label": "WIN · Dong Il Kim · Rogue MMA 4",
+          "kind": "win",
+          "detail": "TKO (strikes), R1 0:56. Professional: 4-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Feb. 24, 2023",
+          "label": "Sean Gauci booking canceled",
+          "kind": "booking",
+          "detail": "HEX Fight Series 25 bout listed as canceled by secondary database. No completed fight or confirmed reason.",
+          "source": "https://combat-edge.com/fighter/cody-haddon-1078/",
+          "sourceLabel": "Combat Edge · booking ledger"
+        },
+        {
+          "date": "Aug. 18, 2023",
+          "label": "WIN · Raja Shippen · HEX Fight Series 27",
+          "kind": "win",
+          "detail": "KO (body knee), R1 1:00. Won HEX bantamweight championship. Professional: 5-1. UFC: 0-0.",
+          "source": "https://cagebrothers.com/fighter/cody-haddon/",
+          "sourceLabel": "Cage Brothers · title listing; Sherdog · result"
+        },
+        {
+          "date": "Nov. 18, 2023",
+          "label": "Sean Gauci rematch booking canceled",
+          "kind": "booking",
+          "detail": "Another scheduled matchup at HEX Fight Series 28 did not take place; reason not independently established.",
+          "source": "https://combat-edge.com/fighter/cody-haddon-1078/",
+          "sourceLabel": "Combat Edge · booking ledger"
+        },
+        {
+          "date": "Mar. 2, 2024",
+          "label": "WIN · Paul Loga · HEX Fight Series 29",
+          "kind": "win",
+          "detail": "Rear-naked choke, R2 3:22. Defended HEX bantamweight championship. Professional: 6-1. UFC: 0-0.",
+          "source": "https://cagebrothers.com/fighter/cody-haddon/",
+          "sourceLabel": "Cage Brothers · title listing; Sherdog · result"
+        },
+        {
+          "date": "Jul. 13, 2024",
+          "label": "JAM Enomoto booking canceled",
+          "kind": "booking",
+          "detail": "Beatdown Promotions 8 pairing listed as canceled; no result or independently confirmed reason.",
+          "source": "https://combat-edge.com/fighter/cody-haddon-1078/",
+          "sourceLabel": "Combat Edge · booking ledger"
+        },
+        {
+          "date": "Aug. 20, 2024",
+          "label": "WIN · Billy Brand · DWCS season 8 week 2",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 3:09. Earned UFC contract. DWCS counts toward professional but not official UFC record. Professional: 7-1. UFC: 0-0.",
+          "source": "https://www.ufc.com/news/cody-haddon-living-dream",
+          "sourceLabel": "UFC · result and career context"
+        },
+        {
+          "date": "Oct. 12, 2024",
+          "label": "WIN · Dan Argueta · UFC Fight Night 244",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Official UFC debut; first professional win by decision. Professional: 8-1. UFC: 1-0.",
+          "source": "https://www.ufc.com/athlete/cody-haddon",
+          "sourceLabel": "UFC · result and career context"
+        },
+        {
+          "date": "Feb. 2025",
+          "label": "UFC 312 withdrawal",
+          "kind": "injury",
+          "detail": "A foot fracture sustained in camp prevented the scheduled Aleksandre Topuria bout. Colby Thicknesse replaced him. Haddon later described an extended rehabilitation.",
+          "source": "https://www.ufc.com/news/cody-haddon-gets-candid-about-injuries-career-uncertainty-ufc-macau",
+          "sourceLabel": "UFC · athlete interview"
+        },
+        {
+          "date": "Nov. 13, 2025",
+          "label": "UFC 322 withdrawal",
+          "kind": "injury",
+          "detail": "Training injury during fight week forced withdrawal from the Malcolm Wellmaker bout; Ethyn Ewing replaced him. A foot fracture was reported by Wellmaker, but exact diagnosis is not independently established here.",
+          "source": "https://www.mmafighting.com/ufc/456002/ufc-322-malcolm-wellmaker-gets-new-opponent-on-just-2-days-notice",
+          "sourceLabel": "MMA Fighting · withdrawal report"
+        },
+        {
+          "date": "May 30, 2026",
+          "label": "WIN · Aoriqileng · UFC Fight Night 277",
+          "kind": "win",
+          "detail": "TKO (body knee and punches), R2 2:11. Returned after approximately 19 and a half months of inactivity. Official UFC result confirms 2:11 despite a secondary listing of 2:21. Professional: 9-1. UFC: 2-0.",
+          "source": "https://www.ufc.com/news/ufc-fight-night-song-vs-figueiredo-results-highlights-prelims-winners-interviews-macau",
+          "sourceLabel": "UFC · result and career context"
+        },
+        {
+          "date": "Nov. 25, 2026",
+          "label": "Chris Gutierrez matchup announced",
+          "kind": "booking",
+          "detail": "Booked against Gutierrez at UFC 335 in Las Vegas; bantamweight pairing.",
+          "source": "https://www.si.com/fannation/mma/news/ufc-335-adds-short-notice-fight-featuring-8-year-ufc-vetera",
+          "sourceLabel": "Sports Illustrated · booking report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Chris Gutierrez · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled contest; enters 9-1 overall and 2-0 UFC. Result pending.",
+          "source": "https://www.sherdog.com/fighter/Cody-Haddon-286511",
+          "sourceLabel": "Sherdog · upcoming fight"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete. UFC 335 stage 17: Chris Gutierrez complete 31-bout professional ledger, 19 provisionally documented amateur bouts, two documented striking bouts, regional titles, Factory X affiliation, UFC bonus, canceled booking and Haddon matchup added. Amateur identities and timings incomplete; conflicting debut date and booking weight qualified. Corrected stale professional and UFC records.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete. UFC 335 stage 17: Chris Gutierrez complete 31-bout professional ledger, 19 provisionally documented amateur bouts, two documented striking bouts, regional titles, Factory X affiliation, UFC bonus, canceled booking and Haddon matchup added. Amateur identities and timings incomplete; conflicting debut date and booking weight qualified. Corrected stale professional and UFC records. UFC 335 stage 18: Cody Haddon complete ten-bout professional and five-bout amateur MMA ledgers, reported boxing and grappling titles, HEX championship and defense, DWCS contract, injury withdrawals, return and upcoming booking added. Individual boxing and grappling results remain incomplete; regional cancellation reasons and second UFC withdrawal diagnosis qualified.",
   "lastReviewed": "2026-12-01"
 }
