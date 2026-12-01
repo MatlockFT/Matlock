@@ -1,5 +1,5 @@
 {
-  "version": 79,
+  "version": 80,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -38814,9 +38814,220 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Quentin Pasley": {
+      "slug": "quentin-pasley",
+      "name": "Quentin Pasley",
+      "subtitle": "Career chronology",
+      "record": "4-0-0",
+      "ufcRecord": "0-0-0",
+      "division": "Light Heavyweight",
+      "items": [
+        {
+          "date": "Oct. 15, 2001",
+          "label": "Born in Connecticut",
+          "kind": "background",
+          "detail": "Birth date recorded by Sherdog and FightMatrix; associated with New Haven, Connecticut.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · fighter profile; FightMatrix · birth date"
+        },
+        {
+          "date": "Before amateur MMA",
+          "label": "High school sports and transition to MMA",
+          "kind": "training",
+          "detail": "Reportedly played basketball and football at Hillhouse High School in New Haven before focusing on martial arts. Precise starting dates remain unverified.",
+          "source": "https://doragonsports.com/2026/09/02/arlind-berisha-vs-quentin-pasley-preview-two-undefeated-finishers-collide-at-dwcs-91/",
+          "sourceLabel": "Doragon Sports · secondary background profile"
+        },
+        {
+          "date": "Before documented amateur MMA",
+          "label": "Develops at Fighting Arts Academy Connecticut",
+          "kind": "camp",
+          "detail": "Trains at Fighting Arts Academy CT; has competed in kickboxing and submission grappling in addition to MMA. Exact kickboxing bouts and starting dates are not established.",
+          "source": "https://cagesidepress.com/2026/09/08/dana-whites-contender-series-season-10-week-5-results/",
+          "sourceLabel": "Cageside Press · combat sports background; Sherdog · team affiliation"
+        },
+        {
+          "date": "Jan. 22, 2022",
+          "label": "AMATEUR WIN · Hunter Nuneswales · USA Karate Promotions: Fight Night 3",
+          "kind": "amateur",
+          "detail": "Submission (triangle choke), round 1 at 1:47. Documented amateur record: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "Apr. 23, 2022",
+          "label": "AMATEUR WIN · Mathew Dequarto · USA Karate Promotions: Fight Night 4",
+          "kind": "amateur",
+          "detail": "Submission (armbar), round 1 at 1:53. Documented amateur record: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "Jun. 25, 2022",
+          "label": "GRAPPLING WIN · Kyle Dawson · Top Level Pro Grappling 6",
+          "kind": "grappling",
+          "detail": "Submission (rear-naked choke); round and time unavailable. Separate from MMA; order of same-day matches not verified.",
+          "source": "https://getcagetime.com/fighters/quentin-pasley/",
+          "sourceLabel": "CageTime · Tapology-derived grappling results"
+        },
+        {
+          "date": "Sep. 10, 2022",
+          "label": "AMATEUR WIN · Kenny Bristol · Flex Fight Series 16",
+          "kind": "amateur",
+          "detail": "Submission (rear-naked choke), round 1 at 2:27. Documented amateur record: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "Oct. 8, 2022",
+          "label": "AMATEUR WIN · Temitayo Awoskia · Flex Fight Series 17",
+          "kind": "amateur",
+          "detail": "TKO (punches), round 2 at 1:59. Documented amateur record: 4-0.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "Nov. 19, 2022",
+          "label": "AMATEUR WIN · Devin Jacksland · MAK Fitness Promotions: Fight Night 6",
+          "kind": "amateur",
+          "detail": "TKO, round 1 at 0:18. Documented amateur record: 5-0.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "Jan. 21, 2023",
+          "label": "GRAPPLING LOSS · Henry Oberlander · IGC 6: Apex",
+          "kind": "grappling",
+          "detail": "Submission (outside heel hook), round 1 at 0:28. Separate from MMA; order of same-day matches not verified.",
+          "source": "https://getcagetime.com/fighters/quentin-pasley/",
+          "sourceLabel": "CageTime · Tapology-derived grappling results"
+        },
+        {
+          "date": "Feb. 11, 2023",
+          "label": "AMATEUR WIN · Jared Turcotte · NEF 51: Banger in Bangor",
+          "kind": "amateur",
+          "detail": "TKO, round 2 at 2:05. Won the vacant NEF amateur light heavyweight championship. Documented amateur record: 6-0.",
+          "source": "https://www.newenglandmma.org/post/new-england-fights-brings-the-action-back-to-bangor",
+          "sourceLabel": "New England MMA · title context; Sherdog · bout result"
+        },
+        {
+          "date": "Aug. 11, 2023",
+          "label": "AMATEUR WIN · Raoul Scott · Flex Fight Series 26",
+          "kind": "amateur",
+          "detail": "TKO (punches), round 1 at 2:06. Final documented amateur MMA bout; all seven wins were finishes. Documented amateur record: 7-0.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "By Aug. 2023",
+          "label": "Completes undefeated documented amateur career",
+          "kind": "milestone",
+          "detail": "Seven recorded victories, four by knockout or TKO and three by submission. Three amateur titles have been reported, but exact details of all three title wins are not independently established.",
+          "source": "https://doragonsports.com/2026/09/02/arlind-berisha-vs-quentin-pasley-preview-two-undefeated-finishers-collide-at-dwcs-91/",
+          "sourceLabel": "Doragon Sports · reported titles; Sherdog · seven-bout ledger"
+        },
+        {
+          "date": "Oct. 20, 2023",
+          "label": "WIN · Turner Williams · CES MMA 75",
+          "kind": "win",
+          "detail": "TKO (elbows), round 1 at 0:59. Professional debut. Professional: 1-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "2023 (exact date unverified)",
+          "label": "First ACL injury",
+          "kind": "injury",
+          "detail": "In a September 2026 interview, Pasley said he tore his ACL during a grappling exchange in 2023 and underwent surgery. Exact injury and operation dates remain unverified.",
+          "source": "https://fightersonly.com/article/index/3945",
+          "sourceLabel": "Fighters Only · firsthand interview"
+        },
+        {
+          "date": "Nov. 23, 2024",
+          "label": "GRAPPLING WIN · Corey Harlow · Top Level Pro Grappling 18",
+          "kind": "grappling",
+          "detail": "Submission (arm-triangle choke), round 1 at 4:22. Separate from MMA; order of same-day matches not verified.",
+          "source": "https://getcagetime.com/fighters/quentin-pasley/",
+          "sourceLabel": "CageTime · Tapology-derived grappling results"
+        },
+        {
+          "date": "Nov. 23, 2024",
+          "label": "GRAPPLING WIN · Max Lombardo · Top Level Pro Grappling 18",
+          "kind": "grappling",
+          "detail": "Submission (triangle choke), round 1 at 4:05. Separate from MMA; order of same-day matches not verified.",
+          "source": "https://getcagetime.com/fighters/quentin-pasley/",
+          "sourceLabel": "CageTime · Tapology-derived grappling results"
+        },
+        {
+          "date": "Mar. 22, 2025",
+          "label": "WIN · Reylan Gracie · LFA 204",
+          "kind": "win",
+          "detail": "TKO (flying knee and punches), round 1 at 1:31. Returned after approximately 17 months and spoiled Gracie's professional debut. Professional: 2-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Aug. 9, 2025",
+          "label": "WIN · Jerell Nettles · CES MMA 81",
+          "kind": "win",
+          "detail": "KO (punches), round 1 at 2:55. Third consecutive first-round finish. Professional: 3-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Quentin-Pasley-400375",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Before June 2026 (exact date unverified)",
+          "label": "Second ACL injury and surgery",
+          "kind": "injury",
+          "detail": "Pasley reported reinjuring the same knee during the final sparring session of a prior Contender Series camp and undergoing another rehabilitation. The interview's relative dating is imprecise; exact year and operation date are not assigned.",
+          "source": "https://fightersonly.com/article/index/3945",
+          "sourceLabel": "Fighters Only · firsthand interview"
+        },
+        {
+          "date": "Jun. 6, 2026",
+          "label": "BOXING WIN · Payton Rose · Fight Night at the Palace",
+          "kind": "milestone",
+          "detail": "Professional boxing debut in Waterbury, Connecticut: first-round stoppage at 0:38. Pasley said boxing offered a lower-strain return to competition after knee surgery. Documented boxing record: 1-0. Not an MMA bout.",
+          "source": "https://cagesidepress.com/2026/09/08/dana-whites-contender-series-season-10-week-5-results/",
+          "sourceLabel": "Cageside Press · boxing result; Fighters Only · injury recovery context"
+        },
+        {
+          "date": "Sep. 8, 2026",
+          "label": "WIN · Arlind Berisha · Dana White's Contender Series, season 10 week 5",
+          "kind": "win",
+          "detail": "KO (elbows), round 1 at 4:41. Beat a previously undefeated opponent and earned a UFC contract; not an official UFC roster bout. Professional: 4-0. UFC: 0-0.",
+          "source": "https://www.ufc.com/news/dana-whites-contender-series-season-10-week-5-results",
+          "sourceLabel": "UFC · official result and contract announcement"
+        },
+        {
+          "date": "Sep. 12, 2026",
+          "label": "Discusses recovery and UFC contract",
+          "kind": "milestone",
+          "detail": "In his post-DWCS interview, Pasley described a minor foot issue from the bout and expected to resume training soon. Acknowledged Dana White's comparison with Jon Jones without claiming equivalent accomplishments.",
+          "source": "https://fightersonly.com/article/index/3945",
+          "sourceLabel": "Fighters Only · interview"
+        },
+        {
+          "date": "Oct. 15, 2026",
+          "label": "UFC debut against Junior Tafa reported",
+          "kind": "booking",
+          "detail": "Light heavyweight matchup announced for UFC 335 on December 12.",
+          "source": "https://www.mmafighting.com/ufc/515707/ufc-335-charles-oliveira-vs-diego-lopes-adds-top-10-flyweight-to-lineup",
+          "sourceLabel": "MMA Fighting · booking report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Junior Tafa · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled light heavyweight bout in Las Vegas. Enters 4-0 with four first-round finishes; official UFC record 0-0. Result pending.",
+          "source": "https://www.ufc.com/athlete/quentin-pasley",
+          "sourceLabel": "UFC · athlete profile and upcoming bout"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record.",
   "lastReviewed": "2026-12-01"
 }
