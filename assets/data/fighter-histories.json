@@ -1,5 +1,5 @@
 {
-  "version": 83,
+  "version": 84,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -39762,9 +39762,316 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Chase Hooper": {
+      "slug": "chase-hooper",
+      "name": "Chase Hooper",
+      "subtitle": "Career chronology",
+      "record": "17-5-1",
+      "ufcRecord": "9-5-0",
+      "division": "Lightweight",
+      "items": [
+        {
+          "date": "Sep. 13, 1999",
+          "label": "Born",
+          "kind": "background",
+          "detail": "From Enumclaw, Washington; associated with Combat Sport & Fitness.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · profile; UFC · athlete profile"
+        },
+        {
+          "date": "Before amateur MMA",
+          "label": "Brazilian jiu-jitsu development",
+          "kind": "training",
+          "detail": "UFC profile lists an IBJJF Pan American championship and two amateur MMA belts; precise dates and brackets not established.",
+          "source": "https://www.ufc.com/athlete/chase-hooper",
+          "sourceLabel": "UFC · athlete Q&A"
+        },
+        {
+          "date": "Oct. 1, 2016",
+          "label": "AMATEUR WIN · Patrick Harris · Rumble on the Ridge 36",
+          "kind": "amateur",
+          "detail": "TKO, R1 2:10; secondary ledger only. Combined documented ledger: 1-0; sources disagree on coverage.",
+          "source": "https://en.wikipedia.org/wiki/Chase_Hooper",
+          "sourceLabel": "Secondary amateur ledger"
+        },
+        {
+          "date": "Nov. 26, 2016",
+          "label": "AMATEUR WIN · Luke Main · Reign FC",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R1 2:15. Combined documented ledger: 2-0; sources disagree on coverage.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Feb. 17, 2017",
+          "label": "AMATEUR WIN · Byron Fernandus · COGA 53",
+          "kind": "amateur",
+          "detail": "Guillotine, R1 0:26. Combined documented ledger: 3-0; sources disagree on coverage.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Mar. 25, 2017",
+          "label": "AMATEUR WIN · Donny Ennis · Reign FC",
+          "kind": "amateur",
+          "detail": "Armbar, R1 1:30; absent from secondary five-bout ledger. Combined documented ledger: 4-0; sources disagree on coverage.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "May 20, 2017",
+          "label": "AMATEUR WIN · Gurpal Sahota · COGA 55",
+          "kind": "amateur",
+          "detail": "Guillotine, R1 0:56 per Sherdog (0:53 in secondary ledger); amateur featherweight title reported. Combined documented ledger: 5-0; sources disagree on coverage.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Aug. 25, 2017",
+          "label": "AMATEUR WIN · Jorge Alcala · COGA 58",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R1 2:45. Combined documented ledger: 6-0; sources disagree on coverage.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Oct. 7, 2017",
+          "label": "WIN · Edson Penado · COGA 59",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 2:45. Professional debut at age 18. Professional: 1-0-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Dec. 16, 2017",
+          "label": "WIN · Sean Soliz · CageSport 48",
+          "kind": "win",
+          "detail": "TKO, R1 3:01. Professional: 2-0-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Feb. 10, 2018",
+          "label": "WIN · Wyatt Gonzalez · CageSport 49",
+          "kind": "win",
+          "detail": "Triangle, R1 3:57. Professional: 3-0-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Feb. 24, 2018",
+          "label": "WIN · Drew Brokenshire · Dominate FC",
+          "kind": "win",
+          "detail": "Unanimous decision, R5 5:00. Won featherweight title. Professional: 4-0-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Apr. 21, 2018",
+          "label": "WIN · Brett Malone · COGA 61",
+          "kind": "win",
+          "detail": "Rear-naked choke, R2 4:08. Won lightweight title. Professional: 5-0-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Jul. 24, 2018",
+          "label": "WIN · Canaan Kawaihae · DWCS season 2 week 6",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Developmental deal rather than immediate UFC debut; excluded from UFC record. Professional: 6-0-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Dec. 14, 2018",
+          "label": "DRAW · Lashawn Alcocks · CFFC 71",
+          "kind": "draw",
+          "detail": "Split draw, R3 5:00. Professional: 6-0-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Mar. 22, 2019",
+          "label": "WIN · Sky Moiseichik · Island Fights 54",
+          "kind": "win",
+          "detail": "TKO, R2 3:47. Professional: 7-0-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Jun. 28, 2019",
+          "label": "WIN · Luis Gomez · Titan FC 55",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 3:31. Professional: 8-0-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Dec. 14, 2019",
+          "label": "WIN · Daniel Teymur · UFC 245",
+          "kind": "win",
+          "detail": "TKO, R1 4:34. UFC debut at age 20. Professional: 9-0-1. UFC: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Jun. 6, 2020",
+          "label": "LOSS · Alex Caceres · UFC 250",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. First professional defeat. Professional: 9-1-1. UFC: 1-1.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Dec. 12, 2020",
+          "label": "WIN · Peter Barrett · UFC 256",
+          "kind": "win",
+          "detail": "Heel hook, R3 3:02. Professional: 10-1-1. UFC: 2-1.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Mar. 2021",
+          "label": "Awarded BJJ black belt",
+          "kind": "milestone",
+          "detail": "Promoted to black belt in Brazilian jiu-jitsu.",
+          "source": "https://www.sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Chase-Hooper-186734",
+          "sourceLabel": "Sherdog · career profile"
+        },
+        {
+          "date": "Jun. 12, 2021",
+          "label": "LOSS · Steven Peterson · UFC 263",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00; Peterson missed weight. Professional: 10-2-1. UFC: 2-2.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Dec. 30, 2021",
+          "label": "GRAPPLING LOSS · Renato Moicano · Fury Pro Grappling 3",
+          "kind": "grappling",
+          "detail": "Unanimous decision; separate from MMA.",
+          "source": "https://combat-edge.com/fighter/chase-hooper-7663/",
+          "sourceLabel": "Combat Edge · grappling ledger"
+        },
+        {
+          "date": "May 21, 2022",
+          "label": "WIN · Felipe Colares · UFC Fight Night 206",
+          "kind": "win",
+          "detail": "TKO, R3 3:00. Performance of the Night. Professional: 11-2-1. UFC: 3-2.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Oct. 29, 2022",
+          "label": "LOSS · Steve Garcia · UFC Fight Night 213",
+          "kind": "loss",
+          "detail": "TKO, R1 1:32. Professional: 11-3-1. UFC: 3-3.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Dec. 30, 2022",
+          "label": "GRAPPLING WIN · Clay Guida · Fury Pro Grappling 6",
+          "kind": "grappling",
+          "detail": "Calf slicer, R1 3:55; separate from MMA.",
+          "source": "https://combat-edge.com/fighter/chase-hooper-7663/",
+          "sourceLabel": "Combat Edge · grappling ledger"
+        },
+        {
+          "date": "May 20, 2023",
+          "label": "WIN · Nick Fiore · UFC Fight Night 223",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Returns to lightweight. Professional: 12-3-1. UFC: 4-3.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Nov. 18, 2023",
+          "label": "WIN · Jordan Leavitt · UFC Fight Night 232",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 2:58. Professional: 13-3-1. UFC: 5-3.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Jan. 19, 2024",
+          "label": "GRAPPLING LOSS · Aljamain Sterling · ADXC 2",
+          "kind": "grappling",
+          "detail": "Split decision in five-round no-gi contest; separate from MMA.",
+          "source": "https://www.flograppling.com/articles/11913276-aljamain-sterling-ffion-davies-espen-mathiesen-win-at-adxc-2",
+          "sourceLabel": "FloGrappling · event report"
+        },
+        {
+          "date": "May 11, 2024",
+          "label": "WIN · Viacheslav Borshchev · UFC on ESPN 56",
+          "kind": "win",
+          "detail": "Brabo choke, R2 3:00. Professional: 14-3-1. UFC: 6-3.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Dec. 7, 2024",
+          "label": "WIN · Clay Guida · UFC 310",
+          "kind": "win",
+          "detail": "Armbar, R1 3:41. Performance of the Night. Professional: 15-3-1. UFC: 7-3.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Apr. 12, 2025",
+          "label": "WIN · Jim Miller · UFC 314",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Fifth consecutive UFC win. Professional: 16-3-1. UFC: 8-3.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Aug. 16, 2025",
+          "label": "LOSS · Alexander Hernandez · UFC 319",
+          "kind": "loss",
+          "detail": "TKO, R1 4:58. Ends five-fight winning streak. Professional: 16-4-1. UFC: 8-4.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Mar. 28, 2026",
+          "label": "LOSS · Lance Gibson Jr. · UFC Fight Night 271",
+          "kind": "loss",
+          "detail": "TKO (knees), R1 2:56. Professional: 16-5-1. UFC: 8-5.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Jul. 18, 2026",
+          "label": "WIN · Mitch Ramirez · UFC Fight Night 281",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 2:15. Snaps two-fight losing streak; missed lightweight limit, bout at 157.5 lb. Professional: 17-5-1. UFC: 9-5.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        },
+        {
+          "date": "Nov. 12, 2026",
+          "label": "Chris Padilla matchup reported",
+          "kind": "booking",
+          "detail": "Lightweight bout announced for UFC 335.",
+          "source": "https://www.knockoutdaily.com/news/chase-hooper-just-drew-the-lightweight-nobody-has-beaten-in-nine-fights",
+          "sourceLabel": "Knockout Daily · booking report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Chris Padilla · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled lightweight contest; enters 17-5-1 overall and 9-5 UFC. Result pending.",
+          "source": "https://www.sherdog.com/fighter/Chase-Hooper-249301",
+          "sourceLabel": "Sherdog · fight record"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain.",
   "lastReviewed": "2026-12-01"
 }
