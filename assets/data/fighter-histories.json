@@ -1,5 +1,5 @@
 {
-  "version": 91,
+  "version": 92,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -42290,9 +42290,196 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Damian Pinas": {
+      "slug": "damian-pinas",
+      "name": "Damian Pinas",
+      "subtitle": "Career chronology",
+      "record": "11-1-0",
+      "ufcRecord": "3-0-0",
+      "division": "Light Heavyweight",
+      "items": [
+        {
+          "date": "Mar. 12, 2002",
+          "label": "Born in Suriname",
+          "kind": "background",
+          "detail": "Born Damian Pinas Pasgal; Sherdog and FightMatrix agree on birth date. Represents Aruba, where he was raised from age 16.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · profile; UFC · athlete Q&A"
+        },
+        {
+          "date": "Age 16 (2018–2019)",
+          "label": "Moves to Aruba",
+          "kind": "background",
+          "detail": "Pinas reports moving to Aruba as a teenager.",
+          "source": "https://www.ufc.com/athlete/damian-pinas",
+          "sourceLabel": "UFC · athlete Q&A"
+        },
+        {
+          "date": "Age 19 (2021–2022)",
+          "label": "Begins combat sports training",
+          "kind": "training",
+          "detail": "Previously played soccer; began boxing at Stay Thai Fit before progressing to kicking and MMA. Reports no amateur MMA career, only early boxing experience.",
+          "source": "https://www.ufc.com/athlete/damian-pinas",
+          "sourceLabel": "UFC · athlete Q&A"
+        },
+        {
+          "date": "April 2022",
+          "label": "BOXING LOSS · Dwinley Mathilda · AruBox event",
+          "kind": "milestone",
+          "detail": "Referee stopped contest in round 3; Mathilda declared winner. Contemporary Aruban newspaper AWE Mainta, May 3, 2022, p. 22, lists this as the final contest at an April amateur boxing event. Exact date and classification beyond the report remain unverified; separate from MMA.",
+          "source": "https://ufdcimages.uflib.ufl.edu/UF/00/09/35/43/01581/05-03-2022.pdf#page=22",
+          "sourceLabel": "AWE Mainta · contemporary event report"
+        },
+        {
+          "date": "Aug. 6, 2022",
+          "label": "WIN · Jeandrick Croes · Caribbean FC 8",
+          "kind": "win",
+          "detail": "TKO (elbow and punches), R2 4:20. Professional debut; reported 176-pound catchweight. Professional: 1-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Nov. 5, 2022",
+          "label": "WIN · Julio Cesar · Aruba Fighting Championship 11",
+          "kind": "win",
+          "detail": "TKO (submission to punches), R1 2:07. Classified as TKO, not a technical submission. Professional: 2-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Apr. 1, 2023",
+          "label": "WIN · Sebastian Villalobos Hernandez · Madness Fighting Competition 4",
+          "kind": "win",
+          "detail": "Submission (brabo choke), R1. Sherdog has a zero elapsed-time placeholder; BMFDB lists 2:45. Exact time not independently confirmed. Professional: 3-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Nov. 26, 2023",
+          "label": "WIN · Leonardo Ruiz · Aruba Fighting Championship: Never Back Down",
+          "kind": "win",
+          "detail": "KO (head kick), R1 0:16. FightMatrix and Sherdog agree on November 26; alternate listings give November 25 or 28. Professional: 4-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "2024",
+          "label": "Joins Nova União",
+          "kind": "training",
+          "detail": "André Pederneiras reports Pinas arrived for a tryout in 2024; training relationship confirmed in 2026 interview.",
+          "source": "https://www.sherdog.com/news/news/Andre-Pederneiras-Damian-Pinas-hits-harder-than-any-fighter-hes-trained-202003",
+          "sourceLabel": "Sherdog · coach interview"
+        },
+        {
+          "date": "Mar. 29, 2024",
+          "label": "LOSS · Italo Gomes · Shooto Brazil 121",
+          "kind": "loss",
+          "detail": "DQ (illegal kick), R1 2:44. First and only professional defeat as of review. Professional: 4-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Jun. 29, 2024",
+          "label": "WIN · Carlos Matos · VXFC 1: Night 2 Remember",
+          "kind": "win",
+          "detail": "KO (punches), R2 2:38. Won inaugural Victory Extreme FC middleweight title, confirmed in a November 2024 champion interview. Professional: 5-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Sep. 20, 2024",
+          "label": "WIN · Jhony Gregory · Shooto Brazil 125",
+          "kind": "win",
+          "detail": "TKO (punches), R1 4:01. Professional: 6-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Nov. 18, 2024",
+          "label": "Regional championship documented",
+          "kind": "milestone",
+          "detail": "Contemporary interview identifies Pinas as the first VXFC middleweight champion; title result already included in the Matos fight entry.",
+          "source": "https://www.youtube.com/watch?v=tTM_uG2FIyA",
+          "sourceLabel": "Interview · championship context"
+        },
+        {
+          "date": "Dec. 13, 2024",
+          "label": "WIN · Wesley da Silva Marques · Shooto Brazil 127",
+          "kind": "win",
+          "detail": "KO (punch), R1 1:59. Reached 7-1 before the Contender Series. Professional: 7-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Sep. 30, 2025",
+          "label": "WIN · Vitor Costa · DWCS season 9 week 8",
+          "kind": "win",
+          "detail": "TKO (punches), R1 1:46. Earned UFC contract; DWCS included in professional record, excluded from official UFC record. Professional: 8-1. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Damian-Pinas-426729",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · cross-check"
+        },
+        {
+          "date": "Feb. 28, 2026",
+          "label": "WIN · Wesley Schultz · UFC Fight Night 268",
+          "kind": "win",
+          "detail": "TKO (punches), R1 2:30. Official UFC debut in Mexico City. Professional: 9-1. UFC: 1-0.",
+          "source": "https://www.ufc.com/athlete/damian-pinas",
+          "sourceLabel": "Official result or bonus report"
+        },
+        {
+          "date": "Jul. 11, 2026",
+          "label": "WIN · Cesar Almeida · UFC 329",
+          "kind": "win",
+          "detail": "KO (punch), R1 4:44. Official UFC video confirms time. Professional: 10-1. UFC: 2-0.",
+          "source": "https://www.ufc.com/video/158284",
+          "sourceLabel": "Official result or bonus report"
+        },
+        {
+          "date": "Oct. 3, 2026",
+          "label": "WIN · Andrey Pulyaev · UFC 332",
+          "kind": "win",
+          "detail": "KO (punch), R1 1:15. Performance of the Night; third straight first-round UFC finish. Professional: 11-1. UFC: 3-0.",
+          "source": "https://www.sherdog.com/news/news/Johnny-Walkers-brutal-heavyweight-debut-KO-earns-UFC-332-bonus-203052",
+          "sourceLabel": "Official result or bonus report"
+        },
+        {
+          "date": "Nov. 2026",
+          "label": "Baisangur Susurkaev booking",
+          "kind": "booking",
+          "detail": "Originally scheduled at middleweight for UFC 335; matchup subsequently canceled.",
+          "source": "https://www.mmafighting.com/ufc/519829/ufc-335-middleweight-super-prospects-collide-on-charles-oliveira-vs-diego-lopes-fight-card",
+          "sourceLabel": "MMA Fighting · original booking"
+        },
+        {
+          "date": "Nov. 29, 2026",
+          "label": "Susurkaev withdraws",
+          "kind": "booking",
+          "detail": "Opponent withdrew with reported broken foot; no completed fight.",
+          "source": "https://www.mmafighting.com/ufc/523775/baisangur-susurkaev-out-of-ufc-335-due-to-injury-damian-pinas-calls-him-a-pssy",
+          "sourceLabel": "MMA Fighting · withdrawal"
+        },
+        {
+          "date": "Nov. 30, 2026",
+          "label": "Christopher Ewert replaces Susurkaev",
+          "kind": "booking",
+          "detail": "Replacement confirmed at light heavyweight; does not establish permanent divisional move.",
+          "source": "https://www.mmafighting.com/ufc/523986/damian-pinas-gets-replacement-opponent-for-ufc-335",
+          "sourceLabel": "MMA Fighting · replacement report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Christopher Ewert · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled light heavyweight fight; enters 11-1 overall and 3-0 UFC. Result pending.",
+          "source": "https://www.mmafighting.com/ufc/523986/damian-pinas-gets-replacement-opponent-for-ufc-335",
+          "sourceLabel": "MMA Fighting · booking"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete. UFC 335 stage 17: Chris Gutierrez complete 31-bout professional ledger, 19 provisionally documented amateur bouts, two documented striking bouts, regional titles, Factory X affiliation, UFC bonus, canceled booking and Haddon matchup added. Amateur identities and timings incomplete; conflicting debut date and booking weight qualified. Corrected stale professional and UFC records. UFC 335 stage 18: Cody Haddon complete ten-bout professional and five-bout amateur MMA ledgers, reported boxing and grappling titles, HEX championship and defense, DWCS contract, injury withdrawals, return and upcoming booking added. Individual boxing and grappling results remain incomplete; regional cancellation reasons and second UFC withdrawal diagnosis qualified. UFC 335 stage 19: Roque Conceição complete 15-bout professional ledger, three documented amateur bouts, one documented kickboxing bout, regional championships, striking background, BJJ black belt, São Paulo training, two DWCS appearances and Rojas booking added. Conflicting relocation dates, amateur coverage, regional timings and Jara title status qualified; DWCS excluded from official UFC record. UFC 335 stage 20: Nilson Rojas ten-bout professional ledger, five Sherdog amateur results and nine provisional additional amateur results, unresolved pairing, nine canceled listings, training background, UFC signing and debut added. Julio Cruz classification accounts for FightMatrix 10-1 discrepancy; birth date, same-day amateur listings, nationality versus fighting base and regional timing discrepancies qualified.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete. UFC 335 stage 17: Chris Gutierrez complete 31-bout professional ledger, 19 provisionally documented amateur bouts, two documented striking bouts, regional titles, Factory X affiliation, UFC bonus, canceled booking and Haddon matchup added. Amateur identities and timings incomplete; conflicting debut date and booking weight qualified. Corrected stale professional and UFC records. UFC 335 stage 18: Cody Haddon complete ten-bout professional and five-bout amateur MMA ledgers, reported boxing and grappling titles, HEX championship and defense, DWCS contract, injury withdrawals, return and upcoming booking added. Individual boxing and grappling results remain incomplete; regional cancellation reasons and second UFC withdrawal diagnosis qualified. UFC 335 stage 19: Roque Conceição complete 15-bout professional ledger, three documented amateur bouts, one documented kickboxing bout, regional championships, striking background, BJJ black belt, São Paulo training, two DWCS appearances and Rojas booking added. Conflicting relocation dates, amateur coverage, regional timings and Jara title status qualified; DWCS excluded from official UFC record. UFC 335 stage 20: Nilson Rojas ten-bout professional ledger, five Sherdog amateur results and nine provisional additional amateur results, unresolved pairing, nine canceled listings, training background, UFC signing and debut added. Julio Cruz classification accounts for FightMatrix 10-1 discrepancy; birth date, same-day amateur listings, nationality versus fighting base and regional timing discrepancies qualified. UFC 335 stage 21: Damian Pinas complete 12-bout professional ledger, one contemporary documented boxing loss, reported absence of amateur MMA, VXFC title, Nova União training, DWCS contract, UFC debut and bonus, Susurkaev withdrawal and Ewert replacement added. Regional date and submission timing discrepancies qualified; UFC 335 light heavyweight booking not presumed permanent. Corrected submission and decision totals in article.",
   "lastReviewed": "2026-12-01"
 }
