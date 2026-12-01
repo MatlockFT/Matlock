@@ -1,5 +1,5 @@
 {
-  "version": 74,
+  "version": 75,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -36879,9 +36879,516 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Alex Pereira": {
+      "slug": "alex-pereira",
+      "name": "Alex Pereira",
+      "subtitle": "Career chronology",
+      "record": "13-4-0",
+      "ufcRecord": "10-3-0",
+      "division": "Heavyweight",
+      "items": [
+        {
+          "date": "Jul. 7, 1987",
+          "label": "Born in Brazil",
+          "kind": "background",
+          "detail": "Born in Brazil; grew up in the São Paulo area.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · biographical record"
+        },
+        {
+          "date": "Around 1999 (age 12)",
+          "label": "Leaves school and works in a tire shop",
+          "kind": "background",
+          "detail": "Pereira worked in a tire shop during adolescence, before entering combat sports.",
+          "source": "https://glorykickboxing.com/fighters/alex-pereira",
+          "sourceLabel": "GLORY · fighter biography"
+        },
+        {
+          "date": "2009",
+          "label": "Begins kickboxing training",
+          "kind": "training",
+          "detail": "Pereira dates the beginning of training to 2009 and says he initially sought to stop drinking and improve his health.",
+          "source": "https://www.ufc.com/athlete/alex-pereira",
+          "sourceLabel": "UFC · athlete questionnaire"
+        },
+        {
+          "date": "Before documented professional kickboxing bouts",
+          "label": "Reported amateur kickboxing record",
+          "kind": "amateur",
+          "detail": "GLORY credits Pereira with a 25-3 amateur record, with all 25 wins by knockout. Individual amateur dates and opponents are not established.",
+          "source": "https://glorykickboxing.com/fighters/alex-pereira",
+          "sourceLabel": "GLORY · fighter biography"
+        },
+        {
+          "date": "Mar. 31, 2012",
+          "label": "KICKBOXING WIN · Clei Silva · Jungle Fight 37",
+          "kind": "kickboxing",
+          "detail": "Decision. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Jul. 7, 2012",
+          "label": "KICKBOXING WIN · Fabio Alberto · WGP Kickboxing · semifinal",
+          "kind": "kickboxing",
+          "detail": "KO, round 1. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Jul. 7, 2012",
+          "label": "KICKBOXING WIN · Clei Silva · WGP Kickboxing · final",
+          "kind": "kickboxing",
+          "detail": "Decision. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Sep. 15, 2012",
+          "label": "KICKBOXING WIN · Felipe Micheletti · WGP Kickboxing 9",
+          "kind": "kickboxing",
+          "detail": "Decision. Some records date this September 16 rather than September 15. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Nov. 10, 2012",
+          "label": "KICKBOXING LOSS · Jason Wilnis · It's Showtime 60",
+          "kind": "kickboxing",
+          "detail": "TKO, round 2. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Mar. 23, 2013",
+          "label": "KICKBOXING WIN · César Almeida · Superkombat New Heroes 2",
+          "kind": "kickboxing",
+          "detail": "Decision. First of three kickboxing meetings. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Aug. 24, 2013",
+          "label": "KICKBOXING WIN · Matías Adaro · WGP Kickboxing 15",
+          "kind": "kickboxing",
+          "detail": "KO, round 2. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Dec. 21, 2013",
+          "label": "KICKBOXING WIN · Camilo Ferraz · WGP Kickboxing · semifinal",
+          "kind": "kickboxing",
+          "detail": "KO, round 1. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Dec. 21, 2013",
+          "label": "KICKBOXING LOSS · César Almeida · WGP Kickboxing · final",
+          "kind": "kickboxing",
+          "detail": "Decision. Series tied 1-1. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Mar. 8, 2014",
+          "label": "KICKBOXING WIN · Dustin Jacoby · GLORY 14 · semifinal",
+          "kind": "kickboxing",
+          "detail": "KO, round 1. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Mar. 8, 2014",
+          "label": "KICKBOXING WIN · Sahak Parparyan · GLORY 14 · final",
+          "kind": "kickboxing",
+          "detail": "Decision. Won the middleweight contender tournament. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Apr. 26, 2014",
+          "label": "KICKBOXING WIN · Aleksandr Dmitrenko · WGP Kickboxing Super 4",
+          "kind": "kickboxing",
+          "detail": "Decision. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Jun. 21, 2014",
+          "label": "KICKBOXING LOSS · Artem Levin · GLORY 17 · Last Man Standing",
+          "kind": "kickboxing",
+          "detail": "Decision in the tournament quarterfinal. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Sep. 27, 2014",
+          "label": "KICKBOXING WIN · Robert Thomas · WGP Kickboxing 22",
+          "kind": "kickboxing",
+          "detail": "Decision. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Dec. 20, 2014",
+          "label": "KICKBOXING WIN · Ivan Galaz · WGP Kickboxing 24",
+          "kind": "kickboxing",
+          "detail": "TKO, round 2. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Apr. 3, 2015",
+          "label": "KICKBOXING LOSS · Jason Wilnis · GLORY 20",
+          "kind": "kickboxing",
+          "detail": "Decision in the contender tournament semifinal. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Jul. 25, 2015",
+          "label": "KICKBOXING WIN · César Almeida · WGP Kickboxing 25",
+          "kind": "kickboxing",
+          "detail": "Decision. Won their trilogy 2-1. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Oct. 24, 2015",
+          "label": "LOSS · Quemuel Ottoni · Jungle Fight 82",
+          "kind": "loss",
+          "detail": "Submission (rear-naked choke), round 3 at 2:52. Professional MMA debut. Professional: 0-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jan. 23, 2016",
+          "label": "WIN · Marcelo Cruz · Jungle Fight 85",
+          "kind": "win",
+          "detail": "KO (punch), round 1 at 4:07. First professional MMA victory. Professional: 1-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Apr. 2, 2016",
+          "label": "KICKBOXING WIN · Israel Adesanya · Glory of Heroes 1",
+          "kind": "kickboxing",
+          "detail": "Decision. First kickboxing meeting. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "May 7, 2016",
+          "label": "KICKBOXING WIN · Junior Alpha · WGP Kickboxing 30",
+          "kind": "kickboxing",
+          "detail": "KO, round 4. Some listings date this May 8. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "May 21, 2016",
+          "label": "WIN · Marcus Vinicius Fialho da Silveira · Jungle Fight 87",
+          "kind": "win",
+          "detail": "TKO (punches), round 2 at 4:55. Professional: 2-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jul. 31, 2016",
+          "label": "KICKBOXING LOSS · Artur Kyshenko · Kunlun Fight 48",
+          "kind": "kickboxing",
+          "detail": "TKO, round 2. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Mar. 4, 2017",
+          "label": "KICKBOXING WIN · Israel Adesanya · Glory of Heroes 7",
+          "kind": "kickboxing",
+          "detail": "KO, round 3. Second kickboxing win over Adesanya. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Apr. 29, 2017",
+          "label": "KICKBOXING WIN · Burim Rama · GLORY 40 · semifinal",
+          "kind": "kickboxing",
+          "detail": "TKO, round 3. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Apr. 29, 2017",
+          "label": "KICKBOXING LOSS · Yousri Belgaroui · GLORY 40 · final",
+          "kind": "kickboxing",
+          "detail": "Decision. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Jun. 17, 2017",
+          "label": "BOXING WIN · Marcelo de Souza Cruz",
+          "kind": "milestone",
+          "detail": "Professional boxing debut: TKO, round 3 at 0:58. Boxing record 1-0; not an MMA bout.",
+          "source": "https://boxrec.com/wiki/index.php/Alex_Sandro_Silva_Pereira_vs._Marcelo_de_Souza_Cruz",
+          "sourceLabel": "BoxRec · professional boxing result"
+        },
+        {
+          "date": "Sep. 16, 2017",
+          "label": "KICKBOXING WIN · Maycon Silva · WGP Kickboxing 40",
+          "kind": "kickboxing",
+          "detail": "KO, round 2. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Oct. 14, 2017",
+          "label": "KICKBOXING WIN · Simon Marcus · GLORY 46",
+          "kind": "kickboxing",
+          "detail": "Decision. Won the GLORY middleweight championship. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Dec. 9, 2017",
+          "label": "KICKBOXING WIN · Yousri Belgaroui · GLORY 49",
+          "kind": "kickboxing",
+          "detail": "TKO, round 3. First middleweight title defense. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Jul. 20, 2018",
+          "label": "KICKBOXING WIN · Yousri Belgaroui · GLORY 55",
+          "kind": "kickboxing",
+          "detail": "KO, round 1. Second middleweight title defense. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Sep. 14, 2018",
+          "label": "KICKBOXING WIN · Simon Marcus · GLORY 58",
+          "kind": "kickboxing",
+          "detail": "Decision. Third middleweight title defense. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "May 17, 2019",
+          "label": "KICKBOXING WIN · Jason Wilnis · GLORY 65",
+          "kind": "kickboxing",
+          "detail": "KO, round 1. Fourth middleweight title defense; avenged two earlier losses. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Sep. 28, 2019",
+          "label": "KICKBOXING WIN · Donegi Abena · GLORY 68",
+          "kind": "kickboxing",
+          "detail": "KO, round 3. Won the interim light heavyweight championship while holding the middleweight title. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Dec. 21, 2019",
+          "label": "KICKBOXING WIN · Ertuğrul Bayrak · GLORY Collision 2",
+          "kind": "kickboxing",
+          "detail": "KO, round 1. Fifth middleweight title defense. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "2020",
+          "label": "Begins working with Glover Teixeira in Connecticut",
+          "kind": "camp",
+          "detail": "Teixeira invited Pereira to his gym to help with fight preparation; the partnership became central to his transition to MMA.",
+          "source": "https://www.washingtonpost.com/sports/2025/10/03/alex-pereira-ufc-320/",
+          "sourceLabel": "Washington Post · career profile"
+        },
+        {
+          "date": "Nov. 20, 2020",
+          "label": "WIN · Thomas Powell · LFA 95",
+          "kind": "win",
+          "detail": "KO (punch), round 1 at 4:04. Returned to MMA after more than four years. Professional: 3-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jan. 30, 2021",
+          "label": "KICKBOXING WIN · Artem Vakhitov · GLORY 77",
+          "kind": "kickboxing",
+          "detail": "Decision. Unified the light heavyweight championship. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "Sep. 4, 2021",
+          "label": "KICKBOXING LOSS · Artem Vakhitov · GLORY 78",
+          "kind": "kickboxing",
+          "detail": "Decision. Lost the light heavyweight championship in his final documented GLORY bout. Kickboxing, not MMA.",
+          "source": "https://muaythairecords.com/fighters/alex-pereira",
+          "sourceLabel": "Muay Thai Records · documented kickboxing bout"
+        },
+        {
+          "date": "After GLORY career",
+          "label": "Reported kickboxing totals and documented-record limits",
+          "kind": "note",
+          "detail": "GLORY reports a 33-7 professional kickboxing record, 21 knockouts and a 12-4 GLORY record. This chronology lists 33 identifiable kickboxing bouts (26-7); seven additional wins in the reported career aggregate lack verified individual details.",
+          "source": "https://glorykickboxing.com/fighters/alex-pereira",
+          "sourceLabel": "GLORY · official aggregate record; Muay Thai Records · documented ledger"
+        },
+        {
+          "date": "Nov. 6, 2021",
+          "label": "WIN · Andreas Michailidis · UFC 268",
+          "kind": "win",
+          "detail": "TKO (flying knee and punches), round 2 at 0:18. UFC debut at middleweight. Professional: 4-1. UFC: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Mar. 12, 2022",
+          "label": "WIN · Bruno Silva · UFC Fight Night 203",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. First MMA decision victory. Professional: 5-1. UFC: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jul. 2, 2022",
+          "label": "WIN · Sean Strickland · UFC 276",
+          "kind": "win",
+          "detail": "KO (punches), round 1 at 2:36. Earned a middleweight championship opportunity. Professional: 6-1. UFC: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Nov. 12, 2022",
+          "label": "WIN · Israel Adesanya · UFC 281",
+          "kind": "win",
+          "detail": "TKO (punches), round 5 at 2:01. Won the UFC middleweight championship in his fourth UFC bout. Professional: 7-1. UFC: 4-0.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Apr. 8, 2023",
+          "label": "LOSS · Israel Adesanya · UFC 287",
+          "kind": "loss",
+          "detail": "KO (punches), round 2 at 4:21. Lost the middleweight title; MMA series tied 1-1. Professional: 7-2. UFC: 4-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jul. 29, 2023",
+          "label": "WIN · Jan Błachowicz · UFC 291",
+          "kind": "win",
+          "detail": "Split decision, round 3 at 5:00. UFC light heavyweight debut. Professional: 8-2. UFC: 5-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Nov. 11, 2023",
+          "label": "WIN · Jiří Procházka · UFC 295",
+          "kind": "win",
+          "detail": "TKO (elbows), round 2 at 4:08. Won the vacant light heavyweight title, becoming a UFC champion in two divisions. Professional: 9-2. UFC: 6-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Apr. 13, 2024",
+          "label": "WIN · Jamahal Hill · UFC 300",
+          "kind": "win",
+          "detail": "KO (punches), round 1 at 3:14. First light heavyweight title defense. Professional: 10-2. UFC: 7-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jun. 29, 2024",
+          "label": "WIN · Jiří Procházka · UFC 303",
+          "kind": "win",
+          "detail": "TKO (head kick and punches), round 2 at 0:13. Second title defense. Professional: 11-2. UFC: 8-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Oct. 5, 2024",
+          "label": "WIN · Khalil Rountree Jr. · UFC 307",
+          "kind": "win",
+          "detail": "TKO (punches), round 4 at 4:32. Third successful title defense in 2024. Professional: 12-2. UFC: 9-1.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Mar. 8, 2025",
+          "label": "LOSS · Magomed Ankalaev · UFC 313",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 5 at 5:00. Lost the light heavyweight championship. Professional: 12-3. UFC: 9-2.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Oct. 4, 2025",
+          "label": "WIN · Magomed Ankalaev · UFC 320",
+          "kind": "win",
+          "detail": "TKO (punches and elbows), round 1 at 1:20. Regained the light heavyweight championship. Professional: 13-3. UFC: 10-2.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Feb. 28, 2026",
+          "label": "Vacates the UFC light heavyweight championship",
+          "kind": "weight",
+          "detail": "Relinquished the light heavyweight title to pursue heavyweight competition rather than losing it in a bout.",
+          "source": "https://www.reuters.com/sports/alex-pereira-vacates-ufc-light-heavyweight-title--flm-2026-02-28/",
+          "sourceLabel": "Reuters · title vacancy"
+        },
+        {
+          "date": "Jun. 14, 2026",
+          "label": "LOSS · Ciryl Gane · UFC Freedom 250",
+          "kind": "loss",
+          "detail": "TKO (punches), round 2 at 1:27. Heavyweight debut in a bout for the interim heavyweight championship. Professional: 13-4. UFC: 10-3.",
+          "source": "https://www.sherdog.com/fighter/Alex-Pereira-224511",
+          "sourceLabel": "Sherdog · professional MMA bout ledger"
+        },
+        {
+          "date": "Jun. 17, 2026",
+          "label": "Confirms plans to remain at heavyweight",
+          "kind": "milestone",
+          "detail": "Following the loss to Gane, Pereira said he intended to continue at heavyweight and pursue a rematch.",
+          "source": "https://www.mmafighting.com/ufc/495065/alex-pereira-staying-at-heavyweight-after-ufc-white-house-loss-aims-for-ciryl-gane-rematch",
+          "sourceLabel": "MMA Fighting · post-fight interview"
+        },
+        {
+          "date": "Oct. 3, 2026",
+          "label": "Booked against Sergei Pavlovich at UFC 335",
+          "kind": "booking",
+          "detail": "Five-round heavyweight co-main event announced; no title at stake.",
+          "source": "https://www.mmafighting.com/ufc/513609/alex-pereira-faces-sergei-pavlovich-in-5-round-co-main-event-at-ufc-335",
+          "sourceLabel": "MMA Fighting · booking report"
+        },
+        {
+          "date": "Late Nov. 2026",
+          "label": "Trains with former opponent Sean Strickland",
+          "kind": "camp",
+          "detail": "Pereira and Strickland were shown sparring together in preparation for the UFC 335 heavyweight bout.",
+          "source": "https://www.mmafighting.com/ufc/523781/video-alex-pereira-spars-with-former-opponent-sean-strickland-to-get-ready-for-ufc-335",
+          "sourceLabel": "MMA Fighting · camp report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Sergei Pavlovich · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled five-round heavyweight co-main event in Las Vegas. Enters 13-4 in MMA and 10-3 in UFC competition. Result pending.",
+          "source": "https://www.ufc.com/event/ufc-335",
+          "sourceLabel": "UFC · event listing"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented.",
   "lastReviewed": "2026-12-01"
 }
