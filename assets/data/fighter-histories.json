@@ -1,5 +1,5 @@
 {
-  "version": 80,
+  "version": 81,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -39025,9 +39025,276 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Junior Tafa": {
+      "slug": "junior-tafa",
+      "name": "Junior Tafa",
+      "subtitle": "Career chronology",
+      "record": "7-6-0",
+      "ufcRecord": "3-6-0",
+      "division": "Light Heavyweight",
+      "items": [
+        {
+          "date": "Sep. 21, 1996",
+          "label": "Born",
+          "kind": "background",
+          "detail": "Australian fighter of Samoan heritage; younger brother of UFC heavyweight Justin Tafa.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · birth date; GLORY · family background"
+        },
+        {
+          "date": "Age 17",
+          "label": "Begins training alongside Mark Hunt",
+          "kind": "camp",
+          "detail": "Tafa described traveling with Hunt to camps and training with experienced heavyweight fighters.",
+          "source": "https://glorykickboxing.com/fighters/junior-tafa",
+          "sourceLabel": "GLORY · firsthand interview"
+        },
+        {
+          "date": "Jun. 3, 2017",
+          "label": "BOXING DRAW · Jayden Joseph",
+          "kind": "milestone",
+          "detail": "Four-round split draw; professional boxing debut. Boxing record 0-0-1.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary boxing ledger"
+        },
+        {
+          "date": "2018–2019",
+          "label": "GLORY heavyweight competition",
+          "kind": "milestone",
+          "detail": "GLORY records seven appearances, three wins by stoppage and four losses. UFC later reports a broader kickboxing/Muay Thai record of 23-5 (19 knockouts); GLORY lists 20-5 (16 knockouts), so totals are not interchangeable.",
+          "source": "https://glorykickboxing.com/fighters/junior-tafa",
+          "sourceLabel": "GLORY · official statistics; UFC · athlete profile"
+        },
+        {
+          "date": "Feb. 16, 2018",
+          "label": "KICKBOXING LOSS · Benjamin Adegbuyi · GLORY 50",
+          "kind": "milestone",
+          "detail": "TKO, R2 0:31; heavyweight contender tournament final. Separate from MMA; secondary ledger.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary kickboxing ledger"
+        },
+        {
+          "date": "Jul. 20, 2018",
+          "label": "KICKBOXING WIN · Anthony McDonald · GLORY 55",
+          "kind": "milestone",
+          "detail": "TKO, R1 2:20. Separate from MMA; secondary ledger.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary kickboxing ledger"
+        },
+        {
+          "date": "Sep. 14, 2018",
+          "label": "KICKBOXING WIN · Haze Wilson · GLORY 58",
+          "kind": "milestone",
+          "detail": "TKO, R1 1:35. Separate from MMA; secondary ledger.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary kickboxing ledger"
+        },
+        {
+          "date": "Dec. 18, 2018",
+          "label": "KICKBOXING LOSS · Jamal Ben Saddik · GLORY 62",
+          "kind": "milestone",
+          "detail": "TKO, R1 2:55; tournament quarterfinal; date as listed in secondary ledger. Separate from MMA; secondary ledger.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary kickboxing ledger"
+        },
+        {
+          "date": "May 17, 2019",
+          "label": "KICKBOXING LOSS · Cihad Kepenek · GLORY 65",
+          "kind": "milestone",
+          "detail": "Unanimous decision. Separate from MMA; secondary ledger.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary kickboxing ledger"
+        },
+        {
+          "date": "Dec. 11, 2020",
+          "label": "KICKBOXING WIN · Callum Godfrey · Eruption Muay Thai",
+          "kind": "milestone",
+          "detail": "KO, R1 0:24. Separate from MMA; secondary ledger.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary kickboxing ledger"
+        },
+        {
+          "date": "Apr. 24, 2021",
+          "label": "KICKBOXING WIN · Christian Balz · Eruption Muay Thai 20",
+          "kind": "milestone",
+          "detail": "KO, R1 0:55. Separate from MMA; secondary ledger.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary kickboxing ledger"
+        },
+        {
+          "date": "Jul. 9, 2022",
+          "label": "WIN · Taisei Sekino · Beatdown Promotions 1",
+          "kind": "win",
+          "detail": "TKO (punches), R1 1:06. Professional MMA debut at light heavyweight. Professional: 1-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Aug. 5, 2022",
+          "label": "WIN · Kelvin Fitial · Hex Fight Series 23",
+          "kind": "win",
+          "detail": "KO (punches), R2 4:36. Heavyweight debut. Professional: 2-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Sep. 15, 2022",
+          "label": "BOXING WIN · David Tuliloa",
+          "kind": "milestone",
+          "detail": "Third-round TKO. Boxing record 1-0-1; separate from MMA.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary boxing ledger"
+        },
+        {
+          "date": "Nov. 26, 2022",
+          "label": "WIN · Nicolas Djurdjevic · BRAVE CF 66",
+          "kind": "win",
+          "detail": "TKO (punches), R1 2:02. Professional: 3-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Dec. 31, 2022",
+          "label": "WIN · Tsuyoshi Sudario · RIZIN 40",
+          "kind": "win",
+          "detail": "TKO (punches), R1 1:38. Sherdog lists opponent as Tsuyoshi Kamiyama. Professional: 4-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Apr. 22, 2023",
+          "label": "LOSS · Mohammed Usman · UFC Fight Night 222",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. UFC debut. Professional: 4-1. UFC: 0-1.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Aug. 26, 2023",
+          "label": "WIN · Parker Porter · UFC Fight Night 225",
+          "kind": "win",
+          "detail": "KO (punch), R1 1:24. Performance of the Night. Professional: 5-1. UFC: 1-1.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Feb. 2024",
+          "label": "Short-notice replacement for Justin Tafa",
+          "kind": "booking",
+          "detail": "Took his brother's UFC 298 matchup against de Lima.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary career chronology"
+        },
+        {
+          "date": "Feb. 17, 2024",
+          "label": "LOSS · Marcos Rogerio de Lima · UFC 298",
+          "kind": "loss",
+          "detail": "TKO (leg kick and punches), R2 1:14. Professional: 5-2. UFC: 1-2.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Aug. 17, 2024",
+          "label": "LOSS · Valter Walker · UFC 305",
+          "kind": "loss",
+          "detail": "Submission (heel hook), R1 4:56; US event listing date, local date Aug. 18. Professional: 5-3. UFC: 1-3.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Oct. 12, 2024",
+          "label": "WIN · Sean Sharaf · UFC Fight Night 244",
+          "kind": "win",
+          "detail": "TKO (punches), R2 2:15. Professional: 6-3. UFC: 2-3.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "May 2025",
+          "label": "First Tokkos booking canceled",
+          "kind": "booking",
+          "detail": "Both fighters reportedly injured; matchup rescheduled for July.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary career chronology"
+        },
+        {
+          "date": "Jul. 12, 2025",
+          "label": "LOSS · George Tokkos · UFC on ESPN 70",
+          "kind": "loss",
+          "detail": "Submission (arm-triangle choke), R2 4:25. Return to light heavyweight; opponent also known as Tuco Tokkos. Professional: 6-4. UFC: 2-4.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Sep. 2025",
+          "label": "Ibo Aslan matchup canceled",
+          "kind": "injury",
+          "detail": "Tafa withdrew with an injury; exact diagnosis not established.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary career chronology"
+        },
+        {
+          "date": "Jan. 31, 2026",
+          "label": "LOSS · Billy Elekana · UFC 325",
+          "kind": "loss",
+          "detail": "Submission (rear-naked choke), R2 3:18; local date Feb. 1. Professional: 6-5. UFC: 2-5.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "May 2, 2026",
+          "label": "WIN · Kevin Christian · UFC Fight Night 275",
+          "kind": "win",
+          "detail": "KO (punches and elbows), R1 2:42. Professional: 7-5. UFC: 3-5.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jun. 6, 2026",
+          "label": "LOSS · Iwo Baraniewski · UFC Fight Night 278",
+          "kind": "loss",
+          "detail": "TKO (leg kick and punches), R1 1:25. Professional: 7-6. UFC: 3-6.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jun. 6, 2026",
+          "label": "Hospital evaluation after Baraniewski bout",
+          "kind": "injury",
+          "detail": "Reportedly transported to hospital following the leg injury; no confirmed diagnosis assigned.",
+          "source": "https://www.mmamania.com/ufc-results/448927/one-fighter-transported-to-hospital-following-violent-ufc-vegas-118-card",
+          "sourceLabel": "MMA Mania · post-event report"
+        },
+        {
+          "date": "Aug. 2026",
+          "label": "Liu Ce booking canceled",
+          "kind": "booking",
+          "detail": "Withdrew from Shanghai card for undisclosed reasons.",
+          "source": "https://en.wikipedia.org/wiki/Junior_Tafa",
+          "sourceLabel": "Secondary career chronology"
+        },
+        {
+          "date": "Oct. 15, 2026",
+          "label": "Quentin Pasley matchup reported",
+          "kind": "booking",
+          "detail": "Booked for UFC 335 at light heavyweight.",
+          "source": "https://www.mmafighting.com/ufc/515707/ufc-335-charles-oliveira-vs-diego-lopes-adds-top-10-flyweight-to-lineup",
+          "sourceLabel": "MMA Fighting · booking"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Quentin Pasley · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled light heavyweight contest. Enters 7-6 overall and 3-6 UFC; result pending.",
+          "source": "https://www.sherdog.com/fighter/Junior-Tafa-408471",
+          "sourceLabel": "Sherdog · upcoming fight"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified.",
   "lastReviewed": "2026-12-01"
 }
