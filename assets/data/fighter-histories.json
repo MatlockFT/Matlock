@@ -1,5 +1,5 @@
 {
-  "version": 77,
+  "version": 78,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -38264,9 +38264,308 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Kyler Phillips": {
+      "slug": "kyler-phillips",
+      "name": "Kyler Phillips",
+      "subtitle": "Career chronology",
+      "record": "12-5-0",
+      "ufcRecord": "6-4-0",
+      "division": "Bantamweight",
+      "items": [
+        {
+          "date": "Jun. 12, 1995",
+          "label": "Born",
+          "kind": "background",
+          "detail": "Date of birth; later developed his martial arts background in Southern California.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · fighter biography"
+        },
+        {
+          "date": "Around 1998 (age 3)",
+          "label": "Begins martial arts at the Gracie Academy",
+          "kind": "training",
+          "detail": "His father introduced him to jiu-jitsu at the Gracie Academy in Torrance, California. He later trained in wrestling, striking, judo and Nikidokai.",
+          "source": "https://www.ufc.com/index.php/news/kyler-phillips-has-no-regrets-ufc-nashville",
+          "sourceLabel": "UFC · interview and early training history"
+        },
+        {
+          "date": "2010",
+          "label": "Reported California state judo title",
+          "kind": "milestone",
+          "detail": "Phillips has been credited with a California state judo championship. The individual tournament bracket and division were not independently verified.",
+          "source": "https://en.wikipedia.org/wiki/Kyler_Phillips",
+          "sourceLabel": "Wikipedia · secondary biographical account; title details unverified"
+        },
+        {
+          "date": "2012",
+          "label": "Wins IBJJF juvenile blue-belt world championship",
+          "kind": "grappling",
+          "detail": "Placed first for Carlson Gracie Team in the male Juvenile 2 blue-belt lightweight division (147 lb). This was a youth blue-belt title, not an adult black-belt world championship.",
+          "source": "https://ibjjf.com/events/114/results",
+          "sourceLabel": "IBJJF · official 2012 championship results"
+        },
+        {
+          "date": "2013",
+          "label": "Wins CIF Southern Section Inland wrestling title",
+          "kind": "milestone",
+          "detail": "Represented Temecula Valley High School and won the 138-pound Inland Division championship. This was a sectional title, not a California state championship.",
+          "source": "https://cifss.org/wp-content/uploads/2016/09/b-wrestling.pdf#page=26",
+          "sourceLabel": "CIF Southern Section · official champions archive"
+        },
+        {
+          "date": "After high school (exact year unverified)",
+          "label": "Moves to Arizona and develops at the MMA Lab",
+          "kind": "camp",
+          "detail": "Attended Grand Canyon University before focusing on martial arts. By his 2018 TUF profile, he was training with the MMA Lab in Arizona.",
+          "source": "https://www.ufc.com/news/get-know-tuf-cast-kyler-phillips",
+          "sourceLabel": "UFC · TUF profile; early college background from secondary interviews"
+        },
+        {
+          "date": "Feb. 21, 2015",
+          "label": "AMATEUR WIN · Leonel Tena · World Fighting Federation 19",
+          "kind": "amateur",
+          "detail": "Submission (armbar), round 2 at 2:29. Amateur: 1-0. Not counted in professional record.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "May 30, 2015",
+          "label": "AMATEUR WIN · Dabin Hanson · World Fighting Federation 21",
+          "kind": "amateur",
+          "detail": "Submission (armbar), round 1 at 2:11. Amateur: 2-0. Not counted in professional record.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "Jul. 11, 2015",
+          "label": "AMATEUR WIN · Nick Gibson · Duel for Domination 12",
+          "kind": "amateur",
+          "detail": "KO (punch), round 1 at 0:15. Amateur: 3-0. Not counted in professional record.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "Oct. 24, 2015",
+          "label": "AMATEUR WIN · Marcos Ortiz Escalante · Rage in the Cage 180",
+          "kind": "amateur",
+          "detail": "TKO (punches), round 1 at 1:05. Amateur: 4-0. Not counted in professional record.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · amateur MMA ledger"
+        },
+        {
+          "date": "Mar. 4, 2016",
+          "label": "WIN · Taylor Alfaro · CXF 1",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 2:30. Professional debut. Professional: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Sep. 10, 2016",
+          "label": "WIN · P.J. Ste-Marie · CXF 4",
+          "kind": "win",
+          "detail": "Submission (calf slicer), round 1 at 4:37. Professional: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Dec. 17, 2016",
+          "label": "WIN · George Garcia · CXF 5",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 2:55. Professional: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jun. 2, 2017",
+          "label": "WIN · Jonathan Quiroz · LFA 13",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. First professional decision. Professional: 4-0.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Aug. 1, 2017",
+          "label": "WIN · James Gray Jr. · Dana White's Contender Series, season 1 episode 4",
+          "kind": "win",
+          "detail": "TKO (elbows and punches), round 1 at 0:46. Won but did not receive a UFC contract. Counts as a professional bout, not a UFC roster appearance. Professional: 5-0.",
+          "source": "https://www.ufc.ru/news/long-time-coming-kyler-phillips",
+          "sourceLabel": "UFC · Contender Series history; Sherdog · result"
+        },
+        {
+          "date": "Feb. 9, 2018 (filmed; aired Apr. 25)",
+          "label": "EXHIBITION LOSS · Brad Katona · The Ultimate Fighter 27",
+          "kind": "exhibition",
+          "detail": "Lost a majority decision after two rounds at 5:00 to eventual tournament winner Brad Katona. Competed on Team Miocic. Excluded from professional and official UFC records.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · exhibition ledger; UFC · TUF 27 retrospective"
+        },
+        {
+          "date": "Oct. 20, 2018",
+          "label": "LOSS · Victor Henry · CXF 15",
+          "kind": "loss",
+          "detail": "Split decision, round 3 at 5:00. First official professional loss. Professional: 5-1.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Feb. 1, 2019",
+          "label": "WIN · Emeka Ifekandu · LFA 59",
+          "kind": "win",
+          "detail": "KO (head kick), round 1 at 2:30. Final regional bout before UFC competition. Professional: 6-1.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Mar. 2019",
+          "label": "Injury delays UFC debut against Ray Borg",
+          "kind": "booking",
+          "detail": "Scheduled as a replacement against Ray Borg on March 30 in Philadelphia, but withdrew injured. His official UFC debut occurred the following February.",
+          "source": "https://www.ufc.com/news/ufc-norfolk-fight-fight-preview-Benavidez-Figueiredo",
+          "sourceLabel": "UFC · Norfolk preview and canceled debut"
+        },
+        {
+          "date": "Feb. 29, 2020",
+          "label": "WIN · Gabriel Silva · UFC Fight Night 169",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. UFC debut; earned Fight of the Night. Professional: 7-1. UFC: 1-0.",
+          "source": "https://www.ufc.com/news/ufc-norfolk-bonus-coverage-anderson-griffin-phillips-silva",
+          "sourceLabel": "UFC · bonus coverage; Sherdog · result"
+        },
+        {
+          "date": "Oct. 3, 2020",
+          "label": "WIN · Cameron Else · UFC on ESPN 16",
+          "kind": "win",
+          "detail": "TKO (elbows), round 2 at 0:44. Earned Performance of the Night. Professional: 8-1. UFC: 2-0.",
+          "source": "https://www.ufc.com/news/kyler-phillips-ready-make-his-way-top-bantamweight-ufc-fight-night-sandhagen-dillashaw",
+          "sourceLabel": "UFC · bonus and career history; Sherdog · result"
+        },
+        {
+          "date": "Mar. 6, 2021",
+          "label": "WIN · Song Yadong · UFC 259",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Third consecutive UFC victory. Professional: 9-1. UFC: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jun. 27, 2021",
+          "label": "Raphael Assunção withdraws; Raulian Paiva replaces him",
+          "kind": "booking",
+          "detail": "Assunção was injured before the July 24 event. Phillips subsequently fought Paiva instead.",
+          "source": "https://www.mmafighting.com/2021/6/27/22551754/with-raphael-assuncao-out-kyler-phillips-now-targeted-to-face-raulian-paiva-at-ufc-event-on-july-31",
+          "sourceLabel": "MMA Fighting · opponent change"
+        },
+        {
+          "date": "Jul. 24, 2021",
+          "label": "LOSS · Raulian Paiva · UFC on ESPN 27",
+          "kind": "loss",
+          "detail": "Majority decision, round 3 at 5:00. First UFC loss; Paiva was a replacement for Raphael Assunção. Fight of the Night. Professional: 9-2. UFC: 3-1.",
+          "source": "https://mmadecisions.com/decision/12162/Raulian-Paiva-vs-Kyler-Phillips",
+          "sourceLabel": "MMA Decisions · scorecards; Sherdog · result; UFC · bonus history"
+        },
+        {
+          "date": "Feb. 12, 2022",
+          "label": "WIN · Marcelo Rojo · UFC 271",
+          "kind": "win",
+          "detail": "Submission (triangle armbar), round 3 at 1:48. First UFC submission victory. Professional: 10-2. UFC: 4-1.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Sep. 7, 2022",
+          "label": "Jack Shore withdraws from November matchup",
+          "kind": "booking",
+          "detail": "Shore announced a serious knee injury that prevented their scheduled November 19 fight. No bout took place.",
+          "source": "https://www.mmafighting.com/2022/9/7/23340916/jack-shore-out-of-nov-19-bout-vs-kyler-phillips-cites-serious-knee-injury",
+          "sourceLabel": "MMA Fighting · injury withdrawal"
+        },
+        {
+          "date": "Mar. 21, 2023",
+          "label": "Nevada commission announces temporary suspension",
+          "kind": "suspension",
+          "detail": "An out-of-competition drug test returned positive for ostarine. Phillips was removed from his scheduled March 11 bout with Raphael Assunção; the commission announced the temporary suspension March 21.",
+          "source": "https://www.mmafighting.com/2023/3/21/23650334/kyler-phillips-darrius-flowers-get-temporary-bans-from-nac-after-positive-drug-tests-for-ostarine",
+          "sourceLabel": "MMA Fighting · commission proceedings"
+        },
+        {
+          "date": "May 17, 2023",
+          "label": "Receives six-month Nevada suspension",
+          "kind": "suspension",
+          "detail": "The Nevada Athletic Commission imposed a six-month suspension, ending July 22, and $407.50 in attorney fees. No further fine was reported because the positive test preceded the scheduled fight. The source does not establish intent.",
+          "source": "https://www.mmafighting.com/2023/5/17/23727248/ufc-fighters-kyler-phillips-darrius-flowers-suspended-6-months-testing-positive-banned-substances",
+          "sourceLabel": "MMA Fighting · final commission sanction"
+        },
+        {
+          "date": "Late Jul. 2023",
+          "label": "Said Nurmagomedov withdraws; Raoni Barcelos replaces him",
+          "kind": "booking",
+          "detail": "The UFC announced that illness forced Nurmagomedov off the August 5 card. Barcelos took the matchup.",
+          "source": "https://www.ufc.com/news/updates-ufc-291-and-ufc-fight-night-sandhagen-vs-font?language_content_entity=en",
+          "sourceLabel": "UFC · official fight card update"
+        },
+        {
+          "date": "Aug. 5, 2023",
+          "label": "WIN · Raoni Barcelos · UFC on ESPN 50",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Returned after approximately 18 months away and faced replacement opponent Barcelos after Said Nurmagomedov withdrew. Professional: 11-2. UFC: 5-1.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Mar. 9, 2024",
+          "label": "WIN · Pedro Munhoz · UFC 299",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Third consecutive UFC win. Professional: 12-2. UFC: 6-1.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Oct. 19, 2024",
+          "label": "LOSS · Rob Font · UFC Fight Night 245",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. Three-fight winning streak ended. Professional: 12-3. UFC: 6-2.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jul. 19, 2025",
+          "label": "LOSS · Vinicius Oliveira · UFC 318",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. Second consecutive loss. Professional: 12-4. UFC: 6-3.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Apr. 18, 2026",
+          "label": "LOSS · Charles Jourdain · UFC Fight Night 273",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. Third consecutive loss; all five career defeats have been by decision. Professional: 12-5. UFC: 6-4.",
+          "source": "https://www.sherdog.com/fighter/Kyler-Phillips-190919",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Nov. 2026",
+          "label": "Booked against Ethyn Ewing at UFC 335",
+          "kind": "booking",
+          "detail": "The bantamweight matchup was announced for December 12 as part of the main card.",
+          "source": "https://mmasucka.com/news/kyler-phillips-vs-ethyn-ewing-added-to-ufc-335-main-card/",
+          "sourceLabel": "MMA Sucka · November 16 booking report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Ethyn Ewing · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled bantamweight bout at T-Mobile Arena in Las Vegas. Enters 12-5 professionally and 6-4 in the UFC. Result pending.",
+          "source": "https://www.ufc.com/event/ufc-335",
+          "sourceLabel": "UFC · official event listing"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified.",
   "lastReviewed": "2026-12-01"
 }
