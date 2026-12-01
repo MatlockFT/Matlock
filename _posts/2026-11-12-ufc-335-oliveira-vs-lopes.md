@@ -76,7 +76,7 @@ Oliveira's experience at lightweight and his ability to force grappling exchange
 
 ### Fight breakdown
 
-Pavlovich has a three-inch reach advantage on the available measurements, while Pereira brings a broader kicking arsenal. Both are dangerous early, but their defensive reactions and ability to manage distance will matter as the fight extends. **Full technical breakdown and prediction to be added.**
+Pavlovich has a five-inch reach advantage on the available measurements, while Pereira brings a broader kicking arsenal. Both are dangerous early, but their defensive reactions and ability to manage distance will matter as the fight extends. **Full technical breakdown and prediction to be added.**
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
