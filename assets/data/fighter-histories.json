@@ -1,5 +1,5 @@
 {
-  "version": 85,
+  "version": 86,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -40376,9 +40376,412 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Angela Hill": {
+      "slug": "angela-hill",
+      "name": "Angela Hill",
+      "subtitle": "Career chronology",
+      "record": "19-16-0",
+      "ufcRecord": "14-16-0",
+      "division": "Women's Strawweight",
+      "items": [
+        {
+          "date": "Jan. 12, 1985",
+          "label": "Born in Maryland",
+          "kind": "background",
+          "detail": "Born in Prince George's County, Maryland.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · birth date; secondary biography · birthplace"
+        },
+        {
+          "date": "Before professional fighting",
+          "label": "Art education and animation work",
+          "kind": "background",
+          "detail": "Studied fine art at Cooper Union and worked in animation before pursuing combat sports.",
+          "source": "https://en.wikipedia.org/wiki/Angela_Hill",
+          "sourceLabel": "Secondary biography"
+        },
+        {
+          "date": "Before 2010",
+          "label": "Begins Muay Thai training",
+          "kind": "training",
+          "detail": "Initially took up striking for fitness with her husband before competing.",
+          "source": "https://www.ufc.com/news/angela-hill-rides-wave-houston",
+          "sourceLabel": "UFC · firsthand interview"
+        },
+        {
+          "date": "2010",
+          "label": "WKA North American Muay Thai champion",
+          "kind": "milestone",
+          "detail": "Amateur championship listed by UFC; opponent and exact date unverified.",
+          "source": "https://www.ufc.com/athlete/angela-hill",
+          "sourceLabel": "UFC · athlete Q&A"
+        },
+        {
+          "date": "2012",
+          "label": "Second WKA North American Muay Thai championship",
+          "kind": "milestone",
+          "detail": "Amateur championship listed by UFC; opponent and exact date unverified.",
+          "source": "https://www.ufc.com/athlete/angela-hill",
+          "sourceLabel": "UFC · athlete Q&A"
+        },
+        {
+          "date": "By 2014",
+          "label": "Undefeated Muay Thai career",
+          "kind": "milestone",
+          "detail": "Reported 14-0 amateur and 2-0 professional Muay Thai record; individual bout ledger incomplete.",
+          "source": "https://www.ufc.com/news/meet-strawweights-angela-hill",
+          "sourceLabel": "UFC · pre-TUF profile"
+        },
+        {
+          "date": "Apr. 26, 2014",
+          "label": "WIN · Stephanie Skinner · USFFC 18",
+          "kind": "win",
+          "detail": "TKO (knees), R2 1:35. Professional debut. Professional: 1-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Jun. 2014",
+          "label": "Selected for The Ultimate Fighter 20",
+          "kind": "milestone",
+          "detail": "Entered the tournament for the inaugural UFC strawweight championship with one professional bout.",
+          "source": "https://www.ufc.com/news/meet-strawweights-angela-hill",
+          "sourceLabel": "UFC · pre-season profile"
+        },
+        {
+          "date": "Jul. 18, 2014",
+          "label": "EXHIBITION LOSS · Carla Esparza · TUF 20",
+          "kind": "exhibition",
+          "detail": "Rear-naked choke, R1 3:41. Filming date per Sherdog; excluded from professional and UFC records.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · exhibition ledger"
+        },
+        {
+          "date": "Dec. 12, 2014",
+          "label": "WIN · Emily Kagan · TUF 20 Finale",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. UFC debut. Professional: 2-0. UFC: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Jun. 13, 2015",
+          "label": "LOSS · Tecia Torres · UFC 188",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Professional: 2-1. UFC: 1-1.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Oct. 3, 2015",
+          "label": "LOSS · Rose Namajunas · UFC 192",
+          "kind": "loss",
+          "detail": "Rear-naked choke, R1 2:47. Professional: 2-2. UFC: 1-2.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Nov. 17, 2015",
+          "label": "Signs with Invicta after UFC release",
+          "kind": "milestone",
+          "detail": "Joined Invicta after losing two consecutive UFC bouts.",
+          "source": "https://www.sherdog.com/news/news/The-Ultimate-Fighter-20-Alum-Angela-Hill-Signs-with-Invicta-FC-95873",
+          "sourceLabel": "Sherdog · signing report"
+        },
+        {
+          "date": "Jan. 16, 2016",
+          "label": "WIN · Alida Gray · Invicta FC 15",
+          "kind": "win",
+          "detail": "KO (body knee), R1 1:39. Professional: 3-2. UFC: 1-2.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Mar. 11, 2016",
+          "label": "WIN · Stephanie Eggink · Invicta FC 16",
+          "kind": "win",
+          "detail": "KO (punch), R2 2:36. Professional: 4-2. UFC: 1-2.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "May 7, 2016",
+          "label": "WIN · Livia Renata Souza · Invicta FC 17",
+          "kind": "win",
+          "detail": "Split decision, R5 5:00. Wins Invicta strawweight championship. Professional: 5-2. UFC: 1-2.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Nov. 18, 2016",
+          "label": "WIN · Kaline Medeiros · Invicta FC 20",
+          "kind": "win",
+          "detail": "Unanimous decision, R5 5:00. Successfully defends title. Professional: 6-2. UFC: 1-2.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Dec. 2016",
+          "label": "Andrade booking moved from UFC 207",
+          "kind": "booking",
+          "detail": "Return delayed by anti-doping eligibility requirements; matchup moved to February 2017.",
+          "source": "https://en.wikipedia.org/wiki/Angela_Hill",
+          "sourceLabel": "Secondary chronology · linked contemporary reporting"
+        },
+        {
+          "date": "Feb. 4, 2017",
+          "label": "LOSS · Jessica Andrade · UFC Fight Night 104",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. UFC return; Fight of the Night. Professional: 6-3. UFC: 1-3.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Jul. 7, 2017",
+          "label": "WIN · Ashley Yoder · TUF 25 Finale",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Professional: 7-3. UFC: 2-3.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Nov. 11, 2017",
+          "label": "LOSS · Nina Ansaroff · UFC Fight Night 120",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Opponent later known as Nina Nunes. Professional: 7-4. UFC: 2-4.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Feb. 24, 2018",
+          "label": "WIN · Maryna Moroz · UFC on Fox 28",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Professional: 8-4. UFC: 3-4.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Aug. 25, 2018",
+          "label": "LOSS · Cortney Casey · UFC Fight Night 135",
+          "kind": "loss",
+          "detail": "Split decision, R3 5:00. Casey replaced Alexa Grasso. Professional: 8-5. UFC: 3-5.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Mar. 23, 2019",
+          "label": "LOSS · Randa Markos · UFC Fight Night 148",
+          "kind": "loss",
+          "detail": "Armbar, R1 4:24. Professional: 8-6. UFC: 3-6.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Apr. 27, 2019",
+          "label": "WIN · Jodie Esquibel · UFC Fight Night 150",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Professional: 9-6. UFC: 4-6.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Jun. 8, 2019",
+          "label": "LOSS · Yan Xiaonan · UFC 238",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Replaced Felice Herrig. Professional: 9-7. UFC: 4-7.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Sep. 21, 2019",
+          "label": "WIN · Ariane Carnelossi · UFC Fight Night 159",
+          "kind": "win",
+          "detail": "TKO (doctor stoppage), R3 1:56. Carnelossi replaced Istela Nunes. Professional: 10-7. UFC: 5-7.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Jan. 25, 2020",
+          "label": "WIN · Hannah Cifers · UFC Fight Night 166",
+          "kind": "win",
+          "detail": "TKO (elbows and punches), R2 4:26. Replaced Brianna Van Buren. Professional: 11-7. UFC: 6-7.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Feb. 23, 2020",
+          "label": "WIN · Loma Lookboonmee · UFC Fight Night 168",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Replaced Hannah Goldy; third consecutive UFC win. Professional: 12-7. UFC: 7-7.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "May 16, 2020",
+          "label": "LOSS · Claudia Gadelha · UFC on ESPN 8",
+          "kind": "loss",
+          "detail": "Split decision, R3 5:00. Professional: 12-8. UFC: 7-8.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Sep. 12, 2020",
+          "label": "LOSS · Michelle Waterson · UFC Fight Night 177",
+          "kind": "loss",
+          "detail": "Split decision, R5 5:00. First UFC main event; Fight of the Night. Professional: 12-9. UFC: 7-9.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Dec. 2020",
+          "label": "Torres rematch canceled",
+          "kind": "booking",
+          "detail": "Hill withdrew from UFC 256 after testing positive for COVID-19.",
+          "source": "https://en.wikipedia.org/wiki/Angela_Hill",
+          "sourceLabel": "Secondary chronology · linked contemporary reporting"
+        },
+        {
+          "date": "Mar. 13, 2021",
+          "label": "WIN · Ashley Yoder · UFC Fight Night 187",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Second win over Yoder. Professional: 13-9. UFC: 8-9.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "May–Jun. 2021",
+          "label": "Amanda Ribas matchup canceled twice",
+          "kind": "booking",
+          "detail": "COVID-19-related withdrawal and lingering symptoms on Ribas's side prevented both planned bouts.",
+          "source": "https://en.wikipedia.org/wiki/Angela_Hill",
+          "sourceLabel": "Secondary chronology · linked contemporary reporting"
+        },
+        {
+          "date": "Aug. 7, 2021",
+          "label": "LOSS · Tecia Torres · UFC 265",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Rematch. Professional: 13-10. UFC: 8-10.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Dec. 18, 2021",
+          "label": "LOSS · Amanda Lemos · UFC Fight Night 199",
+          "kind": "loss",
+          "detail": "Split decision, R3 5:00. Fight of the Night; replaced Nina Nunes. Professional: 13-11. UFC: 8-11.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "May 14, 2022",
+          "label": "LOSS · Virna Jandiroba · UFC on ESPN 36",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Professional: 13-12. UFC: 8-12.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Aug. 13, 2022",
+          "label": "WIN · Lupita Godinez · UFC on ESPN 41",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Professional: 14-12. UFC: 9-12.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Dec. 3, 2022",
+          "label": "WIN · Emily Ducote · UFC on ESPN 42",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Professional: 15-12. UFC: 10-12.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "May 20, 2023",
+          "label": "LOSS · Mackenzie Dern · UFC Fight Night 223",
+          "kind": "loss",
+          "detail": "Unanimous decision, R5 5:00. Main event; Fight of the Night. Professional: 15-13. UFC: 10-13.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Nov. 4, 2023",
+          "label": "WIN · Denise Gomes · UFC Fight Night 231",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Professional: 16-13. UFC: 11-13.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "May 18, 2024",
+          "label": "WIN · Luana Pinheiro · UFC Fight Night 241",
+          "kind": "win",
+          "detail": "Guillotine choke, R2 4:12. First professional MMA submission win; Performance of the Night. Professional: 17-13. UFC: 12-13.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Aug. 24, 2024",
+          "label": "LOSS · Tabatha Ricci · UFC on ESPN 62",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Professional: 17-14. UFC: 12-14.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Feb. 15, 2025",
+          "label": "WIN · Ketlen Souza · UFC Fight Night 251",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. Professional: 18-14. UFC: 13-14.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Aug. 9, 2025",
+          "label": "LOSS · Iasmin Lucindo · UFC on ESPN 72",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Professional: 18-15. UFC: 13-15.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Nov. 15, 2025",
+          "label": "LOSS · Fatima Kline · UFC 322",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Professional: 18-16. UFC: 13-16.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "May 30, 2026",
+          "label": "WIN · Xiong Jingnan · UFC Fight Night 277",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. 30th official UFC appearance. Professional: 19-16. UFC: 14-16.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · professional ledger; UFC · career context"
+        },
+        {
+          "date": "Oct. 24, 2026",
+          "label": "Shanelle Dyer matchup announced",
+          "kind": "booking",
+          "detail": "Strawweight bout announced for UFC 335.",
+          "source": "https://sports.yahoo.com/articles/ufc-335-adds-angela-hill-162347664.html",
+          "sourceLabel": "MMA Junkie via Yahoo Sports · booking report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Shanelle Dyer · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled strawweight matchup. Enters 19-16 overall and 14-16 UFC. Result pending.",
+          "source": "https://www.sherdog.com/fighter/Angela-Hill-148517",
+          "sourceLabel": "Sherdog · fight ledger"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete.",
   "lastReviewed": "2026-12-01"
 }
