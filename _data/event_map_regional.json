@@ -821,10 +821,28 @@
       "poster_url": "https://www.nitrotickets.com/storage/advertimage/1340/1793301389_xVpJC.jpg"
     },
     {
-      "id": "peak-pfc-56-tbd-vs-tbd-2027-01-23",
+      "id": "afc_alaska-afc-jan-23-2027-2027-01-23",
+      "promotion": "Alaska Fighting Championships",
+      "promotion_key": "afc_alaska",
+      "title": "AFC Jan 23, 2027",
+      "date": "2027-01-23",
+      "venue": "Sullivan Arena",
+      "location": "Anchorage, AK",
+      "broadcast": "Zone Sports",
+      "official_url": "https://alaskafighting.com/",
+      "regional": true,
+      "level": "regional",
+      "source_key": "afc_alaska",
+      "source_label": "Alaska Fighting Championships",
+      "latitude": 61.2181,
+      "longitude": -149.9003,
+      "poster_url": "https://alaskafighting.com/wp-content/uploads/2024/11/AFC_WEBSITE-pic3.jpg"
+    },
+    {
+      "id": "peak-pfc-56-taylor-andrews-vs-armando-zuniga-2027-01-23",
       "promotion": "Peak Fighting",
       "promotion_key": "peak",
-      "title": "PFC 56: TBD vs TBD",
+      "title": "PFC 56: Taylor Andrews vs Armando Zuniga",
       "date": "2027-01-23",
       "venue": "Fifth Third Arena",
       "location": "Frisco, TX",
@@ -836,8 +854,8 @@
       "source_label": "Peak Fighting Championship",
       "main_event": {
         "fighters": [
-          "TBD",
-          "TBD"
+          "Taylor Andrews",
+          "Armando Zuniga"
         ]
       }
     },
@@ -872,6 +890,24 @@
       "source_key": "nitro",
       "source_label": "Nitro Tickets",
       "poster_url": "https://www.nitrotickets.com/storage/advertimage/1357/1795712440_Synergy.jpg"
+    },
+    {
+      "id": "caged_thunder-caged-thunder-43-2027-02-06",
+      "promotion": "Caged Thunder",
+      "promotion_key": "caged_thunder",
+      "title": "Caged Thunder 43",
+      "date": "2027-02-06",
+      "venue": "Chapparells",
+      "location": "Akron, OH",
+      "broadcast": "",
+      "official_url": "https://cagedthundermma.com/upcoming-fights/",
+      "regional": true,
+      "level": "regional",
+      "source_key": "caged_thunder",
+      "source_label": "Caged Thunder MMA",
+      "latitude": 41.0814,
+      "longitude": -81.519,
+      "poster_url": "https://cagedthundermma.com/wp-content/uploads/2026/11/CT43-Poster_teaser_social.jpg"
     },
     {
       "id": "camomma-559-fights-130-2027-02-07",
