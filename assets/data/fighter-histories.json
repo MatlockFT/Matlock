@@ -1,5 +1,5 @@
 {
-  "version": 84,
+  "version": 85,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -40069,9 +40069,316 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Chris Padilla": {
+      "slug": "chris-padilla",
+      "name": "Chris Padilla",
+      "subtitle": "Career chronology",
+      "record": "18-6-1",
+      "ufcRecord": "5-0-1",
+      "division": "Lightweight",
+      "items": [
+        {
+          "date": "Sep. 14, 1995",
+          "label": "Born",
+          "kind": "background",
+          "detail": "Birth date recorded by Sherdog; associated with California.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · profile"
+        },
+        {
+          "date": "Age 13",
+          "label": "Begins training",
+          "kind": "training",
+          "detail": "Inspired by watching MMA on Spike TV with family members.",
+          "source": "https://www.ufc.com/athlete/chris-padilla",
+          "sourceLabel": "UFC · athlete Q&A"
+        },
+        {
+          "date": "Before professional debut",
+          "label": "Amateur combat sports achievements",
+          "kind": "milestone",
+          "detail": "UFC lists NAGA championship, Grappling X pankration medals and Xplode amateur lightweight title. Dates and brackets not established.",
+          "source": "https://www.ufc.com/athlete/chris-padilla",
+          "sourceLabel": "UFC · athlete Q&A"
+        },
+        {
+          "date": "Dec. 14, 2012",
+          "label": "AMATEUR WIN · Cody Randles · Mansion Fights 4",
+          "kind": "amateur",
+          "detail": "TKO, R1 0:39. Amateur: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · fight ledger"
+        },
+        {
+          "date": "Jan. 19, 2013",
+          "label": "AMATEUR WIN · Illya Kravchenko · Xplode: Vengeance",
+          "kind": "amateur",
+          "detail": "TKO, R1 1:27. Amateur: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · fight ledger"
+        },
+        {
+          "date": "Mar. 16, 2013",
+          "label": "AMATEUR WIN · Joe Pedroza · Xplode: Revancha",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R1 0:47. Amateur: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · fight ledger"
+        },
+        {
+          "date": "May 18, 2013",
+          "label": "AMATEUR WIN · Mike Segura · Xplode: Devastation",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R3 1:58. Amateur: 4-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · fight ledger"
+        },
+        {
+          "date": "Jul. 20, 2013",
+          "label": "AMATEUR WIN · Tony Martinez · Xplode: Aftermath",
+          "kind": "amateur",
+          "detail": "TKO, R1 1:33. Amateur: 5-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · fight ledger"
+        },
+        {
+          "date": "Sep. 21, 2013",
+          "label": "AMATEUR WIN · Anthony Deangelis · Xplode: Creation",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R2 0:47. Amateur: 6-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · fight ledger"
+        },
+        {
+          "date": "Mar. 22, 2014",
+          "label": "WIN · Marko Damiani · Xplode: Fire",
+          "kind": "win",
+          "detail": "TKO (punches), R1 0:44. Pro debut. Professional: 1-0-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "May 17, 2014",
+          "label": "WIN · Julian Hernandez · Xplode: Adrenaline",
+          "kind": "win",
+          "detail": "KO (punches), R1 0:08. Professional: 2-0-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Jun. 20, 2014",
+          "label": "WIN · Kenny Wyckoff · Xplode: Twentynine Palms Fight Night",
+          "kind": "win",
+          "detail": "TKO (punches), R1 1:01. Professional: 3-0-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Jul. 19, 2014",
+          "label": "WIN · Aaron Neveu · Xplode: Cerebral",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Professional: 4-0-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Nov. 8, 2014",
+          "label": "WIN · Kris Armbrister · Xplode: Wasteland",
+          "kind": "win",
+          "detail": "Guillotine, R1 0:39. Professional: 5-0-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Mar. 21, 2015",
+          "label": "WIN · George Hernandez · Xplode: Taco",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 3:52. Professional: 6-0-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Dec. 11, 2015",
+          "label": "WIN · Mike Segura · RFA 33",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 4:07. Previously met as amateurs. Professional: 7-0-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Jun. 3, 2016",
+          "label": "LOSS · Jason Gonzalez · RFA 38",
+          "kind": "loss",
+          "detail": "TKO (punches), R2 3:14. First professional loss. Professional: 7-1-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Dec. 18, 2016",
+          "label": "LOSS · Christian Aguilera · KOTC: Warranted Aggression",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. Professional: 7-2-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Jul. 29, 2017",
+          "label": "WIN · Ivan Castillo · BRAVE CF 7",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. Professional: 8-2-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Oct. 12, 2017",
+          "label": "WIN · Quinton McCottrell · Fight Club OC",
+          "kind": "win",
+          "detail": "TKO (punches), R1 3:13. Professional: 9-2-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Jan. 20, 2018",
+          "label": "LOSS · Gabriel Green · Bellator 192",
+          "kind": "loss",
+          "detail": "Technical submission (rear-naked choke), R1; time unavailable. Professional: 9-3-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Apr. 6, 2018",
+          "label": "LOSS · Nate Andrews · CES MMA 49",
+          "kind": "loss",
+          "detail": "Rear-naked choke, R2 2:04. Vacant CES lightweight championship contest. Professional: 9-4-0. UFC: 0-0-0.",
+          "source": "https://www.fightbookmma.com/curtis-retains-ces-mma-welterweight-title-in-lopsided-win-andrews-captures-vacant-lightweight-crown/",
+          "sourceLabel": "FightBook MMA · championship context; Sherdog · result"
+        },
+        {
+          "date": "Apr. 2018–Aug. 2021",
+          "label": "Extended competition hiatus",
+          "kind": "milestone",
+          "detail": "No professional MMA bouts listed in this interval; reason not established.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · career ledger"
+        },
+        {
+          "date": "Aug. 7, 2021",
+          "label": "LOSS · Devon Brock · LXF 5",
+          "kind": "loss",
+          "detail": "Unanimous decision, R3 5:00. First recorded bout in more than three years. Professional: 9-5-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Mar. 19, 2022",
+          "label": "WIN · Emilio Williams · Celtic Gladiator 31",
+          "kind": "win",
+          "detail": "KO (body punch), R1 0:50. Professional: 10-5-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "May 21, 2022",
+          "label": "LOSS · Darren Smith Jr. · UNF 1",
+          "kind": "loss",
+          "detail": "Split decision, R3 5:00. Professional: 10-6-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Jan. 28, 2023",
+          "label": "WIN · Eljeria Portee · UNF 4",
+          "kind": "win",
+          "detail": "TKO (punches), R1 4:07. Starts unbeaten run. Professional: 11-6-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "May 13, 2023",
+          "label": "WIN · Serob Minasyan · UNF 7",
+          "kind": "win",
+          "detail": "Rear-naked choke, R3 3:02. Professional: 12-6-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Oct. 21, 2023",
+          "label": "WIN · Justin Jaynes · UNF 13",
+          "kind": "win",
+          "detail": "TKO (punches), R2 3:10. Professional: 13-6-0. UFC: 0-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Apr. 2024",
+          "label": "Receives short-notice UFC opportunity",
+          "kind": "booking",
+          "detail": "Kept weight low in anticipation of a possible roster call; accepted Llontop matchup.",
+          "source": "https://www.ufc.com/news/chris-padilla-determined-make-every-second-count-ufc-vegas-97",
+          "sourceLabel": "UFC · firsthand interview"
+        },
+        {
+          "date": "Apr. 27, 2024",
+          "label": "WIN · James Llontop · UFC on ESPN 55",
+          "kind": "win",
+          "detail": "Rear-naked choke, R1 4:33. Short-notice UFC debut. Professional: 14-6-0. UFC: 1-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Sep. 7, 2024",
+          "label": "WIN · Zhu Rong · UFC Fight Night 242",
+          "kind": "win",
+          "detail": "TKO (doctor stoppage), R2 4:14. Professional: 15-6-0. UFC: 2-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Mar. 22, 2025",
+          "label": "WIN · Jai Herbert · UFC Fight Night 255",
+          "kind": "win",
+          "detail": "Split decision, R3 5:00. Professional: 16-6-0. UFC: 3-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Nov. 8, 2025",
+          "label": "WIN · Ismael Bonfim · UFC Fight Night 264",
+          "kind": "win",
+          "detail": "TKO (punches), R2 4:30. Fourth straight UFC win. Professional: 17-6-0. UFC: 4-0-0.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Apr. 11, 2026",
+          "label": "DRAW · MarQuel Mederos · UFC 327",
+          "kind": "draw",
+          "detail": "Majority draw, R3 5:00. Initial majority-decision win corrected after scoring error; Mederos lost a point for repeated eye pokes. Corrected scores 28-28, 28-28, 29-27 Padilla. Professional: 17-6-1. UFC: 4-0-1.",
+          "source": "https://www.mmafighting.com/ufc/481933/ufc-327-results-scoring-error-takes-win-away-from-chris-padilla-fight-declared-majority-draw",
+          "sourceLabel": "MMA Fighting · corrected official result"
+        },
+        {
+          "date": "Aug. 22, 2026",
+          "label": "WIN · Nasrat Haqparast · UFC Fight Night 285",
+          "kind": "win",
+          "detail": "Technical submission (arm-triangle choke), R3 4:59. Ninth consecutive bout without defeat. Professional: 18-6-1. UFC: 5-0-1.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · professional ledger"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Chase Hooper · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled lightweight matchup. Enters 18-6-1 overall, 5-0-1 UFC. Result pending.",
+          "source": "https://www.sherdog.com/fighter/Chris-Padilla-124527",
+          "sourceLabel": "Sherdog · fight ledger"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified.",
   "lastReviewed": "2026-12-01"
 }
