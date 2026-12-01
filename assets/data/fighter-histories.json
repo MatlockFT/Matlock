@@ -1,5 +1,5 @@
 {
-  "version": 76,
+  "version": 77,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -37789,9 +37789,484 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Charles Johnson": {
+      "slug": "charles-johnson",
+      "name": "Charles Johnson",
+      "subtitle": "Career chronology",
+      "record": "20-9-0",
+      "ufcRecord": "9-7-0",
+      "division": "Flyweight",
+      "items": [
+        {
+          "date": "Jan. 10, 1991",
+          "label": "Born in Topeka, Kansas",
+          "kind": "background",
+          "detail": "Moved to St. Louis at age four.",
+          "source": "https://mo.milesplit.com/articles/346436/haz-east-ccwrtf-alum-charles-johnson-fights-ufc-fn-sat-stl",
+          "sourceLabel": "MileSplit · athletic background; Sherdog · date of birth"
+        },
+        {
+          "date": "2007–2009",
+          "label": "Multi-sport athlete at Hazelwood East High School",
+          "kind": "training",
+          "detail": "Earned Missouri All-State honors in cross country, wrestling and track. Finished fifth at 125 pounds in the 2009 state wrestling tournament and won two AAU Junior Olympic 3,000-meter titles during his youth.",
+          "source": "https://mo.milesplit.com/articles/346436/haz-east-ccwrtf-alum-charles-johnson-fights-ufc-fn-sat-stl",
+          "sourceLabel": "MileSplit · school and youth athletic results"
+        },
+        {
+          "date": "After high school (2009 onward)",
+          "label": "Competes in collegiate track and cross country",
+          "kind": "training",
+          "detail": "Ran at the University of Arkansas at Pine Bluff and Southeast Missouri State University. Reports Division I experience in both track and cross country.",
+          "source": "https://sports.yahoo.com/doorstep-5-fighters-could-ufc-235053458.html",
+          "sourceLabel": "MMA Junkie · collegiate background"
+        },
+        {
+          "date": "2012",
+          "label": "Begins MMA training through his brother",
+          "kind": "training",
+          "detail": "Johnson says his brother needed a wrestling partner for an amateur title bout. He began training and accepted an amateur contest shortly afterward.",
+          "source": "https://www.ufc.com/athlete/charles-johnson",
+          "sourceLabel": "UFC · athlete questionnaire"
+        },
+        {
+          "date": "Jun. 1, 2012",
+          "label": "AMATEUR DRAW · Tyler Stokes · UBCB 14",
+          "kind": "amateur",
+          "detail": "Draw, round 3 at 3:00. Not counted in professional MMA.",
+          "source": "https://www.nextknockout.com/fighters/charles-johnson-493795",
+          "sourceLabel": "NextKnockout · amateur ledger (secondary source)"
+        },
+        {
+          "date": "Mar. 21, 2015",
+          "label": "AMATEUR WIN · Eric Newman · Prime Fight Series 2",
+          "kind": "amateur",
+          "detail": "Triangle choke, round 2 at 1:57. Also listed as Erik Newman. Not counted in professional MMA.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Apr. 18, 2015",
+          "label": "AMATEUR LOSS · Demetrius Wilson · Fight Hard MMA",
+          "kind": "amateur",
+          "detail": "Unanimous decision. Sherdog and NextKnockout differ on the round-end time; omitted. Not counted in professional MMA.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "May 8, 2015",
+          "label": "AMATEUR WIN · Jose Johnson · Midwest Fight League: US Nationals, day 2",
+          "kind": "amateur",
+          "detail": "Unanimous decision, round 3 at 3:00. Not counted in professional MMA.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "May 9, 2015",
+          "label": "AMATEUR LOSS · Carlos Hernandez · Midwest Fight League: US Nationals, day 3",
+          "kind": "amateur",
+          "detail": "Unanimous decision, round 3 at 3:00. Not counted in professional MMA.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Dec. 18, 2015",
+          "label": "AMATEUR WIN · Steven Coleman · Fight Hard MMA",
+          "kind": "amateur",
+          "detail": "Unanimous decision, round 3 at 3:00. Not counted in professional MMA.",
+          "source": "https://www.nextknockout.com/fighters/charles-johnson-493795",
+          "sourceLabel": "NextKnockout · amateur ledger (secondary source)"
+        },
+        {
+          "date": "Mar. 26, 2016",
+          "label": "AMATEUR WIN · Jose Johnson · Fight Hard MMA",
+          "kind": "amateur",
+          "detail": "Unanimous decision, round 3 at 3:00. Not counted in professional MMA.",
+          "source": "https://www.nextknockout.com/fighters/charles-johnson-493795",
+          "sourceLabel": "NextKnockout · amateur ledger (secondary source)"
+        },
+        {
+          "date": "Before professional debut",
+          "label": "Amateur championship background",
+          "kind": "milestone",
+          "detail": "Johnson reports three amateur MMA titles. Seven individual amateur bouts are documented here (4-2-1); Sherdog lists only four, and a full career total cannot be established from the accessible sources.",
+          "source": "https://www.ufc.com/athlete/charles-johnson",
+          "sourceLabel": "UFC · self-reported amateur titles; Sherdog and NextKnockout · partial ledgers"
+        },
+        {
+          "date": "Jun. 3, 2016",
+          "label": "WIN · Austin Reed · Ultimate Blue Corner Battles",
+          "kind": "win",
+          "detail": "TKO (punches), round 2 at 2:30. Professional MMA debut. Professional: 1-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Oct. 15, 2016",
+          "label": "WIN · Alex Stephens · True Revelation MMA 31",
+          "kind": "win",
+          "detail": "TKO (submission to punches), round 1; exact time unavailable. Professional: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jan. 7, 2017",
+          "label": "WIN · Ray Allard · Fight Hard MMA",
+          "kind": "win",
+          "detail": "Submission (kimura), round 2 at 2:20. Professional: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "May 12, 2017",
+          "label": "BOXING DRAW · Tyjuan Townsend · St. Charles, Missouri",
+          "kind": "milestone",
+          "detail": "Four-round draw. Professional boxing debut. Boxing: 0-0-1. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "Jun. 23, 2017",
+          "label": "WIN · Michael Graves · Gateway Fighting Series 9",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Professional: 4-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Sep. 1, 2017",
+          "label": "WIN · Jeremiah Cullum · LFA 21",
+          "kind": "win",
+          "detail": "Split decision, round 3 at 5:00. LFA debut. Professional: 5-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jan. 20, 2018",
+          "label": "WIN · Marc Tong Van · Elite Fight League",
+          "kind": "win",
+          "detail": "Submission (brabo choke), round 1 at 3:20. Sixth consecutive professional win. Professional: 6-0.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Feb. 2, 2018",
+          "label": "BOXING DRAW · Joel Flores · Sloan, Iowa",
+          "kind": "milestone",
+          "detail": "Four-round majority draw. Boxing: 0-0-2. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "Mar. 31, 2018",
+          "label": "LOSS · Sean Santella · PA Cage Fight 31",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. First professional MMA loss. Professional: 6-1.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "May 11, 2018",
+          "label": "BOXING DRAW · Kaywann Sistrunk · Dearborn, Michigan",
+          "kind": "milestone",
+          "detail": "Four-round majority draw. Boxing: 0-0-3. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "Jun. 8, 2018",
+          "label": "WIN · Andrew Kimzey · LFA 42",
+          "kind": "win",
+          "detail": "TKO (punches), round 1 at 1:41. Professional: 7-1.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jul. 14, 2018",
+          "label": "BOXING LOSS · Jeremy Hill · New Orleans, Louisiana",
+          "kind": "milestone",
+          "detail": "Four-round unanimous decision. Boxing: 0-1-3. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "Sep. 7, 2018",
+          "label": "LOSS · Brandon Royval · LFA 48",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. Last MMA contest before a roughly 29-month break. Professional: 7-2.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Feb. 23, 2019",
+          "label": "BOXING LOSS · Robert O'Quinn · Dearborn, Michigan",
+          "kind": "milestone",
+          "detail": "TKO, round 3 at 3:00. Boxing: 0-2-3. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "Apr. 6, 2019",
+          "label": "BOXING DRAW · Tyjuan Townsend · St. Louis, Missouri",
+          "kind": "milestone",
+          "detail": "Four-round majority draw. Boxing: 0-2-4. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "Apr. 26, 2019",
+          "label": "BOXING LOSS · Michael Valentin · Lincoln, Rhode Island",
+          "kind": "milestone",
+          "detail": "Four-round majority decision. Boxing: 0-3-4. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "May 4, 2019",
+          "label": "BOXING LOSS · Carltavius Jones Johnson · Norcross, Georgia",
+          "kind": "milestone",
+          "detail": "Four-round unanimous decision. Boxing: 0-4-4. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "Aug. 10, 2019",
+          "label": "BOXING LOSS · Pablo Sanchez · Indianapolis, Indiana",
+          "kind": "milestone",
+          "detail": "Four-round unanimous decision. Boxing: 0-5-4. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "2019",
+          "label": "Earns Tiger Muay Thai training sponsorship",
+          "kind": "camp",
+          "detail": "After the Royval loss, Johnson competed in boxing and earned a place at Tiger Muay Thai in Phuket, where he developed his striking and trained alongside Muhammad Mokaev.",
+          "source": "https://combatpress.com/2021/07/lfa-110s-charles-johnson-missouri-to-michigan-by-way-of-thailand/",
+          "sourceLabel": "Combat Press · 2021 interview"
+        },
+        {
+          "date": "Feb. 15, 2020",
+          "label": "BOXING WIN · Phongsiri Tonabut · Phuket, Thailand",
+          "kind": "milestone",
+          "detail": "TKO, round 4 at 2:56. Final documented professional boxing bout. Boxing: 1-5-4. Separate from MMA.",
+          "source": "https://boxrec.com/en/box-pro/799740",
+          "sourceLabel": "BoxRec · boxing ledger; detailed dates and methods from secondary record"
+        },
+        {
+          "date": "2020",
+          "label": "Returns to the United States during the pandemic",
+          "kind": "camp",
+          "detail": "Continued preparations for his MMA return in Michigan with Murcielago MMA after training in Thailand.",
+          "source": "https://theallstar.io/lfa-flyweight-king-charles-johnson-aims-for-ufc-title-challenge-in-a-year/",
+          "sourceLabel": "The AllStar · January 2022 interview"
+        },
+        {
+          "date": "Feb. 19, 2021",
+          "label": "WIN · Karlee Pangilinan · LFA 100",
+          "kind": "win",
+          "detail": "Submission (anaconda choke), round 2 at 1:41. Returned to MMA following his boxing and Thailand training period. Professional: 8-2.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jul. 2, 2021",
+          "label": "WIN · Yuma Horiuchi · LFA 110",
+          "kind": "win",
+          "detail": "Split decision, round 5 at 5:00. Won the interim LFA flyweight title while Victor Altamirano was headed to DWCS. Professional: 9-2.",
+          "source": "https://news.lfa.com/2021/12/30/lfa-brings-the-flyweight-championship-to-st-louis-at-lfa-122/",
+          "sourceLabel": "LFA · championship history; Sherdog · result"
+        },
+        {
+          "date": "Aug. 27, 2021",
+          "label": "WIN · João Camilo · LFA 114",
+          "kind": "win",
+          "detail": "TKO (punches), round 2 at 4:07. Successfully defended his interim title. Professional: 10-2.",
+          "source": "https://news.lfa.com/2021/12/30/lfa-brings-the-flyweight-championship-to-st-louis-at-lfa-122/",
+          "sourceLabel": "LFA · interim title defense; Sherdog · result"
+        },
+        {
+          "date": "By Dec. 30, 2021",
+          "label": "Recognized as undisputed LFA flyweight champion",
+          "kind": "title",
+          "detail": "Victor Altamirano joined the UFC following DWCS, leaving interim champion Johnson as undisputed champion. The promotion confirmed the status in its LFA 122 announcement. No unification fight occurred.",
+          "source": "https://news.lfa.com/2021/12/30/lfa-brings-the-flyweight-championship-to-st-louis-at-lfa-122/",
+          "sourceLabel": "LFA · official championship announcement"
+        },
+        {
+          "date": "Jan. 21, 2022",
+          "label": "WIN · Carlos Mota · LFA 122",
+          "kind": "win",
+          "detail": "TKO (punches), round 5 at 0:45. Defended the undisputed LFA flyweight championship against an unbeaten challenger. Professional: 11-2.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jul. 2022",
+          "label": "Signs with UFC after four consecutive wins",
+          "kind": "milestone",
+          "detail": "Entered UFC at 11-2 after three LFA championship wins; was booked against former training partner Muhammad Mokaev.",
+          "source": "https://www.ufc.ru/news/charles-johnson-what-i-deserved-ufc-london",
+          "sourceLabel": "UFC · pre-debut interview"
+        },
+        {
+          "date": "Jul. 23, 2022",
+          "label": "LOSS · Muhammad Mokaev · UFC Fight Night 208",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. UFC debut in London. Professional: 11-3. UFC: 0-1.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Nov. 19, 2022",
+          "label": "WIN · Zhalgas Zhumagulov · UFC Fight Night 215",
+          "kind": "win",
+          "detail": "Split decision, round 3 at 5:00. First UFC victory; disputed result, with 12 of 13 submitted media scores favoring Zhumagulov. Professional: 12-3. UFC: 1-1.",
+          "source": "https://mmadecisions.com/decision/13632/Charles-Johnson-vs-Zhalgas-Zhumagulov",
+          "sourceLabel": "MMA Decisions · official judges and media scores"
+        },
+        {
+          "date": "Jan. 14, 2023",
+          "label": "WIN · Jimmy Flick · UFC Fight Night 217",
+          "kind": "win",
+          "detail": "TKO (elbows and punches), round 1 at 4:33. First UFC finish. Professional: 13-3. UFC: 2-1.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Feb. 25, 2023",
+          "label": "LOSS · Ode' Osbourne · UFC Fight Night 220",
+          "kind": "loss",
+          "detail": "Split decision, round 3 at 5:00. Professional: 13-4. UFC: 2-2.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Apr. 29, 2023",
+          "label": "LOSS · Cody Durden · UFC on ESPN 45",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. Professional: 13-5. UFC: 2-3.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Nov. 18, 2023",
+          "label": "LOSS · Rafael Estevam · UFC Fight Night 232",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. Third straight defeat; fell to 2-4 in UFC competition. Professional: 13-6. UFC: 2-4.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Feb. 3, 2024",
+          "label": "WIN · Azat Maksum · UFC Fight Night 235",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Replaced Nate Maness, ended his losing streak and earned Fight of the Night. Professional: 14-6. UFC: 3-4.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "May 11, 2024",
+          "label": "WIN · Jake Hadley · UFC on ESPN 56",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Won in his hometown of St. Louis. Professional: 15-6. UFC: 4-4.",
+          "source": "https://mo.milesplit.com/articles/346436/haz-east-ccwrtf-alum-charles-johnson-fights-ufc-fn-sat-stl",
+          "sourceLabel": "MileSplit · hometown context; Sherdog · result"
+        },
+        {
+          "date": "Jul. 13, 2024",
+          "label": "WIN · Joshua Van · UFC on ESPN 59",
+          "kind": "win",
+          "detail": "KO (punches), round 3 at 0:20. Earned Performance of the Night. Professional: 16-6. UFC: 5-4.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Oct. 19, 2024",
+          "label": "WIN · Su Mudaerji · UFC Fight Night 245",
+          "kind": "win",
+          "detail": "Unanimous decision, round 3 at 5:00. Completed a 4-0 UFC campaign in 2024. Professional: 17-6. UFC: 6-4.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Mar. 1, 2025",
+          "label": "LOSS · Ramazonbek Temirov · UFC Fight Night 253",
+          "kind": "loss",
+          "detail": "Unanimous decision, round 3 at 5:00. Four-fight winning streak ended. Professional: 17-7. UFC: 6-5.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Aug. 23, 2025",
+          "label": "WIN · Lone'er Kavanagh · UFC Fight Night 257",
+          "kind": "win",
+          "detail": "KO (punch), round 2 at 4:35. Performance of the Night in Shanghai. Professional: 18-7. UFC: 7-5.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jan. 24, 2026",
+          "label": "LOSS · Alex Perez · UFC 324",
+          "kind": "loss",
+          "detail": "TKO (punch), round 1 at 3:16. First professional MMA stoppage loss. Catchweight after Perez weighed 128.5 pounds. Professional: 18-8. UFC: 7-6.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Mar. 14, 2026",
+          "label": "WIN · Bruno Silva · UFC Fight Night 269",
+          "kind": "win",
+          "detail": "Split decision, round 3 at 5:00. Professional: 19-8. UFC: 8-6.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Jun. 27, 2026",
+          "label": "LOSS · Asu Almabayev · UFC Fight Night 280",
+          "kind": "loss",
+          "detail": "Submission (Suloev stretch), round 3 at 3:33. First professional MMA submission defeat. Professional: 19-9. UFC: 8-7.",
+          "source": "https://www.sherdog.com/fighter/Charles-Johnson-254715",
+          "sourceLabel": "Sherdog · professional MMA ledger"
+        },
+        {
+          "date": "Aug. 12, 2026",
+          "label": "Eduardo Chapolin replaces Jose Ochoa at UFC 330",
+          "kind": "booking",
+          "detail": "Ochoa withdrew injured and UFC arranged a short-notice debut for Chapolin at 130 pounds. Original matchup did not take place.",
+          "source": "https://www.mmafighting.com/ufc/504524/ufc-330-newcomer-saves-bout-on-4-days-notice-for-makhachev-vs-machado-garry-fight-card",
+          "sourceLabel": "MMA Fighting · replacement report"
+        },
+        {
+          "date": "Aug. 15, 2026",
+          "label": "WIN · Eduardo Chapolin (Eduardo Henrique) · UFC 330",
+          "kind": "win",
+          "detail": "Submission (Scottish twister), round 3 at 1:36. Won a 130-pound catchweight bout against a late replacement and earned Performance of the Night. Professional: 20-9. UFC: 9-7.",
+          "source": "https://www.mmafighting.com/ufc/504987/ufc-330-video-charles-johnson-snatches-rare-scottish-twister-to-tap-out-eduardo-chapolin",
+          "sourceLabel": "MMA Fighting · result; UFC · bonus history"
+        },
+        {
+          "date": "Sep. 2026",
+          "label": "Booked against Brandon Moreno at UFC 335",
+          "kind": "booking",
+          "detail": "Matchup with the former flyweight champion was reported in September ahead of the December card.",
+          "source": "https://www.mmafighting.com/ufc/512316/brandon-moreno-vs-charles-johnson-in-the-works-for-ufc-335",
+          "sourceLabel": "MMA Fighting · booking report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Brandon Moreno · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled flyweight matchup in Las Vegas. Enters 20-9 overall and 9-7 in UFC competition. Result pending.",
+          "source": "https://www.ufc.com/event/ufc-335",
+          "sourceLabel": "UFC · official event listing"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate.",
   "lastReviewed": "2026-12-01"
 }
