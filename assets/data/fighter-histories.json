@@ -1,5 +1,5 @@
 {
-  "version": 90,
+  "version": 91,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -41967,9 +41967,332 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "Nilson Rojas": {
+      "slug": "nilson-rojas",
+      "name": "Nilson Rojas",
+      "subtitle": "Career chronology",
+      "record": "9-1-0",
+      "ufcRecord": "0-1-0",
+      "division": "Flyweight",
+      "items": [
+        {
+          "date": "Apr. 21, 1999",
+          "label": "Peruvian fighter born",
+          "kind": "background",
+          "detail": "Sherdog and FightMatrix agree on April 21; Sofascore lists May 21. UFC identifies him as Peruvian, while some databases list Chile, where he has competed and been based. Exact birthplace unverified.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · profile; UFC · nationality; FightMatrix · birth date"
+        },
+        {
+          "date": "Before professional MMA",
+          "label": "Develops MMA at Bad Boy gym",
+          "kind": "training",
+          "detail": "Peruvian reporting identifies Cristiano Estela as his formative coach in San Martín de Porres, Lima. Sherdog also lists Pitbull Martial Arts Center. Exact start date unavailable.",
+          "source": "https://trome.com/deportes/ufc/peruano-nilson-rojas-firmo-con-ufc-y-debutara-en-shanghai-ante-estrella-en-ascenso-bilal-hasan-noticia/",
+          "sourceLabel": "Trome · athlete background"
+        },
+        {
+          "date": "Apr. 3, 2016",
+          "label": "AMATEUR WIN · Yhosue Mego · Amateur Desafio MMA 5",
+          "kind": "amateur",
+          "detail": "Split decision, R3 3:00. Secondary-source result; independent confirmation incomplete. Combined documented amateur ledger: 1-0.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge / NextKnockout · provisional amateur ledger"
+        },
+        {
+          "date": "May 12, 2016",
+          "label": "AMATEUR WIN · Julio Cruz · Tatya FC 7",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00 per Sherdog. FightMatrix classifies it as professional and lists round 2; retained as amateur because the UFC dates his pro debut to July 2018. Sherdog-listed result. Combined documented amateur ledger: 2-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Jun. 25, 2016",
+          "label": "AMATEUR WIN · Oscar Chirinos · FFC Amateur 3",
+          "kind": "amateur",
+          "detail": "TKO (punches), R2 1:44. Sherdog-listed result. Combined documented amateur ledger: 3-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Oct. 19, 2016",
+          "label": "AMATEUR WIN · John Jairo Quiñones · TWC 1",
+          "kind": "amateur",
+          "detail": "Majority decision, R3 3:00. Secondary-source result; independent confirmation incomplete. Combined documented amateur ledger: 4-0.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge / NextKnockout · provisional amateur ledger"
+        },
+        {
+          "date": "Nov. 27, 2016",
+          "label": "Unresolved amateur listing · Juan Jose Cueto Paredes",
+          "kind": "booking",
+          "detail": "International Peru Fighting pairing listed without a result; excluded from completed bout totals.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · incomplete amateur listing"
+        },
+        {
+          "date": "Feb. 2, 2017",
+          "label": "AMATEUR WIN · Arturo Fernandez · ACC 38",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Secondary-source result; independent confirmation incomplete. Combined documented amateur ledger: 5-0.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge / NextKnockout · provisional amateur ledger"
+        },
+        {
+          "date": "Mar. 2, 2017",
+          "label": "AMATEUR WIN · Santos Chagua · ACC 39",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Secondary-source result; independent confirmation incomplete. Combined documented amateur ledger: 6-0.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge / NextKnockout · provisional amateur ledger"
+        },
+        {
+          "date": "May 5, 2017",
+          "label": "AMATEUR WIN · Angel Soto · ACC 40",
+          "kind": "amateur",
+          "detail": "Split decision, R3 3:00; another event on the same date is listed, order unverified. Secondary-source result; independent confirmation incomplete. Combined documented amateur ledger: 7-0.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge / NextKnockout · provisional amateur ledger"
+        },
+        {
+          "date": "May 5, 2017",
+          "label": "AMATEUR WIN · Kevin Borjas · Chasqui FC 5",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00; same-day listing with Soto requires confirmation. Secondary-source result; independent confirmation incomplete. Combined documented amateur ledger: 8-0.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge / NextKnockout · provisional amateur ledger"
+        },
+        {
+          "date": "Jun. 23, 2017",
+          "label": "AMATEUR LOSS · Derek Payva · ACC 41",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Secondary-source result; independent confirmation incomplete. Combined documented amateur ledger: 8-1.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge / NextKnockout · provisional amateur ledger"
+        },
+        {
+          "date": "Jul. 19, 2017",
+          "label": "Canceled listing · Luis Mendez · FFC 28",
+          "kind": "booking",
+          "detail": "Secondary database lists this pairing as canceled; reason and booking classification not independently established. Excluded from completed records.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · provisional canceled booking"
+        },
+        {
+          "date": "Oct. 7, 2017",
+          "label": "AMATEUR WIN · Diego Valdez Herrera · Peru FC 23",
+          "kind": "amateur",
+          "detail": "TKO (punches), R3 1:00; also listed as Diego Armando Herrera. Sherdog-listed result. Combined documented amateur ledger: 9-1.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Oct. 27, 2017",
+          "label": "AMATEUR WIN · Angel Ramirez · 300 Sparta 22",
+          "kind": "amateur",
+          "detail": "TKO (corner stoppage), R2 0:18. Sherdog-listed result. Combined documented amateur ledger: 10-1.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Nov. 16, 2017",
+          "label": "AMATEUR WIN · Michel Fabiano · TWC 4",
+          "kind": "amateur",
+          "detail": "Rear-naked choke, R2 1:30. Secondary-source result; independent confirmation incomplete. Combined documented amateur ledger: 11-1.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge / NextKnockout · provisional amateur ledger"
+        },
+        {
+          "date": "Dec. 9, 2017",
+          "label": "AMATEUR WIN · Carlos Diego · DTC Fights Amateur 3",
+          "kind": "amateur",
+          "detail": "Armbar, R1 1:20. Secondary-source result; independent confirmation incomplete. Combined documented amateur ledger: 12-1.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge / NextKnockout · provisional amateur ledger"
+        },
+        {
+          "date": "Jan. 19, 2018",
+          "label": "AMATEUR LOSS · Kevin Borjas · TWC 5 tournament semifinals",
+          "kind": "amateur",
+          "detail": "Unanimous decision, R3 3:00. Sherdog-listed result. Combined documented amateur ledger: 12-2.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · amateur ledger"
+        },
+        {
+          "date": "Jan. 19, 2018",
+          "label": "Canceled listing · Jhonatan Cieza · TWC 5",
+          "kind": "booking",
+          "detail": "Secondary database lists this pairing as canceled; reason and booking classification not independently established. Excluded from completed records.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · provisional canceled booking"
+        },
+        {
+          "date": "Jan. 27, 2018",
+          "label": "Canceled listing · Angel Soto · Chasqui FC 11",
+          "kind": "booking",
+          "detail": "Secondary database lists this pairing as canceled; reason and booking classification not independently established. Excluded from completed records.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · provisional canceled booking"
+        },
+        {
+          "date": "Apr. 20, 2018",
+          "label": "Canceled listing · Italo Cisneros · TWC 6",
+          "kind": "booking",
+          "detail": "Secondary database lists this pairing as canceled; reason and booking classification not independently established. Excluded from completed records.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · provisional canceled booking"
+        },
+        {
+          "date": "Jun. 3, 2018",
+          "label": "Canceled listing · Kevin Borjas · MMA Proyecto 23",
+          "kind": "booking",
+          "detail": "Secondary database lists this pairing as canceled; reason and booking classification not independently established. Excluded from completed records.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · provisional canceled booking"
+        },
+        {
+          "date": "Jul. 15, 2018",
+          "label": "WIN · Angel Soto · Peruvian Evolution Fight 1",
+          "kind": "win",
+          "detail": "TKO (punches), R2 1:25. Professional debut according to Sherdog and UFC. Professional: 1-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · bout cross-check"
+        },
+        {
+          "date": "Sep. 19, 2018",
+          "label": "WIN · Andres Santillana · FFC 34",
+          "kind": "win",
+          "detail": "Majority decision, R3 5:00. Alternative secondary listing gives 3:20; full decision duration retained. Professional: 2-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · bout cross-check"
+        },
+        {
+          "date": "Nov. 7, 2018",
+          "label": "Canceled listing · Abran Letona · FFC 35",
+          "kind": "booking",
+          "detail": "Secondary database lists this pairing as canceled; reason and booking classification not independently established. Excluded from completed records.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · provisional canceled booking"
+        },
+        {
+          "date": "Sep. 5, 2019",
+          "label": "WIN · Nick Vargas · TWC 10",
+          "kind": "win",
+          "detail": "TKO (punches), R2 1:20. Sherdog and FightMatrix date the bout September 5; secondary ledgers give September 6. Professional: 3-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · bout cross-check"
+        },
+        {
+          "date": "Sep. 5–6, 2019",
+          "label": "Canceled listing · Sebastian Noriega · TWC 10",
+          "kind": "booking",
+          "detail": "Secondary database lists this pairing as canceled; reason and booking classification not independently established. Excluded from completed records.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · provisional canceled booking"
+        },
+        {
+          "date": "Oct. 8, 2022",
+          "label": "WIN · John Alvarez · Open Fight Chile 1",
+          "kind": "win",
+          "detail": "KO (flying knee), R1 1:13. Returned after three years without a documented professional bout. Professional: 4-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · bout cross-check"
+        },
+        {
+          "date": "Nov. 18, 2022",
+          "label": "WIN · Miguel Angel Fierro · FFC 55",
+          "kind": "win",
+          "detail": "KO (punch), R1 1:50. Professional: 5-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · bout cross-check"
+        },
+        {
+          "date": "Aug. 26, 2023",
+          "label": "WIN · Adrian Haly · Next Level Fight Club 15",
+          "kind": "win",
+          "detail": "TKO (punches), R3 4:45. Competed in North Carolina, United States. Professional: 6-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · bout cross-check"
+        },
+        {
+          "date": "Aug. 26, 2023",
+          "label": "Canceled listing · Shameek Harvey · Next Level Fight Club 15",
+          "kind": "booking",
+          "detail": "Secondary database lists this pairing as canceled; reason and booking classification not independently established. Excluded from completed records.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · provisional canceled booking"
+        },
+        {
+          "date": "Jul. 21, 2024",
+          "label": "WIN · William Rocha · Open Fight LATAM 9",
+          "kind": "win",
+          "detail": "TKO (punches), R1 4:25. Professional: 7-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · bout cross-check"
+        },
+        {
+          "date": "Aug. 21, 2025",
+          "label": "WIN · Wallafy de Paulo · FFC 94",
+          "kind": "win",
+          "detail": "TKO (body kick and punches), R1 4:30. Opponent also listed as Wallafy Fernandes. Professional: 8-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · bout cross-check"
+        },
+        {
+          "date": "Apr. 1, 2026",
+          "label": "Canceled listing · Rodrigo de Moura · Inka 55",
+          "kind": "booking",
+          "detail": "Secondary database lists this pairing as canceled; reason and booking classification not independently established. Excluded from completed records.",
+          "source": "https://combat-edge.com/fighter/nilson-rojas-7060/",
+          "sourceLabel": "Combat Edge · provisional canceled booking"
+        },
+        {
+          "date": "Jul. 22, 2026",
+          "label": "WIN · Gonzalo Hanampa · Inka 59",
+          "kind": "win",
+          "detail": "Unanimous decision, R3 5:00. Final regional bout before signing with UFC. Professional: 9-0. UFC: 0-0.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · professional ledger; FightMatrix · bout cross-check"
+        },
+        {
+          "date": "Aug. 14, 2026",
+          "label": "UFC signing reported",
+          "kind": "milestone",
+          "detail": "Trome reported his UFC signing and Shanghai debut with a 9-0 professional record, including seven stoppages.",
+          "source": "https://trome.com/deportes/ufc/peruano-nilson-rojas-firmo-con-ufc-y-debutara-en-shanghai-ante-estrella-en-ascenso-bilal-hasan-noticia/",
+          "sourceLabel": "Trome · signing report"
+        },
+        {
+          "date": "Aug. 29, 2026",
+          "label": "LOSS · Bilal Hasan · UFC Fight Night 286",
+          "kind": "loss",
+          "detail": "KO (punch), R2 2:28. UFC debut and first professional defeat; UFC confirms the time despite conflicting secondary reports. Professional: 9-1. UFC: 0-1.",
+          "source": "https://www.ufc.com/athlete/nilson-rojas",
+          "sourceLabel": "UFC · official result; Sherdog · ledger"
+        },
+        {
+          "date": "Oct. 23, 2026",
+          "label": "Roque Conceição matchup reported",
+          "kind": "booking",
+          "detail": "MMA Junkie reported the flyweight pairing for UFC 335.",
+          "source": "https://sports.yahoo.com/articles/ufc-335-adds-cracking-flyweight-161124078.html",
+          "sourceLabel": "MMA Junkie · booking report"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Roque Conceição · UFC 335",
+          "kind": "upcoming",
+          "detail": "Scheduled flyweight bout; enters 9-1 overall and 0-1 UFC. Result pending.",
+          "source": "https://www.sherdog.com/fighter/Nilson-Rojas-232247",
+          "sourceLabel": "Sherdog · upcoming matchup"
+        }
+      ],
+      "lastReviewed": "2026-12-01"
     }
   },
   "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete. UFC 335 stage 17: Chris Gutierrez complete 31-bout professional ledger, 19 provisionally documented amateur bouts, two documented striking bouts, regional titles, Factory X affiliation, UFC bonus, canceled booking and Haddon matchup added. Amateur identities and timings incomplete; conflicting debut date and booking weight qualified. Corrected stale professional and UFC records. UFC 335 stage 18: Cody Haddon complete ten-bout professional and five-bout amateur MMA ledgers, reported boxing and grappling titles, HEX championship and defense, DWCS contract, injury withdrawals, return and upcoming booking added. Individual boxing and grappling results remain incomplete; regional cancellation reasons and second UFC withdrawal diagnosis qualified. UFC 335 stage 19: Roque Conceição complete 15-bout professional ledger, three documented amateur bouts, one documented kickboxing bout, regional championships, striking background, BJJ black belt, São Paulo training, two DWCS appearances and Rojas booking added. Conflicting relocation dates, amateur coverage, regional timings and Jara title status qualified; DWCS excluded from official UFC record.",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete. UFC 335 stage 17: Chris Gutierrez complete 31-bout professional ledger, 19 provisionally documented amateur bouts, two documented striking bouts, regional titles, Factory X affiliation, UFC bonus, canceled booking and Haddon matchup added. Amateur identities and timings incomplete; conflicting debut date and booking weight qualified. Corrected stale professional and UFC records. UFC 335 stage 18: Cody Haddon complete ten-bout professional and five-bout amateur MMA ledgers, reported boxing and grappling titles, HEX championship and defense, DWCS contract, injury withdrawals, return and upcoming booking added. Individual boxing and grappling results remain incomplete; regional cancellation reasons and second UFC withdrawal diagnosis qualified. UFC 335 stage 19: Roque Conceição complete 15-bout professional ledger, three documented amateur bouts, one documented kickboxing bout, regional championships, striking background, BJJ black belt, São Paulo training, two DWCS appearances and Rojas booking added. Conflicting relocation dates, amateur coverage, regional timings and Jara title status qualified; DWCS excluded from official UFC record. UFC 335 stage 20: Nilson Rojas ten-bout professional ledger, five Sherdog amateur results and nine provisional additional amateur results, unresolved pairing, nine canceled listings, training background, UFC signing and debut added. Julio Cruz classification accounts for FightMatrix 10-1 discrepancy; birth date, same-day amateur listings, nationality versus fighting base and regional timing discrepancies qualified.",
   "lastReviewed": "2026-12-01"
 }
