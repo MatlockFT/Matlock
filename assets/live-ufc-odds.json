@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T11:57:09.340Z",
+  "generated_at": "2026-12-02T10:44:01.838Z",
   "source": "UFC.com + BestFightOdds",
   "events": [
     {
@@ -69,11 +69,11 @@
           "fighters": [
             {
               "name": "Mairon Santos",
-              "moneyline": "+220"
+              "moneyline": "+250"
             },
             {
               "name": "Akbar Abdullaev",
-              "moneyline": "-295"
+              "moneyline": "-340"
             }
           ]
         },
@@ -188,6 +188,20 @@
               "moneyline": "+142"
             }
           ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "FanDuel",
+          "fighters": [
+            {
+              "name": "Anvarbek Daniyalbekov",
+              "moneyline": "-245"
+            },
+            {
+              "name": "Robert Bryczek",
+              "moneyline": "+186"
+            }
+          ]
         }
       ]
     },
@@ -221,6 +235,34 @@
             {
               "name": "Sergei Pavlovich",
               "moneyline": "-205"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "Kalshi",
+          "fighters": [
+            {
+              "name": "Brandon Moreno",
+              "moneyline": "-229"
+            },
+            {
+              "name": "Charles Johnson",
+              "moneyline": "+173"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "Kalshi",
+          "fighters": [
+            {
+              "name": "Kyler Phillips",
+              "moneyline": "+217"
+            },
+            {
+              "name": "Ethyn Ewing",
+              "moneyline": "-277"
             }
           ]
         }
