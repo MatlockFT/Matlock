@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T05:06:55.936746+00:00",
+  "checkedAt": "2026-12-03T05:21:45.538094+00:00",
   "outcome": "success",
   "fallbackOutcome": "skipped",
   "activeEntryOutcome": "success",
@@ -30,7 +30,7 @@
     "Canonical UFC roster: 1006 source profiles -> 1006 unique fighters (0 duplicate/alias profiles collapsed).",
     "Canonical registry: 1039 identities, 1 alias group(s), 0 unresolved bare/suffix pair(s) flagged for review.",
     "UFC roster output warnings:",
-    "- pendingRemovals[2] has 402 misses and non-Active status but remains pending; inspect the confirmation path",
+    "- pendingRemovals[2] has 403 misses and non-Active status but remains pending; inspect the confirmation path",
     "UFC roster output valid: 1006 canonical active fighters from 1006 UFC Active profiles, 10 recent additions, 10 confirmed departures, 11 pending departures.",
     "Finalized UFC roster event history; removed 0 duplicate newcomer, 0 duplicate reactivation, and 0 duplicate departure event(s)."
   ]
