@@ -6,77 +6,26 @@ permalink: /ufc-rankings/
 v3_text_masthead: true
 hide_site_banner: true
 page_styles:
-  - /assets/division-boards.css
+  - /assets/division-standings.css
 page_scripts:
-  - /assets/division-boards.js
+  - /assets/division-fight-previews.js
 ---
 
 {% assign rankings = site.data.ufc_division_rankings %}
 {% assign order = "heavyweight,light-heavyweight,middleweight,welterweight,lightweight,featherweight,bantamweight,flyweight,womens-bantamweight,womens-flyweight,womens-strawweight" | split: "," %}
-<article class="division-rankings" data-division-rankings data-editorial-v3>
+<article class="division-rankings" data-division-rankings data-editorial-v3
+    data-fight-history-url="{{ '/assets/data/ufc-division-fight-history.json' | relative_url }}?v={{ rankings.asOf }}-{{ rankings.latestResultDate }}"
+    data-rankings-as-of="{{ rankings.asOf }}" data-rankings-through="{{ rankings.latestResultDate }}">
     <header class="division-rankings__hero">
         <h1>Matlock’s <span>Divisional Rankings</span></h1>
         <p>Results through <time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time></p>
     </header>
-
-    <nav class="division-rankings__picker" aria-label="Jump to a weight division">
-        <div role="group" aria-labelledby="rankings-men">
-            <span id="rankings-men">Men</span>
-            {% for slug in order %}
-                {% unless slug contains "womens-" %}
-                {% assign division = rankings.divisions | where: "slug", slug | first %}
-                <a data-division-link href="#{{ slug }}">{{ division.name }}</a>
-                {% endunless %}
-            {% endfor %}
-        </div>
-        <div role="group" aria-labelledby="rankings-women">
-            <span id="rankings-women">Women</span>
-            {% for slug in order %}
-                {% if slug contains "womens-" %}
-                {% assign division = rankings.divisions | where: "slug", slug | first %}
-                <a data-division-link href="#{{ slug }}">{{ division.name | remove: "Women's " }}</a>
-                {% endif %}
-            {% endfor %}
-        </div>
-    </nav>
-
-    <div class="division-rankings__controls" data-ranking-controls hidden>
-        <div class="division-rankings__select">
-            <label for="division-rankings-select">Jump to division</label>
-            <select id="division-rankings-select" data-ranking-select>
-                <option value="">Choose class</option>
-                <optgroup label="Men">
-                    {% for slug in order %}
-                        {% unless slug contains "womens-" %}
-                        {% assign division = rankings.divisions | where: "slug", slug | first %}
-                        <option value="{{ slug }}">{{ division.name }}</option>
-                        {% endunless %}
-                    {% endfor %}
-                </optgroup>
-                <optgroup label="Women">
-                    {% for slug in order %}
-                        {% if slug contains "womens-" %}
-                        {% assign division = rankings.divisions | where: "slug", slug | first %}
-                        <option value="{{ slug }}">{{ division.name | replace: "Women's ", "W. " }}</option>
-                        {% endif %}
-                    {% endfor %}
-                </optgroup>
-            </select>
-        </div>
-        <div class="division-rankings__search">
-            <label for="division-fighter-search">Find a fighter</label>
-            <input id="division-fighter-search" type="search" autocomplete="off" spellcheck="false" placeholder="Fighter name">
-        </div>
-        <p class="division-rankings__sr" data-ranking-feedback role="status"></p>
-    </div>
 
     <div class="division-rankings__grid">
         {% for slug in order %}
         {% assign division = rankings.divisions | where: "slug", slug | first %}
         {% assign titleholders = site.data.ufc_titleholders.divisions[slug] %}
         {% assign leader = division.ranked | first %}
-        {% assign portrait_key = leader.name | downcase %}
-        {% assign portrait = site.data.fighter_portraits[portrait_key] %}
 
         <section class="division-rankings__board" id="{{ slug }}" data-ranking-board aria-labelledby="{{ slug }}-title" tabindex="-1">
             <header class="division-rankings__board-heading">
@@ -84,10 +33,7 @@ page_scripts:
                 <span>{{ division.limit }} lb</span>
             </header>
 
-            <div class="division-rankings__leader" data-ranking-leader data-rank-fighter="{{ leader.name | escape }}">
-                {% if portrait.url %}
-                <img class="division-rankings__portrait" src="{{ portrait.url | escape }}" alt="" width="240" height="188" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-                {% endif %}
+            <div class="division-rankings__leader">
                 <span class="division-rankings__lead-rank"><span class="division-rankings__sr">Rank </span>01</span>
                 <div class="division-rankings__leader-copy">
                     {% include matlock-ranking-fighter.html fighter=leader titleholders=titleholders %}
@@ -116,5 +62,13 @@ page_scripts:
         </section>
         {% endfor %}
     </div>
-    <p class="division-rankings__empty" data-ranking-empty hidden>No fighters match your search.</p>
+    <aside id="division-fight-preview" class="division-rankings__preview"
+        data-fight-preview aria-hidden="true" aria-labelledby="division-fight-preview-name">
+        <header>
+            <h3 id="division-fight-preview-name" data-preview-name></h3>
+            <p data-preview-status></p>
+        </header>
+        <ol data-preview-bouts></ol>
+    </aside>
+    <p class="division-rankings__sr" data-preview-announcement role="status"></p>
 </article>

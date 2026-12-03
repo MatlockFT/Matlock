@@ -932,6 +932,25 @@
       "publicContract": false
     },
     {
+      "id": "ufc-division-recent-bouts",
+      "storage": "public-runtime",
+      "paths": [
+        "assets/data/ufc-division-fight-history.json"
+      ],
+      "lifecycle": "generated-public-runtime",
+      "owner": "ufc",
+      "producers": [
+        "manual:division-standings-publication"
+      ],
+      "consumers": [
+        "ufc-rankings.html",
+        "assets/division-fight-previews.js"
+      ],
+      "safeToRegenerate": true,
+      "safeToDeleteFromRepository": false,
+      "publicContract": true
+    },
+    {
       "id": "ufc-division-titleholders",
       "storage": "build-time",
       "paths": [
