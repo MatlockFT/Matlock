@@ -1,3 +1,4 @@
+import { resolveFightSide, reviewedRosterIdentity, isAmbiguousName, fightSourceId } from './sources/fighter-identity.mjs';
 import fs from 'node:fs/promises';
 import { clean, key } from './sources/ufc.mjs';
 import { parseMirrorFighters, parseMirrorHistory } from './sources/ufcstats.mjs';
@@ -66,7 +67,7 @@ function statsIdentity(name) {
 const currentIdByStatsId = new Map();
 const currentIdsByName = new Map();
 for (const fighter of data.fighters || []) {
-  const statsId = fighter.meetingCoverage?.ufcStatsId;
+  const statsId = reviewedRosterIdentity(fighter, statsIdsByName) || fighter.meetingCoverage?.ufcStatsId;
   if (/^[a-f0-9]{16}$/i.test(statsId || '')) {
     const existing = currentIdByStatsId.get(statsId);
     currentIdByStatsId.set(statsId, existing && existing !== fighter.id ? null : fighter.id);
@@ -82,7 +83,7 @@ function canonicalId(statsFighter) {
   const stable = currentIdByStatsId.get(statsFighter.id);
   if (stable) return stable;
   const exact = currentIdsByName.get(key(statsFighter.name)) || [];
-  if (exact.length === 1) return exact[0];
+  if (exact.length === 1 && !isAmbiguousName(statsFighter.name, statsIdsByName)) return exact[0];
   return syntheticId(statsFighter.id);
 }
 
@@ -96,8 +97,8 @@ function push(statsId, meeting) {
 }
 
 for (const fight of fights) {
-  const aStats = statsIdentity(fight.aName);
-  const bStats = statsIdentity(fight.bName);
+  const aStats = statsById.get(resolveFightSide(fight.aName, fight.fightStatsId, statsIdsByName));
+  const bStats = statsById.get(resolveFightSide(fight.bName, fight.fightStatsId, statsIdsByName));
   if (!aStats || !bStats) {
     unresolvedSides += (!aStats ? 1 : 0) + (!bStats ? 1 : 0);
     continue;

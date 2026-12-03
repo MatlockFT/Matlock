@@ -1,3 +1,4 @@
+import { resolveFightSide, reviewedRosterIdentity, isAmbiguousName, fightSourceId } from './sources/fighter-identity.mjs';
 import fs from 'node:fs/promises';
 import { clean, key } from './sources/ufc.mjs';
 import { parseCsv, statsId } from './sources/ufcstats.mjs';
@@ -238,7 +239,7 @@ for (const row of fighterRows) {
   if (!id || !name) continue;
   const nameKey = key(name);
   const ids = statsIdsByName.get(nameKey) || [];
-  ids.push(id);
+  if (!ids.includes(id)) ids.push(id);
   statsIdsByName.set(nameKey, ids);
 }
 function uniqueStatsId(name) {
@@ -247,6 +248,7 @@ function uniqueStatsId(name) {
 }
 
 const resultHistoryByStatsId = new Map();
+const fightSidesByKey = new Map();
 function pushResult(statsIdValue, row) {
   if (!statsIdValue) return;
   const list = resultHistoryByStatsId.get(statsIdValue) || [];
@@ -257,8 +259,8 @@ for (const row of fightRows) {
   const names = clean(row.BOUT).split(/\s+vs\.?\s+/i).map(clean);
   const outcomes = clean(row.OUTCOME).split('/').map(value => value.toUpperCase());
   if (names.length !== 2 || outcomes.length !== 2) continue;
-  const aId = uniqueStatsId(names[0]);
-  const bId = uniqueStatsId(names[1]);
+  const aId = resolveFightSide(names[0], row.URL, statsIdsByName);
+  const bId = resolveFightSide(names[1], row.URL, statsIdsByName);
   const date = eventDates.get(key(row.EVENT)) || null;
   const common = {
     date,
@@ -268,6 +270,10 @@ for (const row of fightRows) {
     time: clean(row.TIME) || null,
     sourceUrl: String(row.URL || '').replace(/^http:/i, 'https:')
   };
+  const joinKey = fightKey(row.EVENT, row.BOUT);
+  const sides = new Map([[key(names[0]), aId], [key(names[1]), bId]]);
+  if (fightSidesByKey.has(joinKey) && fightSidesByKey.get(joinKey)?.source !== fightSourceId(row.URL)) fightSidesByKey.set(joinKey, null);
+  else if (!fightSidesByKey.has(joinKey)) fightSidesByKey.set(joinKey, { source: fightSourceId(row.URL), sides });
   pushResult(aId, { ...common, result: outcomes[0] || null, opponent: names[1], opponentStatsId: bId });
   pushResult(bId, { ...common, result: outcomes[1] || null, opponent: names[0], opponentStatsId: aId });
 }
@@ -308,7 +314,7 @@ for (const row of statRows) {
   statFights.set(id, list);
 }
 
-const totalsByName = new Map();
+const totalsByStatsId = new Map();
 for (const [id, rows] of statFights) {
   const result = fightResults.get(id);
   if (!result || !result.duration) continue;
@@ -325,7 +331,9 @@ for (const [id, rows] of statFights) {
   for (let index = 0; index < 2; index++) {
     const [nameKey, ownRows] = entries[index];
     const opponentRows = entries[index === 0 ? 1 : 0][1];
-    const totals = totalsByName.get(nameKey) || emptyTotals();
+    const identity = fightSidesByKey.get(id)?.sides.get(nameKey);
+    if (!identity) continue;
+    const totals = totalsByStatsId.get(identity) || emptyTotals();
     const [sigLanded, sigAttempted] = sumPairs(ownRows, 'SIG.STR.');
     const [oppSigLanded, oppSigAttempted] = sumPairs(opponentRows, 'SIG.STR.');
     const [tdLanded, tdAttempted] = sumPairs(ownRows, 'TD');
@@ -342,7 +350,7 @@ for (const [id, rows] of statFights) {
     totals.oppTdAttempted += oppTdAttempted;
     totals.subAttempts += sumNumber(ownRows, 'SUB.ATT');
     if (result.date && (!totals.latestBoutDate || result.date > totals.latestBoutDate)) totals.latestBoutDate = result.date;
-    totalsByName.set(nameKey, totals);
+    totalsByStatsId.set(identity, totals);
   }
 }
 
@@ -350,24 +358,22 @@ const fighters = [];
 let withStats = 0;
 let withBio = 0;
 const currentFighters = current.fighters || [];
-const representedStatsIds = new Set(currentFighters
-  .map(fighter => fighter.meetingCoverage?.ufcStatsId || uniqueStatsId(fighter.name))
-  .filter(Boolean));
-const representedNames = new Set(currentFighters.map(fighter => key(fighter.name)).filter(Boolean));
+const rosterStatsId = fighter => reviewedRosterIdentity(fighter, statsIdsByName) || fighter.meetingCoverage?.ufcStatsId || uniqueStatsId(fighter.name) || '';
+const representedStatsIds = new Set(currentFighters.map(rosterStatsId).filter(Boolean));
 const mirrorThrough = eventRows.map(row => parseDate(row.DATE)).filter(Boolean).sort().at(-1) || null;
 
 for (const fighter of currentFighters) {
   // Resolve against UFCStats even when the Matchmaker snapshot has no linked Stats ID.
-  const ufcStatsId = fighter.meetingCoverage?.ufcStatsId || uniqueStatsId(fighter.name) || '';
+  const ufcStatsId = rosterStatsId(fighter);
+  const ambiguousName = isAmbiguousName(fighter.name, statsIdsByName);
   const mirror = ufcStatsId ? mirrorFighters.get(ufcStatsId) : null;
-  const mirrorName = mirror?.name || fighter.name;
-  const stats = metrics(totalsByName.get(key(mirrorName)));
+  const stats = metrics(totalsByStatsId.get(ufcStatsId));
   const bio = bioById.get(ufcStatsId) || null;
-  const verifiedHistory = Array.isArray(fighter.verifiedMeetings) && fighter.verifiedMeetings.length
+  const verifiedHistory = ambiguousName ? [] : (Array.isArray(fighter.verifiedMeetings) && fighter.verifiedMeetings.length
     ? fighter.verifiedMeetings
-    : (Array.isArray(fighter.history) ? fighter.history : []);
+    : (Array.isArray(fighter.history) ? fighter.history : []));
   const mirrorHistory = resultHistoryByStatsId.get(ufcStatsId) || [];
-  const strengthEntry = opponentStrengthCache.fighters?.[key(fighter.name)] || null;
+  const strengthEntry = ambiguousName ? null : (opponentStrengthCache.fighters?.[key(fighter.name)] || null);
   const strengthCheckedAt = Date.parse(strengthEntry?.checkedAt || 0);
   const cachedCareerHistory = strengthEntry?.historyComplete &&
     Array.isArray(strengthEntry.history) &&
@@ -385,7 +391,7 @@ for (const fighter of currentFighters) {
         for (const fight of ufcMirrorHistory) if (Object.hasOwn(counts,fight.result)) counts[fight.result]++;
         return counts.W + '-' + counts.L + '-' + counts.D;
       })()
-    : countRecord(verifiedHistory, new Set(['ufc']));
+    : (ambiguousName ? null : countRecord(verifiedHistory, new Set(['ufc'])));
   if (stats) withStats++;
   if (bio) withBio++;
   fighters.push({
@@ -431,9 +437,9 @@ for (const fighter of currentFighters) {
 // missing from the Matchmaker candidate universe, independent of rankings or recent activity.
 for (const mirror of mirrorFighters.values()) {
   const nameKey = key(mirror.name);
-  if (!nameKey || representedNames.has(nameKey) || representedStatsIds.has(mirror.id)) continue;
+  if (!nameKey || representedStatsIds.has(mirror.id)) continue;
 
-  const stats = metrics(totalsByName.get(key(mirror.name)));
+  const stats = metrics(totalsByStatsId.get(mirror.id));
   const bio = bioById.get(mirror.id) || null;
   if (!stats && !bio) continue;
 
@@ -444,10 +450,10 @@ for (const mirror of mirrorFighters.values()) {
     id: 'ufcstats-' + mirror.id,
     athleteSlug: null,
     name: mirror.name,
-    division: null,
+    division: bio?.weight || null,
     // UFCStats only provides the UFC record; never label it as the overall pro record.
     record: null,
-    ufcRecord: countRecord(ufcHistory),
+    ufcRecord: ufcHistory.length ? countRecord(ufcHistory) : null,
     recordOutsideUfc: null,
     rank: null,
     image: null,
@@ -473,7 +479,6 @@ for (const mirror of mirrorFighters.values()) {
       sourceUrl: fight.sourceUrl || null
     }))
   });
-  representedNames.add(nameKey);
   representedStatsIds.add(mirror.id);
 }
 
