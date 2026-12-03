@@ -922,12 +922,30 @@
       "lifecycle": "generated-build-data",
       "owner": "ufc",
       "producers": [
-        "scripts/site-data/ufc/build-division-rankings.py"
+        "manual:division-standings-publication"
       ],
       "consumers": [
         "ufc-rankings.html"
       ],
       "safeToRegenerate": true,
+      "safeToDeleteFromRepository": false,
+      "publicContract": false
+    },
+    {
+      "id": "ufc-division-titleholders",
+      "storage": "build-time",
+      "paths": [
+        "_data/ufc_titleholders.json"
+      ],
+      "lifecycle": "curated-input",
+      "owner": "ufc",
+      "producers": [
+        "manual:ufc-titleholder-verification"
+      ],
+      "consumers": [
+        "ufc-rankings.html"
+      ],
+      "safeToRegenerate": false,
       "safeToDeleteFromRepository": false,
       "publicContract": false
     },
