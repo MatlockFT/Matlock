@@ -398,6 +398,8 @@ for (const fighter of currentFighters) {
     id: fighter.id,
     // Prefer the exact UFCStats name after the normalized identity match is verified.
     name: mirror?.name || fighter.name,
+    nickname: mirror?.nickname || null,
+    ambiguousName,
     division: fighter.division || null,
     record: fighter.record || null,
     ufcRecord,
@@ -450,6 +452,8 @@ for (const mirror of mirrorFighters.values()) {
     id: 'ufcstats-' + mirror.id,
     athleteSlug: null,
     name: mirror.name,
+    nickname: mirror.nickname || null,
+    ambiguousName: isAmbiguousName(mirror.name, statsIdsByName),
     division: bio?.weight || null,
     // UFCStats only provides the UFC record; never label it as the overall pro record.
     record: null,
