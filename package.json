@@ -5,6 +5,7 @@
     "optimize:images": "node scripts/media/optimize-post-images.mjs",
     "check:content": "node scripts/qa/check-content.mjs",
     "check:search": "node scripts/qa/check-search-readiness.mjs _site",
+    "build:search": "pagefind --site _site",
     "check:external": "node scripts/qa/check-external-links.mjs _site/mma-yellowpages.html",
     "check:news": "node scripts/news/check-news-data.mjs",
     "check:history": "node scripts/history/check-on-this-day.mjs",
@@ -40,6 +41,7 @@
   },
   "devDependencies": {
     "fast-xml-parser": "^5.10.1",
+    "pagefind": "1.6.0",
     "sharp": "^0.35.3"
   }
 }

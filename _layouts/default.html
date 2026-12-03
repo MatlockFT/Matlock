@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 {% assign use_editorial_shell = true %}
+{% assign include_in_site_search = false %}
+{% unless page.noindex or page.listing_visibility == "direct-only" or page.members_only %}
+    {% assign include_in_site_search = true %}
+{% endunless %}
 <html lang="{{ page.lang | default: site.lang | default: 'en-US' }}">
 <head>
     <meta charset="UTF-8">
@@ -21,6 +25,16 @@
             name="robots"
             content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         >
+    {% endif %}
+
+    {% if include_in_site_search %}
+        <meta data-pagefind-meta="title[content]" content="{{ page.title | default: site.title | escape }}">
+        {% if page.layout == "post" %}
+            <meta data-pagefind-filter="type[content]" content="Article">
+            <meta data-pagefind-filter="year[content]" content="{{ page.date | date: '%Y' }}">
+        {% else %}
+            <meta data-pagefind-filter="type[content]" content="Page">
+        {% endif %}
     {% endif %}
 
     {% if use_editorial_shell %}
@@ -383,6 +397,7 @@
         id="main-content"
         tabindex="-1"
         role="main"
+        {% if include_in_site_search %}data-pagefind-body{% endif %}
     >
         {{ content }}
     </main>

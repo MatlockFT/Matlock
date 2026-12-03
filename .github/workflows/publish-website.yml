@@ -1,9 +1,8 @@
 name: Publish MMA Matlock website
 
-# GitHub Pages' built-in deployment already publishes every main-branch push.
-# Keep this verified Jekyll build/deploy pipeline for manual recovery only;
-# running both automatically caused 'in progress deployment' failures.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,13 +10,36 @@ permissions:
   pages: write
   id-token: write
 
-# Manual fallback only. It must not race the native Pages build.
 concurrency:
   group: mma-matlock-pages
   cancel-in-progress: false
 
 jobs:
+  publishing-source:
+    runs-on: ubuntu-latest
+    outputs:
+      workflow: ${{ steps.pages.outputs.workflow }}
+    steps:
+      - name: Check for Actions-based publishing
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          if [[ "$source" == workflow ]]; then
+            echo "workflow=true" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.event_name }}" == workflow_dispatch ]]; then
+            echo "::error::Set the GitHub Pages source to GitHub Actions before publishing the Pagefind build."
+            exit 1
+          else
+            echo "GitHub Pages is still using branch publishing. Skipping the Actions deploy."
+          fi
+
   build:
+    needs: publishing-source
+    if: needs.publishing-source.outputs.workflow == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -29,6 +51,18 @@ jobs:
 
       - name: Build Jekyll website
         uses: actions/jekyll-build-pages@v1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build and check the public search index
+        run: |
+          npm ci
+          npm run build:search
+          node scripts/qa/check-site-search.mjs _site
 
       - name: Verify recently published articles and Writer UI are in the build
         shell: bash
