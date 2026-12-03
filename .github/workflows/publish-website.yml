@@ -73,7 +73,7 @@ jobs:
           test -s _site/index.html
           test -s _site/breakdowns/index.html
           test -s _site/write/index.html
-          test -s _site/2026/10/27/ufc-334-gane-vs-hokit.html
+          test -s _site/2026/11/08/ufc-334-gane-vs-hokit.html
           test -s _site/2026/11/05/ufc-vegas-124-cortes-acosta-vs-walker.html
           grep -Fq 'UFC 334: Gane vs. Hokit' _site/breakdowns/index.html
           grep -Fq 'UFC Vegas 124: Cortes-Acosta vs. Walker' _site/breakdowns/index.html
