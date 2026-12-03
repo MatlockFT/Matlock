@@ -932,6 +932,25 @@
       "publicContract": false
     },
     {
+      "id": "ufc-division-rank-movement",
+      "storage": "build-time",
+      "paths": [
+        "_data/ufc_division_rank_changes.json"
+      ],
+      "lifecycle": "generated-build-data",
+      "owner": "ufc",
+      "producers": [
+        "external:private-rankings-refresh"
+      ],
+      "consumers": [
+        "ufc-rankings.html",
+        "_includes/matlock-ranking-fighter.html"
+      ],
+      "safeToRegenerate": true,
+      "safeToDeleteFromRepository": false,
+      "publicContract": false
+    },
+    {
       "id": "ufc-division-recent-bouts",
       "storage": "public-runtime",
       "paths": [

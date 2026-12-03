@@ -11,10 +11,11 @@
     </thead>
     <tbody>
         {% assign standings_titleholders = include.titleholders %}
+        {% assign standings_movement = include.movement %}
         {% for athlete in include.rows %}
         <tr>
             {% if athlete.rank %}<td class="division-rankings__rank">{{ athlete.rank }}</td>{% endif %}
-            <th scope="row">{% include matlock-ranking-fighter.html fighter=athlete titleholders=standings_titleholders %}</th>
+            <th scope="row">{% include matlock-ranking-fighter.html fighter=athlete titleholders=standings_titleholders movement=standings_movement %}</th>
             {% if include.unranked %}<td>{{ athlete.status }}</td>{% endif %}
             <td>{{ athlete.record }}</td>
             <td class="division-rankings__last">

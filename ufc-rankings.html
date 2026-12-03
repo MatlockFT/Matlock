@@ -7,15 +7,18 @@ v3_text_masthead: true
 hide_site_banner: true
 page_styles:
   - /assets/division-standings.css
+  - /assets/division-movement.css
 page_scripts:
   - /assets/division-fight-previews.js
 ---
 
 {% assign rankings = site.data.ufc_division_rankings %}
+{% assign changes = site.data.ufc_division_rank_changes %}
 {% assign order = "heavyweight,light-heavyweight,middleweight,welterweight,lightweight,featherweight,bantamweight,flyweight,womens-bantamweight,womens-flyweight,womens-strawweight" | split: "," %}
 <article class="division-rankings" data-division-rankings data-editorial-v3
-    data-fight-history-url="{{ '/assets/data/ufc-division-fight-history.json' | relative_url }}?v={{ rankings.asOf }}-{{ rankings.latestResultDate }}"
-    data-rankings-as-of="{{ rankings.asOf }}" data-rankings-through="{{ rankings.latestResultDate }}">
+    data-fight-history-url="{{ '/assets/data/ufc-division-fight-history.json' | relative_url }}?v={{ rankings.asOf }}-{{ rankings.latestResultDate }}-{{ changes.revision }}"
+    data-rankings-as-of="{{ rankings.asOf }}" data-rankings-through="{{ rankings.latestResultDate }}"
+    data-rankings-revision="{{ changes.revision }}">
     <header class="division-rankings__hero">
         <h1>Matlock’s <span>Divisional Rankings</span></h1>
         <p>Results through <time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time></p>
@@ -25,6 +28,7 @@ page_scripts:
         {% for slug in order %}
         {% assign division = rankings.divisions | where: "slug", slug | first %}
         {% assign titleholders = site.data.ufc_titleholders.divisions[slug] %}
+        {% assign division_changes = changes.divisions[slug] %}
         {% assign leader = division.ranked | first %}
 
         <section class="division-rankings__board" id="{{ slug }}" data-ranking-board aria-labelledby="{{ slug }}-title" tabindex="-1">
@@ -36,20 +40,20 @@ page_scripts:
             <div class="division-rankings__leader">
                 <span class="division-rankings__lead-rank"><span class="division-rankings__sr">Rank </span>01</span>
                 <div class="division-rankings__leader-copy">
-                    {% include matlock-ranking-fighter.html fighter=leader titleholders=titleholders %}
+                    {% include matlock-ranking-fighter.html fighter=leader titleholders=titleholders movement=division_changes %}
                     <span class="division-rankings__leader-form">{{ leader.record }} <span>in division</span></span>
                 </div>
             </div>
 
             {% assign top_rows = division.ranked | slice: 1, 9 %}
-            {% include matlock-ranking-table.html rows=top_rows division=division titleholders=titleholders caption="ranks 2–10" %}
+            {% include matlock-ranking-table.html rows=top_rows division=division titleholders=titleholders movement=division_changes caption="ranks 2–10" %}
 
             {% if division.ranked.size > 10 or division.unranked.size > 0 %}
             <details class="division-rankings__more" data-ranking-more>
                 <summary>Full division standings <span>{{ division.ranked.size }} ranked</span></summary>
                 {% if division.ranked.size > 10 %}
                     {% assign remaining = division.ranked | slice: 10, division.ranked.size %}
-                    {% include matlock-ranking-table.html rows=remaining division=division titleholders=titleholders caption="ranks 11 and lower" %}
+                    {% include matlock-ranking-table.html rows=remaining division=division titleholders=titleholders movement=division_changes caption="ranks 11 and lower" %}
                 {% endif %}
                 {% if division.unranked.size > 0 %}
                 <details class="division-rankings__unranked" data-ranking-unranked>

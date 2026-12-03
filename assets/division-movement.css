@@ -1,0 +1,15 @@
+.division-rankings__movement {
+    display: inline-flex;
+    align-items: center;
+    padding: .14rem .32rem;
+    border-radius: .22rem;
+    font-size: .67rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.division-rankings__movement--up { background: #ddefdf; color: #254b31; }
+.division-rankings__movement--down { background: #f4dfdb; color: #762d24; }
+.division-rankings__movement--new { background: #e2e9f5; color: #293b5d; }

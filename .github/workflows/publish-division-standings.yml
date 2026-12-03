@@ -1,0 +1,37 @@
+name: Publish refreshed divisional standings
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_data/ufc_division_rankings.json'
+      - '_data/ufc_division_rank_changes.json'
+      - '_data/ufc_titleholders.json'
+      - 'assets/data/ufc-division-fight-history.json'
+
+permissions:
+  pages: write
+
+concurrency:
+  group: publish-division-standings
+  cancel-in-progress: false
+
+jobs:
+  request-pages:
+    if: github.event.head_commit.message == 'Publish refreshed UFC division standings'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request the standard GitHub Pages build
+        env:
+          PAGES_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages/builds"
+          headers=(-H "Authorization: Bearer $PAGES_TOKEN" -H "Accept: application/vnd.github+json")
+          latest=$(curl --fail --silent --show-error --retry 3 "${headers[@]}" "$endpoint/latest")
+          if jq -e --arg commit "$GITHUB_SHA" '.commit == $commit and (.status | IN("queued", "building", "built"))' <<< "$latest" >/dev/null; then
+            echo "This revision already has a Pages build."
+          else
+            curl --fail --silent --show-error --retry 3 "${headers[@]}" -X POST "$endpoint" | jq '{status, url}'
+          fi

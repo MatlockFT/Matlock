@@ -1,5 +1,6 @@
 {% assign listed_fighter = include.fighter %}
 {% assign title_status = include.titleholders[listed_fighter.id] %}
+{% assign rank_move = include.movement[listed_fighter.id] %}
 {% if listed_fighter.memberId %}
     {% capture member_url %}https://members.mmamatlock.com/referee-report?view=fighter&amp;id={{ listed_fighter.memberId | url_encode }}{% endcapture %}
 {% else %}
@@ -12,6 +13,18 @@
         <span aria-hidden="true"></span>
         {% if title_status == 'interim' %}Interim champion{% else %}Champion{% endif %}
     </span>
+    {% endif %}
+    {% if listed_fighter.rank and rank_move %}
+        {% if rank_move == 'new' %}
+        <span class="division-rankings__movement division-rankings__movement--new" title="New to this division’s rankings">New</span>
+        {% elsif rank_move > 0 %}
+        <span class="division-rankings__movement division-rankings__movement--up" role="img"
+            title="Up {{ rank_move }} since the previous rankings" aria-label="Up {{ rank_move }} places">▲{{ rank_move }}</span>
+        {% elsif rank_move < 0 %}
+        {% assign drop = rank_move | abs %}
+        <span class="division-rankings__movement division-rankings__movement--down" role="img"
+            title="Down {{ drop }} since the previous rankings" aria-label="Down {{ drop }} places">▼{{ drop }}</span>
+        {% endif %}
     {% endif %}
     <button type="button" class="division-rankings__history-button" data-fight-preview-button
         aria-label="Recent fights for {{ listed_fighter.name | escape }}" aria-controls="division-fight-preview"
