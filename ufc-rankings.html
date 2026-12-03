@@ -1,50 +1,40 @@
 ---
 layout: default
 title: "Matlock’s Divisional Rankings"
-description: "MMA Matlock’s independent UFC divisional rankings, titleholders, and fighter records."
+description: "MMA Matlock’s independent UFC divisional top 10, titleholders, and fighter records."
 permalink: /ufc-rankings/
 v3_text_masthead: true
+hide_site_banner: true
 page_styles:
-  - /assets/divisional-rankings.css
+  - /assets/division-boards.css
 page_scripts:
-  - /assets/divisional-rankings.js
+  - /assets/division-boards.js
 ---
 
 {% assign rankings = site.data.ufc_division_rankings %}
+{% assign order = "heavyweight,light-heavyweight,middleweight,welterweight,lightweight,featherweight,bantamweight,flyweight,womens-bantamweight,womens-flyweight,womens-strawweight" | split: "," %}
 <article class="division-rankings" data-division-rankings data-editorial-v3>
     <header class="division-rankings__hero">
-        <div class="division-rankings__hero-art" aria-hidden="true"></div>
-        <h1><span>Matlock’s</span> Divisional Rankings</h1>
-        <dl class="division-rankings__snapshot">
-            <div>
-                <dt>Results through</dt>
-                <dd><time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time></dd>
-            </div>
-            <div>
-                <dt>Fighters ranked</dt>
-                <dd>{{ rankings.rankedCount }}</dd>
-            </div>
-            <div>
-                <dt>Weight divisions</dt>
-                <dd>{{ rankings.divisions.size }}</dd>
-            </div>
-        </dl>
+        <h1>Matlock’s <span>Divisional Rankings</span></h1>
+        <p>Results through <time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time></p>
     </header>
 
-    <nav class="division-rankings__picker" aria-label="Weight divisions" data-ranking-picker>
+    <nav class="division-rankings__picker" aria-label="Jump to a weight division">
         <div role="group" aria-labelledby="rankings-men">
             <span id="rankings-men">Men</span>
-            {% for division in rankings.divisions %}
-                {% unless division.slug contains "womens-" %}
-                <a data-division-link href="#{{ division.slug }}">{{ division.name }}</a>
+            {% for slug in order %}
+                {% unless slug contains "womens-" %}
+                {% assign division = rankings.divisions | where: "slug", slug | first %}
+                <a data-division-link href="#{{ slug }}">{{ division.name }}</a>
                 {% endunless %}
             {% endfor %}
         </div>
         <div role="group" aria-labelledby="rankings-women">
             <span id="rankings-women">Women</span>
-            {% for division in rankings.divisions %}
-                {% if division.slug contains "womens-" %}
-                <a data-division-link href="#{{ division.slug }}">{{ division.name | remove: "Women's " }}</a>
+            {% for slug in order %}
+                {% if slug contains "womens-" %}
+                {% assign division = rankings.divisions | where: "slug", slug | first %}
+                <a data-division-link href="#{{ slug }}">{{ division.name | remove: "Women's " }}</a>
                 {% endif %}
             {% endfor %}
         </div>
@@ -52,19 +42,22 @@ page_scripts:
 
     <div class="division-rankings__controls" data-ranking-controls hidden>
         <div class="division-rankings__select">
-            <label for="division-rankings-select">Weight division</label>
+            <label for="division-rankings-select">Jump to division</label>
             <select id="division-rankings-select" data-ranking-select>
+                <option value="">Choose class</option>
                 <optgroup label="Men">
-                    {% for division in rankings.divisions %}
-                        {% unless division.slug contains "womens-" %}
-                        <option value="{{ division.slug }}">{{ division.name }}</option>
+                    {% for slug in order %}
+                        {% unless slug contains "womens-" %}
+                        {% assign division = rankings.divisions | where: "slug", slug | first %}
+                        <option value="{{ slug }}">{{ division.name }}</option>
                         {% endunless %}
                     {% endfor %}
                 </optgroup>
                 <optgroup label="Women">
-                    {% for division in rankings.divisions %}
-                        {% if division.slug contains "womens-" %}
-                        <option value="{{ division.slug }}">{{ division.name | replace: "Women's ", "W. " }}</option>
+                    {% for slug in order %}
+                        {% if slug contains "womens-" %}
+                        {% assign division = rankings.divisions | where: "slug", slug | first %}
+                        <option value="{{ slug }}">{{ division.name | replace: "Women's ", "W. " }}</option>
                         {% endif %}
                     {% endfor %}
                 </optgroup>
@@ -77,88 +70,51 @@ page_scripts:
         <p class="division-rankings__sr" data-ranking-feedback role="status"></p>
     </div>
 
-    {% for division in rankings.divisions %}
-    {% assign titleholders = site.data.ufc_titleholders.divisions[division.slug] %}
-    <section class="division-rankings__board" id="{{ division.slug }}" data-ranking-board aria-labelledby="{{ division.slug }}-title">
-        <header class="division-rankings__board-heading">
-            <h2 id="{{ division.slug }}-title">{{ division.name }}</h2>
-            <p><span>{{ division.limit }} lb</span><span>{{ division.ranked.size }} ranked</span></p>
-        </header>
+    <div class="division-rankings__grid">
+        {% for slug in order %}
+        {% assign division = rankings.divisions | where: "slug", slug | first %}
+        {% assign titleholders = site.data.ufc_titleholders.divisions[slug] %}
+        {% assign leader = division.ranked | first %}
+        {% assign portrait_key = leader.name | downcase %}
+        {% assign portrait = site.data.fighter_portraits[portrait_key] %}
 
-        <ol class="division-rankings__leaders" aria-label="{{ division.name }} top three" data-ranking-leaders>
-            {% for fighter in division.ranked limit:3 %}
-            {% assign portrait_key = fighter.name | downcase %}
-            {% assign portrait = site.data.fighter_portraits[portrait_key] %}
-            <li class="division-rankings__leader" data-rank-fighter="{{ fighter.name | escape }}">
+        <section class="division-rankings__board" id="{{ slug }}" data-ranking-board aria-labelledby="{{ slug }}-title" tabindex="-1">
+            <header class="division-rankings__board-heading">
+                <h2 id="{{ slug }}-title">{{ division.name }}</h2>
+                <span>{{ division.limit }} lb</span>
+            </header>
+
+            <div class="division-rankings__leader" data-ranking-leader data-rank-fighter="{{ leader.name | escape }}">
                 {% if portrait.url %}
                 <img class="division-rankings__portrait" src="{{ portrait.url | escape }}" alt="" width="240" height="188" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                 {% endif %}
-                <span class="division-rankings__lead-rank"><span class="division-rankings__sr">Rank </span>{{ fighter.rank | prepend: "0" }}</span>
+                <span class="division-rankings__lead-rank"><span class="division-rankings__sr">Rank </span>01</span>
                 <div class="division-rankings__leader-copy">
-                    {% include matlock-ranking-fighter.html fighter=fighter titleholders=titleholders %}
-                    <span class="division-rankings__leader-form">{{ fighter.record }} <span>in division</span></span>
+                    {% include matlock-ranking-fighter.html fighter=leader titleholders=titleholders %}
+                    <span class="division-rankings__leader-form">{{ leader.record }} <span>in division</span></span>
                 </div>
-            </li>
-            {% endfor %}
-        </ol>
+            </div>
 
-        {% if division.ranked.size > 3 %}
-        <table data-ranking-table>
-            <caption class="division-rankings__sr">{{ division.name }} ranks 4 and lower</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Rank</th>
-                    <th scope="col">Fighter</th>
-                    <th scope="col"><abbr title="Division wins, losses, and draws">W–L–D</abbr></th>
-                    <th scope="col">Last bout</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for fighter in division.ranked offset:3 %}
-                <tr data-rank-fighter="{{ fighter.name | escape }}">
-                    <td class="division-rankings__rank">{{ fighter.rank }}</td>
-                    <th scope="row">{% include matlock-ranking-fighter.html fighter=fighter titleholders=titleholders %}</th>
-                    <td>{{ fighter.record }}</td>
-                    <td class="division-rankings__last"><time datetime="{{ fighter.lastBout }}">{{ fighter.lastBout | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time></td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        {% endif %}
-        <p class="division-rankings__empty" data-ranking-empty hidden>No ranked fighters match your search.</p>
+            {% assign top_rows = division.ranked | slice: 1, 9 %}
+            {% include matlock-ranking-table.html rows=top_rows division=division titleholders=titleholders caption="ranks 2–10" %}
 
-        {% if division.unranked.size > 0 %}
-        <details class="division-rankings__unranked" data-ranking-unranked>
-            <summary>Unranked fighters <span>{{ division.unranked.size }}</span></summary>
-            <table>
-                <caption class="division-rankings__sr">{{ division.name }} unranked fighters</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Fighter</th>
-                        <th scope="col">Status</th>
-                        <th scope="col"><abbr title="Division wins, losses, and draws">W–L–D</abbr></th>
-                        <th scope="col">Last bout</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for fighter in division.unranked %}
-                    <tr data-rank-fighter="{{ fighter.name | escape }}">
-                        <th scope="row">{% include matlock-ranking-fighter.html fighter=fighter titleholders=titleholders %}</th>
-                        <td>{{ fighter.status }}</td>
-                        <td>{{ fighter.record }}</td>
-                        <td class="division-rankings__last">
-                            {% if fighter.lastBout %}
-                            <time datetime="{{ fighter.lastBout }}">{{ fighter.lastBout | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time>
-                            {% else %}
-                            —
-                            {% endif %}
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </details>
-        {% endif %}
-    </section>
-    {% endfor %}
+            {% if division.ranked.size > 10 or division.unranked.size > 0 %}
+            <details class="division-rankings__more" data-ranking-more>
+                <summary>Full division standings <span>{{ division.ranked.size }} ranked</span></summary>
+                {% if division.ranked.size > 10 %}
+                    {% assign remaining = division.ranked | slice: 10, division.ranked.size %}
+                    {% include matlock-ranking-table.html rows=remaining division=division titleholders=titleholders caption="ranks 11 and lower" %}
+                {% endif %}
+                {% if division.unranked.size > 0 %}
+                <details class="division-rankings__unranked" data-ranking-unranked>
+                    <summary>Unranked fighters <span>{{ division.unranked.size }}</span></summary>
+                    {% include matlock-ranking-table.html rows=division.unranked division=division titleholders=titleholders caption="unranked fighters" unranked=true %}
+                </details>
+                {% endif %}
+            </details>
+            {% endif %}
+        </section>
+        {% endfor %}
+    </div>
+    <p class="division-rankings__empty" data-ranking-empty hidden>No fighters match your search.</p>
 </article>

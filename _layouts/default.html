@@ -208,6 +208,7 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
+        {% unless page.hide_site_banner %}
         <div class="logo-banner">
             <a href="{{ '/' | relative_url }}" aria-label="MMA Matlock home">
                 {% if use_editorial_shell %}
@@ -240,6 +241,7 @@
                 {% endif %}
             </a>
         </div>
+        {% endunless %}
 
         <nav class="site-navigation" aria-label="Main navigation">
             <div class="navigation-inner">

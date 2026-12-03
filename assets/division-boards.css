@@ -1,0 +1,285 @@
+.division-rankings {
+    --ranking-night: #181615;
+    --ranking-cream: #faf2e7;
+    --ranking-gold: #f1bf77;
+    --ranking-display: var(--font-display, "Gobold", Impact, sans-serif);
+    width: min(calc(100% - var(--v3-page-inline, 2rem)), 1200px);
+    margin: 0 auto;
+    padding: .65rem 0 var(--v3-page-bottom, 3rem);
+    color: var(--v3-ink);
+    font-family: var(--v3-sans);
+}
+
+.division-rankings [hidden] { display: none !important; }
+.division-rankings :focus-visible { outline: 2px solid var(--v3-red); outline-offset: 3px; }
+
+.division-rankings__hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: .6rem 1.2rem;
+    padding: clamp(.9rem, 2.6vw, 1.65rem);
+    border: 1px solid #513527;
+    border-top: 3px solid #c27543;
+    border-radius: .55rem;
+    background: radial-gradient(ellipse at 90% 100%, #613715, transparent 72%), var(--ranking-night);
+    color: var(--ranking-cream);
+}
+
+.division-rankings h1,
+.division-rankings h2 {
+    margin: 0;
+    font-family: var(--ranking-display);
+    font-weight: 700;
+    line-height: 1.12;
+    text-transform: uppercase;
+}
+
+.division-rankings h1 {
+    color: var(--ranking-gold);
+    font-size: clamp(1.65rem, 4vw, 3.45rem);
+    letter-spacing: -.025em;
+}
+
+.division-rankings h1 span { color: var(--ranking-cream); }
+.division-rankings__hero p { margin: 0; color: #e2ceba; font-size: .85rem; }
+.division-rankings__hero time { color: var(--ranking-cream); font-weight: 750; }
+
+.division-rankings__picker {
+    display: grid;
+    gap: .25rem;
+    margin: .6rem 0;
+}
+
+.division-rankings__picker [role="group"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .28rem;
+}
+
+.division-rankings__picker span {
+    flex: 0 0 3.9rem;
+    color: var(--v3-muted);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.division-rankings__picker a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.05rem;
+    padding: .22rem .5rem;
+    border: 1px solid var(--v3-rule);
+    border-radius: .26rem;
+    color: var(--v3-ink);
+    font-size: .83rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.division-rankings__picker a:hover { border-color: var(--v3-red); color: var(--v3-red); }
+.division-rankings__controls { display: grid; gap: .65rem; margin: .55rem 0 .7rem; }
+.division-rankings__controls label { display: block; margin-bottom: .2rem; font-size: .8rem; font-weight: 750; }
+.division-rankings__select { display: none; }
+.division-rankings__search input,
+.division-rankings__select select {
+    width: min(100%, 20rem);
+    min-height: 2.4rem;
+    padding: .32rem .55rem;
+    border: 1px solid var(--v3-rule);
+    border-radius: .28rem;
+    background-color: var(--v3-paper);
+    color: var(--v3-ink);
+    font: inherit;
+}
+
+.division-rankings__select { position: relative; min-width: 0; }
+.division-rankings__select::after {
+    position: absolute;
+    right: .8rem;
+    bottom: 1.04rem;
+    width: .43rem;
+    height: .43rem;
+    border-right: 2px solid var(--v3-muted);
+    border-bottom: 2px solid var(--v3-muted);
+    transform: rotate(45deg);
+    pointer-events: none;
+    content: "";
+}
+.division-rankings__select select { appearance: none; padding-right: 1.6rem; }
+
+.division-rankings__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: .85rem;
+    margin-top: .8rem;
+}
+
+.division-rankings__board {
+    min-width: 0;
+    scroll-margin-top: 5rem;
+    border: 1px solid var(--v3-rule);
+    border-radius: .5rem;
+    background: var(--v3-paper);
+}
+
+.division-rankings__board-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .4rem .7rem;
+    padding: .64rem .75rem .56rem;
+}
+
+.division-rankings h2 { color: var(--v3-ink); font-size: clamp(1.14rem, 2.1vw, 1.75rem); }
+.division-rankings__board-heading > span {
+    flex-shrink: 0;
+    color: var(--v3-muted);
+    font-size: .8rem;
+    font-weight: 750;
+}
+
+.division-rankings__leader {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: .73rem;
+    min-height: 6rem;
+    margin: 0 .4rem .3rem;
+    padding: .56rem .65rem;
+    overflow: hidden;
+    border: 1px solid #9a6442;
+    border-radius: .34rem;
+    background: linear-gradient(109deg, #241a15 18%, #412719 59%, #814a25);
+    color: var(--ranking-cream);
+}
+
+.division-rankings__leader::after {
+    position: absolute;
+    z-index: -1;
+    inset: 8% -5% -62% 18%;
+    border: 1px solid #ffe2b754;
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    pointer-events: none;
+    content: "";
+}
+
+.division-rankings__portrait {
+    position: absolute;
+    z-index: -1;
+    inset: 0 -.45rem auto auto;
+    width: min(56%, 15rem);
+    height: 205%;
+    object-fit: contain;
+    object-position: right top;
+    opacity: .82;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 46%);
+}
+
+.division-rankings__lead-rank {
+    flex-shrink: 0;
+    color: #f5d7b5;
+    font: 700 clamp(1.85rem, 3vw, 2.85rem)/1 var(--ranking-display);
+    letter-spacing: -.07em;
+}
+
+.division-rankings__leader-copy { min-width: 0; max-width: 78%; }
+.division-rankings__leader-copy .division-rankings__name {
+    font-family: var(--ranking-display);
+    font-size: clamp(.97rem, 1.8vw, 1.25rem);
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 8px #000, 0 1px 2px #000;
+    text-transform: uppercase;
+}
+.division-rankings__leader-form { display: block; margin-top: .19rem; color: #f5e5d3; font-size: .82rem; text-shadow: 0 1px 3px #000; }
+.division-rankings__leader-form span { color: #e6cbb4; }
+.division-rankings__fighter { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .23rem .44rem; }
+.division-rankings__name { color: inherit; font-weight: 750; text-decoration: none; }
+.division-rankings__name:hover { text-decoration: underline; text-underline-offset: .18em; }
+
+.division-rankings__belt {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .13rem .34rem;
+    border-radius: .21rem;
+    background: #f8dfad;
+    color: #4c290b;
+    font-size: .67rem;
+    font-weight: 800;
+    line-height: 1.12;
+    white-space: nowrap;
+}
+
+.division-rankings__belt--interim { background: #e0e4ec; color: #2d3a56; }
+.division-rankings__belt > span {
+    width: 1.2rem;
+    height: .62rem;
+    background: currentColor;
+    clip-path: polygon(0 32%, 24% 32%, 36% 0, 64% 0, 76% 32%, 100% 32%, 100% 68%, 76% 68%, 64% 100%, 36% 100%, 24% 68%, 0 68%);
+}
+
+.division-rankings table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+.division-rankings table thead { border-block: 1px solid var(--v3-rule); }
+.division-rankings td,
+.division-rankings th { padding: .36rem .55rem; border-bottom: 1px solid var(--v3-rule); }
+.division-rankings thead th { color: var(--v3-muted); font-size: .74rem; text-transform: uppercase; }
+.division-rankings th[scope="row"] { width: 54%; overflow-wrap: anywhere; }
+.division-rankings td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.division-rankings__last { color: var(--v3-muted); }
+.division-rankings__date-short { display: none; }
+.division-rankings__rank { color: var(--v3-muted); font-weight: 750; }
+.division-rankings tbody tr:hover { background: var(--v3-paper-deep); }
+.division-rankings__empty { padding: .6rem 0; }
+.division-rankings__more summary { padding: .56rem .65rem; cursor: pointer; font-size: .84rem; font-weight: 750; }
+.division-rankings__more summary span { margin-left: .2rem; color: var(--v3-muted); font-weight: 500; }
+.division-rankings__unranked { border-top: 1px solid var(--v3-rule); }
+
+.division-rankings__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.ufc-roster-page-v3 .division-rankings__roster-link {
+    display: inline-block;
+    margin-top: .65rem;
+    color: var(--v3-ink);
+    font-size: .95rem;
+    text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+    .division-rankings__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+    .division-rankings.is-interactive .division-rankings__picker { display: none; }
+    .division-rankings__controls { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+    .division-rankings__select { display: block; }
+    .division-rankings__select select { width: 100%; font-size: .9rem; }
+    .division-rankings__search input { font-size: .9rem; }
+}
+
+@media (max-width: 480px) {
+    .division-rankings h1 span { display: block; }
+    .division-rankings td.division-rankings__last { font-size: .8rem; }
+    .division-rankings__date-full { display: none; }
+    .division-rankings__date-short { display: inline; }
+    .division-rankings th[scope="row"] { width: auto; }
+    .division-rankings td,
+    .division-rankings th { padding-inline: .36rem; }
+    .division-rankings__leader-copy { max-width: calc(100% - 2.65rem); }
+}
