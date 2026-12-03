@@ -4,13 +4,14 @@ title: Search
 permalink: /search/
 noindex: true
 page_styles:
-  - /pagefind/pagefind-component-ui.css
   - /assets/site-search.css
 page_scripts:
   - /assets/site-search.js
 ---
 
-<section class="site-search" data-site-search="{{ '/pagefind/pagefind-component-ui.js' | relative_url }}">
+<section class="site-search"
+    data-site-search="{{ '/pagefind/pagefind-component-ui.js' | relative_url }}"
+    data-site-search-style="{{ '/pagefind/pagefind-component-ui.css' | relative_url }}">
     <h1>Search MMA Matlock</h1>
     <div data-site-search-controls hidden>
         <div class="site-search-controls">

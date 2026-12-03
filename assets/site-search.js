@@ -6,6 +6,10 @@
 
     try {
         await import(search.dataset.siteSearch);
+        const stylesheet = document.createElement('link');
+        stylesheet.rel = 'stylesheet';
+        stylesheet.href = search.dataset.siteSearchStyle;
+        document.head.append(stylesheet);
         controls.hidden = false;
         fallback.hidden = true;
     } catch {
