@@ -61,6 +61,8 @@ jobs:
       - name: Build and check the public search index
         run: |
           npm ci
+          # The containerized Jekyll build owns the output root.
+          sudo install -d -m 0755 -o "$(id -u)" -g "$(id -g)" _site/pagefind
           npm run build:search
           node scripts/qa/check-site-search.mjs _site
 

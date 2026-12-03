@@ -320,6 +320,8 @@ jobs:
 
       - name: Check search and AdSense readiness
         run: |
+          # The containerized Jekyll build owns the output root.
+          sudo install -d -m 0755 -o "$(id -u)" -g "$(id -g)" _site/pagefind
           npm run build:search
           npm run check:search
           node scripts/qa/check-site-search.mjs _site
