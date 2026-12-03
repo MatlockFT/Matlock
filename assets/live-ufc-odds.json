@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T10:44:01.838Z",
+  "generated_at": "2026-12-03T12:57:19.952Z",
   "source": "UFC.com + BestFightOdds",
   "events": [
     {
@@ -13,11 +13,11 @@
           "fighters": [
             {
               "name": "Israel Adesanya",
-              "moneyline": "-178"
+              "moneyline": "-166"
             },
             {
               "name": "Shara Magomedov",
-              "moneyline": "+138"
+              "moneyline": "+130"
             }
           ]
         },
@@ -41,11 +41,11 @@
           "fighters": [
             {
               "name": "Luke Riley",
-              "moneyline": "-140"
+              "moneyline": "-132"
             },
             {
               "name": "Gabriel Santos",
-              "moneyline": "+110"
+              "moneyline": "+104"
             }
           ]
         },
@@ -55,11 +55,11 @@
           "fighters": [
             {
               "name": "Levan Chokheli",
-              "moneyline": "+136"
+              "moneyline": "+138"
             },
             {
               "name": "Islam Dulatov",
-              "moneyline": "-174"
+              "moneyline": "-178"
             }
           ]
         },
@@ -69,11 +69,11 @@
           "fighters": [
             {
               "name": "Mairon Santos",
-              "moneyline": "+250"
+              "moneyline": "+255"
             },
             {
               "name": "Akbar Abdullaev",
-              "moneyline": "-340"
+              "moneyline": "-350"
             }
           ]
         },
@@ -83,11 +83,11 @@
           "fighters": [
             {
               "name": "Magomed Tuchalov",
-              "moneyline": "-188"
+              "moneyline": "-200"
             },
             {
               "name": "Ion Cutelaba",
-              "moneyline": "+146"
+              "moneyline": "+154"
             }
           ]
         },
@@ -97,11 +97,11 @@
           "fighters": [
             {
               "name": "Uran Satybaldiev",
-              "moneyline": "-146"
+              "moneyline": "-150"
             },
             {
               "name": "Ivan Gnizditskiy",
-              "moneyline": "+114"
+              "moneyline": "+118"
             }
           ]
         },
@@ -111,11 +111,11 @@
           "fighters": [
             {
               "name": "Abdul Hussein",
-              "moneyline": "-188"
+              "moneyline": "-196"
             },
             {
               "name": "Hecher Sosa",
-              "moneyline": "+146"
+              "moneyline": "+152"
             }
           ]
         },
@@ -125,11 +125,11 @@
           "fighters": [
             {
               "name": "Mateusz Rębecki",
-              "moneyline": "-148"
+              "moneyline": "-138"
             },
             {
               "name": "Elves Brener",
-              "moneyline": "+116"
+              "moneyline": "+108"
             }
           ]
         },
@@ -153,11 +153,11 @@
           "fighters": [
             {
               "name": "Bruno Silva",
-              "moneyline": "+118"
+              "moneyline": "+110"
             },
             {
               "name": "Jafel Filho",
-              "moneyline": "-150"
+              "moneyline": "-140"
             }
           ]
         },
@@ -195,11 +195,11 @@
           "fighters": [
             {
               "name": "Anvarbek Daniyalbekov",
-              "moneyline": "-245"
+              "moneyline": "-265"
             },
             {
               "name": "Robert Bryczek",
-              "moneyline": "+186"
+              "moneyline": "+200"
             }
           ]
         }
@@ -240,29 +240,57 @@
         },
         {
           "source": "BestFightOdds",
-          "provider": "Kalshi",
+          "provider": "BetWay",
           "fighters": [
             {
               "name": "Brandon Moreno",
-              "moneyline": "-229"
+              "moneyline": "-225"
             },
             {
               "name": "Charles Johnson",
-              "moneyline": "+173"
+              "moneyline": "+163"
             }
           ]
         },
         {
           "source": "BestFightOdds",
-          "provider": "Kalshi",
+          "provider": "BetWay",
           "fighters": [
             {
               "name": "Kyler Phillips",
-              "moneyline": "+217"
+              "moneyline": "+200"
             },
             {
               "name": "Ethyn Ewing",
-              "moneyline": "-277"
+              "moneyline": "-275"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "BetWay",
+          "fighters": [
+            {
+              "name": "Jacqueline Cavalcanti",
+              "moneyline": "+105"
+            },
+            {
+              "name": "Michelle Montague",
+              "moneyline": "-138"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "BetWay",
+          "fighters": [
+            {
+              "name": "Quentin Pasley",
+              "moneyline": "-400"
+            },
+            {
+              "name": "Junior Tafa",
+              "moneyline": "+275"
             }
           ]
         }

@@ -1,7 +1,85 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T10:45:48.686Z",
+  "generated_at": "2026-12-03T12:59:32.994Z",
   "changes": [
+    {
+      "id": "2026-12-03T12:59:32.994Z|ufc-335-2026-12-12-fight-card|bout_moved|1",
+      "at": "2026-12-03T12:59:32.994Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Jacqueline Cavalcanti vs Michelle Montague moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 6,
+        "to_order": 8,
+        "from_section": "Early Prelims",
+        "to_section": "Early Prelims"
+      }
+    },
+    {
+      "id": "2026-12-03T12:59:32.994Z|ufc-335-2026-12-12-fight-card|bout_moved|2",
+      "at": "2026-12-03T12:59:32.994Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Quentin Pasley vs Junior Tafa moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 7,
+        "to_order": 9,
+        "from_section": "Early Prelims",
+        "to_section": "Early Prelims"
+      }
+    },
+    {
+      "id": "2026-12-03T12:59:32.994Z|ufc-335-2026-12-12-fight-card|bout_moved|3",
+      "at": "2026-12-03T12:59:32.994Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Roque Conceicao vs Nilson Rojas moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 8,
+        "to_order": 10,
+        "from_section": "Early Prelims",
+        "to_section": "Early Prelims"
+      }
+    },
+    {
+      "id": "2026-12-03T12:59:32.994Z|ufc-335-2026-12-12-fight-card|bout_added|4",
+      "at": "2026-12-03T12:59:32.994Z",
+      "type": "bout_added",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Chase Hooper vs Chris Padilla added to Oliveira vs Lopes.",
+      "details": {
+        "order": 6,
+        "section": "Prelims",
+        "weight_class": "Lightweight Bout"
+      }
+    },
+    {
+      "id": "2026-12-03T12:59:32.994Z|ufc-335-2026-12-12-fight-card|bout_added|5",
+      "at": "2026-12-03T12:59:32.994Z",
+      "type": "bout_added",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Chris Gutierrez vs Cody Haddon added to Oliveira vs Lopes.",
+      "details": {
+        "order": 7,
+        "section": "Prelims",
+        "weight_class": "Bantamweight Bout"
+      }
+    },
     {
       "id": "2026-12-02T10:45:48.686Z|ufc-335-2026-12-12-fight-card|bout_weight_changed|1",
       "at": "2026-12-02T10:45:48.686Z",
@@ -4554,77 +4632,6 @@
       "event_title": "Procházka vs Stirling",
       "event_date": "2026-11-21",
       "summary": "Amir Albazi vs Alessandro Costa weight/class changed.",
-      "details": {
-        "from": "Poids mouche",
-        "to": "Flyweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-335-2026-12-12-fight-card|broadcast_changed|60",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "broadcast_changed",
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "promotion": "UFC 335",
-      "event_title": "Oliveira vs Lopes",
-      "event_date": "2026-12-12",
-      "summary": "UFC 335 Oliveira vs Lopes: broadcast changed.",
-      "details": {
-        "from": "UFC Fight Pass",
-        "to": "Paramount+ · UFC Fight Pass"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-335-2026-12-12-fight-card|start_time_changed|61",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "start_time_changed",
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "promotion": "UFC 335",
-      "event_title": "Oliveira vs Lopes",
-      "event_date": "2026-12-12",
-      "summary": "UFC 335 Oliveira vs Lopes: Main Card start time changed.",
-      "details": {
-        "section": "Main Card",
-        "from": "Time TBA",
-        "to": "9:00 PM ET"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-335-2026-12-12-fight-card|bout_weight_changed|62",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "promotion": "UFC 335",
-      "event_title": "Oliveira vs Lopes",
-      "event_date": "2026-12-12",
-      "summary": "Charles Oliveira vs Diego Lopes weight/class changed.",
-      "details": {
-        "from": "Poids légers",
-        "to": "Lightweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-335-2026-12-12-fight-card|bout_weight_changed|63",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "promotion": "UFC 335",
-      "event_title": "Oliveira vs Lopes",
-      "event_date": "2026-12-12",
-      "summary": "Sergei Pavlovich vs Alex Pereira weight/class changed.",
-      "details": {
-        "from": "Poids lourds",
-        "to": "Heavyweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-335-2026-12-12-fight-card|bout_weight_changed|64",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "promotion": "UFC 335",
-      "event_title": "Oliveira vs Lopes",
-      "event_date": "2026-12-12",
-      "summary": "Brandon Moreno vs Charles Johnson weight/class changed.",
       "details": {
         "from": "Poids mouche",
         "to": "Flyweight Bout"

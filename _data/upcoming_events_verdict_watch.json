@@ -30,13 +30,13 @@
       "verdict_event_id": "1971",
       "verdict_url": "https://verdictmma.com/event/1971",
       "verdict_date": "2026-12-12",
-      "local_fight_count": 8,
+      "local_fight_count": 10,
       "verdict_fight_count": 10,
       "local_main_count": 5,
       "verdict_main_count": 5,
-      "local_prelim_count": 3,
+      "local_prelim_count": 5,
       "verdict_prelim_count": 5,
-      "confirmed_local_bouts": 8
+      "confirmed_local_bouts": 10
     },
     {
       "event_id": "rizin-rizin-6-2026-12-31",
@@ -291,22 +291,6 @@
         "下剋上マッチ1／ホセ・トーレス",
         "Enzo Massami Iamazato"
       ]
-    },
-    {
-      "type": "bout_count_mismatch",
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "verdict_event_id": "1971",
-      "local_fight_count": 8,
-      "verdict_fight_count": 10
-    },
-    {
-      "type": "section_count_mismatch",
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "verdict_event_id": "1971",
-      "local_main_count": 5,
-      "verdict_main_count": 5,
-      "local_prelim_count": 3,
-      "verdict_prelim_count": 5
     },
     {
       "type": "section_count_mismatch",
