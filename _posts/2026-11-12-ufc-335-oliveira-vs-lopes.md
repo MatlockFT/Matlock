@@ -55,7 +55,13 @@ Recent form shows each fighter’s latest five completed professional MMA bouts,
 </section>
 ### Fight breakdown
 
-Oliveira's experience at lightweight and his ability to force grappling exchanges are central to this matchup. Lopes brings speed, aggression, and finishing threats, but his move up in weight changes the physical equation. **Full technical breakdown and prediction to be added.**
+I keep coming back to how little room Charles gave Holloway. He got to the body lock, got to the back and made Max spend most of the fight getting out of trouble. If he can get his hands together on Diego against the fence, we might see a lot of the same thing. [UFC 326 scorecards](https://www.ufc.com/news/ufc-326-official-scorecards-holloway-vs-oliveira-2)
+
+The thing I like for Diego is that Charles will walk into punching range to make all of that happen. Volk made Diego chase him for five rounds. Steve Garcia stayed in front of him long enough to get caught by the left hook. I think Charles gives him more of the second look. [UFC 325 recap](https://www.ufc.com/news/ufc-325-results-volkanovski-vs-lopes-2-main-card-highlights-winners-interviews) · [Freedom 250 recap](https://www.ufc.com.br/news/ufc-freedom-250-results-highlights-interviews)
+
+Diego can make a scramble ugly, but I want to see him get up and make Charles start over. If he's hanging around on his back trying to grab an arm, I feel a lot better about Charles, especially as the bigger man at 155.
+
+I'm taking Diego Lopes by second-round KO. It's a lean. The longer Charles gets to make him carry weight, the less I like it.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -78,7 +84,13 @@ Oliveira's experience at lightweight and his ability to force grappling exchange
 </section>
 ### Fight breakdown
 
-Pavlovich has a five-inch reach advantage on the available measurements, while Pereira brings a broader kicking arsenal. Both are dangerous early, but their defensive reactions and ability to manage distance will matter as the fight extends. **Full technical breakdown and prediction to be added.**
+Poatan can absolutely win this. Volkov used a long jab and kicks to keep Sergei reaching, and Alex can make that lead leg miserable. If Sergei starts lunging to get his shots back, the left hook is right there waiting for him. [Volkov vs. Pavlovich](https://www.youtube.com/watch?v=aU7nq97_k5Q)
+
+What gives me pause is that Alex has to deal with five extra inches of reach while he's setting all of that up. Sergei's jab can touch him from farther out than he's used to, and he's quick to follow it when he gets someone backing up.
+
+I don't need Sergei to fight like Gane. I think he can show the jab, make Alex plant to answer, then send the second and third punches when Alex is still there. If he's standing at kicking range for whole minutes, I'd start to get nervous. [Pereira vs. Gane](https://www.ufc.com.br/news/ufc-freedom-250-results-highlights-interviews)
+
+I'm picking Pavlovich by first-round TKO. I'd feel a lot better about Poatan if this gets to the third and that calf kick has had time to do its thing.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -101,7 +113,13 @@ Pavlovich has a five-inch reach advantage on the available measurements, while P
 </section>
 ### Fight breakdown
 
-Both fighters have extensive UFC experience. Moreno will look to impose the more varied wrestling and boxing threat, while Johnson's pace and ability to change stance could influence the range and rhythm. **Full technical breakdown and prediction to be added.**
+Moreno needed a third-round takedown in a close one with Joseph Morales. That's the part I want to see earlier here. His jab is a lot more useful when Johnson has to think about a shot coming behind it. [Noche UFC recap](https://www.ufc.com/index.php/news/scorecard-noche-ufc-silva-vs-delgado-glendale)
+
+Johnson switches stances, keeps working and is comfortable making you fight again as soon as you think the exchange is over. He pulled a Scottish twister out of a scramble against Chapolin, so I'd be careful assuming a takedown ends the conversation. [UFC 330 recap](https://www.ufc.com/news/ufc-330-prelims-results)
+
+If Moreno spends two rounds trading single shots, I can see Johnson taking over on volume. I trust Moreno a little more to finish the better exchanges and change the look when Johnson starts finding his rhythm.
+
+I'll take Moreno by decision. Something like 29–28 feels about right.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -124,7 +142,13 @@ Both fighters have extensive UFC experience. Moreno will look to impose the more
 </section>
 ### Fight breakdown
 
-Phillips brings a deeper UFC sample and a more established wrestling game. Ewing's pace and ability to maintain it against takedown attempts are worth watching. **Full technical breakdown and prediction to be added.**
+Phillips has a real shot at making this awkward early. He's quick enough to land a kick from outside, then change levels when Ewing steps in behind his hands. I like him a lot more when he's making guys guess like that. [Phillips' UFC record](https://www.ufc.com/athlete/kyler-phillips)
+
+Ewing looked comfortable taking the extra beat in the pocket against Wellmaker, and he was still landing hard to the body in the third against Estevam. That matters more to me here than his strikes per minute off two UFC fights. [Ewing vs. Estevam](https://www.ufc.com/index.php/news/monthly-report-april-2026)
+
+I can see Phillips banking the first with the wrestling. If Ewing gets back up and goes right back to the body, how many times can Kyler get that same takedown before the entries start getting slower?
+
+Give me Ewing by decision. I think he gets more of the fight he wants as it goes.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -149,7 +173,13 @@ Phillips brings a deeper UFC sample and a more established wrestling game. Ewing
 
 ### Fight breakdown
 
-Both fighters have finishing power, but Tafa is the established UFC competitor and Pasley is the newcomer. Pasley's rate statistics come from a single Contender Series bout lasting 4:41, not an established UFC career sample. **Full technical breakdown and prediction to be added.**
+Four fights is four fights. I liked what I saw from Pasley against Berisha, especially how quickly he got to work with those elbows once the fight hit the mat. I still have no idea how he looks when the first round doesn't go his way. [Contender Series finish](https://www.ufc.com/video/159930)
+
+Tafa is more than capable of making that an issue. He has real kickboxing experience and can put Pasley in trouble if he gets a clean look while the kid's trying to close the distance. [Tafa's UFC record](https://www.ufc.com/athlete/junior-tafa)
+
+That said, Elekana and Tokkos both found finishes after getting Tafa down. Pasley has already shown me one thing that fits this matchup really well. If he gets on top, he can do damage straight away.
+
+I'll take Pasley by first-round TKO. The quicker he gets this into a grappling exchange, the better I'll feel about it.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -172,7 +202,13 @@ Both fighters have finishing power, but Tafa is the established UFC competitor a
 </section>
 ### Fight breakdown
 
-Cavalcanti has the more established striking sample, while Montague averages 3.50 takedowns per 15 minutes across her first two UFC bouts. **Full technical breakdown and prediction to be added.**
+Cavalcanti is the more comfortable striker at range. I like her straight shots here, especially if she can get two off and circle before Montague has a chance to get her hands on her.
+
+Montague spent over ten minutes in control against Mayra Bueno Silva. What sticks with me is how much of the first round she got off one takedown. And when someone gives her the back trying to stand, that's where most of her finishes have come from. [Silva vs. Montague stats](https://fightiq.win/bout/2026-04-25-mayra-bueno-silva-vs-michelle-montague) · [Montague's UFC record](https://www.ufc.com/athlete/michelle-montague)
+
+Vieira gave Cavalcanti a taste of what happens when she has to win the same clinch exchange over and over. I can see her stuffing the first shot and still getting walked to the fence on the second effort. [Vieira vs. Cavalcanti recap](https://www.ufc.com/news/ufc-fight-night-allen-vs-costa-results-highlights-prelims-winners-interviews-las-vegas)
+
+I'm leaning Montague by decision. Cavalcanti could win the cleaner exchanges and still spend too much of two rounds underneath her.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -195,7 +231,13 @@ Cavalcanti has the more established striking sample, while Montague averages 3.5
 </section>
 ### Fight breakdown
 
-Hooper's submission threat meets Padilla's higher striking output and 83% takedown defense in the recorded UFC sample. **Full technical breakdown and prediction to be added.**
+The tricky thing with Hooper is that the first takedown can look terrible and you still end up with him on your back. He only needed a little over two minutes to get there against Mitch Ramirez. [Hooper vs. Ramirez](https://www.ufc.com/index.php/video/158468)
+
+Padilla's game makes me think he'll have an answer for the first attempt or two. He's hard to take down and he can do real work in the clinch. He was still hunting a finish in the last minute against Haqparast and got it with an arm-triangle. [Padilla vs. Haqparast recap](https://jp.ufc.com/news/ufc-sacramento-hernandez-vs-rodrigues-prelim-results)
+
+I think the danger for Padilla is hanging around to prove he can grapple with Chase. If he's peeling off the clinch and making Hooper box his way back in, I like Padilla's hands and his chances of winning the later minutes.
+
+Give me Padilla by decision. I'll probably hate that pick the first time Hooper gets a hook in.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -218,7 +260,13 @@ Hooper's submission threat meets Padilla's higher striking output and 83% takedo
 </section>
 ### Fight breakdown
 
-Hill's experience and sustained work rate will be tested by Dyer's early UFC striking output. Dyer's small sample warrants caution. **Full technical breakdown and prediction to be added.**
+I can see Hill giving Dyer a proper vet lesson. She made Xiong work at her pace, and I like her chances of breaking up Dyer's combinations with the jab and a clinch when she needs one. [Hill vs. Xiong recap](https://www.ufc.com/news/ufc-fight-night-song-vs-figueiredo-results-highlights-prelims-winners-interviews-macau)
+
+Dyer made life miserable for Elise Reed by changing the target. She'd punch her way in, kick on the way out, then come back with knees when Reed was stuck at the fence. She was still putting it on her in the third. [Dyer vs. Reed](https://www.ufc.com/video/159494)
+
+Hill is going to make her reset more often than Reed did. I still think Dyer has the cleaner shots when they get a full exchange, especially if Hill gives ground after the first combination and lets Dyer throw the kick behind it.
+
+I'll take Dyer by decision. I can see Hill making this a much closer fight than the Reed one.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -241,7 +289,13 @@ Hill's experience and sustained work rate will be tested by Dyer's early UFC str
 </section>
 ### Fight breakdown
 
-Gutierrez has a substantially larger UFC sample. Haddon's pressure and wrestling output are worth watching, but his rate statistics reflect only two UFC bouts. **Full technical breakdown and prediction to be added.**
+I don't love this as a range fight for Haddon. Gutierrez is happy to make you walk onto a calf kick all night, and the more often Cody has to reset his feet, the less he gets to use his boxing.
+
+What I like about Haddon is that he can put his hands and his wrestling together. He took care of Argueta over three rounds and showed he can hurt somebody in the pocket against Aoriqileng. He has a couple ways to turn this into his kind of fight. [Haddon's UFC record](https://www.ufc.com/athlete/cody-haddon)
+
+The version of this fight I see is Haddon getting Gutierrez near the fence and making him work to get out. Even a shot that just gets him into the clinch buys him time where he isn't eating kicks.
+
+I'm going Haddon by decision. If he spends the first round following Gutierrez around the outside, I might be in trouble on this one.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -264,7 +318,13 @@ Gutierrez has a substantially larger UFC sample. Haddon's pressure and wrestling
 </section>
 ### Fight breakdown
 
-Both fighters are early in their UFC careers. Conceição has no UFC sample, while Rojas's rates reflect only one appearance. **Full technical breakdown and prediction to be added.**
+Conceição was getting plenty done with his hands and kicks against Alexander Chavez before Chavez tried to take him down and wound up in a triangle. I like that Roque can make something happen when the first plan changes. [Contender Series recap](https://www.ufc.com/index.php/news/dana-whites-contender-series-season-10-week-9-results)
+
+Rojas gave Hasan more to deal with than the result suggests. He recovered from a rough start and put him down briefly with a push kick in the second. There's a chance Roque just walks himself onto something trying to get going early. [Hasan vs. Rojas recap](https://www.ufc.com/news/ufc-shanghai-results-nurmagomedov-vs-song)
+
+I liked the way Conceição mixed in the body kick when Chavez tried to slow him down. If he can put Rojas on the back foot without getting too eager to finish, I think he's got more ways to keep an exchange going.
+
+I'll take Conceição by second-round TKO. Small lean. We only have so much to go on with either guy.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -287,7 +347,13 @@ Both fighters are early in their UFC careers. Conceição has no UFC sample, whi
 </section>
 ### Fight breakdown
 
-Pinas has been highly effective in brief middleweight appearances, but this bout takes place at light heavyweight. Ewert has no UFC fight sample for a direct statistical comparison. **Full technical breakdown and prediction to be added.**
+Pinas catching Pulyaev with the uppercut by the fence is what sticks with me. Once he has somebody backing straight up, he gets to his power fast. Three UFC fights and nobody's made him come out for a second round yet. [UFC 332 recap](https://www.ufc.com/news/ufc-332-silva-vs-wang-prelims-results)
+
+Ewert is a real 205er coming off a first-round finish for the MFL belt. I want to know what happens when Pinas hits a guy who's used to taking these shots at light heavyweight. Ewert has enough pop to make the first exchange interesting, too. [Ewert booking and recent form](https://www.mmafighting.com/ufc/523986/damian-pinas-gets-replacement-opponent-for-ufc-335)
+
+I'd feel better about Ewert if he'd had a full camp to make this a longer fight. Coming in late and trading with Pinas early feels like a tough way to find out how his power carries up.
+
+I'm taking Pinas by first-round KO. If Ewert can get him into the second, that's the part I really want to see.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
