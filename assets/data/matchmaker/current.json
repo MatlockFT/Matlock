@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-03T05:44:24.596Z"
+      "checkedAt": "2026-12-03T13:13:05.528Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-03T05:45:02.984Z",
+      "checkedAt": "2026-12-03T13:13:49.555Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -58324,9 +58324,11 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "UFC 335",
+        "event": "Oliveira vs Lopes",
         "date": "2026-12-12",
-        "source": "https://www.ufc.com/event/ufc-335"
+        "source": "https://www.ufc.com/event/ufc-335",
+        "opponent": "Chris Padilla",
+        "opponentId": "chris-padilla"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -61999,9 +62001,11 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "UFC 335",
+        "event": "Oliveira vs Lopes",
         "date": "2026-12-12",
-        "source": "https://www.ufc.com/event/ufc-335"
+        "source": "https://www.ufc.com/event/ufc-335",
+        "opponent": "Cody Haddon",
+        "opponentId": "cody-haddon"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -62446,9 +62450,11 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "UFC 335",
+        "event": "Oliveira vs Lopes",
         "date": "2026-12-12",
-        "source": "https://www.ufc.com/event/ufc-335"
+        "source": "https://www.ufc.com/event/ufc-335",
+        "opponent": "Chase Hooper",
+        "opponentId": "chase-hooper"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -68391,9 +68397,11 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "UFC 335",
+        "event": "Oliveira vs Lopes",
         "date": "2026-12-12",
-        "source": "https://www.ufc.com/event/ufc-335"
+        "source": "https://www.ufc.com/event/ufc-335",
+        "opponent": "Chris Gutierrez",
+        "opponentId": "chris-gutierrez"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
