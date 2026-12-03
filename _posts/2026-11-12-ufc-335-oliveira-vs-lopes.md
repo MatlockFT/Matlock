@@ -26,7 +26,7 @@ editorial_notes: >-
   to confirmation. Predictions remain unselected.
 image:
   path: /assets/uploads/articles/2026/11/ufc-335-oliveira-vs-lopes/ufc335thumb2-mx72nktm-ead9e121.webp
-  alt: "UFC 335: Oliveira vs. Lopes"
+  alt: "Retro 70's style"
   position: center center
 members_only: false
 ---
