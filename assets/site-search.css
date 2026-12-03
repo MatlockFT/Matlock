@@ -1,0 +1,33 @@
+.site-search {
+    max-width: 54rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 5vw, 3.5rem) 1.25rem;
+    color: var(--v3-ink, var(--text, #17212a));
+    --pf-text: var(--v3-ink, var(--text, #17212a));
+    --pf-background: var(--v3-paper, var(--surface, #fff));
+    --pf-border: var(--v3-rule, #8b929b);
+    --pf-border-focus: var(--v3-red, var(--accent, #b3322a));
+    --pf-outline-focus: var(--pf-border-focus);
+}
+
+.site-search h1 {
+    margin-block: 0 1.25rem;
+}
+
+.site-search-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: .6rem;
+    align-items: start;
+    margin-block-end: .75rem;
+}
+
+@media (max-width: 36rem) {
+    .site-search-controls {
+        grid-template-columns: auto 1fr;
+    }
+
+    .site-search-controls pagefind-input {
+        grid-column: 1 / -1;
+    }
+}
