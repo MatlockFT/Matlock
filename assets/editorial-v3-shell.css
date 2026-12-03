@@ -820,11 +820,11 @@ html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site
 }
 
 body[data-editorial-shell]:not(:has(.v3-home)) {
-    --v3-red: #c45f00;
+    --v3-red: var(--theme-accent);
 }
 
 html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) {
-    --v3-red: #f08a24;
+    --v3-red: var(--theme-accent);
 }
 
 html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) .site-event-drawer .site-event-row:is(:hover, :focus-visible) {

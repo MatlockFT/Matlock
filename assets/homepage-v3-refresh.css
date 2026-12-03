@@ -871,14 +871,14 @@ html.v3-theme-transitioning body:has([data-globe-home]) .site-theme-toggle-knob 
 
 /* =========================================================
    SEASONAL ACCENT COLOR
-   Orange replaces the small red editorial accents; display type stays ink.
+   The theme controls small editorial accents; display type stays ink.
    ========================================================= */
 body:has([data-globe-home]) {
-    --v3-red: #c45f00;
+    --v3-red: var(--theme-accent);
 }
 
 html[data-theme="dark"] body:has([data-globe-home]) {
-    --v3-red: #f08a24;
+    --v3-red: var(--theme-accent);
 }
 
 /* Homepage latest-news numbering removal */

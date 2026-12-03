@@ -16,9 +16,11 @@
     --theme-text-soft: #d0d0d0;
     --theme-muted: #929292;
 
-    --theme-accent: #f08a24;
-    --theme-accent-soft: #ffb879;
-    --theme-accent-rgb: 240, 138, 36;
+    --theme-accent: #a3233c;
+    --theme-accent-soft: #b32b45;
+    --theme-accent-rgb: 163, 35, 60;
+    --theme-pine: #246047;
+    --theme-pine-wash: #edf3ed;
     --theme-success: #3ddd78;
 
     --theme-content-width: 1240px;
@@ -42,13 +44,13 @@
     --theme-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
     --theme-shadow-card: 0 15px 38px rgba(0, 0, 0, 0.28);
     --theme-nav-blur: 14px;
-    --theme-accent-wash: rgba(240, 138, 36, 0.1);
+    --theme-accent-wash: rgba(var(--theme-accent-rgb), .1);
 }
 
-/* Shared components use the same accent as the editorial articles. */
-html[data-theme="light"] {
-    --theme-accent: #b85a00;
-    --theme-accent-soft: #c97926;
-    --theme-accent-rgb: 184, 90, 0;
-    --theme-accent-wash: rgba(184, 90, 0, .08);
+html[data-theme="dark"] {
+    --theme-accent: #f48d9d;
+    --theme-accent-soft: #f8b2bd;
+    --theme-accent-rgb: 244, 141, 157;
+    --theme-pine: #9bd6b5;
+    --theme-pine-wash: #202c25;
 }

@@ -174,7 +174,8 @@
     border-radius: 50%;
     background: transparent;
     color: inherit;
-    opacity: .60;
+    opacity: 0;
+    pointer-events: none;
     cursor: pointer;
     transition: opacity 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
@@ -196,6 +197,13 @@
     border: solid currentColor;
     border-width: 0 0 1px 1px;
     content: "";
+}
+
+.division-rankings__fighter:hover .division-rankings__history-button,
+.division-rankings__fighter:focus-within .division-rankings__history-button,
+.division-rankings__history-button[aria-expanded="true"] {
+    opacity: .78;
+    pointer-events: auto;
 }
 
 .division-rankings__history-button:hover,
@@ -251,6 +259,16 @@
 
 .division-rankings__preview header p { margin: .18rem 0 0; color: var(--v3-muted); font-size: .83rem; }
 .division-rankings__preview ol { margin: 0; padding: 0; list-style: none; }
+.division-rankings__preview-members {
+    display: block;
+    padding: .6rem .75rem;
+    border-top: 1px solid var(--v3-rule);
+    color: var(--v3-red);
+    font-size: .85rem;
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
 .division-rankings__preview li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) max-content;
@@ -303,7 +321,7 @@
 }
 
 @media (pointer: coarse) {
-    .division-rankings__history-button { min-width: 1.9rem; height: 1.9rem; opacity: .78; }
+    .division-rankings__history-button { min-width: 1.9rem; height: 1.9rem; }
 }
 
 @media (max-width: 480px) {

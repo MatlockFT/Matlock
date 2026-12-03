@@ -6,7 +6,9 @@
     const heading = panel.querySelector('[data-preview-name]');
     const status = panel.querySelector('[data-preview-status]');
     const list = panel.querySelector('[data-preview-bouts]');
+    const membersLink = panel.querySelector('[data-preview-members]');
     const announcement = page.querySelector('[data-preview-announcement]');
+    const touchPrimary = window.matchMedia('(hover: none) and (pointer: coarse)');
     const labels = {W: 'Win', L: 'Loss', D: 'Draw', NC: 'No contest'};
     const methods = {
         'Decision - Unanimous': 'Unanimous decision',
@@ -48,6 +50,7 @@
         if (!current) return;
         current.button.setAttribute('aria-expanded', 'false');
         panel.setAttribute('aria-hidden', 'true');
+        membersLink.hidden = true;
         announcement.textContent = '';
         current = null;
     }
@@ -125,12 +128,15 @@
     async function open(trigger, pinned, announce) {
         close();
         const button = trigger.querySelector('[data-fight-preview-button]');
-        const name = trigger.querySelector('.division-rankings__name').textContent;
+        const profile = trigger.querySelector('.division-rankings__name');
+        const name = profile.textContent;
         const preview = {trigger, button, name, pinned, announce};
         current = preview;
         heading.textContent = name;
         status.textContent = 'Loading recent bouts…';
         list.replaceChildren();
+        if (pinned) membersLink.href = profile.href;
+        membersLink.hidden = !pinned;
         button.setAttribute('aria-expanded', 'true');
         panel.setAttribute('aria-hidden', 'false');
         position();
@@ -175,15 +181,19 @@
     });
     page.addEventListener('focusout', (event) => {
         const trigger = event.target.closest('[data-fight-preview-trigger]');
-        if (trigger && !trigger.contains(event.relatedTarget)) {
+        if (trigger && !trigger.contains(event.relatedTarget) && !panel.contains(event.relatedTarget)) {
             if (current?.pinned) close();
             else dismissSoon();
         }
     });
     page.addEventListener('click', (event) => {
         const button = event.target.closest('[data-fight-preview-button]');
-        if (!button) return;
-        const trigger = button.closest('[data-fight-preview-trigger]');
+        const profile = event.target.closest('.division-rankings__name');
+        const touchTap = profile && event.detail > 0 &&
+            (event.pointerType === 'touch' || (!event.pointerType && touchPrimary.matches));
+        if (!button && !touchTap) return;
+        if (touchTap) event.preventDefault();
+        const trigger = (button || profile).closest('[data-fight-preview-trigger]');
         if (current?.pinned && trigger === current.trigger) close();
         else open(trigger, true, true);
     });
@@ -192,7 +202,9 @@
     });
     document.addEventListener('keydown', (event) => {
         if (event.key !== 'Escape') return;
+        const restore = current && panel.contains(document.activeElement) ? current.button : null;
         close();
+        restore?.focus({preventScroll: true});
     });
     window.addEventListener('scroll', position, {passive: true});
     window.addEventListener('resize', position);

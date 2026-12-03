@@ -595,7 +595,7 @@ test.describe('Mobile site shell', () => {
       await expect(brand.locator('.mobile-brand-wordmark')).toHaveText('MATLOCK');
       const harvestIcon = brand.locator('.mobile-brand-harvest-icon');
       await expect(harvestIcon).toBeVisible();
-      await expect(harvestIcon).toHaveAttribute('src', /\/assets\/icons\/cornucopia-seasonal\.svg(?:\?v=\d+)?$/);
+      await expect(harvestIcon).toHaveAttribute('src', /\/assets\/icons\/candy-cane-seasonal\.svg(?:\?v=\d+)?$/);
       const mobileOrnament = await page.evaluate(() => {
         const letters = document.querySelector('.mobile-brand-wordmark')?.getBoundingClientRect();
         const icon = document.querySelector('.mobile-brand-harvest-icon')?.getBoundingClientRect();
@@ -778,7 +778,7 @@ test.describe('Homepage editorial shell', () => {
     expect(geometry.navWidth).toBeGreaterThanOrEqual(geometry.viewport - 4);
     expect(geometry.tickerWidth).toBeGreaterThanOrEqual(geometry.viewport - 4);
     expect(geometry.eventColor).toBe('rgb(17, 17, 17)');
-    expect(geometry.countdownColor).toBe(geometry.countdownLive ? 'rgb(196, 95, 0)' : 'rgb(17, 17, 17)');
+    expect(geometry.countdownColor).toBe(geometry.countdownLive ? 'rgb(163, 35, 60)' : 'rgb(17, 17, 17)');
     expect(geometry.trendingScrollHeight).toBeLessThanOrEqual(geometry.trendingHeight + 2);
     expect(geometry.leadTitleAlign).toBe('left');
     expect(geometry.leadDeckAlign).toBe('left');
@@ -798,18 +798,18 @@ test.describe('Homepage editorial shell', () => {
       };
     });
     expect(seasonalAccent.headingColor).toBe('rgb(17, 17, 17)');
-    expect(seasonalAccent.trendingColor).toBe('rgb(196, 95, 0)');
-    expect(seasonalAccent.harvestSource).toContain('/assets/icons/cornucopia-seasonal.svg');
+    expect(seasonalAccent.trendingColor).toBe('rgb(163, 35, 60)');
+    expect(seasonalAccent.harvestSource).toContain('/assets/icons/candy-cane-seasonal.svg');
     expect(seasonalAccent.harvestBottom).not.toBe('auto');
     expect(seasonalAccent.harvestWidth).toBeGreaterThanOrEqual(48);
 
     // The seasonal illustration sits to the RIGHT of MATLOCK, not dangling below.
     const masthead = await page.evaluate(() => {
       const wordmark = document.querySelector('.logo-banner .v3-wordmark')?.getBoundingClientRect();
-      const cornucopia = document.querySelector('.logo-banner .desktop-brand-harvest-icon')?.getBoundingClientRect();
+      const ornament = document.querySelector('.logo-banner .desktop-brand-harvest-icon')?.getBoundingClientRect();
       return {
-        left: cornucopia?.left ?? -1,
-        top: cornucopia?.top ?? -1,
+        left: ornament?.left ?? -1,
+        top: ornament?.top ?? -1,
         rightOfWordmark: wordmark?.right ?? 9999,
         wordmarkBottom: wordmark?.bottom ?? -1
       };
