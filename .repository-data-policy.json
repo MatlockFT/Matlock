@@ -914,6 +914,24 @@
       "publicContract": false
     },
     {
+      "id": "ufc-division-rankings",
+      "storage": "build-time",
+      "paths": [
+        "_data/ufc_division_rankings.json"
+      ],
+      "lifecycle": "generated-build-data",
+      "owner": "ufc",
+      "producers": [
+        "scripts/site-data/ufc/build-division-rankings.py"
+      ],
+      "consumers": [
+        "ufc-rankings.html"
+      ],
+      "safeToRegenerate": true,
+      "safeToDeleteFromRepository": false,
+      "publicContract": false
+    },
+    {
       "id": "otd-current-lead-image-cache",
       "storage": "public-runtime",
       "prefixes": [

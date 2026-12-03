@@ -5,6 +5,7 @@ description: "Track recent additions to the UFC active roster, including newly d
 permalink: /ufc-roster/
 v3_text_masthead: true
 page_styles:
+  - /assets/ufc-rankings.css
 page_scripts:
   - /assets/ufc-roster.js
 ---
@@ -24,6 +25,7 @@ page_scripts:
         <div class="ufc-roster-hero-copy">
             <span class="ufc-roster-eyebrow">UFC roster tracker</span>
             <h1>UFC Roster</h1>
+            <a class="division-rankings__roster-link" href="{{ '/ufc-rankings/' | relative_url }}">View UFC divisional rankings</a>
         </div>
 
         <div class="ufc-roster-live-status" data-roster-live-status data-state="loading" aria-live="polite">
