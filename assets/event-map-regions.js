@@ -46,6 +46,8 @@
 
     const WIDTH = 960;
     const HEIGHT = 600;
+    const WORLD_OVERVIEW_HEIGHT = 480;
+    const ANTARCTICA_ISO = 10;
     const DAY_MS = 86400000;
     const DEFAULT_RADIUS = 250;
     const eventsUrl = page.dataset.eventsUrl;
@@ -438,6 +440,7 @@
     let stateLayer;
     let markerLayer;
     let zoomBehavior;
+    let mapHeight = HEIGHT;
     let currentTransform;
     let stateFeatures = [];
     let stateFeatureByCode = new Map();
@@ -1457,7 +1460,7 @@
 
     function zoomToPoint(x, y, targetScale = 3.2) {
         const nextScale = clamp(1, targetScale, 8);
-        const transform = d3.zoomIdentity.translate(WIDTH / 2, HEIGHT / 2).scale(nextScale).translate(-x, -y);
+        const transform = d3.zoomIdentity.translate(WIDTH / 2, mapHeight / 2).scale(nextScale).translate(-x, -y);
         d3.select(svgNode).transition().duration(260).call(zoomBehavior.transform, transform);
     }
 
@@ -1469,8 +1472,8 @@
         const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
         const dx = Math.max(maxX - minX, 40), dy = Math.max(maxY - minY, 40);
         const x = (minX + maxX) / 2, y = (minY + maxY) / 2;
-        const scale = clamp(1, 0.72 / Math.max(dx / WIDTH, dy / HEIGHT), 6);
-        const transform = d3.zoomIdentity.translate(WIDTH / 2, HEIGHT / 2).scale(scale).translate(-x, -y);
+        const scale = clamp(1, 0.72 / Math.max(dx / WIDTH, dy / mapHeight), 6);
+        const transform = d3.zoomIdentity.translate(WIDTH / 2, mapHeight / 2).scale(scale).translate(-x, -y);
         d3.select(svgNode).transition().duration(280).call(zoomBehavior.transform, transform);
     }
 
@@ -1785,6 +1788,11 @@
 
     function rebuildMap({ resetZoom = false } = {}) {
         updateRegionNavigation();
+        const worldOverview = currentRegion === 'world' && currentCountry === 'all';
+        mapHeight = worldOverview ? WORLD_OVERVIEW_HEIGHT : HEIGHT;
+        page.dataset.worldOverview = String(worldOverview);
+        svgNode.setAttribute('viewBox', `0 0 ${WIDTH} ${mapHeight}`);
+        zoomBehavior.translateExtent([[-80, -80], [WIDTH + 80, mapHeight + 80]]);
         const selectedUs = currentCountry === 'united-states';
         if (selectedUs) {
             stateFeatures = usFeatures;
@@ -1835,7 +1843,7 @@
                 .fitExtent([[24, 24], [WIDTH - 24, HEIGHT - 24]], frame)
                 .clipExtent([[0, 0], [WIDTH, HEIGHT]]);
         } else {
-            stateFeatures = currentRegion === 'world' && currentCountry === 'all'
+            stateFeatures = worldOverview
                 ? worldFeatures
                 : worldFeatures.filter(feature => {
                     const iso = String(Number(feature.id));
@@ -1854,9 +1862,8 @@
                     .fitExtent([[24, 24], [WIDTH - 24, HEIGHT - 24]], europeWindow)
                     .clipExtent([[0, 0], [WIDTH, HEIGHT]]);
             } else {
-                projection = (currentRegion === 'world' && currentCountry === 'all'
-                    ? d3.geoNaturalEarth1() : d3.geoMercator())
-                    .fitExtent([[24, 24], [WIDTH - 24, HEIGHT - 24]], geo);
+                projection = (worldOverview ? d3.geoNaturalEarth1() : d3.geoMercator())
+                    .fitExtent([[24, 24], [WIDTH - 24, mapHeight - 24]], geo);
             }
         }
         geoPath = d3.geoPath(projection);
@@ -1957,7 +1964,8 @@
             stateFeatureByCode = new Map(
                 usFeatures.map(feature => [STATE_BY_FIPS.get(String(feature.id)), feature]).filter(([code]) => code)
             );
-            worldFeatures = topojson.feature(world, world.objects.countries).features;
+            worldFeatures = topojson.feature(world, world.objects.countries).features
+                .filter(feature => Number(feature.id) !== ANTARCTICA_ISO);
             viewingById = eventData?.viewing || {};
             rawEvents = [...new Map((Array.isArray(eventData?.events) ? eventData.events : [])
                 .filter(event => event && event.id)
@@ -1970,7 +1978,6 @@
             markerLayer = root.append('g').attr('class', 'event-map-markers');
             zoomBehavior = d3.zoom()
                 .scaleExtent([1, 8])
-                .translateExtent([[-80, -80], [WIDTH + 80, HEIGHT + 80]])
                 .clickDistance(8)
                 .tapDistance(12)
                 .on('zoom', event => {

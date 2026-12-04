@@ -39,6 +39,16 @@ async function expectActionUrls(page) {
 test.describe('Event Map desktop interaction chain', () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
+  test('world overview omits Antarctica and uses a shorter map', async ({ page }) => {
+    await ready(page);
+    await page.locator('[data-region="world"]').click();
+    const map = page.locator('[data-map-svg]');
+    await expect(map).toHaveAttribute('viewBox', '0 0 960 480');
+    await expect(map.locator('[data-place-name="Brazil"]')).toHaveCount(1);
+    await expect(map.locator('[data-place-name="Antarctica"]')).toHaveCount(0);
+    expect((await map.boundingBox()).height).toBeLessThan(550);
+  });
+
   test('first through later selections, history, hover, zoom and results stay coherent', async ({ page }) => {
     const pageErrors = await ready(page);
     const singles = page.locator('.event-map-pin-group:not(.event-map-cluster)');
