@@ -29,14 +29,16 @@
       "paths": [
         "_data/event_map_location_report.json",
         "_data/event_map_regional.json",
-        "_data/event_map_us.json"
+        "_data/event_map_us.json",
+        "_data/event_map_viewing.json"
       ],
       "lifecycle": "generated-build-data",
       "owner": "events",
       "producers": [
         "scripts/site-data/events/build-event-map-us.mjs",
         "scripts/site-data/events/update-event-map-regional.mjs",
-        "scripts/site-data/events/report-event-map-locations.mjs"
+        "scripts/site-data/events/report-event-map-locations.mjs",
+        "scripts/site-data/events/enrich-event-map-viewing.mjs"
       ],
       "consumers": [
         "event-map.html",

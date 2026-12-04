@@ -144,19 +144,20 @@
     popover.setAttribute('aria-hidden', 'true');
     stage.append(popover);
 
-    function positionPopover(group) {
+    function positionPopover(group, pointer) {
+        if (popover.hidden) return;
         const stageRect = stage.getBoundingClientRect();
         const pinRect = group.getBoundingClientRect();
-        const centerX = pinRect.left - stageRect.left + pinRect.width / 2;
-        const pinTop = pinRect.top - stageRect.top;
-        const pinBottom = pinRect.bottom - stageRect.top;
-        const width = Math.min(popover.offsetWidth || 260, Math.max(180, stageRect.width - 16));
-        const height = popover.offsetHeight || 100;
+        const centerX = (pointer?.clientX ?? pinRect.left + pinRect.width / 2) - stageRect.left;
+        const pinTop = (pointer?.clientY ?? pinRect.top) - stageRect.top;
+        const pinBottom = (pointer?.clientY ?? pinRect.bottom) - stageRect.top;
+        const width = popover.offsetWidth;
+        const height = popover.offsetHeight;
         const left = Math.max(8, Math.min(centerX - width / 2, stageRect.width - width - 8));
         let top = pinTop - height - 12;
         if (top < 8) top = pinBottom + 12;
         popover.style.left = `${left}px`;
-        popover.style.top = `${top}px`;
+        popover.style.top = `${Math.max(8, Math.min(top, stageRect.height - height - 8))}px`;
     }
 
     function showPopover(group) {
@@ -165,6 +166,7 @@
         if (!cluster || !Array.isArray(cluster.events) || !cluster.events.length) return;
         const events = [...cluster.events].sort((a, b) => (eventDate(a)?.getTime() || Infinity) - (eventDate(b)?.getTime() || Infinity));
         popover.replaceChildren();
+        popover.classList.remove('event-map-popover--place');
 
         if (events.length > 1) {
             const label = document.createElement('span');
@@ -202,7 +204,15 @@
 
         popover.hidden = false;
         popover.setAttribute('aria-hidden', 'false');
-        requestAnimationFrame(() => positionPopover(group));
+        positionPopover(group);
+    }
+
+    function showPlace(path, pointer) {
+        popover.classList.add('event-map-popover--place');
+        popover.textContent = path.dataset.placeName;
+        popover.hidden = false;
+        popover.setAttribute('aria-hidden', 'false');
+        positionPopover(path, pointer);
     }
 
     function hidePopover() {
@@ -212,6 +222,10 @@
 
     function groupFromTarget(target) {
         return target instanceof Element ? target.closest('.event-map-pin-group') : null;
+    }
+
+    function placeFromTarget(target) {
+        return target instanceof Element ? target.closest('[data-place-name]:not([data-place-name=""])') : null;
     }
 
     function scheduleRefresh() {
@@ -225,43 +239,56 @@
     }
 
     stage.addEventListener('pointerover', event => {
-        if (!hoverCapable.matches) return;
+        if (!hoverCapable.matches || event.pointerType === 'touch' || event.buttons) return;
         const group = groupFromTarget(event.target);
-        if (!group) return;
-        if (event.relatedTarget instanceof Node && group.contains(event.relatedTarget)) return;
-        showPopover(group);
+        if (group && !group.contains(event.relatedTarget)) showPopover(group);
+        const place = placeFromTarget(event.target);
+        if (place) showPlace(place, event);
+    });
+    stage.addEventListener('pointermove', event => {
+        const place = placeFromTarget(event.target);
+        if (place && !popover.hidden && popover.classList.contains('event-map-popover--place')) {
+            positionPopover(place, event);
+        }
     });
     stage.addEventListener('pointerout', event => {
-        const group = groupFromTarget(event.target);
-        if (!group) return;
-        if (event.relatedTarget instanceof Node && group.contains(event.relatedTarget)) return;
-        hidePopover();
+        const item = groupFromTarget(event.target) || placeFromTarget(event.target);
+        if (item && !item.contains(event.relatedTarget)) hidePopover();
     });
     stage.addEventListener('focusin', event => {
-        if (!hoverCapable.matches) return;
         const group = groupFromTarget(event.target);
-        if (group) showPopover(group);
+        if (group?.matches(':focus-visible')) showPopover(group);
     });
     stage.addEventListener('focusout', event => {
         const group = groupFromTarget(event.target);
         if (group) hidePopover();
     });
     stage.addEventListener('wheel', hidePopover, { passive: true });
-    stage.addEventListener('pointerdown', event => {
-        if (!groupFromTarget(event.target)) hidePopover();
-    }, { passive: true });
+    stage.addEventListener('pointerdown', hidePopover, { passive: true });
+    stage.addEventListener('click', hidePopover, true);
+    stage.addEventListener('keydown', event => {
+        if (['Enter', ' ', 'Escape'].includes(event.key)) hidePopover();
+    }, true);
 
-    function attachMarkerObserver() {
-        const layer = svg.querySelector('.event-map-markers');
-        if (!layer) {
-            requestAnimationFrame(attachMarkerObserver);
-            return;
-        }
-        markerObserver = new MutationObserver(scheduleRefresh);
+    function attachMarkerObserver(layer) {
+        markerObserver = new MutationObserver(() => {
+            if (!popover.classList.contains('event-map-popover--place')) hidePopover();
+            scheduleRefresh();
+        });
         markerObserver.observe(layer, { childList: true });
         scheduleRefresh();
     }
-    attachMarkerObserver();
+    const existingLayer = svg.querySelector('.event-map-markers');
+    if (existingLayer) attachMarkerObserver(existingLayer);
+    else {
+        const mapObserver = new MutationObserver(() => {
+            const layer = svg.querySelector('.event-map-markers');
+            if (!layer) return;
+            mapObserver.disconnect();
+            attachMarkerObserver(layer);
+        });
+        mapObserver.observe(svg, { childList: true, subtree: true });
+    }
 
     if (detailCard && detailTitle) {
         detailObserver = new MutationObserver(scheduleRefresh);

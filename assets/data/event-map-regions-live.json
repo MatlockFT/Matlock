@@ -23,5 +23,6 @@ permalink: /assets/data/event-map-regions-live.json
   "schema_version": 10,
   "generated_at": {{ site.time | date_to_xmlschema | jsonify }},
   "event_overrides": {{ site.data.event_map_overrides | jsonify }},
+  "viewing": {{ site.data.event_map_viewing | jsonify }},
   "events": {{ international_events | jsonify }}
 }

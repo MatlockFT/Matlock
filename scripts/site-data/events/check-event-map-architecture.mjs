@@ -60,8 +60,12 @@ requireText(core, "selectEvent(cluster.events[0], { scroll: false })", 'Single-p
 requireText(core, '.clickDistance(8)', 'Map zoom must suppress accidental click-after-drag selection.');
 requireText(core, '.tapDistance(12)', 'Map zoom must use a touch tap-distance threshold.');
 requireText(core, 'setTimeout(renderMarkers, 0)', 'Input-driven zoom end must not replace a marker before its native click commits.');
-requireText(core, '!desktopHover.matches || selectedEventId || selectedClusterKey', 'Touch focus must not masquerade as a committed mobile pin selection.');
-requireText(core, "detailPanel.dataset.hoverPreview", 'Core must own hover-preview state.');
+requireText(enhancements, "group?.matches(':focus-visible')", 'Keyboard focus must use the pin preview.');
+requireText(core, 'data-place-name', 'Geographic features must expose their place names to the map preview.');
+forbid(core, "groups.append('title')", 'Pins must use only the shared popover for previews.');
+forbid(core, 'previewEvent(', 'Hover must not open the selection rail.');
+forbid(html, 'data-level-filter', 'Event Map pins and results must share one event style.');
+requireText(html, 'data-detail-watch', 'Where to Watch must be available when the event has a verified destination.');
 // The standalone Fight Card Picker was retired. Event Map must remain independent.
 forbid(core, 'pickerIdFor(event)', 'Event Map must not depend on retired Fight Card Picker IDs.');
 requireText(core, "renderPoster(event)", 'Core must own poster rendering and stale-request protection.');
@@ -70,6 +74,7 @@ forbid(enhancements, "fetch(page.dataset.eventsUrl", 'Enhancements must not fetc
 forbid(deferred, 'event-map-detail.js', 'Retired duplicate detail controller must not be deferred.');
 forbid(html, '/assets/event-map-detail.js', 'Retired duplicate detail controller must not be loaded by the page.');
 requireText(html, '/assets/event-map-regions.js', 'Event Map must load the shared regional engine.');
+requireText(html, '/assets/event-map-enhancements.js', 'The place and pin popover must be available on the first hover.');
 requireText(html, 'data-country-filter', 'Country filter must be available.');
 requireText(html, 'data-region="south-america"', 'South America must be a supported region.');
 requireText(html, 'data-map-view="events"', 'Mobile list/map switching must be available.');

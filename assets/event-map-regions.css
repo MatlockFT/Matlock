@@ -162,7 +162,7 @@
 .event-map-page-v3 .event-map-toolbar { margin-bottom: .55rem; }
 .event-map-page-v3 .event-map-region-filters {
     display: grid;
-    grid-template-columns: minmax(220px, 2fr) minmax(170px, 1fr) minmax(140px, .7fr);
+    grid-template-columns: minmax(220px, 2fr) minmax(170px, 1fr);
     gap: .65rem;
     margin-bottom: .75rem;
 }

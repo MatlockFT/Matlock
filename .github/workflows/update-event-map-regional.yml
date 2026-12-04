@@ -8,6 +8,7 @@ on:
     paths:
       - ".github/workflows/update-event-map-regional.yml"
       - "_data/upcoming_events.json"
+      - "_data/event_map_overrides.json"
       - "scripts/site-data/events/event-location-utils.mjs"
       - "scripts/site-data/events/build-event-map-us.mjs"
       - "scripts/site-data/events/validate-event-map-us.mjs"
@@ -18,6 +19,7 @@ on:
       - "scripts/site-data/events/update-event-map-regional-more.mjs"
       - "scripts/site-data/events/cleanup-event-map-regional.mjs"
       - "scripts/site-data/events/enrich-event-map-details.mjs"
+      - "scripts/site-data/events/enrich-event-map-viewing.mjs"
       - "scripts/site-data/events/sanitize-event-map-posters.mjs"
       - "scripts/site-data/events/validate-event-map-posters.mjs"
       - "scripts/site-data/events/preserve-event-map-discovery.mjs"
@@ -26,6 +28,7 @@ on:
     - cron: "23 */6 * * *"
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -98,6 +101,11 @@ jobs:
       - name: Build trusted U.S. map dataset
         run: node scripts/site-data/events/build-event-map-us.mjs
 
+      - name: Verify streaming destinations
+        run: |
+          node scripts/site-data/events/enrich-event-map-viewing.mjs --self-test
+          node scripts/site-data/events/enrich-event-map-viewing.mjs
+
       - name: Generate Event Map location quality report
         run: node scripts/site-data/events/report-event-map-locations.mjs
 
@@ -110,16 +118,19 @@ jobs:
 
       - name: Commit Event Map data changes
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          changes="$(git status --porcelain -- _data/event_map_regional.json _data/event_map_us.json _data/event_map_location_report.json || true)"
+          changes="$(git status --porcelain -- _data/event_map_regional.json _data/event_map_us.json _data/event_map_location_report.json _data/event_map_viewing.json)"
           if [ -z "$changes" ]; then
             echo "No Event Map data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- _data/event_map_regional.json _data/event_map_us.json _data/event_map_location_report.json
+          git add -- _data/event_map_regional.json _data/event_map_us.json _data/event_map_location_report.json _data/event_map_viewing.json
           git commit -m "Refresh trusted Event Map data"
           git pull --rebase origin main
           git push origin HEAD:main
+          gh workflow run publish-website.yml --ref main

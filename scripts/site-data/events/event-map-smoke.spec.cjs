@@ -31,9 +31,9 @@ async function expectActionUrls(page) {
   const source = page.locator('[data-detail-source]:not([hidden])');
   if (await source.count()) expect(await source.getAttribute('href')).toMatch(/^https?:\/\//);
 
-  const tickets = page.locator('[data-detail-tickets]:not([hidden])');
-  if (await tickets.count()) expect(await tickets.getAttribute('href')).toMatch(/^https?:\/\//);
-
+  const watch = page.locator('[data-detail-watch]:not([hidden])');
+  if (await watch.count()) expect(await watch.getAttribute('href')).toMatch(/^https:\/\//);
+  await expect(page.locator('[data-detail-tickets], [data-detail-share], [data-detail-lock-state], .event-map-legend')).toHaveCount(0);
 }
 
 test.describe('Event Map desktop interaction chain', () => {
@@ -44,6 +44,11 @@ test.describe('Event Map desktop interaction chain', () => {
     const singles = page.locator('.event-map-pin-group:not(.event-map-cluster)');
     const count = await singles.count();
     expect(count).toBeGreaterThan(0);
+
+    await singles.nth(0).hover();
+    await expect(page.locator('.event-map-popover')).toBeVisible();
+    await expect(singles.nth(0).locator('title')).toHaveCount(0);
+    await expect(page.locator('[data-event-detail-card]')).toBeHidden();
 
     await singles.nth(0).click();
     await expect(page.locator('[data-event-detail-card]')).toBeVisible();

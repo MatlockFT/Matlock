@@ -7,7 +7,6 @@
     const eventCount = page.querySelector('[data-event-count]');
     const stateFilter = page.querySelector('[data-state-filter]');
     const promotionFilter = page.querySelector('[data-promotion-filter]');
-    const levelFilter = page.querySelector('[data-level-filter]');
     const searchInput = page.querySelector('[data-event-search]');
     const rangeButtons = [...page.querySelectorAll('[data-range]')];
     const listScopeButtons = [...page.querySelectorAll('[data-event-list-scope]')];
@@ -27,15 +26,13 @@
     const detailWeight = page.querySelector('[data-detail-weight]');
     const detailPosterWrap = page.querySelector('[data-detail-poster-wrap]');
     const detailPoster = page.querySelector('[data-detail-poster]');
-    const detailLock = page.querySelector('[data-detail-lock-state]');
     const detailLocation = page.querySelector('[data-detail-location]');
     const detailDistance = page.querySelector('[data-detail-distance]');
     const detailVenue = page.querySelector('[data-detail-venue]');
-    const detailBroadcast = page.querySelector('[data-detail-broadcast]');
-    const detailTickets = page.querySelector('[data-detail-tickets]');
     const detailSource = page.querySelector('[data-detail-source]');
+    const detailWatch = page.querySelector('[data-detail-watch]');
+    const detailMatchup = page.querySelector('.event-map-detail-matchup');
     const detailCalendar = page.querySelector('[data-detail-calendar]');
-    const detailShare = page.querySelector('[data-detail-share]');
     const clusterCard = page.querySelector('[data-cluster-card]');
     const clusterCount = page.querySelector('[data-cluster-count]');
     const clusterTitle = page.querySelector('[data-cluster-title]');
@@ -50,7 +47,6 @@
     const WIDTH = 960;
     const HEIGHT = 600;
     const DAY_MS = 86400000;
-    const SOON_MS = 7 * DAY_MS;
     const DEFAULT_RADIUS = 250;
     const eventsUrl = page.dataset.eventsUrl;
     const regionButtons = [...page.querySelectorAll('[data-region]')];
@@ -461,7 +457,7 @@
     let currentRange = 'all';
     let selectedEventId = '';
     let selectedClusterKey = '';
-    let currentDetailEvent = null;
+    let viewingById = {};
     let userLocation = null;
     let nearMeActive = false;
     let currentRadius = DEFAULT_RADIUS;
@@ -469,7 +465,6 @@
     let initialEventId = '';
     let posterRequest = 0;
 
-    const desktopHover = window.matchMedia('(min-width: 821px) and (hover: hover) and (pointer: fine)');
     const coarsePointer = window.matchMedia('(pointer: coarse)');
     const normalizeText = value => String(value || '').replace(/\s+/g, ' ').trim();
     const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
@@ -761,23 +756,6 @@
         return Number.isFinite(point[0]) && Number.isFinite(point[1]) ? point : null;
     }
 
-    function levelCategory(event) {
-        const level = normalizeText(event.level).toLowerCase();
-        if (level.includes('pro-am') || level.includes('pro/am') || level.includes('pro am')) return 'pro-am';
-        if (level.includes('amateur')) return 'amateur';
-        if (level.includes('professional') || level === 'pro') return 'professional';
-        if (event.regional === true) return 'regional';
-        return 'professional';
-    }
-
-    function levelLabel(event) {
-        const level = levelCategory(event);
-        if (level === 'professional') return 'Pro';
-        if (level === 'pro-am') return 'Pro / Am';
-        if (level === 'amateur') return 'Amateur';
-        return 'Regional';
-    }
-
     function locateEvent(event, index) {
         const countrySlug = countryOf(event);
         if (!countrySlug) return null;
@@ -812,7 +790,6 @@
             stateCode: location.stateCode,
             stateName: location.stateName,
             locationPrecision: precision,
-            levelCategory: levelCategory(event),
             geoLongitude: coordinates ? coordinates[0] : null,
             geoLatitude: coordinates ? coordinates[1] : null,
             distanceMiles: null,
@@ -925,18 +902,6 @@
   if (requestId === posterRequest) hidePoster();
         };
         probe.src = url;
-    }
-
-    function setHoverPreview(active) {
-        if (!detailPanel) return;
-        detailPanel.dataset.hoverPreview = String(Boolean(active && desktopHover.matches && !selectedEventId && !selectedClusterKey));
-    }
-
-    function updateDetailLock() {
-        if (!detailLock) return;
-        const locked = Boolean(selectedEventId || selectedClusterKey);
-        detailLock.textContent = locked ? 'Selected · details locked' : 'Hover preview · click/tap to lock';
-        detailLock.dataset.locked = String(locked);
     }
 
     function dateLabel(event) {
@@ -1082,7 +1047,6 @@
             }
         }
         if (searchInput) searchInput.value = params.get('q') || '';
-        if (levelFilter) levelFilter.value = params.get('level') || '';
         rangeButtons.forEach(button =>
             button.setAttribute('aria-pressed', String(button.dataset.range === currentRange)));
         listScopeButtons.forEach(button =>
@@ -1120,7 +1084,6 @@
         if (currentCountry !== defaultCountry) params.set('country', currentCountry);
         if (searchInput?.value.trim()) params.set('q', searchInput.value.trim());
         if (promotionFilter?.value) params.set('promotion', promotionFilter.value);
-        if (levelFilter?.value) params.set('level', levelFilter.value);
         if (selectedEventId) params.set('event', selectedEventId);
         const target = `${url.pathname}${params.toString() ? `?${params}` : ''}${url.hash}`;
         const previous = window.history.state?.eventMap || {};
@@ -1174,7 +1137,6 @@
         }
         renderSelectedState();
         renderResultSelectedState();
-        setHoverPreview(false);
     }
 
     function renderStateActivity() {
@@ -1230,7 +1192,6 @@
     function matchesEventFacets(event, queryTerms) {
         if (!matchesRange(event)) return false;
         if (promotionFilter?.value && event.promotion !== promotionFilter.value) return false;
-        if (levelFilter?.value && event.levelCategory !== levelFilter.value) return false;
         if (queryTerms.length) {
             const searchable = [event.title, event.promotion, event.city, event.venue, event.stateName,
                 COUNTRIES[event.countrySlug]?.name].join(' ').toLowerCase();
@@ -1320,10 +1281,7 @@
         detailCard.hidden = true;
         clusterCard.hidden = true;
         detailEmpty.hidden = false;
-        currentDetailEvent = null;
         hidePoster();
-        setHoverPreview(false);
-        updateDetailLock();
     }
 
     function escapeIcs(value) {
@@ -1332,7 +1290,9 @@
 
     function calendarHref(event) {
         if (calendarObjectUrl) URL.revokeObjectURL(calendarObjectUrl);
-        const day = event.calendarDay || localDay();
+        calendarObjectUrl = null;
+        const day = event.calendarDay;
+        if (!day) return '';
         const start = `${day.getFullYear()}${String(day.getMonth() + 1).padStart(2, '0')}${String(day.getDate()).padStart(2, '0')}`;
         const endDay = addCalendarDays(day, 1);
         const end = `${endDay.getFullYear()}${String(endDay.getMonth() + 1).padStart(2, '0')}${String(endDay.getDate()).padStart(2, '0')}`;
@@ -1348,31 +1308,43 @@
         return calendarObjectUrl;
     }
 
+    function externalEventUrl(value) {
+        try {
+            const url = new URL(value);
+            if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return '';
+            if (/(^|\.)mmamatlock\.com$/i.test(url.hostname)) return '';
+            return url.href;
+        } catch {
+            return '';
+        }
+    }
+
+    function setDetailLink(link, url) {
+        link.hidden = !url;
+        if (url) link.href = url;
+        else link.removeAttribute('href');
+    }
+
     function renderEventDetail(sourceEvent) {
         const event = mergedEvent(sourceEvent);
         if (!event) return;
         detailEmpty.hidden = true;
         clusterCard.hidden = true;
         detailCard.hidden = false;
-        currentDetailEvent = event;
         detailPromotion.textContent = normalizeText(event.promotion) || 'MMA';
         detailDate.textContent = dateLabel(event);
         detailDate.dateTime = event.date || event.dateObject?.toISOString() || '';
         detailTitle.textContent = normalizeText(event.title) || normalizeText(event.promotion) || 'MMA event';
 
         const info = mainInfo(event);
-        if (detailFighters) {
-  detailFighters.textContent = info.fighters.length >= 2
-      ? `${info.fighters[0]} vs. ${info.fighters[1]}`
-      : 'Main event not yet listed';
-        }
-        if (detailWeight) {
-  detailWeight.textContent = info.weight || '';
-  detailWeight.hidden = !info.weight;
-        }
+        detailMatchup.hidden = info.fighters.length < 2;
+        detailFighters.textContent = info.fighters.join(' vs. ');
+        detailWeight.textContent = info.weight || '';
+        detailWeight.hidden = !info.weight;
         renderPoster(event);
 
-        detailLocation.textContent = placeLabel(event) || 'Location TBA';
+        detailLocation.textContent = placeLabel(event);
+        detailLocation.hidden = !detailLocation.textContent;
         if (dateNote) { dateNote.textContent = normalizeText(event.date_note); dateNote.hidden = !dateNote.textContent; }
         if (Number.isFinite(event.distanceMiles)) {
   detailDistance.hidden = false;
@@ -1381,28 +1353,27 @@
   detailDistance.hidden = true;
   detailDistance.textContent = '';
         }
-        const precisionNote = '';
-        detailVenue.textContent = `${normalizeText(event.venue) || 'Venue not yet listed'}${precisionNote}`;
-        detailBroadcast.textContent = event.broadcast ? `Watch: ${normalizeText(event.broadcast)}` : `${levelLabel(event)} event`;
+        const venue = normalizeText(event.venue);
+        detailVenue.textContent = venue && venue !== detailTitle.textContent ? venue : '';
+        detailVenue.hidden = !detailVenue.textContent;
 
-        const sourceUrl = event.official_url || event.source_url || '';
-        const ticketUrl = event.ticket_url || ((event.source_key === 'nitro' || /nitrotickets\.com/i.test(sourceUrl)) ? sourceUrl : '');
-        detailTickets.hidden = !ticketUrl;
-        detailTickets.href = ticketUrl || '#';
-        detailSource.hidden = !sourceUrl || sourceUrl === ticketUrl;
-        detailSource.href = sourceUrl || '#';
-        detailSource.textContent = event.source_label && /sherdog|tapology|ticketmaster/i.test(event.source_label) ? 'Event source' : 'Event page';
-        detailCalendar.href = calendarHref(event);
+        const sourceUrl = [event.official_url, event.source_url, event.ticket_url].map(externalEventUrl).find(Boolean);
+        setDetailLink(detailSource, sourceUrl);
+        const viewing = viewingById[event.id];
+        const watchUrl = viewing?.date === event.date ? externalEventUrl(viewing.url) : '';
+        setDetailLink(detailWatch, watchUrl);
+        detailWatch.textContent = watchUrl ? ['Where to watch', viewing.provider, viewing.market].filter(Boolean).join(' · ') : 'Where to watch';
+
+        const calendarUrl = calendarHref(event);
+        setDetailLink(detailCalendar, calendarUrl);
         detailCalendar.download = `${normalizeText(event.title || event.promotion || 'mma-event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mma-event'}.ics`;
 
-        updateDetailLock();
     }
 
     function renderClusterDetail(cluster) {
         detailEmpty.hidden = true;
         detailCard.hidden = true;
         clusterCard.hidden = false;
-        currentDetailEvent = null;
         const ordered = displayOrder(cluster.events);
         const first = ordered[0];
         clusterCount.textContent = `${ordered.length} events`;
@@ -1420,10 +1391,10 @@
   button.append(title, meta);
 
   const info = mainInfo(mergedEvent(event));
-  if (info.fighters.length >= 2 || info.weight) {
+  if (info.fighters.length >= 2) {
       const matchup = document.createElement('span');
       matchup.className = 'event-map-cluster-matchup';
-      const fighters = info.fighters.length >= 2 ? `${info.fighters[0]} vs. ${info.fighters[1]}` : 'Main event TBA';
+      const fighters = info.fighters.join(' vs. ');
       matchup.textContent = `${fighters}${info.weight ? ` · ${info.weight}` : ''}`;
       button.append(matchup);
   }
@@ -1432,7 +1403,6 @@
   clusterList.append(button);
         });
         hidePoster();
-        updateDetailLock();
     }
 
     function scrollDetailOnMobile({ smooth = true } = {}) {
@@ -1448,7 +1418,6 @@
         const changed = selectedEventId !== event.mapId || Boolean(selectedClusterKey);
         selectedEventId = event.mapId;
         selectedClusterKey = '';
-        setHoverPreview(false);
         renderEventDetail(event);
         renderSelectedState();
         renderResultSelectedState();
@@ -1462,35 +1431,11 @@
         const changed = selectedClusterKey !== nextKey || Boolean(selectedEventId);
         selectedEventId = '';
         selectedClusterKey = nextKey;
-        setHoverPreview(false);
         renderClusterDetail(cluster);
         renderSelectedState();
         renderResultSelectedState();
         syncUrl({ mode: changed ? history : 'replace' });
         if (scroll) scrollDetailOnMobile({ smooth: false });
-    }
-
-    function previewEvent(event) {
-        if (selectedEventId || selectedClusterKey) return;
-        setHoverPreview(true);
-        renderEventDetail(event);
-    }
-
-    function previewCluster(cluster) {
-        if (selectedEventId || selectedClusterKey) return;
-        setHoverPreview(true);
-        renderClusterDetail(cluster);
-    }
-
-    function restoreSelectedDetail() {
-        setHoverPreview(false);
-        const selected = filteredEvents.find(event => event.mapId === selectedEventId);
-        if (selected) return renderEventDetail(selected);
-        if (selectedClusterKey) {
-  const cluster = clusterFromKey(selectedClusterKey);
-  if (cluster) return renderClusterDetail(cluster);
-        }
-        showEmptyDetail();
     }
 
     function renderSelectedState() {
@@ -1555,12 +1500,6 @@
                 const event = cluster.events[0];
                 return `${normalizeText(event.promotion)} ${normalizeText(event.title)}, ${dateLabel(event)}`;
             })
-            .attr('data-level', cluster => cluster.events.length > 1 ? 'cluster' : cluster.events[0].levelCategory)
-            .attr('data-soon', cluster => String(cluster.events.some(event => {
-                if (!event.calendarDay) return false;
-                const difference = event.calendarDay.getTime() - localDay().getTime();
-                return difference >= 0 && difference < SOON_MS;
-            })))
             .attr('data-selected', cluster => {
       const clusterIds = selectedClusterKey
           ? new Set(selectedClusterKey.split('|').filter(Boolean))
@@ -1580,29 +1519,7 @@
         groups.filter(cluster => cluster.events.length > 1)
             .append('text').attr('class', 'event-map-pin-count')
             .text(cluster => cluster.events.length > 99 ? '99+' : cluster.events.length);
-        groups.append('title').text(cluster => {
-            if (cluster.events.length > 1) return `${cluster.events.length} events near ${cluster.events[0].city || cluster.events[0].stateName} — click to choose`;
-            const event = cluster.events[0];
-            return `${normalizeText(event.promotion)} · ${normalizeText(event.title)} · ${dateLabel(event)}`;
-        });
-
         groups
-  .on('mouseenter', (_, cluster) => {
-      if (!desktopHover.matches || selectedEventId || selectedClusterKey) return;
-      cluster.events.length > 1 ? previewCluster(cluster) : previewEvent(cluster.events[0]);
-  })
-  .on('mouseleave', () => {
-      if (!desktopHover.matches) return;
-      restoreSelectedDetail();
-  })
-  .on('focus', (_, cluster) => {
-      if (!desktopHover.matches || selectedEventId || selectedClusterKey) return;
-      cluster.events.length > 1 ? previewCluster(cluster) : previewEvent(cluster.events[0]);
-  })
-  .on('blur', () => {
-      if (!desktopHover.matches) return;
-      restoreSelectedDetail();
-  })
   .on('click', (event, cluster) => {
       event.stopPropagation();
       cluster.events.length > 1
@@ -1666,7 +1583,7 @@
         title.textContent = normalizeText(event.title) || normalizeText(event.promotion) || 'MMA event';
         const meta = document.createElement('span');
         meta.className = 'event-map-result-meta';
-        meta.textContent = `${normalizeText(event.promotion) || 'MMA'} · ${placeLabel(event) || 'Location TBA'} · ${levelLabel(event)}`;
+        meta.textContent = `${normalizeText(event.promotion) || 'MMA'} · ${placeLabel(event) || 'Location TBA'}`;
         copy.append(title, meta);
         button.append(date, copy);
         if (Number.isFinite(event.distanceMiles)) {
@@ -1948,6 +1865,8 @@
             .join('path')
             .attr('class', 'event-map-state')
             .attr('d', geoPath)
+            .attr('data-place-name', feature => normalizeText(feature.properties?.name) ||
+                (selectedUs ? STATES[STATE_BY_FIPS.get(String(feature.id))]?.[0] : '') || '')
             .attr('data-state', feature => selectedUs ? STATE_BY_FIPS.get(String(feature.id)) || '' : '')
             .on('click', (event, feature) => {
                 event.stopPropagation();
@@ -1972,7 +1891,6 @@
             city: normalizeText(event.city),
             stateCode: normalizeText(event.state_code || event.state),
             stateName: normalizeText(event.state),
-            levelCategory: levelCategory(event),
             distanceMiles: null,
             x: null, y: null
         }).filter(isFuture)
@@ -1994,7 +1912,6 @@
         mapViewButtons.forEach(button => button.addEventListener('click', () => setMobileView(button.dataset.mapView)));
         searchInput?.addEventListener('input', () => applyFilters());
         promotionFilter?.addEventListener('change', () => applyFilters());
-        levelFilter?.addEventListener('change', () => applyFilters());
         rangeButtons.forEach(button => {
             button.addEventListener('click', () => {
                 currentRange = button.dataset.range;
@@ -2011,28 +1928,6 @@
         resetButton?.addEventListener('click', resetMap);
         zoomInButton.addEventListener('click', () => d3.select(svgNode).transition().duration(180).call(zoomBehavior.scaleBy, 1.5));
         zoomOutButton.addEventListener('click', () => d3.select(svgNode).transition().duration(180).call(zoomBehavior.scaleBy, 1 / 1.5));
-        detailShare.addEventListener('click', async () => {
-            if (!currentDetailEvent) return;
-            const event = currentDetailEvent;
-            const url = new URL(window.location.href);
-            url.searchParams.set('event', event.mapId);
-            const payload = {
-                title: normalizeText(event.title) || normalizeText(event.promotion) || 'MMA event',
-                text: dateLabel(event) + ' · ' + placeLabel(event),
-                url: url.toString()
-            };
-            try {
-                if (navigator.share) await navigator.share(payload);
-                else if (navigator.clipboard) {
-                    await navigator.clipboard.writeText(payload.url);
-                    const original = detailShare.textContent;
-                    detailShare.textContent = 'Link copied';
-                    setTimeout(() => { detailShare.textContent = original; }, 1400);
-                }
-            } catch (error) {
-                if (error?.name !== 'AbortError') console.warn('Event share failed', error);
-            }
-        });
     }
 
     async function init() {
@@ -2063,6 +1958,7 @@
                 usFeatures.map(feature => [STATE_BY_FIPS.get(String(feature.id)), feature]).filter(([code]) => code)
             );
             worldFeatures = topojson.feature(world, world.objects.countries).features;
+            viewingById = eventData?.viewing || {};
             rawEvents = [...new Map((Array.isArray(eventData?.events) ? eventData.events : [])
                 .filter(event => event && event.id)
                 .map(event => [String(event.id), event])).values()];
