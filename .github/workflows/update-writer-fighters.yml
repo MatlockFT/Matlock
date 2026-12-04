@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: writer-fighter-data-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
@@ -171,6 +172,8 @@ jobs:
 
       - name: Commit refreshed fighter data
         if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -183,6 +186,8 @@ jobs:
             git fetch origin main
             git rebase -X theirs origin/main
             if git push origin HEAD:main; then
+              # Bot-token pushes do not trigger the Pages push workflow.
+              gh workflow run publish-website.yml --ref main
               exit 0
             fi
             if [ "$attempt" -lt 5 ]; then sleep "$attempt"; fi
