@@ -12,6 +12,13 @@
         document.head.append(stylesheet);
         controls.hidden = false;
         fallback.hidden = true;
+        const query = new URLSearchParams(window.location.search).get('q')?.trim();
+        if (query) {
+            const headerInput = document.querySelector('.navigation-search input');
+            if (headerInput) headerInput.value = query;
+            const instance = window.PagefindComponents.getInstanceManager().getInstance('default');
+            instance.triggerSearch(query);
+        }
     } catch {
         fallback.firstChild.textContent = 'Site search is temporarily unavailable. ';
     }

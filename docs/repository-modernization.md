@@ -89,7 +89,6 @@ Public routes that later stages must continue to protect:
 - `/breakdowns/`
 - `/event-map/`
 - `/on-this-day/`
-- `/ufc-roster/`
 - `/matchmaker/`
 - `/about/`
 - `/contact/`

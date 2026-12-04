@@ -7,8 +7,6 @@ const protectedCss = [
   "assets/event-map.css",
   "assets/event-map-japan.css",
   "assets/media-kit.css",
-  "assets/ufc-roster.css",
-  "assets/gallery.css",
   "assets/otd-event-poster-fallback.css"
 ];
 

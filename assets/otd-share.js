@@ -179,7 +179,7 @@
                             <span>Share the page link</span>
                             <div class="otd-share-platforms" aria-label="Share link on social platforms">
                                 <button type="button" data-otd-share-platform="x">X</button>
-                                <button type="button" data-otd-share-platform="facebook">Facebook</button>
+
                                 <button type="button" data-otd-share-platform="threads">Threads</button>
                                 <button type="button" data-otd-share-platform="reddit">Reddit</button>
                             </div>
@@ -294,7 +294,7 @@
         instagramButton.textContent = isTouchLike ? 'Instagram / Stories' : 'Prepare for Instagram';
         shareButton.textContent = navigator.share ? 'Share to apps' : 'Save + copy caption';
         note.textContent = isTouchLike
-            ? 'Instagram works through your phone’s share sheet. The caption is copied first, then the JPG is handed to the system so you can choose Instagram, Stories, Messages, Facebook, or another app.'
+            ? 'Instagram works through your phone’s share sheet. The caption is copied first, then the JPG is handed to the system so you can choose Instagram, Stories, Messages, or another app.'
             : activeFormat === 'story'
                 ? 'Desktop Instagram is best for feed posts. For Stories, the most reliable workflow is to download this 9:16 JPG and send it to your phone. Prepare for Instagram downloads the file, copies the caption, and opens Instagram.'
                 : 'Prepare for Instagram downloads the JPG, copies the caption, and opens Instagram in a new tab. Upload the downloaded image and paste the caption.';
@@ -679,7 +679,6 @@
         const title = `${activeEntry.headline}: ${activeEntry.title}`;
         const urls = {
             x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(link)}`,
-            facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`,
             threads: `https://www.threads.net/intent/post?text=${encodeURIComponent(caption)}`,
             reddit: `https://www.reddit.com/submit?url=${encodeURIComponent(link)}&title=${encodeURIComponent(title)}`
         };

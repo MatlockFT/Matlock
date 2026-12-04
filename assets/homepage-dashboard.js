@@ -199,7 +199,6 @@
             const details = [addition.division, addition.record].filter(Boolean).join(' · ');
             if (details) rosterBody.append(element('p', 'home-roster-meta', details));
         }
-        rosterBody.append(sectionLink('Roster →', '/ufc-roster/'));
     }
 
     async function loadRoster() {

@@ -15,7 +15,7 @@
   const copyButton = section.querySelector('[data-copy-link]');
   const platformLinks = [
     ...section.querySelectorAll(
-      '[data-share-x], [data-share-threads], [data-share-facebook], [data-share-reddit]'
+      '[data-share-x], [data-share-threads], [data-share-reddit]'
     )
   ];
   const instagramButtons = [...section.querySelectorAll('[data-share-instagram]')];

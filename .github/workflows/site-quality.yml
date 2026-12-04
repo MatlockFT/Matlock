@@ -87,7 +87,6 @@ jobs:
           node --check assets/on-this-day-stable.js
           node --check assets/otd-share-bootstrap.js
           node --check assets/otd-share-v3.js
-          node --check assets/ufc-roster.js
           node --check assets/event-map-v2.js
           node --check assets/event-map-enhancements.js
           node --check scripts/qa/check-brand-identity.mjs
@@ -157,7 +156,6 @@ jobs:
           node --check scripts/site-data/ufc/validate-ufc-roster-output.mjs
           node --check scripts/writer/publish-scheduled-posts.mjs
           node --check scripts/qa/summarize-lighthouse.mjs
-          node --check scripts/qa/check-mma-yellow-pages.mjs
 
       - name: Check UFC roster identity behavior
         run: |
@@ -190,15 +188,11 @@ jobs:
           grep -q 'height="640"' _layouts/default.html
           grep -q "site-live-strip-reserve" assets/site-shell.css
           grep -q "otd-list:empty" assets/site-shell.css
-          grep -q "grid-template-columns: repeat(2, minmax(0, 1fr))" assets/ufc-roster.css
-          grep -q "data-roster-active-count" ufc-roster.html
-          grep -q "data-roster-removals" ufc-roster.html
           grep -q "is-portrait" assets/on-this-day.js
           grep -q "animation-play-state: paused !important" assets/site-ticker.css
           grep -q "data-globe-home" index.html
           grep -q "v3-front" index.html
           grep -q "Shared optical row alignment" assets/site-consistency.css
-          grep -q "ufc-active-absence-confirmed" assets/ufc-roster.js
           grep -q "REMOVAL_CONFIRMATION_MISSES = 3" scripts/site-data/ufc/update-ufc-roster-v4.mjs
           grep -q "site.data.event_map_us" assets/data/event-map-live.json
           if grep -q 'data-news-refresh' news.html || grep -q 'data-news-status' news.html; then
@@ -257,9 +251,6 @@ jobs:
           node scripts/site-data/events/report-event-map-locations.mjs --check
           node scripts/site-data/events/validate-event-map-quality.mjs
           node scripts/site-data/events/check-event-map-architecture.mjs
-
-      - name: Check MMA Yellow Pages directory
-        run: npm run check:yellow-pages
 
       - name: Check bundled MMA news data
         run: npm run check:news

@@ -14,7 +14,7 @@ async function ready(page, url = BASE, { expectPins = true } = {}) {
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('[data-map-loading]')).toBeHidden({ timeout: 30000 });
-  // Mobile opens in Events view; its SVG pins exist but stay hidden until Map is selected.
+  // The same canvas serves desktop and the mobile Map view.
   if (expectPins) await expect(page.locator('.event-map-pin-group').first()).toHaveCount(1, { timeout: 30000 });
   return pageErrors;
 }
@@ -288,6 +288,7 @@ test.describe('North America regional map navigation', () => {
     await expectMapResults(page, await availableCountries());
     expect(new URL(page.url()).searchParams.get('subregion')).toBe('caribbean');
 
+    await page.locator('.event-map-filter-menu > summary').click();
     await country.selectOption('sint-maarten');
     await expectMapResults(page, ['sint-maarten']);
     expect(new URL(page.url()).searchParams.get('country')).toBe('sint-maarten');

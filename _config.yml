@@ -7,7 +7,7 @@ description: >-
 
 url: "https://mmamatlock.com"
 baseurl: ""
-asset_version: "450"
+asset_version: "451"
 lang: "en-US"
 locale: "en_US"
 
@@ -24,8 +24,6 @@ twitter:
   username: "MMAMatlock"
   card: "summary_large_image"
 
-facebook:
-  publisher: "https://www.facebook.com/mmamatlock"
 
 social:
   name: "MMA Matlock"
@@ -35,7 +33,6 @@ social:
     - "https://www.instagram.com/mmamatlock/"
     - "https://www.threads.net/@mmamatlock"
     - "https://www.tiktok.com/@mmamatlock"
-    - "https://www.facebook.com/mmamatlock"
     - "https://verdictmma.com/profile/mmamatlock"
 
 # Add verification tokens here after registering the site
@@ -54,39 +51,27 @@ adsense:
   banner_slot: ""
 
 nav:
-  - name: "News"
-    link: "/news/"
+  - name: "Home"
+    link: "/"
 
   - name: "Breakdowns"
     link: "/breakdowns/"
 
-  - name: "Event Map"
-    link: "/event-map/"
-
-  - name: "On This Day"
-    link: "/on-this-day/"
-
-  - name: "UFC Roster"
-    link: "/ufc-roster/"
-
-  - name: "Divisional Rankings"
+  - name: "Rankings"
     link: "/ufc-rankings/"
 
   - name: "Matchmaker"
     link: "/matchmaker/"
 
-  - name: "Search"
-    link: "/search/"
+  - name: "On This Day"
+    link: "/on-this-day/"
+
+  - name: "News"
+    link: "/news/"
 
 footer_nav:
   - name: "About"
     link: "/about/"
-
-  - name: "Picture Gallery"
-    link: "/picture-gallery"
-
-  - name: "MMA Yellow Pages"
-    link: "/mma-yellowpages"
 
   - name: "Contact"
     link: "/contact/"

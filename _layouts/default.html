@@ -361,6 +361,13 @@
 
                     
 
+                    <div class="navigation-tools">
+                        <form class="navigation-search" role="search" aria-label="Site search" action="{{ '/search/' | relative_url }}" method="get">
+                            <input type="search" name="q" aria-label="Search MMA Matlock" placeholder="Search site" required>
+                            <button type="submit" aria-label="Submit search">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+                            </button>
+                        </form>
                     {% if use_editorial_shell %}
                         <div class="site-theme-control">
                             <button
@@ -377,6 +384,7 @@
                             </button>
                         </div>
                     {% endif %}
+                    </div>
                 </div>
             </div>
         </nav>
@@ -409,7 +417,6 @@
                     <div class="v3-footer-follow">
                         <strong>FOLLOW</strong>
                         <a href="https://x.com/MMAMatlock" target="_blank" rel="me noopener noreferrer">X</a>
-                        <a href="https://www.facebook.com/mmamatlock" target="_blank" rel="me noopener noreferrer">Facebook</a>
                         <a href="https://www.instagram.com/mmamatlock/" target="_blank" rel="me noopener noreferrer">Instagram</a>
                         <a href="https://www.youtube.com/@MMAMatlock" target="_blank" rel="me noopener noreferrer">YouTube</a>
                     </div>
@@ -426,16 +433,13 @@
                     <section>
                         <h2>Tools</h2>
                         <a href="{{ '/event-map/' | relative_url }}">Event Map</a>
-                        <a href="{{ '/ufc-roster/' | relative_url }}">UFC Roster</a>
                         <a href="{{ '/ufc-rankings/' | relative_url }}">Divisional Rankings</a>
                         <a href="{{ '/matchmaker/' | relative_url }}">Matchmaker</a>
-                        <a href="{{ '/mma-yellowpages' | relative_url }}">MMA Yellow Pages</a>
                     </section>
 
                     <section>
                         <h2>Matlock</h2>
                         <a href="{{ '/about/' | relative_url }}">About</a>
-                        <a href="{{ '/picture-gallery' | relative_url }}">Picture Gallery</a>
                         <a href="{{ '/contact/' | relative_url }}">Contact</a>
                         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
                     </section>

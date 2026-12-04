@@ -122,25 +122,6 @@
       "publicContract": false
     },
     {
-      "id": "yellow-pages-directory",
-      "storage": "build-time",
-      "paths": [
-        "_data/mma_yellow_pages.json"
-      ],
-      "lifecycle": "curated-input",
-      "owner": "site",
-      "producers": [
-        "manual:curated-directory"
-      ],
-      "consumers": [
-        "mma-yellowpages.html",
-        "scripts/qa/check-mma-yellow-pages.mjs"
-      ],
-      "safeToRegenerate": false,
-      "safeToDeleteFromRepository": false,
-      "publicContract": false
-    },
-    {
       "id": "otd-jekyll-lead-index",
       "storage": "build-time",
       "paths": [

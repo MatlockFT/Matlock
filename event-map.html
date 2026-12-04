@@ -36,39 +36,30 @@ page_scripts:
         </div>
     </header>
 
-    <nav class="event-map-regions" aria-label="Map region" role="group">
-        <button type="button" data-region="world" aria-pressed="true">World</button>
-        <button type="button" data-region="north-america" aria-pressed="false">North America</button>
-        <button type="button" data-region="south-america" aria-pressed="false">South America</button>
-        <button type="button" data-region="asia" aria-pressed="false">Asia</button>
-        <button type="button" data-region="europe" aria-pressed="false">Europe</button>
-        <button type="button" data-region="oceania" aria-pressed="false">Oceania</button>
-        <button type="button" data-region="africa" aria-pressed="false">Africa</button>
-    </nav>
-    <nav class="event-map-north-america-subregions" data-north-america-subregions aria-label="North America subregion" hidden>
-        <button type="button" data-north-america-subregion="mainland" aria-pressed="true">US / Canada / Mexico</button>
-        <button type="button" data-north-america-subregion="central-america" aria-pressed="false">Central America</button>
-        <button type="button" data-north-america-subregion="caribbean" aria-pressed="false">Caribbean</button>
-    </nav>
-    <nav class="event-map-asia-subregions" data-asia-subregions aria-label="Asia subregion" hidden>
-        <button type="button" data-asia-subregion="east-asia" aria-pressed="true">East Asia</button>
-        <button type="button" data-asia-subregion="southeast-asia" aria-pressed="false">Southeast Asia</button>
-        <button type="button" data-asia-subregion="south-asia" aria-pressed="false">South Asia</button>
-        <button type="button" data-asia-subregion="central-asia" aria-pressed="false">Central Asia</button>
-        <button type="button" data-asia-subregion="west-asia" aria-pressed="false">West Asia</button>
-    </nav>
-    <div class="event-map-region-options">
-        <label class="event-map-control">
-            <span>Country</span>
-            <select data-country-filter aria-label="Filter map by country">
-                <option value="all">All countries</option>
-            </select>
-        </label>
-        <span class="event-map-region-summary" data-map-region-summary aria-live="polite">World</span>
-        <span class="event-map-event-counter" data-event-count aria-live="off" hidden></span>
-    </div>
-
     <div class="event-map-toolbar" aria-label="Event Map controls">
+        <label class="event-map-control event-map-control--search">
+            <span>Find an event</span>
+            <input type="search" data-event-search placeholder="Promotion, city or event" autocomplete="off" aria-label="Search MMA events">
+        </label>
+        <details class="event-map-filter-menu">
+            <summary>Filters</summary>
+            <div class="event-map-filter-fields">
+                <label class="event-map-control">
+                    <span>Country</span>
+                    <select data-country-filter aria-label="Filter map by country">
+                        <option value="all">All countries</option>
+                    </select>
+                </label>
+                <label class="event-map-control">
+                    <span>Promotion</span>
+                    <select data-promotion-filter aria-label="Filter by MMA promotion"><option value="">All promotions</option></select>
+                </label>
+                <div class="event-map-near-controls">
+                    <button type="button" class="event-map-near-button" data-near-me aria-pressed="false">Near me</button>
+                    <span class="event-map-near-status" data-near-status aria-live="polite"></span>
+                </div>
+            </div>
+        </details>
         <div class="event-map-range" role="group" aria-label="Date range">
             <button type="button" data-range="today" aria-pressed="false">Today</button>
             <button type="button" data-range="week" aria-pressed="true">This week</button>
@@ -77,66 +68,80 @@ page_scripts:
             <button type="button" data-range="all">All upcoming</button>
         </div>
 
-        <div class="event-map-near-controls">
-            <button type="button" class="event-map-near-button" data-near-me aria-pressed="false">Near me</button>
-            <span class="event-map-near-status" data-near-status aria-live="polite"></span>
-        </div>
-
     </div>
 
-    <div class="event-map-region-filters">
-        <label class="event-map-control event-map-control--search">
-            <span>Find an event</span>
-            <input type="search" data-event-search placeholder="Promotion, city or event" autocomplete="off" aria-label="Search MMA events">
-        </label>
-        <label class="event-map-control">
-            <span>Promotion</span>
-            <select data-promotion-filter aria-label="Filter by MMA promotion"><option value="">All promotions</option></select>
-        </label>
-    </div>
     <div class="event-map-mobile-switch" role="group" aria-label="Mobile map display">
-        <button type="button" data-map-view="events" aria-pressed="true">Events</button>
-        <button type="button" data-map-view="map" aria-pressed="false">Map</button>
+        <button type="button" data-map-view="events" aria-pressed="false">Events</button>
+        <button type="button" data-map-view="map" aria-pressed="true">Map</button>
     </div>
-    <details class="event-map-country-watch" data-mexico-watchlist>
-        <summary>Other Mexican MMA promotions</summary>
-        <div>
-            <a href="https://luxfightleague.com/" target="_blank" rel="noopener noreferrer">LUX Fight League</a>
-            <a href="https://peleasextremmas.com/" target="_blank" rel="noopener noreferrer">Peleas ExtreMMAs</a>
-            <a href="https://www.supremefightnight.com/event-list" target="_blank" rel="noopener noreferrer">Supreme Fight Night</a>
-            <a href="https://www.localgymsandfitness.com/MX/Morelia/1001171969756849/Xtreme-Spartans-League" target="_blank" rel="noopener noreferrer">Xtreme Spartans League</a>
-        </div>
-    </details>
 
     <div class="event-map-layout">
-        <section class="event-map-stage" aria-label="Interactive MMA event map">
-            <div class="event-map-loading" data-map-loading>
-                Loading event map…
-            </div>
+        <div class="event-map-workspace">
+            <section class="event-map-stage" aria-label="Interactive MMA event map">
+                <div class="event-map-loading" data-map-loading>
+                    Loading event map…
+                </div>
 
-            <svg
-                class="event-map-svg"
-                data-map-svg
-                viewBox="0 0 960 600"
-                role="group"
-                aria-label="Map of upcoming MMA events"
-            ></svg>
+                <svg
+                    class="event-map-svg"
+                    data-map-svg
+                    viewBox="0 0 960 600"
+                    role="group"
+                    aria-label="Map of upcoming MMA events"
+                ></svg>
 
-            <p class="event-map-globe-hint" data-globe-controls hidden>Drag to rotate</p>
-            <span class="event-map-reticle" data-map-reticle aria-hidden="true" hidden></span>
+                <p class="event-map-globe-hint" data-globe-controls hidden>Drag to rotate</p>
+                <span class="event-map-reticle" data-map-reticle aria-hidden="true" hidden></span>
 
-            <div class="event-map-zoom-controls" aria-label="Map zoom controls">
-                <button type="button" data-map-zoom-in aria-label="Zoom in">+</button>
-                <button type="button" data-map-zoom-out aria-label="Zoom out">−</button>
-                <button type="button" data-map-zoom-reset aria-label="Reset map view">↺</button>
+                <div class="event-map-zoom-controls" aria-label="Map zoom controls">
+                    <button type="button" data-map-zoom-in aria-label="Zoom in">+</button>
+                    <button type="button" data-map-zoom-out aria-label="Zoom out">−</button>
+                    <button type="button" data-map-zoom-reset aria-label="Reset map view">↺</button>
+                </div>
+                <div class="event-map-globe-rotation" data-globe-controls aria-label="Globe rotation" role="group" hidden>
+                    <button type="button" data-map-rotate="-1" aria-label="Rotate globe left">←</button>
+                    <button type="button" data-map-rotate="1" aria-label="Rotate globe right">→</button>
+                </div>
+            </section>
+
+            <div class="event-map-browse">
+                <nav class="event-map-regions" aria-label="Map region" role="group">
+                    <button type="button" data-region="world" aria-pressed="true">World</button>
+                    <button type="button" data-region="north-america" aria-pressed="false">North America</button>
+                    <button type="button" data-region="south-america" aria-pressed="false">South America</button>
+                    <button type="button" data-region="asia" aria-pressed="false">Asia</button>
+                    <button type="button" data-region="europe" aria-pressed="false">Europe</button>
+                    <button type="button" data-region="oceania" aria-pressed="false">Oceania</button>
+                    <button type="button" data-region="africa" aria-pressed="false">Africa</button>
+                </nav>
+                <nav class="event-map-north-america-subregions" data-north-america-subregions aria-label="North America subregion" hidden>
+                    <button type="button" data-north-america-subregion="mainland" aria-pressed="true">US / Canada / Mexico</button>
+                    <button type="button" data-north-america-subregion="central-america" aria-pressed="false">Central America</button>
+                    <button type="button" data-north-america-subregion="caribbean" aria-pressed="false">Caribbean</button>
+                </nav>
+                <nav class="event-map-asia-subregions" data-asia-subregions aria-label="Asia subregion" hidden>
+                    <button type="button" data-asia-subregion="east-asia" aria-pressed="true">East Asia</button>
+                    <button type="button" data-asia-subregion="southeast-asia" aria-pressed="false">Southeast Asia</button>
+                    <button type="button" data-asia-subregion="south-asia" aria-pressed="false">South Asia</button>
+                    <button type="button" data-asia-subregion="central-asia" aria-pressed="false">Central Asia</button>
+                    <button type="button" data-asia-subregion="west-asia" aria-pressed="false">West Asia</button>
+                </nav>
+                <span class="event-map-region-summary" data-map-region-summary aria-live="polite">World</span>
+                <span class="event-map-event-counter" data-event-count aria-live="off" hidden></span>
             </div>
-            <div class="event-map-globe-rotation" data-globe-controls aria-label="Globe rotation" role="group" hidden>
-                <button type="button" data-map-rotate="-1" aria-label="Rotate globe left">←</button>
-                <button type="button" data-map-rotate="1" aria-label="Rotate globe right">→</button>
-            </div>
-        </section>
+            <details class="event-map-country-watch" data-mexico-watchlist>
+                <summary>Other Mexican MMA promotions</summary>
+                <div>
+                    <a href="https://luxfightleague.com/" target="_blank" rel="noopener noreferrer">LUX Fight League</a>
+                    <a href="https://peleasextremmas.com/" target="_blank" rel="noopener noreferrer">Peleas ExtreMMAs</a>
+                    <a href="https://www.supremefightnight.com/event-list" target="_blank" rel="noopener noreferrer">Supreme Fight Night</a>
+                    <a href="https://www.localgymsandfitness.com/MX/Morelia/1001171969756849/Xtreme-Spartans-League" target="_blank" rel="noopener noreferrer">Xtreme Spartans League</a>
+                </div>
+            </details>
+        </div>
 
         <aside class="event-map-detail" data-event-detail aria-live="polite">
+            <button type="button" class="event-map-detail-close" data-map-close-detail aria-label="Close event details">×</button>
             <div data-event-detail-empty hidden></div>
 
             <section class="event-map-cluster-card" data-cluster-card hidden>

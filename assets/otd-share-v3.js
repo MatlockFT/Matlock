@@ -184,7 +184,7 @@
                             <span>Share the page link</span>
                             <div class="otd-share-platforms">
                                 <button type="button" data-otd-share-platform="x">X</button>
-                                <button type="button" data-otd-share-platform="facebook">Facebook</button>
+
                                 <button type="button" data-otd-share-platform="threads">Threads</button>
                                 <button type="button" data-otd-share-platform="reddit">Reddit</button>
                             </div>
@@ -689,7 +689,6 @@
         const title = `${activeEntry.headline}: ${activeEntry.title}`;
         const urls = {
             x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(link)}`,
-            facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`,
             threads: `https://www.threads.net/intent/post?text=${encodeURIComponent(activeEntry.caption)}`,
             reddit: `https://www.reddit.com/submit?url=${encodeURIComponent(link)}&title=${encodeURIComponent(title)}`
         };

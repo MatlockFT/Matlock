@@ -11,7 +11,6 @@ const pages = [
   { slug: 'news', path: '/news/', ready: '.news-page' },
   { slug: 'event-map', path: '/event-map/', ready: '.event-map-page' },
   { slug: 'on-this-day', path: '/on-this-day/', ready: '.otd-page' },
-  { slug: 'roster', path: '/ufc-roster/', ready: '.ufc-roster-page' },
   { slug: 'breakdowns', path: '/breakdowns/', ready: '.archive-page' },
 ];
 
@@ -52,11 +51,7 @@ async function waitForPage(page, entry) {
       const list = document.querySelector('[data-otd-list]');
       return list && list.children.length > 0;
     }, null, { timeout: 30000 }).catch(() => {});
-  } else if (entry.slug === 'roster') {
-    await page.waitForFunction(() => {
-      const list = document.querySelector('[data-roster-list]');
-      return list && list.getAttribute('aria-busy') === 'false';
-    }, null, { timeout: 30000 }).catch(() => {});
+
   }
 
   await page.evaluate(() => document.fonts?.ready).catch(() => {});
@@ -244,7 +239,7 @@ test.describe('Article social sharing', () => {
 
     expect(await page.locator('[data-share-x]').getAttribute('href')).toContain('twitter.com/intent/tweet');
     expect(await page.locator('[data-share-threads]').getAttribute('href')).toContain('threads.net/intent/post');
-    expect(await page.locator('[data-share-facebook]').getAttribute('href')).toContain('facebook.com/sharer/sharer.php');
+    await expect(page.locator('[data-share-facebook]')).toHaveCount(0);
     expect(await page.locator('[data-share-reddit]').getAttribute('href')).toContain('reddit.com/submit');
 
     await expect(page.locator('[data-share-instagram="post"]')).toBeVisible();
@@ -468,7 +463,6 @@ test.describe('Article native sharing on mobile', () => {
     for (const selector of [
       '[data-share-x]',
       '[data-share-threads]',
-      '[data-share-facebook]',
       '[data-share-reddit]'
     ]) {
       await expect(page.locator(selector)).not.toHaveAttribute('target', '_blank');
@@ -642,11 +636,9 @@ test.describe('V3 site rollout', () => {
     const routes = [
     ['/', '[data-globe-home]'], ['/news/', '[data-editorial-v3]'], ['/breakdowns/', '[data-editorial-v3]'],
     ['/event-map/', '[data-editorial-v3]'],
-    ['/on-this-day/', '[data-editorial-v3]'], ['/ufc-roster/', '[data-editorial-v3]'],
+    ['/on-this-day/', '[data-editorial-v3]'],
     ['/matchmaker/', '[data-editorial-v3]'], ['/about/', '[data-editorial-v3]'], ['/contact/', '[data-editorial-v3]'],
-    ['/privacy/', '[data-editorial-v3]'], ['/media-kit/', '[data-editorial-v3]'],
-['/mma-yellowpages', '[data-editorial-v3]'],
-    ['/picture-gallery', '[data-editorial-v3]']
+    ['/privacy/', '[data-editorial-v3]'], ['/media-kit/', '[data-editorial-v3]']
   ];
               for (const [route, ready] of routes) {
     test(route + ' uses the V3 shell', async ({ page }) => {

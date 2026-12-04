@@ -247,7 +247,7 @@
 
         const focusable = [
             ...navigationPanel.querySelectorAll(
-                "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])"
+                "a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex='-1'])"
             )
         ].filter(node => !node.inert && node.offsetParent !== null);
 

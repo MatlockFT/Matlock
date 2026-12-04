@@ -218,7 +218,6 @@ h3 {
 .archive-header,
 .news-page-header,
 .event-map-hero,
-.ufc-roster-hero,
 .otd-page-header {
     margin: 0 0 var(--page-header-gap);
     padding: 0 0 var(--page-header-padding);
@@ -228,7 +227,6 @@ h3 {
 .archive-header h1,
 .news-page-header h1,
 .event-map-hero h1,
-.ufc-roster-hero h1,
 .otd-page-header h1 {
     margin: 0;
     color: #ffffff;
@@ -241,18 +239,6 @@ h3 {
     overflow-wrap: normal;
     word-break: normal;
     hyphens: none;
-}
-
-/* Roster keeps its useful live-state indicator, but its label/title now use
-   the same vertical rhythm as the other primary tools. */
-.ufc-roster-eyebrow {
-    margin-bottom: .22rem;
-    font-size: .625rem;
-    line-height: 1;
-}
-
-.ufc-roster-live-status {
-    margin-bottom: .02rem;
 }
 
 /* On This Day has useful date controls inside the header. Keep them compact
@@ -277,7 +263,6 @@ h3 {
 .privacy-hero h1,
 .privacy-summary h2,
 .privacy-content h2,
-.mma-gallery-hero h1,
 .media-kit-hero h1,
 .media-kit-section-heading h2,
 .media-kit-panel h2,
@@ -290,25 +275,20 @@ h3 {
 .simple-about-hero,
 .contact-hero,
 .privacy-hero,
-.mma-gallery-hero,
-.media-kit-hero,
-.yellow-pages-cover {
+.media-kit-hero {
     margin-top: 0;
 }
 
 .simple-about-hero,
 .contact-page .contact-hero-simple,
 .privacy-hero,
-.mma-gallery-hero,
-.media-kit-hero,
-.yellow-pages-cover {
+.media-kit-hero {
     margin-bottom: var(--feature-page-gap);
 }
 
 .simple-about-hero h1,
 .contact-hero-main h1,
 .privacy-hero h1,
-.mma-gallery-hero h1,
 .media-kit-hero h1 {
     font-size: var(--feature-page-title-size);
     line-height: .98;
@@ -331,8 +311,7 @@ h3 {
 
 .media-kit-stat strong,
 .media-kit-proof strong,
-.media-kit-platform-lead strong,
-.ufc-roster-rank {
+.media-kit-platform-lead strong {
     line-height: 1;
 }
 
@@ -344,7 +323,6 @@ h3 {
     .event-card-section-heading,
     .news-section-heading,
     .otd-compact-header,
-    .ufc-roster-section-header,
     .event-map-results > header
 ) {
     align-items: center;
@@ -356,7 +334,6 @@ h3 {
     .event-card-section-heading,
     .news-section-heading,
     .otd-compact-header,
-    .ufc-roster-section-header,
     .event-map-results > header
 ) > :where(h1, h2, h3, a, span, div) {
     margin-block: 0;
@@ -367,8 +344,7 @@ h3 {
     .home-panel-heading,
     .event-card-section-heading,
     .news-section-heading,
-    .otd-compact-header,
-    .ufc-roster-section-header
+    .otd-compact-header
 ) > :where(h1, h2, h3, a, span) {
     line-height: 1;
 }
@@ -435,12 +411,6 @@ h3 {
     content: "Loading history…";
 }
 
-/* Keep section labels where they add context; the gallery's old top label was
-   redundant with its title. */
-.mma-gallery-hero-copy > .eyebrow {
-    display: none;
-}
-
 /* Event Map utility labels should read as UI, not decoration. */
 .event-map-detail-lock,
 .event-map-detail-topline,
@@ -463,8 +433,7 @@ html.readable-mode h1,
 html.readable-mode h2,
 html.readable-mode h3,
 html.readable-mode h4,
-html.readable-mode .mobile-brand,
-html.readable-mode .ufc-roster-rank {
+html.readable-mode .mobile-brand {
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 800;
     letter-spacing: 0.005em;
@@ -492,8 +461,7 @@ html.readable-mode .homepage-intro-description {
 
 html.readable-mode .article-card-content,
 html.readable-mode .post-share,
-html.readable-mode .event-map-detail-card,
-html.readable-mode .ufc-roster-card {
+html.readable-mode .event-map-detail-card {
     line-height: 1.65;
 }
 
@@ -537,9 +505,7 @@ html.reduce-motion .site-news-track {
 html.reduce-motion .article-card:hover,
 html.reduce-motion .featured-image:hover img,
 html.reduce-motion .article-card-image:hover img,
-html.reduce-motion .news-card:hover img,
-html.reduce-motion .mma-gallery-card:hover,
-html.reduce-motion .mma-gallery-image-button:hover img {
+html.reduce-motion .news-card:hover img {
     transform: none !important;
 }
 
@@ -659,9 +625,6 @@ html.reduce-motion .mma-gallery-image-button:hover img {
         font-size: 0.72rem;
     }
 
-    .ufc-roster-hero {
-        gap: .45rem;
-    }
 
     .otd-page-header .otd-page-date-row {
         margin-top: .2rem;

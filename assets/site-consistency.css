@@ -17,12 +17,10 @@
     .archive-page,
     .news-page,
     .event-map-page,
-    .ufc-roster-page,
     .otd-page,
     .simple-about-page,
     .contact-page,
     .privacy-page,
-    .mma-gallery-page,
     .media-kit-page
 ) {
     margin-inline: auto;
@@ -34,7 +32,6 @@
 :where(
     .archive-page,
     .event-map-page,
-    .ufc-roster-page,
     .otd-page
 ) {
     padding-top: 0;
@@ -45,7 +42,6 @@
     .archive-page,
     .news-page,
     .event-map-page,
-    .ufc-roster-page,
     .otd-page
 ) :where(section, article, header, footer, div, nav, aside) {
     min-width: 0;
@@ -56,7 +52,6 @@
     .archive-page,
     .news-page,
     .event-map-page,
-    .ufc-roster-page,
     .otd-page
 ) img {
     max-width: 100%;
@@ -211,7 +206,6 @@
         .archive-page,
         .news-page,
         .event-map-page,
-        .ufc-roster-page,
         .otd-page
     ) {
         width: 100%;
@@ -222,7 +216,6 @@
     .news-section-heading,
     .section-header,
     .home-panel-heading,
-    .ufc-roster-toolbar,
     .otd-page-date-row {
         min-width: 0;
     }
@@ -231,7 +224,6 @@
     .news-section-heading > *,
     .section-header > *,
     .home-panel-heading > *,
-    .ufc-roster-toolbar > *,
     .otd-page-date-row > * {
         min-width: 0;
     }

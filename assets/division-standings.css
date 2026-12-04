@@ -349,13 +349,6 @@
     white-space: nowrap;
 }
 
-.ufc-roster-page-v3 .division-rankings__roster-link {
-    display: inline-block;
-    margin-top: .65rem;
-    color: var(--v3-ink);
-    font-size: .95rem;
-    text-decoration: underline;
-}
 
 @media (max-width: 860px) {
     .division-rankings__grid { grid-template-columns: minmax(0, 1fr); }

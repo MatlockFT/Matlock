@@ -20,9 +20,6 @@ on:
       - "scripts/site-data/ufc/build-ufc-canonical-roster.mjs"
       - "scripts/site-data/ufc/validate-ufc-roster-output.mjs"
       - "scripts/site-data/ufc/check-ufc-antidoping.mjs"
-      - "ufc-roster.html"
-      - "assets/ufc-roster.js"
-      - "assets/ufc-roster.css"
       - "assets/ufc-roster-backfill.json"
   schedule:
     - cron: "4-59/15 * * * *"
