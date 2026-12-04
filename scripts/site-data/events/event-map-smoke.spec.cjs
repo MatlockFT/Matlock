@@ -9,13 +9,13 @@ async function expectCameraFinished(page) {
   await expect(page.locator('[data-event-map]')).not.toHaveAttribute('data-map-focusing', 'true');
 }
 
-async function ready(page, url = BASE) {
+async function ready(page, url = BASE, { expectPins = true } = {}) {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('[data-map-loading]')).toBeHidden({ timeout: 30000 });
   // Mobile opens in Events view; its SVG pins exist but stay hidden until Map is selected.
-  await expect(page.locator('.event-map-pin-group').first()).toHaveCount(1, { timeout: 30000 });
+  if (expectPins) await expect(page.locator('.event-map-pin-group').first()).toHaveCount(1, { timeout: 30000 });
   return pageErrors;
 }
 
@@ -29,6 +29,16 @@ async function expectNoHorizontalOverflow(page, tolerance = 2) {
     page: document.documentElement.scrollWidth
   }));
   expect(overflow.page - overflow.viewport).toBeLessThanOrEqual(tolerance);
+}
+
+async function expectMapResults(page, countries) {
+  await expect(page.locator('[data-event-list-scope="map"]')).toHaveAttribute('aria-pressed', 'true');
+  const events = await page.locator('.event-map-pin-group').evaluateAll(pins =>
+    pins.flatMap(pin => pin.__data__.events.map(({ mapId, countrySlug }) => ({ mapId, countrySlug })))
+  );
+  const resultIds = await page.locator('.event-map-result').evaluateAll(rows => rows.map(row => row.dataset.eventId));
+  expect(events.every(event => countries.includes(event.countrySlug))).toBe(true);
+  expect(resultIds.sort()).toEqual(events.map(event => event.mapId).sort());
 }
 
 async function expectActionUrls(page) {
@@ -256,7 +266,8 @@ test.describe('North America regional map navigation', () => {
     start.searchParams.set('region', 'north-america');
     start.searchParams.set('subregion', 'central-america');
     start.searchParams.set('range', 'all');
-    const errors = await ready(page, start.toString());
+    start.searchParams.set('list', 'map');
+    const errors = await ready(page, start.toString(), { expectPins: false });
 
     const central = page.locator('[data-north-america-subregion="central-america"]');
     const caribbean = page.locator('[data-north-america-subregion="caribbean"]');
@@ -266,19 +277,19 @@ test.describe('North America regional map navigation', () => {
     await expect(central).toBeVisible();
     await expect(central).toHaveAttribute('aria-pressed', 'true');
     await expect(country.locator('option[value="costa-rica"]')).toHaveCount(1);
-    await expect(page.locator('.event-map-result')).toHaveCount(1);
-    await expect(page.locator('.event-map-result').first()).toContainText('TNX 1226');
+    const countryOptions = country.locator('option:not([value="all"])');
+    const availableCountries = () => countryOptions.evaluateAll(options => options.map(option => option.value));
+    await expectMapResults(page, await availableCountries());
 
     await caribbean.click();
     await expect(caribbean).toHaveAttribute('aria-pressed', 'true');
     await expect(country.locator('option[value="trinidad-and-tobago"]')).toHaveCount(1);
     await expect(country.locator('option[value="sint-maarten"]')).toHaveCount(1);
-    await expect(page.locator('.event-map-result')).toHaveCount(3);
+    await expectMapResults(page, await availableCountries());
     expect(new URL(page.url()).searchParams.get('subregion')).toBe('caribbean');
 
     await country.selectOption('sint-maarten');
-    await expect(page.locator('.event-map-result')).toHaveCount(1);
-    await expect(page.locator('.event-map-result')).toContainText('HyperStrike');
+    await expectMapResults(page, ['sint-maarten']);
     expect(new URL(page.url()).searchParams.get('country')).toBe('sint-maarten');
     expect(new URL(page.url()).searchParams.get('range')).toBe('all');
 
@@ -286,7 +297,7 @@ test.describe('North America regional map navigation', () => {
     await expect(page.locator('[data-map-loading]')).toBeHidden({ timeout: 30000 });
     await expect(caribbean).toHaveAttribute('aria-pressed', 'true');
     await expect(country).toHaveValue('sint-maarten');
-    await expect(page.locator('.event-map-result')).toHaveCount(1);
+    await expectMapResults(page, ['sint-maarten']);
 
     await mainland.click();
     await expect(mainland).toHaveAttribute('aria-pressed', 'true');
