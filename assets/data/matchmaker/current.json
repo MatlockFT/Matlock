@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-03T13:13:05.528Z"
+      "checkedAt": "2026-12-04T08:18:17.212Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-03T13:13:49.555Z",
+      "checkedAt": "2026-12-04T08:18:58.096Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -30780,13 +30780,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": {
-        "event": "Oliveira vs Lopes",
-        "date": "2026-12-12",
-        "source": "https://www.ufc.com/event/ufc-335",
-        "opponent": "Damian Pinas",
-        "opponentId": "damian-pinas"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -64050,7 +64044,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 335",
+        "date": "2026-12-12",
+        "source": "https://www.ufc.com/event/ufc-335"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -137404,13 +137402,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": {
-        "event": "Brady vs Bonfim",
-        "date": "2027-01-23",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
-        "opponent": "Ramiro Jimenez",
-        "opponentId": "ramiro-jimenez"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -271204,13 +271196,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": {
-        "event": "Brady vs Bonfim",
-        "date": "2027-01-23",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
-        "opponent": "Jamall Emmers",
-        "opponentId": "jamall-emmers"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -286452,7 +286438,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2026-12-05",
+        "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -301326,13 +301316,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": {
-        "event": "Adesanya vs Magomedov",
-        "date": "2026-12-05",
-        "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
-        "opponent": "Israel Adesanya",
-        "opponentId": "israel-adesanya"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
