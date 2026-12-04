@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T12:57:19.952Z",
+  "generated_at": "2026-12-04T08:17:08.745Z",
   "source": "UFC.com + BestFightOdds",
   "events": [
     {
@@ -13,11 +13,11 @@
           "fighters": [
             {
               "name": "Israel Adesanya",
-              "moneyline": "-166"
+              "moneyline": "-188"
             },
             {
-              "name": "Shara Magomedov",
-              "moneyline": "+130"
+              "name": "Roman Kopylov",
+              "moneyline": "+152"
             }
           ]
         },
@@ -27,7 +27,7 @@
           "fighters": [
             {
               "name": "Ian Machado Garry",
-              "moneyline": "-178"
+              "moneyline": "-170"
             },
             {
               "name": "Yaroslav Amosov",
@@ -41,7 +41,7 @@
           "fighters": [
             {
               "name": "Luke Riley",
-              "moneyline": "-132"
+              "moneyline": "-128"
             },
             {
               "name": "Gabriel Santos",
@@ -55,11 +55,11 @@
           "fighters": [
             {
               "name": "Levan Chokheli",
-              "moneyline": "+138"
+              "moneyline": "+142"
             },
             {
               "name": "Islam Dulatov",
-              "moneyline": "-178"
+              "moneyline": "-176"
             }
           ]
         },
@@ -69,11 +69,11 @@
           "fighters": [
             {
               "name": "Mairon Santos",
-              "moneyline": "+255"
+              "moneyline": "+260"
             },
             {
               "name": "Akbar Abdullaev",
-              "moneyline": "-350"
+              "moneyline": "-340"
             }
           ]
         },
@@ -83,7 +83,7 @@
           "fighters": [
             {
               "name": "Magomed Tuchalov",
-              "moneyline": "-200"
+              "moneyline": "-192"
             },
             {
               "name": "Ion Cutelaba",
@@ -97,11 +97,11 @@
           "fighters": [
             {
               "name": "Uran Satybaldiev",
-              "moneyline": "-150"
+              "moneyline": "-148"
             },
             {
               "name": "Ivan Gnizditskiy",
-              "moneyline": "+118"
+              "moneyline": "+122"
             }
           ]
         },
@@ -111,7 +111,7 @@
           "fighters": [
             {
               "name": "Abdul Hussein",
-              "moneyline": "-196"
+              "moneyline": "-188"
             },
             {
               "name": "Hecher Sosa",
@@ -125,11 +125,11 @@
           "fighters": [
             {
               "name": "Mateusz Rębecki",
-              "moneyline": "-138"
+              "moneyline": "-134"
             },
             {
               "name": "Elves Brener",
-              "moneyline": "+108"
+              "moneyline": "+110"
             }
           ]
         },
@@ -139,11 +139,11 @@
           "fighters": [
             {
               "name": "Modestino Rodrigues",
-              "moneyline": "+118"
+              "moneyline": "+106"
             },
             {
               "name": "Matthieu Duclos",
-              "moneyline": "-150"
+              "moneyline": "-130"
             }
           ]
         },
@@ -153,11 +153,11 @@
           "fighters": [
             {
               "name": "Bruno Silva",
-              "moneyline": "+110"
+              "moneyline": "+112"
             },
             {
               "name": "Jafel Filho",
-              "moneyline": "-140"
+              "moneyline": "-138"
             }
           ]
         },
@@ -167,11 +167,11 @@
           "fighters": [
             {
               "name": "Pavel Andrusca",
-              "moneyline": "-140"
+              "moneyline": "-138"
             },
             {
               "name": "Mahammadali Osmanli",
-              "moneyline": "+110"
+              "moneyline": "+112"
             }
           ]
         },
@@ -181,7 +181,7 @@
           "fighters": [
             {
               "name": "Marco Tulio",
-              "moneyline": "-184"
+              "moneyline": "-176"
             },
             {
               "name": "JunYong Park",
@@ -199,7 +199,7 @@
             },
             {
               "name": "Robert Bryczek",
-              "moneyline": "+200"
+              "moneyline": "+210"
             }
           ]
         }
@@ -240,15 +240,15 @@
         },
         {
           "source": "BestFightOdds",
-          "provider": "BetWay",
+          "provider": "Caesars",
           "fighters": [
             {
               "name": "Brandon Moreno",
-              "moneyline": "-225"
+              "moneyline": "-205"
             },
             {
               "name": "Charles Johnson",
-              "moneyline": "+163"
+              "moneyline": "+170"
             }
           ]
         },
@@ -257,12 +257,68 @@
           "provider": "BetWay",
           "fighters": [
             {
+              "name": "Damian Pinas",
+              "moneyline": "-1000"
+            },
+            {
+              "name": "Chris Ewert",
+              "moneyline": "+500"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "Caesars",
+          "fighters": [
+            {
               "name": "Kyler Phillips",
-              "moneyline": "+200"
+              "moneyline": "+230"
             },
             {
               "name": "Ethyn Ewing",
-              "moneyline": "-275"
+              "moneyline": "-280"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "Polymarket",
+          "fighters": [
+            {
+              "name": "Chase Hooper",
+              "moneyline": "+203"
+            },
+            {
+              "name": "Chris Padilla",
+              "moneyline": "-213"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "Kalshi",
+          "fighters": [
+            {
+              "name": "Chris Gutierrez",
+              "moneyline": "+252"
+            },
+            {
+              "name": "Cody Haddon",
+              "moneyline": "-361"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "BetWay",
+          "fighters": [
+            {
+              "name": "Quentin Pasley",
+              "moneyline": "-400"
+            },
+            {
+              "name": "Junior Tafa",
+              "moneyline": "+275"
             }
           ]
         },
@@ -282,15 +338,15 @@
         },
         {
           "source": "BestFightOdds",
-          "provider": "BetWay",
+          "provider": "Kalshi",
           "fighters": [
             {
-              "name": "Quentin Pasley",
-              "moneyline": "-400"
+              "name": "Roque Conceicao",
+              "moneyline": "-291"
             },
             {
-              "name": "Junior Tafa",
-              "moneyline": "+275"
+              "name": "Nilson Rojas",
+              "moneyline": "+181"
             }
           ]
         }

@@ -8,7 +8,7 @@
       "event_id": "ufc-fight-night-2026-12-05-fight-card",
       "promotion": "ufc",
       "date": "2026-12-05",
-      "title": "Adesanya vs Magomedov",
+      "title": "Adesanya vs Kopylov",
       "status": "matched",
       "verdict_event_id": "1998",
       "verdict_url": "https://verdictmma.com/event/1998",
@@ -36,13 +36,13 @@
       "verdict_main_count": 5,
       "local_prelim_count": 5,
       "verdict_prelim_count": 5,
-      "confirmed_local_bouts": 10
+      "confirmed_local_bouts": 9
     },
     {
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "promotion": "rizin",
       "date": "2026-12-31",
-      "title": "『超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
+      "title": "『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
       "status": "matched",
       "verdict_event_id": "1976",
       "verdict_url": "https://verdictmma.com/event/1976",
@@ -53,7 +53,7 @@
       "verdict_main_count": null,
       "local_prelim_count": 0,
       "verdict_prelim_count": null,
-      "confirmed_local_bouts": 2
+      "confirmed_local_bouts": 3
     },
     {
       "event_id": "ufc-fight-night-2027-01-16-fight-card",
@@ -144,7 +144,7 @@
   "discrepancies": [
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 1,
       "fighters": [
@@ -154,7 +154,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 11,
       "fighters": [
@@ -164,7 +164,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 12,
       "fighters": [
@@ -174,7 +174,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 13,
       "fighters": [
@@ -184,7 +184,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 14,
       "fighters": [
@@ -194,7 +194,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 15,
       "fighters": [
@@ -204,7 +204,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 16,
       "fighters": [
@@ -214,7 +214,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 17,
       "fighters": [
@@ -224,7 +224,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 3,
       "fighters": [
@@ -234,7 +234,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 4,
       "fighters": [
@@ -244,17 +244,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
-      "verdict_event_id": "1976",
-      "order": 5,
-      "fighters": [
-        "Chihiro Suzuki",
-        "YA-MAN"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 6,
       "fighters": [
@@ -264,7 +254,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 7,
       "fighters": [
@@ -274,7 +264,7 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 8,
       "fighters": [
@@ -284,12 +274,22 @@
     },
     {
       "type": "local_bout_not_found_on_verdict",
-      "event_id": "rizin-rizin-6-2026-12-31",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
       "order": 9,
       "fighters": [
         "下剋上マッチ1／ホセ・トーレス",
         "Enzo Massami Iamazato"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "verdict_event_id": "1971",
+      "order": 4,
+      "fighters": [
+        "Damian Pinas",
+        "Chris Ewert"
       ]
     },
     {

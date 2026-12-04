@@ -1,7 +1,139 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T12:59:32.994Z",
+  "generated_at": "2026-12-04T08:19:36.638Z",
   "changes": [
+    {
+      "id": "2026-12-04T08:19:36.638Z|ufc-fight-night-2026-12-05-fight-card|title_changed|1",
+      "at": "2026-12-04T08:19:36.638Z",
+      "type": "title_changed",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Kopylov",
+      "event_date": "2026-12-05",
+      "summary": "UFC Fight Night Adesanya vs Kopylov: title changed.",
+      "details": {
+        "from": "Adesanya vs Magomedov",
+        "to": "Adesanya vs Kopylov"
+      }
+    },
+    {
+      "id": "2026-12-04T08:19:36.638Z|ufc-fight-night-2026-12-05-fight-card|bout_changed|2",
+      "at": "2026-12-04T08:19:36.638Z",
+      "type": "bout_changed",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Kopylov",
+      "event_date": "2026-12-05",
+      "summary": "Israel Adesanya vs Shara Magomedov changed to Israel Adesanya vs Roman Kopylov on Adesanya vs Kopylov.",
+      "details": {
+        "order": 1,
+        "section": "Main Card",
+        "from": [
+          "Israel Adesanya",
+          "Shara Magomedov"
+        ],
+        "to": [
+          "Israel Adesanya",
+          "Roman Kopylov"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-04T08:19:36.638Z|ufc-fight-night-2026-12-05-fight-card|portrait_added|3",
+      "at": "2026-12-04T08:19:36.638Z",
+      "type": "portrait_added",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Kopylov",
+      "event_date": "2026-12-05",
+      "summary": "Ivan Gnizditskiy portrait added.",
+      "details": {
+        "fighter": "Ivan Gnizditskiy",
+        "source": "ufc"
+      }
+    },
+    {
+      "id": "2026-12-04T08:19:36.638Z|ufc-fight-night-2026-12-05-fight-card|portrait_added|4",
+      "at": "2026-12-04T08:19:36.638Z",
+      "type": "portrait_added",
+      "event_id": "ufc-fight-night-2026-12-05-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Adesanya vs Kopylov",
+      "event_date": "2026-12-05",
+      "summary": "Anvarbek Daniyalbekov portrait added.",
+      "details": {
+        "fighter": "Anvarbek Daniyalbekov",
+        "source": "ufc"
+      }
+    },
+    {
+      "id": "2026-12-04T08:19:36.638Z|ufc-335-2026-12-12-fight-card|bout_moved|5",
+      "at": "2026-12-04T08:19:36.638Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Quentin Pasley vs Junior Tafa moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 9,
+        "to_order": 8,
+        "from_section": "Early Prelims",
+        "to_section": "Early Prelims"
+      }
+    },
+    {
+      "id": "2026-12-04T08:19:36.638Z|ufc-335-2026-12-12-fight-card|bout_moved|6",
+      "at": "2026-12-04T08:19:36.638Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Jacqueline Cavalcanti vs Michelle Montague moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 8,
+        "to_order": 9,
+        "from_section": "Early Prelims",
+        "to_section": "Early Prelims"
+      }
+    },
+    {
+      "id": "2026-12-04T08:19:36.638Z|ufc-335-2026-12-12-fight-card|bout_changed|7",
+      "at": "2026-12-04T08:19:36.638Z",
+      "type": "bout_changed",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Damian Pinas vs Baisangur Susurkaev changed to Damian Pinas vs Chris Ewert on Oliveira vs Lopes.",
+      "details": {
+        "order": 4,
+        "section": "Main Card",
+        "from": [
+          "Damian Pinas",
+          "Baisangur Susurkaev"
+        ],
+        "to": [
+          "Damian Pinas",
+          "Chris Ewert"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-04T08:19:36.638Z|rizin-presents-rizin-6-2026-12-31|title_changed|8",
+      "at": "2026-12-04T08:19:36.638Z",
+      "type": "title_changed",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
+      "promotion": "RIZIN",
+      "event_title": "『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
+      "event_date": "2026-12-31",
+      "summary": "RIZIN 『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット: title changed.",
+      "details": {
+        "from": "『超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
+        "to": "『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット"
+      }
+    },
     {
       "id": "2026-12-03T12:59:32.994Z|ufc-335-2026-12-12-fight-card|bout_moved|1",
       "at": "2026-12-03T12:59:32.994Z",
@@ -4523,118 +4655,6 @@
       "details": {
         "from": "Poids mi-lourds",
         "to": "Light Heavyweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-21-fight-card|bout_weight_changed|52",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Aljamain Sterling vs Kevin Vallejos weight/class changed.",
-      "details": {
-        "from": "Poids plume",
-        "to": "Featherweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-21-fight-card|bout_weight_changed|53",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Dan Hooker vs Brian Ortega weight/class changed.",
-      "details": {
-        "from": "Poids légers",
-        "to": "Lightweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-21-fight-card|bout_weight_changed|54",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Jared Cannonier vs Ikram Aliskerov weight/class changed.",
-      "details": {
-        "from": "Poids moyens",
-        "to": "Middleweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-21-fight-card|bout_weight_changed|55",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Shamil Gaziev vs Tallison Teixeira weight/class changed.",
-      "details": {
-        "from": "Poids lourds",
-        "to": "Heavyweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-21-fight-card|bout_weight_changed|56",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Jake Matthews vs Tahir Abdullayev weight/class changed.",
-      "details": {
-        "from": "Poids mi-moyens",
-        "to": "Welterweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-21-fight-card|bout_weight_changed|57",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Aleksandre Topuria vs Santiago Luna weight/class changed.",
-      "details": {
-        "from": "Poids coq",
-        "to": "Bantamweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-21-fight-card|bout_weight_changed|58",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Asu Almabayev vs Kyoji Horiguchi weight/class changed.",
-      "details": {
-        "from": "Poids mouche",
-        "to": "Flyweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-21-fight-card|bout_weight_changed|59",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Amir Albazi vs Alessandro Costa weight/class changed.",
-      "details": {
-        "from": "Poids mouche",
-        "to": "Flyweight Bout"
       }
     }
   ]
