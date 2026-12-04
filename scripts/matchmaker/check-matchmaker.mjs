@@ -80,7 +80,7 @@ const board = buildPublicBoard({
   events: [boardEvent], generatedAt: context.asOf, sources: { meetings: {} },
   fighters: [
     { ...a, record: '10-1-0', image: '/profile-alpha.png', meetingCoverage: { verified: true } },
-    b,
+    { ...b, booking: { event: 'Future test card', date: '2026-10-01' } },
     make('prospect', 9, { image: '/prospect.png', meetingCoverage: { verified: true } }),
     make('inactive', 7, { active: false })
   ]
@@ -92,7 +92,7 @@ assert.deepEqual(cards.map(({ name, result, historyVerified }) => [name, result,
 assert.equal(cards[0].image, '/event-alpha.png');
 assert.equal(cards[0].record, '10-1-0');
 assert.equal(cards[0].division, 'Flyweight');
-assert.deepEqual(cards[0].opponents, [{ name: 'BRAVO', rank: 6 }, { name: 'PROSPECT', rank: 9, image: '/prospect.png' }]);
+assert.deepEqual(cards[0].opponents, [{ name: 'PROSPECT', rank: 9, image: '/prospect.png' }]);
 assert.deepEqual(cards[1].opponents, []);
 
 assert.equal(E.VERSION, 2, 'Matchmaker V2 must remain active');

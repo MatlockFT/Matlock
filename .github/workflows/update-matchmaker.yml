@@ -84,6 +84,9 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      actions: write
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -125,14 +128,24 @@ jobs:
       - name: Refine historical booking classifications
         run: node scripts/matchmaker/refine-backtest-classifications.mjs
       - name: Commit verified snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- assets/data/matchmaker assets/data/writer-fighters.json
           git diff --cached --quiet && exit 0
+          publish_board=false
+          if ! git diff --cached --quiet -- assets/data/matchmaker/current.json; then
+            publish_board=true
+          fi
           git commit -m "Refresh verified Matchmaker data"
           # Only generated Matchmaker data is committed here. If main advanced during collection,
           # rebase onto upstream code while favoring this freshly validated generated snapshot.
           git pull --rebase -X theirs origin main
           git push origin HEAD:main
+          # Bot-token pushes need an explicit dispatch to rebuild the public board.
+          if [[ "$publish_board" == true ]]; then
+            gh workflow run publish-website.yml --ref main
+          fi

@@ -14,6 +14,7 @@ on:
       - 'scripts/matchmaker/validate.mjs'
       - '.github/workflows/sync-matchmaker-roster.yml'
 permissions:
+  actions: write
   contents: write
 concurrency:
   group: matchmaker-data
@@ -33,6 +34,8 @@ jobs:
       - run: node scripts/matchmaker/sync-matchmaker-roster.mjs
       - run: node scripts/matchmaker/check-matchmaker.mjs
       - name: Commit availability changes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -44,3 +47,5 @@ jobs:
           # snapshot if main moved while the job was running, while retaining upstream code changes.
           git pull --rebase -X theirs origin main
           git push origin HEAD:main
+          # Bot-token pushes need an explicit dispatch to rebuild the public board.
+          gh workflow run publish-website.yml --ref main
