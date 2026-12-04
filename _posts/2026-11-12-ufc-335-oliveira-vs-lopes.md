@@ -55,13 +55,7 @@ Recent form shows each fighter’s latest five completed professional MMA bouts,
 </section>
 ### Fight breakdown
 
-I keep coming back to how little room Charles gave Holloway. He got to the body lock, got to the back and made Max spend most of the fight getting out of trouble. If he can get his hands together on Diego against the fence, we might see a lot of the same thing. [UFC 326 scorecards](https://www.ufc.com/news/ufc-326-official-scorecards-holloway-vs-oliveira-2)
 
-The thing I like for Diego is that Charles will walk into punching range to make all of that happen. Volk made Diego chase him for five rounds. Steve Garcia stayed in front of him long enough to get caught by the left hook. I think Charles gives him more of the second look. [UFC 325 recap](https://www.ufc.com/news/ufc-325-results-volkanovski-vs-lopes-2-main-card-highlights-winners-interviews) · [Freedom 250 recap](https://www.ufc.com.br/news/ufc-freedom-250-results-highlights-interviews)
-
-Diego can make a scramble ugly, but I want to see him get up and make Charles start over. If he's hanging around on his back trying to grab an arm, I feel a lot better about Charles, especially as the bigger man at 155.
-
-I'm taking Diego Lopes by second-round KO. It's a lean. The longer Charles gets to make him carry weight, the less I like it.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
