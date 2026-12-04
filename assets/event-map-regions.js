@@ -62,6 +62,8 @@
     const mapViewButtons = [...page.querySelectorAll('[data-map-view]')];
     const regionSummary = page.querySelector('[data-map-region-summary]');
     const locationPath = page.querySelector('[data-map-location-path]');
+    const australiaNavigation = page.querySelector('[data-australia-states]');
+    const australiaBoundaryCredit = page.querySelector('[data-australia-boundary-credit]');
     const northAmericaCountryButtons = [...page.querySelectorAll('[data-north-america-country]')];
     const dateNote = page.querySelector('[data-detail-date-note]');
 
@@ -243,6 +245,12 @@
         caribbean: { name: 'Caribbean', countries: ["cuba","jamaica","haiti","dominican-republic","bahamas","trinidad-and-tobago","barbados","antigua-and-barbuda","saint-kitts-and-nevis","dominica","saint-lucia","saint-vincent-and-the-grenadines","grenada","aruba","curacao","sint-maarten","saint-martin","puerto-rico","guadeloupe","martinique","cayman-islands","turks-and-caicos","us-virgin-islands","british-virgin-islands","bonaire"], bounds: [[-87, 9], [-58, 29]] }
     };
     const SOUTHERN_CANADA_BOUNDS = [[-133, 41], [-51, 61]];
+    const AUSTRALIAN_STATES = {
+        nsw: 'New South Wales', vic: 'Victoria', qld: 'Queensland', sa: 'South Australia',
+        wa: 'Western Australia', tas: 'Tasmania', nt: 'Northern Territory', act: 'Australian Capital Territory'
+    };
+    const AUSTRALIAN_ABS_CODES = ['', 'nsw', 'vic', 'qld', 'sa', 'wa', 'tas', 'nt', 'act'];
+    const AUSTRALIAN_STATE_NAMES = new Map(Object.entries(AUSTRALIAN_STATES).map(([code, name]) => [name.toLowerCase(), code]));
     // Coordinates frame small islands absent from low-resolution atlas geometry, never event pins.
     const NORTH_AMERICA_SMALL_COUNTRY_FOCUS = {
         'belize': [-88.5, 17.19],
@@ -458,6 +466,8 @@
     let stateFeatures = [];
     let stateFeatureByCode = new Map();
     let stateCenters = new Map();
+    let australiaFeatures = [];
+    let australiaCenters = new Map();
     let worldFeatures = [];
     let usFeatures = [];
     let rawEvents = [];
@@ -467,6 +477,7 @@
     let currentListScope = 'all';
     let currentRegion = 'world';
     let currentCountry = 'all';
+    let currentAustraliaState = '';
     let currentAsiaSubregion = 'east-asia';
     let currentNorthAmericaSubregion = 'mainland';
     let filteredEvents = [];
@@ -502,6 +513,13 @@
         if (explicit) return explicit;
         if (normalizeText(event.promotion_key).toLowerCase() === 'rizin' && knownJapanVenue(event)) return 'japan';
         return '';
+    }
+
+    function australiaStateCode(value, coordinates) {
+        const text = normalizeText(value).toLowerCase().replace(/^au-/, '').replace(/\./g, '');
+        if (Object.hasOwn(AUSTRALIAN_STATES, text)) return text;
+        const named = AUSTRALIAN_STATE_NAMES.get(text);
+        return named || (coordinates && australiaFeatures.find(feature => d3.geoContains(feature, coordinates))?.id) || '';
     }
     function placeLabel(event) {
         if (event.countrySlug === 'canada') {
@@ -776,15 +794,22 @@
             stateCode: '',
             stateName: normalizeText(event.state)
         };
-        if (!location || (!isUs && !location.city)) return null;
+        if (!location) return null;
         const longitude = Number(event.longitude ?? event.lng ?? known?.longitude);
         const latitude = Number(event.latitude ?? event.lat ?? known?.latitude);
         const hasSourceCoordinates = Number.isFinite(longitude) && Math.abs(longitude) <= 180
             && Number.isFinite(latitude) && Math.abs(latitude) <= 90;
+        const sourceCoordinates = hasSourceCoordinates ? [longitude, latitude] : null;
+        const isAustralia = countrySlug === 'australia';
+        if (isAustralia) {
+            location.stateCode = australiaStateCode(event.state_code) || australiaStateCode(event.state, sourceCoordinates);
+            location.stateName = AUSTRALIAN_STATES[location.stateCode] || location.stateName;
+        }
+        if (!isUs && !location.city && !location.stateCode) return null;
         const cityKey = location.city.toLowerCase() + '|' + location.stateCode;
         const cityCoordinates = isUs ? CITY_COORDS[cityKey] : null;
-        const coordinates = hasSourceCoordinates ? [longitude, latitude] : cityCoordinates;
-        const mapCoordinates = coordinates || stateCenters.get(location.stateCode);
+        const coordinates = sourceCoordinates || cityCoordinates;
+        const mapCoordinates = coordinates || (isAustralia ? australiaCenters : stateCenters).get(location.stateCode);
         const point = mapCoordinates ? projection(mapCoordinates) : null;
         const precision = coordinates ? (hasSourceCoordinates ? event.location_precision || 'source' : 'city') : 'state';
         if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) return null;
@@ -1045,6 +1070,8 @@
                 if (matchedGroup) currentAsiaSubregion = matchedGroup;
             }
         }
+        const requestedState = australiaStateCode(params.get('state'));
+        currentAustraliaState = currentCountry === 'australia' && australiaCenters.has(requestedState) ? requestedState : '';
         if (searchInput) searchInput.value = params.get('q') || '';
         rangeButtons.forEach(button =>
             button.setAttribute('aria-pressed', String(button.dataset.range === currentRange)));
@@ -1061,6 +1088,7 @@
       cluster: selectedClusterKey,
       region: currentRegion,
       country: currentCountry,
+      state: currentAustraliaState,
       subregion: currentRegion === 'asia' ? currentAsiaSubregion
           : currentRegion === 'north-america' ? currentNorthAmericaSubregion : ''
   }
@@ -1079,6 +1107,7 @@
         if (currentRegion === 'north-america' && currentNorthAmericaSubregion !== 'mainland')
             params.set('subregion', currentNorthAmericaSubregion);
         if (currentCountry !== 'all') params.set('country', currentCountry);
+        if (currentAustraliaState) params.set('state', currentAustraliaState);
         if (searchInput?.value.trim()) params.set('q', searchInput.value.trim());
         if (promotionFilter?.value) params.set('promotion', promotionFilter.value);
         if (selectedEventId) params.set('event', selectedEventId);
@@ -1089,6 +1118,7 @@
   || previous.range !== currentRange
   || previous.region !== currentRegion
   || previous.country !== currentCountry
+  || previous.state !== currentAustraliaState
   || previous.subregion !== (currentRegion === 'asia' ? currentAsiaSubregion
       : currentRegion === 'north-america' ? currentNorthAmericaSubregion : '');
         const state = eventMapHistoryState();
@@ -1133,8 +1163,10 @@
       selectedClusterKey = '';
       showEmptyDetail();
   }
+        } else if (currentAustraliaState) {
+            renderAustraliaStateEvents();
         } else {
-  showEmptyDetail();
+            showEmptyDetail();
         }
         renderSelectedState();
         renderResultSelectedState();
@@ -1148,7 +1180,9 @@
             .attr('data-has-events', feature => String(
                 currentCountry === 'united-states'
                     ? activeStates.has(STATE_BY_FIPS.get(String(feature.id)))
-                    : activeCountries.has(String(Number(feature.id)))
+                    : currentCountry === 'australia' && australiaFeatures.length
+                        ? activeStates.has(feature.id)
+                        : activeCountries.has(String(Number(feature.id)))
             ));
     }
 
@@ -1208,6 +1242,7 @@
         if (currentRegion === 'north-america'
             && !NORTH_AMERICA_SUBREGIONS[currentNorthAmericaSubregion].countries.includes(event.countrySlug)) return false;
         if (currentCountry !== 'all' && event.countrySlug !== currentCountry) return false;
+        if (currentAustraliaState && event.stateCode !== currentAustraliaState) return false;
         if (nearMeActive && (!Number.isFinite(event.distanceMiles) || event.distanceMiles > currentRadius)) return false;
         return true;
     }
@@ -1238,6 +1273,7 @@
         renderStateActivity();
         renderMarkers();
         renderResults();
+        if (currentAustraliaState && !selectedEventId && !selectedClusterKey && !clusterCard.hidden) renderAustraliaStateEvents();
         updateCompatibilitySummary();
         if (sync) syncUrl();
     }
@@ -1845,6 +1881,7 @@
 
     function setCountryScope(country) {
         currentCountry = country;
+        currentAustraliaState = '';
         if (country === 'all') return;
         currentRegion = COUNTRIES[country].region;
         if (currentRegion === 'north-america') {
@@ -1875,7 +1912,10 @@
         if (region === 'asia') {
             steps.push({ label: ASIA_SUBREGIONS[asiaGroup].name, select: () => chooseAsiaSubregion(asiaGroup) });
         }
-        if (currentCountry !== 'all') steps.push({ label: COUNTRIES[currentCountry].name });
+        if (currentCountry !== 'all') {
+            steps.push({ label: COUNTRIES[currentCountry].name, select: () => chooseAustraliaState('') });
+        }
+        if (currentAustraliaState) steps.push({ label: AUSTRALIAN_STATES[currentAustraliaState] });
         locationPath.replaceChildren(...steps.map((step, index) => {
             const current = index === steps.length - 1;
             const item = document.createElement(current ? 'span' : 'button');
@@ -1915,8 +1955,14 @@
         if (currentCountry !== 'all' && !countries.includes(currentCountry)) currentCountry = 'all';
         countryFilter.value = currentCountry;
         page.dataset.mexicoSelected = String(currentCountry === 'mexico');
+        const showAustraliaStates = currentCountry === 'australia' && australiaFeatures.length > 0;
+        australiaNavigation.hidden = !showAustraliaStates;
+        australiaBoundaryCredit.hidden = !showAustraliaStates;
+        australiaNavigation.querySelectorAll('button').forEach(button =>
+            button.setAttribute('aria-pressed', String(button.dataset.australiaState === currentAustraliaState)));
         renderLocationPath();
-        const label = currentCountry !== 'all' ? COUNTRIES[currentCountry].name
+        const label = currentAustraliaState ? AUSTRALIAN_STATES[currentAustraliaState]
+            : currentCountry !== 'all' ? COUNTRIES[currentCountry].name
             : currentRegion === 'asia' ? ASIA_SUBREGIONS[currentAsiaSubregion].name
             : currentRegion === 'north-america' ? NORTH_AMERICA_SUBREGIONS[currentNorthAmericaSubregion].name
             : REGIONS[currentRegion].name;
@@ -1935,11 +1981,36 @@
         syncUrl({ mode: history });
     }
 
+    function renderAustraliaStateEvents() {
+        if (filteredEvents.length) renderClusterDetail({ events: filteredEvents }, AUSTRALIAN_STATES[currentAustraliaState]);
+        else showEmptyDetail();
+    }
+
+    function chooseAustraliaState(next) {
+        if (currentCountry !== 'australia' || (next && !australiaCenters.has(next))) return;
+        if (currentAustraliaState === next && !selectedEventId && !selectedClusterKey) {
+            if (next) renderAustraliaStateEvents();
+            return;
+        }
+        const changed = currentAustraliaState !== next;
+        currentAustraliaState = next;
+        selectedEventId = '';
+        selectedClusterKey = '';
+        rebuildMap({ resetZoom: true });
+        showEmptyDetail();
+        applyFilters({ sync: false });
+        if (next) renderAustraliaStateEvents();
+        syncUrl({ mode: 'push' });
+        if (changed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            root.node().animate([{ opacity: .5 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+        }
+    }
+
     function chooseNorthAmericaSubregion(next) {
         if (currentRegion !== 'north-america' || !Object.hasOwn(NORTH_AMERICA_SUBREGIONS, next)
             || (currentNorthAmericaSubregion === next && currentCountry === 'all')) return;
         currentNorthAmericaSubregion = next;
-        currentCountry = 'all';
+        setCountryScope('all');
         selectedEventId = '';
         selectedClusterKey = '';
         rebuildMap({ resetZoom: true });
@@ -1952,7 +2023,7 @@
         if (currentRegion !== 'asia' || !Object.hasOwn(ASIA_SUBREGIONS, next)
             || (currentAsiaSubregion === next && currentCountry === 'all')) return;
         currentAsiaSubregion = next;
-        currentCountry = 'all';
+        setCountryScope('all');
         selectedEventId = '';
         selectedClusterKey = '';
         rebuildMap({ resetZoom: true });
@@ -1969,7 +2040,7 @@
         currentRegion = next;
         if (next === 'asia') currentAsiaSubregion = 'east-asia';
         if (next === 'north-america') currentNorthAmericaSubregion = 'mainland';
-        currentCountry = 'all';
+        setCountryScope('all');
         selectedEventId = '';
         selectedClusterKey = '';
         rebuildMap({ resetZoom: true });
@@ -1997,11 +2068,17 @@
         svgNode.setAttribute('viewBox', `0 0 ${WIDTH} ${mapHeight}`);
         zoomBehavior.translateExtent([[-80, -80], [WIDTH + 80, mapHeight + 80]]);
         const selectedUs = currentCountry === 'united-states';
+        const selectedAustralia = currentCountry === 'australia' && australiaFeatures.length > 0;
         if (selectedUs) {
             stateFeatures = usFeatures;
             projection = d3.geoAlbersUsa().fitExtent([[24, 24], [WIDTH - 24, HEIGHT - 24]], {
                 type: 'FeatureCollection', features: usFeatures
             });
+        } else if (selectedAustralia) {
+            stateFeatures = australiaFeatures;
+            const selected = australiaFeatures.find(feature => feature.id === currentAustraliaState);
+            const frame = selected || { type: 'FeatureCollection', features: stateFeatures };
+            projection = d3.geoMercator().fitExtent([[28, 24], [WIDTH - 28, HEIGHT - 24]], frame);
         } else if (currentRegion === 'north-america' && currentNorthAmericaSubregion !== 'mainland') {
             const subregion = NORTH_AMERICA_SUBREGIONS[currentNorthAmericaSubregion];
             const ids = new Set(subregion.countries.map(slug => String(Number(COUNTRIES[slug].iso))));
@@ -2088,12 +2165,14 @@
             .attr('d', geoPath)
             .attr('data-place-name', feature => normalizeText(feature.properties?.name) ||
                 (selectedUs ? STATES[STATE_BY_FIPS.get(String(feature.id))]?.[0] : '') || '')
-            .attr('data-state', feature => selectedUs ? STATE_BY_FIPS.get(String(feature.id)) || '' : '')
+            .attr('data-state', feature => selectedUs ? STATE_BY_FIPS.get(String(feature.id)) || '' : selectedAustralia ? feature.id : '')
+            .attr('data-state-selected', feature => selectedAustralia && feature.id === currentAustraliaState ? 'true' : null)
             .on('pointerenter', showPlaceLabel)
             .on('pointerleave', clearPlaceLabel)
             .on('click', (event, feature) => {
                 event.stopPropagation();
                 if (event.defaultPrevented || performance.now() < touchClickBlockedUntil) return;
+                if (selectedAustralia) return chooseAustraliaState(feature.id);
                 const code = selectedUs ? STATE_BY_FIPS.get(String(feature.id)) : null;
                 const country = selectedUs ? null : activeCountrySlugs().find(slug =>
                     Number(COUNTRIES[slug].iso) === Number(feature.id)
@@ -2221,7 +2300,7 @@
 
     async function init() {
         try {
-            const [d3Module, topoModule, us, world, eventData] = await Promise.all([
+            const [d3Module, topoModule, us, world, eventData, australia] = await Promise.all([
                 import('https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm'),
                 import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'),
                 fetch('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json').then(response => {
@@ -2235,7 +2314,8 @@
                 fetch(eventsUrl, { cache: 'no-store' }).then(response => {
                     if (!response.ok) throw new Error('Event feed request failed');
                     return response.json();
-                })
+                }),
+                fetch(page.dataset.australiaStatesUrl).then(response => response.ok ? response.json() : null).catch(() => null)
             ]);
 
             d3 = d3Module;
@@ -2247,6 +2327,23 @@
                 usFeatures.map(feature => [STATE_BY_FIPS.get(String(feature.id)), feature]).filter(([code]) => code)
             );
             stateCenters = new Map([...stateFeatureByCode].map(([code, feature]) => [code, d3.geoCentroid(feature)]));
+            if (australia?.objects?.states && Array.isArray(australia.arcs)) {
+                australiaFeatures = topojson.feature(australia, australia.objects.states).features.map(feature => ({
+                    ...feature,
+                    id: AUSTRALIAN_ABS_CODES[Number(feature.properties.STE_CODE26)],
+                    properties: { name: feature.properties.STE_NAME26 }
+                })).filter(feature => feature.id);
+                australiaCenters = new Map(australiaFeatures.map(feature => [feature.id, d3.geoCentroid(feature)]));
+                const controls = [['', 'All Australia'], ...Object.entries(AUSTRALIAN_STATES)];
+                australiaNavigation.replaceChildren(...controls.map(([code, name]) => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.dataset.australiaState = code;
+                    button.textContent = name;
+                    button.addEventListener('click', () => chooseAustraliaState(code));
+                    return button;
+                }));
+            }
             worldFeatures = topojson.feature(world, world.objects.countries).features
                 .filter(feature => Number(feature.id) !== ANTARCTICA_ISO);
             viewingById = eventData?.viewing || {};
@@ -2311,7 +2408,10 @@
                 if (initialEvent) {
                     selectResultEvent(initialEvent);
                 } else syncUrl({ mode: 'replace' });
-            } else syncUrl({ mode: 'replace' });
+            } else {
+                syncUrl({ mode: 'replace' });
+                if (currentAustraliaState) renderAustraliaStateEvents();
+            }
             setMobileView('map');
             loading.hidden = true;
         } catch (error) {

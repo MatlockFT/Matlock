@@ -1368,14 +1368,14 @@ html .event-map-page-v3[data-event-map] .event-map-pin-count { fill: #142711; }
     padding: .65rem .12rem;
     border-bottom: 1px solid var(--v3-rule);
 }
-.event-map-page-v3[data-event-map] .event-map-browse :is(.event-map-regions, .event-map-north-america-subregions, .event-map-asia-subregions) {
+.event-map-page-v3[data-event-map] .event-map-browse :is(.event-map-regions, .event-map-north-america-subregions, .event-map-asia-subregions, .event-map-australia-states) {
     grid-column: 1 / -1;
     min-width: 0;
     margin: 0;
     padding: .15rem .1rem;
     border: 0;
 }
-.event-map-page-v3[data-event-map] .event-map-browse :is(.event-map-regions, .event-map-north-america-subregions, .event-map-asia-subregions) button {
+.event-map-page-v3[data-event-map] .event-map-browse :is(.event-map-regions, .event-map-north-america-subregions, .event-map-asia-subregions, .event-map-australia-states) button {
     min-height: 34px;
     padding: .35rem .7rem;
     border: 1px solid transparent;
@@ -1431,12 +1431,12 @@ html .event-map-page-v3[data-event-map] .event-map-pin-count { fill: #142711; }
     border-bottom-color: var(--map-bright);
     color: var(--v3-ink);
 }
-.event-map-page-v3[data-event-map] .event-map-browse :is(.event-map-north-america-subregions, .event-map-asia-subregions) button {
+.event-map-page-v3[data-event-map] .event-map-browse :is(.event-map-north-america-subregions, .event-map-asia-subregions, .event-map-australia-states) button {
     border-radius: 999px;
     background: #182820;
     border-color: #405a43;
 }
-.event-map-page-v3[data-event-map] :is(.event-map-north-america-subregions button, .event-map-asia-subregions button, .event-map-range button,
+.event-map-page-v3[data-event-map] :is(.event-map-north-america-subregions button, .event-map-asia-subregions button, .event-map-australia-states button, .event-map-range button,
 .event-map-mobile-switch button, .event-map-list-scope button)[aria-pressed="true"] {
     border-color: #719369;
     background: #294332;
@@ -1453,6 +1453,25 @@ html .event-map-page-v3[data-event-map] .event-map-pin-count { fill: #142711; }
 }
 .event-map-page-v3[data-event-map] .event-map-cluster .event-map-pin-count { font-size: 9px; }
 .event-map-page-v3[data-event-map] [data-location-approximate="true"] .event-map-pin-halo { stroke-dasharray: 2 2; }
+
+.event-map-page-v3 .event-map-australia-states:not([hidden]) {
+    display: flex;
+    gap: .3rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.event-map-page-v3 .event-map-australia-states button { flex: 0 0 auto; cursor: pointer; }
+.event-map-page-v3 .event-map-australia-states button { flex: 0 0 auto; cursor: pointer; }
+.event-map-page-v3 .event-map-boundary-credit {
+    grid-column: 1 / -1;
+    color: var(--v3-muted);
+    font: 500 .64rem/1.4 var(--v3-sans);
+}
+.event-map-page-v3 .event-map-boundary-credit a { color: inherit; }
+html .event-map-page-v3[data-event-map] .event-map-state[data-state-selected="true"] {
+    stroke: #a8dc8b;
+    stroke-width: 1.35;
+}
 
 .event-map-page-v3[data-event-map] .event-map-zoom-controls {
     inset: auto auto .8rem .8rem;

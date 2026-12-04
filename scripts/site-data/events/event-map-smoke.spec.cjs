@@ -357,3 +357,44 @@ test.describe('North America regional map navigation', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test('Australia supports state boundaries, state event lists and shareable state links', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-04T10:00:00Z'));
+  const event = { date: '2026-12-05', promotion: 'Test MMA', country: 'Australia' };
+  await page.route('**/assets/data/event-map-regions-live.json?**', route => route.fulfill({ json: {
+    events: [
+      { ...event, id: 'sydney-fixture', title: 'Sydney card', city: 'Sydney', state: 'NSW', longitude: 151.209, latitude: -33.87 },
+      { ...event, id: 'perth-fixture', title: 'Perth card', city: 'Perth', longitude: 115.86, latitude: -31.95 },
+      { ...event, id: 'canberra-fixture', title: 'Canberra card', city: 'Canberra', longitude: 149.13, latitude: -35.28 },
+      { ...event, id: 'auckland-fixture', title: 'Auckland card', country: 'New Zealand', city: 'Auckland', longitude: 174.76, latitude: -36.85 }
+    ]
+  } }));
+  const start = new URL(BASE);
+  start.searchParams.set('region', 'oceania');
+  start.searchParams.set('country', 'australia');
+  start.searchParams.set('range', 'all');
+  start.searchParams.set('list', 'map');
+  const errors = await ready(page, start.toString());
+  await expect(page.locator('[data-map-svg] [data-state]')).toHaveCount(8);
+  const results = page.locator('.event-map-result');
+  await expect(results).toHaveCount(3);
+  await page.locator('[data-map-svg] [data-state="nsw"]').click();
+  await expect(results).toHaveCount(1);
+  await expect(results.first()).toContainText('Sydney card');
+  await expect(page.locator('[data-cluster-title]')).toHaveText('New South Wales');
+  expect(new URL(page.url()).searchParams.get('state')).toBe('nsw');
+  const location = page.locator('[data-map-location-path]');
+  await expect(location.locator('[aria-current="location"]')).toHaveText('New South Wales');
+  await page.locator('[data-australia-state="act"]').click();
+  await expect(results).toHaveCount(1);
+  await expect(results.first()).toContainText('Canberra card');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(location.locator('[aria-current="location"]')).toHaveText('Australian Capital Territory');
+  await expect(results.first()).toContainText('Canberra card');
+  await page.goBack();
+  await expect(location.locator('[aria-current="location"]')).toHaveText('New South Wales');
+  await location.getByRole('button', { name: 'Australia', exact: true }).click();
+  await expect(results).toHaveCount(3);
+  expect(new URL(page.url()).searchParams.has('state')).toBe(false);
+  expect(errors).toEqual([]);
+});

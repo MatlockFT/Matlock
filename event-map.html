@@ -28,6 +28,7 @@ page_scripts:
     data-editorial-v3
     data-event-map
     data-events-url="{{ '/assets/data/event-map-regions-live.json' | relative_url }}?v={{ site.asset_version }}"
+    data-australia-states-url="{{ '/assets/data/event-map-australia-states.json' | relative_url }}?v={{ site.asset_version }}"
 >
     <header class="event-map-hero event-map-hero--compact">
         <div>
@@ -130,8 +131,12 @@ page_scripts:
                     <button type="button" data-asia-subregion="central-asia" aria-pressed="false">Central Asia</button>
                     <button type="button" data-asia-subregion="west-asia" aria-pressed="false">West Asia</button>
                 </nav>
+                <nav class="event-map-australia-states" data-australia-states aria-label="Australian states and territories" hidden></nav>
                 <span class="event-map-region-summary" data-map-region-summary aria-live="polite">World</span>
                 <span class="event-map-event-counter" data-event-count aria-live="off" hidden></span>
+                <small class="event-map-boundary-credit" data-australia-boundary-credit hidden>
+                    Boundaries adapted from <a href="https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files">Australian Bureau of Statistics ASGS 2026</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+                </small>
             </div>
             <details class="event-map-country-watch" data-mexico-watchlist>
                 <summary>Other Mexican MMA promotions</summary>

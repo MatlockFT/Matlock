@@ -478,6 +478,18 @@
       "publicContract": true
     },
     {
+      "id": "australian-event-map-boundaries",
+      "storage": "public-runtime",
+      "paths": ["assets/data/event-map-australia-states.json"],
+      "lifecycle": "curated-geographic-boundaries",
+      "owner": "events",
+      "producers": ["Australian Bureau of Statistics: ASGS Edition 4 state and territory boundaries"],
+      "consumers": ["assets/event-map-regions.js", "event-map.html"],
+      "safeToRegenerate": true,
+      "safeToDeleteFromRepository": false,
+      "publicContract": true
+    },
+    {
       "id": "judging-event-catalog",
       "storage": "public-runtime",
       "paths": [
