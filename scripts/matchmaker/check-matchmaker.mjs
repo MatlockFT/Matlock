@@ -3,6 +3,7 @@ import './check-roster.mjs';
 import './check-bookings.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { buildPublicBoard } from './build-public-board.mjs';
 import { validateData } from './validate.mjs';
 import { parseEvent, parseRankings, parseProfile, eventDate, officialResultArticleCandidates, secondaryResultArticleCandidates, applyOfficialResultArticles } from './sources/ufc.mjs';
 import { parseFighterDirectory, parseFighterHistory, parseMirrorHistory } from './sources/ufcstats.mjs';
@@ -66,6 +67,34 @@ const bout = (date, result = 'W', opponentIds = [], text = '') => ({ date, resul
 const make = (id, rank = 8, extra = {}) => ({ id, name: id.toUpperCase(), active: true, division: 'Flyweight', rank, lastFight: '2026-08-01', history: [bout('2026-08-01'), bout('2026-05-01'), bout('2026-02-01')], ...extra });
 const context = { asOf: '2026-09-10', event: { date: '2026-08-01', bouts: [{ fighters: [{ id: 'alpha', result: 'W' }, { id: 'bravo', result: 'L' }] }] }, locks: [], overrides: {} };
 const a = make('alpha'), b = make('bravo', 6);
+
+const boardEvent = {
+  ...context.event,
+  id: 'test-card',
+  bouts: [
+    { fighters: [{ id: 'alpha', result: 'W', image: '/event-alpha.png' }, { id: 'bravo', result: 'L' }] },
+    { fighters: [{ id: 'inactive', result: 'W' }, { id: 'alpha', result: 'L' }] }
+  ]
+};
+const board = buildPublicBoard({
+  events: [boardEvent], generatedAt: context.asOf, sources: { meetings: {} },
+  fighters: [
+    { ...a, record: '10-1-0', image: '/profile-alpha.png', meetingCoverage: { verified: true } },
+    b,
+    make('prospect', 9, { image: '/prospect.png', meetingCoverage: { verified: true } }),
+    make('inactive', 7, { active: false })
+  ]
+});
+const { cards } = JSON.parse(JSON.stringify(board)).events[0];
+assert.deepEqual(cards.map(({ name, result, historyVerified }) => [name, result, historyVerified]), [
+  ['ALPHA', 'W', true], ['BRAVO', 'L', false]
+], 'The public board must retain event order, deduplicate fighters and gate unverified cards');
+assert.equal(cards[0].image, '/event-alpha.png');
+assert.equal(cards[0].record, '10-1-0');
+assert.equal(cards[0].division, 'Flyweight');
+assert.deepEqual(cards[0].opponents, [{ name: 'BRAVO', rank: 6 }, { name: 'PROSPECT', rank: 9, image: '/prospect.png' }]);
+assert.deepEqual(cards[1].opponents, []);
+
 assert.equal(E.VERSION, 2, 'Matchmaker V2 must remain active');
 assert.deepEqual(Object.keys(E.WEIGHTS), ['competitiveLevel', 'careerDirection', 'trajectory', 'opponentQuality', 'experience', 'timing'], 'Eligibility/freshness/story must not masquerade as scoring weights');
 assert.equal(Object.values(E.WEIGHTS).reduce((sum, value) => sum + value, 0), 100, 'Matchmaking merit weights must total 100');
@@ -268,14 +297,15 @@ for (const event of data.events) {
 assert(lowConfidencePublished > 0, 'Production data should exercise at least one hard-eligible low-confidence pairing');
 
 const page = fs.readFileSync('matchmaker.html', 'utf8');
-for (const asset of ['assets/matchmaker-engine.js', 'assets/matchmaker-public.js', 'assets/matchmaker-simple.js', 'assets/matchmaker-v3.css']) assert(page.includes('/' + asset) && fs.existsSync(asset), `Missing simplified Matchmaker asset: ${asset}`);
-for (const retired of ['assets/matchmaker.js', 'assets/matchmaker-warroom.js', 'assets/matchmaker-warroom.css', 'assets/matchmaker-doctrine.css']) assert(!page.includes('/' + retired), `Retired interactive Matchmaker asset should not load: ${retired}`);
+for (const asset of ['assets/matchmaker-simple.js', 'assets/matchmaker-v3.css']) assert(page.includes('/' + asset) && fs.existsSync(asset), `Missing simplified Matchmaker asset: ${asset}`);
+for (const retired of ['assets/matchmaker-engine.js', 'assets/matchmaker-public.js', 'assets/matchmaker.js', 'assets/matchmaker-warroom.js', 'assets/matchmaker-warroom.css', 'assets/matchmaker-doctrine.css', 'assets/data/matchmaker/current.json']) assert(!page.includes('/' + retired), `Matchmaker display should not load: ${retired}`);
+assert(page.includes('/assets/data/matchmaker/public-board.json'), 'The page must load the prepared Matchmaker board.');
 for (const marker of ['data-matchmaker-simple', 'mm-simple-eventbar', 'data-mm-grid', 'Plausible next UFC matchups', 'Post-fight matchmaking']) assert(page.includes(marker), `Missing simplified Matchmaker marker: ${marker}`);
 for (const control of ['data-mm-auto', 'data-mm-undo', 'data-mm-rematch', 'data-mm-search', 'data-mm-freeze', 'data-mm-download', 'data-mm-board']) assert(!page.includes(control), `Overbuilt Matchmaker control returned: ${control}`);
 
 const simpleJs = fs.readFileSync('assets/matchmaker-simple.js', 'utf8');
 assert.doesNotThrow(() => new Function(simpleJs), 'Simplified Matchmaker JavaScript must parse');
-for (const marker of ['P.selectRecommendations', 'BEST FIT', 'ALSO MAKES SENSE', 'ANOTHER OPTION', 'renderEvent', 'meetingCoverage?.verified', 'Prior-opponent history is still being verified']) assert(simpleJs.includes(marker), `Missing simplified Matchmaker behavior: ${marker}`);
+for (const marker of ['BEST FIT', 'ALSO MAKES SENSE', 'ANOTHER OPTION', 'renderEvent', 'Prior-opponent history is still being verified']) assert(simpleJs.includes(marker), `Missing simplified Matchmaker behavior: ${marker}`);
 assert(!/localStorage|showModal|data-mm-lock|autoMatch\(/.test(simpleJs), 'Read-only Matchmaker presentation must not restore board-building behavior');
 
 const simpleCss = fs.readFileSync('assets/matchmaker-v3.css', 'utf8');

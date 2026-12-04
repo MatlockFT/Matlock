@@ -6,15 +6,13 @@ permalink: /matchmaker/
 v3_text_masthead: true
 page_styles:
 page_scripts:
-  - /assets/matchmaker-engine.js
-  - /assets/matchmaker-public.js
   - /assets/matchmaker-simple.js
 ---
 
 <link rel="stylesheet" href="{{ '/assets/matchmaker-v3.css' | relative_url }}?v={{ site.asset_version }}" data-matchmaker-v3-final-style>
 <link rel="stylesheet" href="{{ '/assets/matchmaker-ui-readability.css' | relative_url }}?v={{ site.asset_version }}">
 
-<article class="mm-simple mm-simple-v3" data-globe-home data-editorial-v3 data-matchmaker-simple data-feed="{{ '/assets/data/matchmaker/current.json' | relative_url }}" data-live-feed="https://raw.githubusercontent.com/MatlockFT/Matlock/main/assets/data/matchmaker/current.json">
+<article class="mm-simple mm-simple-v3" data-globe-home data-editorial-v3 data-matchmaker-simple data-feed="{{ '/assets/data/matchmaker/public-board.json' | relative_url }}?v={{ site.time | date: '%s' }}">
   <header class="mm-simple-hero">
     <p class="mm-simple-kicker">Post-fight matchmaking</p>
     <h1>Matchmaker</h1>
@@ -22,7 +20,7 @@ page_scripts:
   </header>
 
   <p class="mm-simple-status" data-mm-status role="status">Loading matchup recommendations…</p>
-  <noscript><p>This page needs JavaScript to build the matchup recommendations.</p></noscript>
+  <noscript><p>This page needs JavaScript to display the matchup recommendations.</p></noscript>
 
   <div data-mm-app hidden>
     <section class="mm-simple-eventbar" aria-label="Completed UFC event">
