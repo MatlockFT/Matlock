@@ -2,12 +2,19 @@ name: Update Writer fighter data
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/matchmaker/**'
+      - 'assets/data/writer-fighter-career-fallbacks.json'
+      - '.github/workflows/update-writer-fighters.yml'
   push:
     branches:
       - main
     paths:
       - 'scripts/matchmaker/build-writer-fighters.mjs'
       - 'scripts/matchmaker/sources/ufcstats.mjs'
+      - 'scripts/matchmaker/sources/fighter-identity.mjs'
+      - 'scripts/matchmaker/sources/fighter-identity.test.mjs'
       - 'scripts/matchmaker/sources/ufc.mjs'
       - 'scripts/matchmaker/sources/sherdog.mjs'
       - 'assets/data/writer-fighter-career-fallbacks.json'
@@ -20,7 +27,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: writer-fighter-data
+  group: writer-fighter-data-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -30,10 +37,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
+          persist-credentials: ${{ github.event_name != 'pull_request' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Verify stable fighter identities
+        run: node --test scripts/matchmaker/sources/fighter-identity.test.mjs
 
       - name: Build verified Writer fighter index
         run: node scripts/matchmaker/build-writer-fighters.mjs
@@ -131,6 +142,11 @@ jobs:
             throw new Error('Brad Tavares regression: recent form is incomplete.');
           }
 
+          const bulldog = data.fighters.find(f => f.ufcStatsId === '294aa73dbf37d281');
+          const blindado = data.fighters.find(f => f.ufcStatsId === '12ebd7d157e91701');
+          if (!bulldog || !blindado || bulldog.id === blindado.id) throw new Error('Distinct Bruno Silva identities missing.');
+          if (bulldog.ufcRecord !== '5-6-0' || blindado.ufcRecord !== '4-7-0') throw new Error('Bruno Silva historical attribution changed; review new fight IDs before publishing.');
+          if (!bulldog.stats || !blindado.stats || bulldog.stats.sample.fights > 12 || blindado.stats.sample.fights > 11) throw new Error('Bruno Silva mixed or absent stat sample.');
           const duplicateStatsIds = data.fighters
             .filter(f => f.ufcStatsId)
             .map(f => f.ufcStatsId)
@@ -154,6 +170,7 @@ jobs:
           NODE
 
       - name: Commit refreshed fighter data
+        if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"

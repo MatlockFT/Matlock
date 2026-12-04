@@ -1,3 +1,4 @@
+import { resolveFightSide, reviewedRosterIdentity, isAmbiguousName, fightSourceId } from './sources/fighter-identity.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { clean, key } from './sources/ufc.mjs';
@@ -78,6 +79,7 @@ for (const fighter of statsFighters) for (const variant of nameVariants(fighter.
 function resolveStatsName(name) {
   const exact = statsByVariant.get(key(name));
   if (exact?.size === 1) return statsById.get([...exact][0]);
+  if (exact?.size > 1) return null;
   const candidates = new Set();
   for (const variant of nameVariants(name)) {
     const matches = statsByVariant.get(variant);
@@ -224,8 +226,10 @@ function rawMeeting(fight, opponentStats, opponentName, result) {
   };
 }
 for (const fight of trackedFights) {
-  const aStats = fight.aStatsId ? statsById.get(fight.aStatsId) : resolveStatsName(fight.aName);
-  const bStats = fight.bStatsId ? statsById.get(fight.bStatsId) : resolveStatsName(fight.bName);
+  const aId = fight.aStatsId || resolveFightSide(fight.aName, fight.fightStatsId, statsByVariant);
+  const bId = fight.bStatsId || resolveFightSide(fight.bName, fight.fightStatsId, statsByVariant);
+  const aStats = aId ? statsById.get(aId) : resolveStatsName(fight.aName);
+  const bStats = bId ? statsById.get(bId) : resolveStatsName(fight.bName);
   const a = rawMeeting(fight, bStats, fight.bName, fight.aResult);
   const b = rawMeeting(fight, aStats, fight.aName, fight.bResult);
   if (aStats) push(rawByStatsId, aStats.id, a);
@@ -237,9 +241,12 @@ for (const fight of trackedFights) {
 }
 
 function directIdentity(fighter) {
+  const reviewedId = reviewedRosterIdentity(fighter, statsByVariant);
+  if (reviewedId) return { statsId: reviewedId, ledgerKey: key(fighter.name), method: 'reviewed-source-identity' };
   const previousId = fighter.meetingCoverage?.ufcStatsId;
   if (previousId && statsById.has(previousId)) return { statsId: previousId, ledgerKey: key(statsById.get(previousId).name), method: 'stable-ufcstats-id' };
   const primary = statsByVariant.get(key(fighter.name));
+  if (primary?.size > 1) return null;
   if (primary?.size === 1) {
     const statsId = [...primary][0];
     return { statsId, ledgerKey: key(statsById.get(statsId).name), method: 'exact-name' };
@@ -307,11 +314,12 @@ for (const fighter of data.fighters) if (!identities.has(fighter.id)) {
 // Last-resort source-native identity for brand-new fighters whose UFCStats bout exists before the
 // fighter-directory mirror catches up. It is only accepted when profile dates/results all reconcile.
 function ledgerIdentity(fighter) {
+  if (isAmbiguousName(fighter.name, statsByVariant)) return null;
   const profileBouts = profileHistoryOf(fighter).filter(isProfileUfcBout).slice(0, 10);
   const candidates = new Set();
   for (const name of allKnownNames(fighter)) {
     const ledgerKey = key(name);
-    if (ledgerKey && rawByLedgerName.has(ledgerKey)) candidates.add(ledgerKey);
+    if (ledgerKey && !isAmbiguousName(name, statsByVariant) && rawByLedgerName.has(ledgerKey)) candidates.add(ledgerKey);
   }
   const viable = [...candidates].filter(ledgerKey => {
     const meetings = rawByLedgerName.get(ledgerKey) || [];
@@ -340,6 +348,7 @@ for (const fighter of data.fighters) {
     if (ledgerKey && canonicalNameOwners.get(ledgerKey) === fighter.id) ledgerKeys.add(ledgerKey);
   }
   for (const ledgerKey of ledgerKeys) {
+    if (isAmbiguousName(ledgerKey, statsByVariant)) continue;
     const existing = canonicalByLedgerKey.get(ledgerKey);
     canonicalByLedgerKey.set(ledgerKey, existing && existing !== fighter.id ? null : fighter.id);
   }
@@ -359,7 +368,7 @@ function rawMeetingsFor(fighter, identity) {
 
   for (const name of allKnownNames(fighter)) {
     const ledgerKey = key(name);
-    if (!ledgerKey || ledgerKey === identity.ledgerKey || canonicalNameOwners.get(ledgerKey) !== fighter.id) continue;
+    if (!ledgerKey || isAmbiguousName(name, statsByVariant) || ledgerKey === identity.ledgerKey || canonicalNameOwners.get(ledgerKey) !== fighter.id) continue;
     for (const meeting of rawByLedgerName.get(ledgerKey) || []) {
       const meetingId = meeting.fightStatsId || `${meeting.date}|${meeting.opponentStatsId || meeting.opponentLedgerKey || key(meeting.opponentName)}|${meeting.result}`;
       if (seen.has(meetingId)) continue;

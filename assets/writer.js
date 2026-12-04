@@ -4006,6 +4006,11 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         data = await fetchJson('/assets/data/matchmaker/current.json?writer-fighters=1');
       }
 
+      const nameCounts = new Map();
+      for (const f of data.fighters || []) {
+        const name = normalizeFighterLookup(f.name);
+        nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
+      }
       return {
         generatedAt: data.generatedAt || '',
         builtAt: data.builtAt || data.generatedAt || '',
@@ -4014,6 +4019,8 @@ function insertBlock(text, { preserveScroll = false } = {}) {
           id: fighter.id || '',
           athleteSlug: fighter.athleteSlug || '',
           name: fighter.name || '',
+          nickname: fighter.nickname || '',
+          ambiguousName: fighter.ambiguousName === true || nameCounts.get(normalizeFighterLookup(fighter.name)) > 1,
           division: fighter.division || '',
           record: fighter.record || '',
           ufcRecord: fighter.ufcRecord || '',
@@ -4724,7 +4731,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       while (cursor < uniqueNames.length) {
         const name=uniqueNames[cursor++];
         const wanted=normalizeFighterLookup(name);
-        const cachedOpponent=directory.fighters.find(item => normalizeFighterLookup(item.name) === wanted);
+        const candidates=directory.fighters.filter(item => normalizeFighterLookup(item.name) === wanted);
+        if (candidates.length > 1 || candidates[0]?.ambiguousName) { recordByName.set(wanted,null); return; }
+        const cachedOpponent=candidates[0];
         const cachedRecord=parseOpponentRecord(cachedOpponent?.record);
         if (cachedRecord) {
           recordByName.set(wanted,cachedRecord);
@@ -4964,10 +4973,17 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     input.dataset.sourceFetchedAt = fighter.statsBuiltAt || fighter.checkedAt || '';
     input.dataset.latestBoutDate = fighter.latestBoutDate || fighter.stats?.sample?.latestBoutDate || fighter.history?.[0]?.date || '';
     input.dataset.sourceUrl = fighter.sourceUrl || '';
+    // Name-only live career fallbacks can replace a correctly selected same-name
+    // fighter with another person's record. Use the ID-bound local index instead.
+    if (fighter.ambiguousName) {
+      setLookupStatus(input,cachedState.state,cachedState.text);
+      return;
+    }
     setLookupStatus(input,cachedState.state,cachedState.text + ' · checking live…');
 
     try {
       const payload = await fetchLiveWriterFighter(fighter);
+      if (input.dataset.fighterId !== fighter.id) return;
       applyLiveWriterFighter(dialog,type,side,fighter,payload);
       input.dataset.sourceMode = payload.liveUfcStats
         ? 'live'
@@ -4983,6 +4999,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       const sourceState = sourceStateForFighter(fighter,payload);
       setLookupStatus(input,sourceState.state,sourceState.text);
     } catch (error) {
+      if (input.dataset.fighterId !== fighter.id) return;
       input.dataset.sourceMode = 'verified-cache';
       input.dataset.sourceFetchedAt = fighter.statsBuiltAt || fighter.checkedAt || '';
       input.dataset.latestBoutDate = fighter.latestBoutDate || fighter.stats?.sample?.latestBoutDate || fighter.history?.[0]?.date || '';
@@ -5014,7 +5031,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
           option.setAttribute('role','option');
           option.dataset.index = String(index);
           option.innerHTML = '<strong>' + escapeHtml(fighter.name) + '</strong><span>' +
-            escapeHtml([fighter.division,fighter.rank ? '#' + fighter.rank : '',fighter.record].filter(Boolean).join(' · ')) +
+            escapeHtml([fighter.nickname,fighter.division,fighter.rank ? '#' + fighter.rank : '',fighter.record || (fighter.ufcRecord ? 'UFC ' + fighter.ufcRecord : '')].filter(Boolean).join(' · ')) +
             '</span>';
           return option;
         }));
@@ -5053,6 +5070,11 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       if (event.key === 'Escape') menu.hidden = true;
       if (event.key === 'Enter' && !menu.hidden && matches[0]) {
         event.preventDefault();
+        const same = matches.filter(f => normalizeFighterLookup(f.name) === normalizeFighterLookup(matches[0].name));
+        if (same.length > 1 || matches[0].ambiguousName) {
+          setLookupStatus(input,'warning','Choose the correct fighter from the list.');
+          return;
+        }
         menu.hidden = true;
         selectWriterFighter(input,matches[0],type,side);
       }
@@ -5071,8 +5093,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       if (input.dataset.fighterId) return;
       try {
         const directory = await loadWriterFighterDirectory();
-        const exact = directory.fighters.find(fighter => normalizeFighterLookup(fighter.name) === normalizeFighterLookup(input.value));
-        if (exact) selectWriterFighter(input,exact,type,side);
+        const exact = directory.fighters.filter(fighter => normalizeFighterLookup(fighter.name) === normalizeFighterLookup(input.value));
+        if (exact.length === 1 && !exact[0].ambiguousName) selectWriterFighter(input,exact[0],type,side);
+        else if (exact.length) setLookupStatus(input,'warning','Choose the correct fighter from the list.');
       } catch {}
     });
   }
@@ -5087,8 +5110,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
           : dialog.querySelector(side === 'a' ? '[data-tale-a]' : '[data-tale-b]');
         if (!input?.value || input.dataset.fighterId) continue;
         const normalized = normalizeFighterLookup(input.value);
-        const fighter = directory.fighters.find(item => normalizeFighterLookup(item.name) === normalized);
-        if (fighter) selectWriterFighter(input,fighter,type,side);
+        const fighters = directory.fighters.filter(item => normalizeFighterLookup(item.name) === normalized);
+        if (fighters.length === 1 && !fighters[0].ambiguousName) selectWriterFighter(input,fighters[0],type,side);
+        else if (fighters.length) setLookupStatus(input,'warning','Choose the correct fighter from the list.');
       }
     } catch {}
   }
