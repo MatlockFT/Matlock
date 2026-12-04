@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-04T08:18:17.212Z"
+      "checkedAt": "2026-12-04T17:07:46.321Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-04T08:18:58.096Z",
+      "checkedAt": "2026-12-04T17:08:17.125Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -394,7 +394,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Hecher Sosa",
@@ -3960,7 +3960,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Mairon Santos",
@@ -25880,7 +25880,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Robert Bryczek",
@@ -44834,7 +44834,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Jafel Filho",
@@ -64045,9 +64045,11 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "UFC 335",
+        "event": "Oliveira vs Lopes",
         "date": "2026-12-12",
-        "source": "https://www.ufc.com/event/ufc-335"
+        "source": "https://www.ufc.com/event/ufc-335",
+        "opponent": "Damian Pinas",
+        "opponentId": "damian-pinas"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -74566,8 +74568,8 @@
         "event": "Oliveira vs Lopes",
         "date": "2026-12-12",
         "source": "https://www.ufc.com/event/ufc-335",
-        "opponent": "Baisangur Susurkaev",
-        "opponentId": "baisangur-susurkaev"
+        "opponent": "Chris Ewert",
+        "opponentId": "christopher-ewert"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -101922,7 +101924,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Mateusz Rębecki",
@@ -109694,7 +109696,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Luke Riley",
@@ -119445,7 +119447,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Abdul Hussein",
@@ -122118,7 +122120,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Yaroslav Amosov",
@@ -125688,7 +125690,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Magomed Tuchalov",
@@ -126173,7 +126175,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Levan Chokheli",
@@ -128690,11 +128692,11 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
-        "opponent": "Shara Magomedov",
-        "opponentId": "shara-magomedov"
+        "opponent": "Roman Kopylov",
+        "opponentId": "roman-kopylov"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -128945,7 +128947,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Uran Satybaldiev",
@@ -132978,7 +132980,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Bruno Silva",
@@ -137402,7 +137404,13 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": null,
+      "booking": {
+        "event": "Brady vs Bonfim",
+        "date": "2027-01-23",
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
+        "opponent": "Ramiro Jimenez",
+        "opponentId": "ramiro-jimenez"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -173681,7 +173689,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Marco Tulio",
@@ -197792,7 +197800,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Islam Dulatov",
@@ -205413,7 +205421,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Gabriel Santos",
@@ -208030,7 +208038,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Ion Cutelaba",
@@ -208260,7 +208268,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Pavel Andrusca",
@@ -214949,7 +214957,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "JunYong Park",
@@ -222265,7 +222273,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Elves Brener",
@@ -239694,7 +239702,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Matthieu Duclos",
@@ -262263,7 +262271,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Mahammadali Osmanli",
@@ -271196,7 +271204,13 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": null,
+      "booking": {
+        "event": "Brady vs Bonfim",
+        "date": "2027-01-23",
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
+        "opponent": "Jamall Emmers",
+        "opponentId": "jamall-emmers"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -281942,7 +281956,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Anvarbek Daniyalbekov",
@@ -286439,9 +286453,11 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
-        "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
+        "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+        "opponent": "Israel Adesanya",
+        "opponentId": "israel-adesanya"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -325798,7 +325814,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Ivan Gnizditskiy",
@@ -338514,7 +338530,7 @@
         "officialThrough": "2026-11-21"
       },
       "booking": {
-        "event": "Adesanya vs Magomedov",
+        "event": "Adesanya vs Kopylov",
         "date": "2026-12-05",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
         "opponent": "Ian Machado Garry",
