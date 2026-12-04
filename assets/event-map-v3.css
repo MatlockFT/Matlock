@@ -1,7 +1,4 @@
-/*
- * Event Map V3 — isolated editorial map system.
- * All behavior remains in event-map-v2/deferred/Japan MMA scripts.
- */
+/* Event Map layout and tactical palette. */
 
 .event-map-page-v3 {
     width: min(calc(100% - var(--v3-page-inline)), 1480px);
@@ -1063,13 +1060,6 @@ html.v3-theme-transitioning .event-map-page-v3 .event-map-result {
 
 .event-map-page-v3 .event-map-japan-note { margin: .6rem 0 0; color: var(--v3-muted); font: 600 .58rem/1.5 var(--v3-sans); }
 
-.event-map-page-v3 .event-map-popover--place {
-    width: max-content;
-    max-width: calc(100% - 16px);
-    padding: .36rem .55rem;
-    font: 750 .72rem/1.3 var(--v3-sans);
-}
-
 .event-map-page-v3 .event-map-detail-actions a[hidden] {
     display: none;
 }
@@ -1107,4 +1097,224 @@ html.v3-theme-transitioning .event-map-page-v3 .event-map-result {
             animation-name: event-map-detail-in;
         }
     }
+}
+
+/* The map uses its own low-light palette in either site theme. */
+.event-map-page-v3[data-event-map] {
+    --v3-paper: #101c17;
+    --v3-paper-deep: #09130f;
+    --v3-ink: #e2f6d6;
+    --v3-muted: #a6bc9f;
+    --v3-rule: #526b4e;
+    --v3-red: #bcff73;
+    --map-edge: #527c51;
+    --map-ocean: #0c2016;
+    --map-land: #213d29;
+    --map-active-land: #325d35;
+    --map-bright: #c1ff86;
+    --map-mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+    box-sizing: border-box;
+    padding: clamp(.7rem, 2vw, 1.4rem);
+    border: 1px solid #344b37;
+    background: linear-gradient(160deg, #1a2c20, var(--v3-paper) 22rem);
+    color-scheme: dark;
+}
+
+.event-map-page-v3[data-event-map] .event-map-hero {
+    align-items: center;
+    padding: 1rem 0 1.1rem;
+    border-top: 0;
+}
+
+.event-map-page-v3[data-event-map] .event-map-hero h1 {
+    font: 750 clamp(2rem, 4vw, 3.7rem)/.98 var(--map-mono);
+    letter-spacing: -.075em;
+    text-transform: uppercase;
+}
+
+.event-map-page-v3[data-event-map] :is(.event-map-v3-eyebrow, .event-map-regions button, .event-map-range button,
+.event-map-control > span, .event-map-region-summary, .event-map-near-button, .event-map-detail-topline,
+.event-map-detail-actions a, .event-map-result-date, .event-map-popover-label) {
+    font-family: var(--map-mono);
+}
+
+.event-map-page-v3[data-event-map] :is(.event-map-regions button, .event-map-range button,
+.event-map-near-button, .event-map-list-scope button, .event-map-mobile-switch button)[aria-pressed="true"] {
+    color: #10200d;
+    background: var(--map-bright);
+    border-color: var(--map-bright);
+}
+
+html .event-map-page-v3[data-event-map] .event-map-stage {
+    border-color: var(--map-edge);
+    background:
+        radial-gradient(ellipse at 50% 45%, #35563880 0, #10211920 45%, #050d0a 94%),
+        linear-gradient(#78bf6917 1px, transparent 1px) 50% 50% / 32px 32px,
+        linear-gradient(90deg, #78bf6917 1px, transparent 1px) 50% 50% / 32px 32px,
+        #0b1811;
+    isolation: isolate;
+}
+
+html .event-map-page-v3[data-event-map] .event-map-svg { background: transparent; }
+html .event-map-page-v3[data-event-map] .event-map-loading { background: var(--v3-paper-deep); }
+
+.event-map-page-v3 .event-map-globe-sphere {
+    fill: var(--map-ocean);
+    stroke: #93d586;
+    stroke-width: 1.15;
+    vector-effect: non-scaling-stroke;
+}
+
+.event-map-page-v3 .event-map-globe-graticule {
+    fill: none;
+    stroke: #85d46b;
+    stroke-width: .75;
+    opacity: .46;
+    pointer-events: none;
+    vector-effect: non-scaling-stroke;
+}
+
+html .event-map-page-v3[data-event-map] .event-map-state {
+    fill: var(--map-land);
+    stroke: var(--map-edge);
+    stroke-width: .9;
+}
+
+html .event-map-page-v3[data-event-map] .event-map-state[data-has-events="true"] { fill: var(--map-active-land); }
+
+html .event-map-page-v3[data-event-map] .event-map-state[data-place-target],
+html .event-map-page-v3[data-event-map] .event-map-state[data-place-selected] {
+    fill: #507e37;
+    stroke: var(--map-bright);
+    stroke-width: 1.5;
+}
+
+.event-map-page-v3 .event-map-place-label {
+    fill: #ecffda;
+    stroke: #102216;
+    stroke-width: 3;
+    paint-order: stroke fill;
+    font: 750 18px var(--map-mono);
+    letter-spacing: .025em;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+
+html .event-map-page-v3[data-event-map] .event-map-pin {
+    fill: var(--map-bright);
+    stroke: #142711;
+}
+
+.event-map-page-v3[data-event-map] .event-map-pin-halo {
+    stroke: #baff7a90;
+    stroke-width: 1;
+}
+
+html .event-map-page-v3[data-event-map] .event-map-pin-count { fill: #142711; }
+
+.event-map-page-v3[data-event-map] .event-map-pin-group:is(:hover, :focus-visible, [data-selected="true"]) .event-map-pin-halo {
+    stroke: #f2ffd9;
+    stroke-width: 2;
+}
+
+.event-map-page-v3 .event-map-reticle {
+    position: absolute;
+    z-index: 5;
+    top: -12px;
+    left: -12px;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    color: var(--map-bright);
+    background:
+        linear-gradient(currentColor, currentColor) center top / 1px 7px,
+        linear-gradient(currentColor, currentColor) center bottom / 1px 7px,
+        linear-gradient(currentColor, currentColor) left center / 7px 1px,
+        linear-gradient(currentColor, currentColor) right center / 7px 1px,
+        radial-gradient(circle, currentColor 0 1px, transparent 1.5px);
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 3px #050d0a);
+}
+
+.event-map-page-v3 .event-map-stage[data-aiming] :is(.event-map-svg, .event-map-pin-group) { cursor: none; }
+.event-map-page-v3[data-map-focusing] .event-map-reticle { display: none; }
+
+.event-map-page-v3 .event-map-globe-hint,
+.event-map-page-v3 .event-map-globe-rotation {
+    position: absolute;
+    z-index: 6;
+    bottom: .8rem;
+    margin: 0;
+}
+
+.event-map-page-v3 .event-map-globe-hint {
+    inset-inline-start: .8rem;
+    padding: .36rem .5rem;
+    border: 1px solid var(--map-edge);
+    background: var(--v3-paper-deep);
+    color: var(--v3-muted);
+    font: 650 .67rem/1.2 var(--map-mono);
+}
+
+.event-map-page-v3 .event-map-globe-rotation {
+    inset-inline-end: .8rem;
+    display: flex;
+    gap: .3rem;
+}
+
+.event-map-page-v3 .event-map-globe-rotation[hidden],
+.event-map-page-v3 .event-map-reticle[hidden] { display: none; }
+
+.event-map-page-v3[data-event-map] :is(.event-map-globe-rotation, .event-map-zoom-controls) button {
+    min-width: 36px;
+    min-height: 36px;
+    border: 1px solid var(--map-edge);
+    background: var(--v3-paper-deep);
+    color: var(--map-bright);
+    font: 700 1rem/1 var(--map-mono);
+    cursor: pointer;
+}
+
+.event-map-page-v3[data-event-map] :is(.event-map-globe-rotation, .event-map-zoom-controls) button:is(:hover, :focus-visible) {
+    background: var(--map-bright);
+    color: #10200d;
+}
+
+.event-map-page-v3[data-event-map] .event-map-detail {
+    border-color: var(--map-edge);
+    border-top: 3px solid var(--map-bright);
+    background: linear-gradient(160deg, #263d28, var(--v3-paper) 9rem);
+    box-shadow: inset 0 0 35px #050d0a45;
+}
+
+.event-map-page-v3[data-event-map] :is(.event-map-detail-card, .event-map-cluster-card, .event-map-popover) strong,
+.event-map-page-v3[data-event-map] :is(.event-map-detail-card, .event-map-cluster-card) h2 {
+    font-family: var(--map-mono);
+}
+
+.event-map-page-v3[data-event-map] .event-map-detail-actions a:first-child:not([hidden]) {
+    border-color: var(--map-bright);
+    color: var(--map-bright);
+}
+
+@keyframes event-map-acquire {
+    0%, 100% { opacity: 1; }
+    45% { opacity: .46; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .event-map-page-v3[data-map-focusing] :is([data-place-selected], .event-map-pin-group[data-selected="true"] .event-map-pin-halo) {
+        animation: event-map-acquire 260ms ease-out;
+    }
+}
+
+@media (max-width: 520px) {
+    .event-map-page-v3[data-event-map] .event-map-place-label { font-size: 23px; }
+    .event-map-page-v3[data-event-map] .event-map-globe-rotation button { min-width: 42px; min-height: 42px; }
+}
+
+@media (min-width: 821px) {
+    .event-map-page-v3[data-world-overview="false"] :is(.event-map-stage, .event-map-svg) { min-height: 0; }
+    .event-map-page-v3[data-world-overview="false"] .event-map-svg { height: clamp(480px, 54vw, 650px); }
 }

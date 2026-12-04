@@ -48,6 +48,7 @@
     const HEIGHT = 600;
     const WORLD_OVERVIEW_HEIGHT = 480;
     const ANTARCTICA_ISO = 10;
+    const INITIAL_GLOBE_ROTATION = [100, -23];
     const DAY_MS = 86400000;
     const DEFAULT_RADIUS = 250;
     const eventsUrl = page.dataset.eventsUrl;
@@ -441,6 +442,14 @@
     let markerLayer;
     let zoomBehavior;
     let mapHeight = HEIGHT;
+    let globeRotation = [...INITIAL_GLOBE_ROTATION];
+    let globeLayer;
+    let graticuleLayer;
+    let placeName;
+    let afterCamera = null;
+    let cameraTarget = null;
+    let dragFrame = 0;
+    let touchClickBlockedUntil = 0;
     let currentTransform;
     let stateFeatures = [];
     let stateFeatureByCode = new Map();
@@ -451,8 +460,8 @@
     let listedEvents = [];
     let listEvents = [];
     let currentListScope = 'all';
-    let currentRegion = 'north-america';
-    let currentCountry = 'united-states';
+    let currentRegion = 'world';
+    let currentCountry = 'all';
     let currentAsiaSubregion = 'east-asia';
     let currentNorthAmericaSubregion = 'mainland';
     let filteredEvents = [];
@@ -1004,7 +1013,8 @@
         currentRange = normalizedRange(params.get('range') || (params.has('event') ? 'all' : 'week'));
         currentListScope = params.get('list') === 'map' ? 'map' : 'all';
         initialEventId = params.get('event') || '';
-        currentRegion = Object.hasOwn(REGIONS, params.get('region')) ? params.get('region') : 'north-america';
+        const requestedRegion = params.get('region');
+        currentRegion = Object.hasOwn(REGIONS, requestedRegion) ? requestedRegion : (COUNTRIES[params.get('country')]?.region || 'world');
         currentAsiaSubregion = Object.hasOwn(ASIA_SUBREGIONS, params.get('subregion'))
             ? params.get('subregion') : 'east-asia';
         currentNorthAmericaSubregion = Object.hasOwn(NORTH_AMERICA_SUBREGIONS, params.get('subregion'))
@@ -1078,7 +1088,7 @@
         // The URL's implicit range is 'week'; preserve explicit All Upcoming on reload.
         if (currentRange !== 'week') params.set('range', currentRange);
         if (currentListScope === 'map') params.set('list', 'map');
-        if (currentRegion !== 'north-america' || currentNorthAmericaSubregion !== 'mainland') params.set('region', currentRegion);
+        if (!isGlobe() || selectedEventId || selectedClusterKey) params.set('region', currentRegion);
         if (currentRegion === 'asia') params.set('subregion', currentAsiaSubregion);
         if (currentRegion === 'north-america' && currentNorthAmericaSubregion !== 'mainland')
             params.set('subregion', currentNorthAmericaSubregion);
@@ -1127,7 +1137,11 @@
       || listEvents.find(item => item.mapId === selectedEventId)
   : null;
         if (event) {
-  renderEventDetail(event);
+            if (isGlobe() && event.geoLongitude != null && event.geoLatitude != null) {
+                globeRotation = [-event.geoLongitude, -event.geoLatitude];
+                paintGlobe();
+            }
+            renderEventDetail(event);
         } else if (selectedClusterKey) {
   const cluster = clusterFromKey(selectedClusterKey);
   if (cluster) renderClusterDetail(cluster);
@@ -1204,6 +1218,7 @@
     }
 
     function withinMapSelection(event) {
+        if (isGlobe() && (event.geoLongitude == null || event.geoLatitude == null)) return false;
         if (currentRegion !== 'world' && COUNTRIES[event.countrySlug]?.region !== currentRegion) return false;
         if (currentRegion === 'asia'
             && !ASIA_SUBREGIONS[currentAsiaSubregion].countries.includes(event.countrySlug)) return false;
@@ -1231,6 +1246,7 @@
             regionSummary.textContent = scope + ' · ' + filteredEvents.length + ' event' + (filteredEvents.length === 1 ? '' : 's');
         }
         if (selectedEventId && !listEvents.some(event => event.mapId === selectedEventId)) {
+            cancelCamera();
             selectedEventId = '';
             selectedClusterKey = '';
             showEmptyDetail();
@@ -1373,14 +1389,14 @@
 
     }
 
-    function renderClusterDetail(cluster) {
+    function renderClusterDetail(cluster, areaName) {
         detailEmpty.hidden = true;
         detailCard.hidden = true;
         clusterCard.hidden = false;
         const ordered = displayOrder(cluster.events);
         const first = ordered[0];
         clusterCount.textContent = `${ordered.length} events`;
-        clusterTitle.textContent = `Events near ${first.city || first.stateName}`;
+        clusterTitle.textContent = areaName || `Events near ${first.city || first.stateName}`;
         clusterList.replaceChildren();
         ordered.forEach(event => {
   const button = document.createElement('button');
@@ -1421,12 +1437,22 @@
         const changed = selectedEventId !== event.mapId || Boolean(selectedClusterKey);
         selectedEventId = event.mapId;
         selectedClusterKey = '';
-        renderEventDetail(event);
         renderSelectedState();
         renderResultSelectedState();
         syncUrl({ mode: changed ? history : 'replace' });
-        if (zoom) zoomToPoint(event.x, event.y, Math.max(currentTransform?.k || 1, 3.2));
-        if (scroll) { setMobileView('map'); scrollDetailOnMobile(); }
+        if (scroll) setMobileView('map');
+        const reveal = () => {
+            renderEventDetail(event);
+            if (scroll) scrollDetailOnMobile();
+        };
+        if (zoom && Number.isFinite(event.x)) {
+            const coordinates = Number.isFinite(event.geoLongitude) && Number.isFinite(event.geoLatitude)
+                ? [event.geoLongitude, event.geoLatitude] : null;
+            focusCamera([event.x, event.y], 3.2, coordinates, reveal);
+        } else {
+            cancelCamera();
+            reveal();
+        }
     }
 
     function selectCluster(cluster, { scroll = true, history = 'push' } = {}) {
@@ -1434,11 +1460,14 @@
         const changed = selectedClusterKey !== nextKey || Boolean(selectedEventId);
         selectedEventId = '';
         selectedClusterKey = nextKey;
-        renderClusterDetail(cluster);
         renderSelectedState();
         renderResultSelectedState();
         syncUrl({ mode: changed ? history : 'replace' });
-        if (scroll) scrollDetailOnMobile({ smooth: false });
+        const point = [cluster.x, cluster.y];
+        focusCamera(point, 2.7, isGlobe() ? projection.invert(point) : null, () => {
+            renderClusterDetail(cluster);
+            if (scroll) scrollDetailOnMobile({ smooth: false });
+        });
     }
 
     function renderSelectedState() {
@@ -1458,14 +1487,133 @@
         });
     }
 
+    function isGlobe() {
+        return currentRegion === 'world' && currentCountry === 'all';
+    }
+
+    function globeCenter() {
+        return [-globeRotation[0], -globeRotation[1]];
+    }
+
+    function globeMarker(event, center) {
+        if (event.geoLongitude == null || event.geoLatitude == null) return null;
+        const coordinates = [event.geoLongitude, event.geoLatitude];
+        if (d3.geoDistance(center, coordinates) >= Math.PI / 2 - .016) return null;
+        const [x, y] = projection(coordinates);
+        return { ...event, x, y };
+    }
+
+    function paintGlobe() {
+        if (!isGlobe()) return;
+        projection.rotate(globeRotation);
+        globeLayer.selectAll('path').attr('d', geoPath);
+        graticuleLayer.attr('d', geoPath);
+        stateLayer.selectAll('path').attr('d', geoPath);
+        renderMarkers();
+    }
+
+    function cancelCamera() {
+        afterCamera = null;
+        cameraTarget?.removeAttribute('data-place-selected');
+        cameraTarget = null;
+        page.removeAttribute('data-map-focusing');
+        if (d3) d3.select(svgNode).interrupt();
+    }
+
+    function cameraTransform(point, scale) {
+        return d3.zoomIdentity.translate(WIDTH / 2, mapHeight / 2).scale(scale).translate(-point[0], -point[1]);
+    }
+
+    function focusCamera(point, targetScale, coordinates, reveal, featurePath = null) {
+        cancelCamera();
+        clearPlaceLabel();
+        const turnsGlobe = isGlobe() && coordinates?.every(Number.isFinite);
+        const svg = d3.select(svgNode);
+        const scale = clamp(1, Math.max(targetScale, currentTransform?.k || 1), 8);
+        const target = cameraTransform(turnsGlobe ? [WIDTH / 2, mapHeight / 2] : point, scale);
+        const prefersLessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersLessMotion) {
+            if (turnsGlobe) {
+                globeRotation = coordinates.map(value => -value);
+                paintGlobe();
+            }
+            svg.call(zoomBehavior.transform, target);
+            reveal();
+            return;
+        }
+        afterCamera = reveal;
+        cameraTarget = featurePath;
+        cameraTarget?.setAttribute('data-place-selected', 'true');
+        page.dataset.mapFocusing = 'true';
+        const camera = svg.transition().delay(60).duration(360).ease(d3.easeCubicInOut);
+        if (turnsGlobe) {
+            const route = d3.geoInterpolate(globeCenter(), coordinates);
+            camera.tween('globe', () => progress => {
+                globeRotation = route(progress).map(value => -value);
+                paintGlobe();
+            });
+        }
+        camera.call(zoomBehavior.transform, target)
+            .on('end.details interrupt.details cancel.details', () => {
+                if (afterCamera !== reveal) return;
+                afterCamera = null;
+                cameraTarget?.removeAttribute('data-place-selected');
+                cameraTarget = null;
+                page.removeAttribute('data-map-focusing');
+                reveal();
+            });
+    }
+
     function zoomToPoint(x, y, targetScale = 3.2) {
-        const nextScale = clamp(1, targetScale, 8);
-        const transform = d3.zoomIdentity.translate(WIDTH / 2, mapHeight / 2).scale(nextScale).translate(-x, -y);
-        d3.select(svgNode).transition().duration(260).call(zoomBehavior.transform, transform);
+        const point = [x, y];
+        focusCamera(point, targetScale, isGlobe() ? projection.invert(point) : null, () => {});
+    }
+
+    function clearPlaceLabel() {
+        placeName?.attr('visibility', 'hidden');
+        stateLayer?.selectAll('[data-place-target]').attr('data-place-target', null);
+    }
+
+    function showPlaceLabel(event, feature) {
+        if (event.pointerType === 'touch' || event.buttons || dragFrame || afterCamera) return;
+        const path = event.currentTarget;
+        const name = path.dataset.placeName;
+        if (!name) return;
+        let [x, y] = geoPath.centroid(feature);
+        const screenMatrix = root.node().getScreenCTM();
+        const validPosition = (px, py) => {
+            if (!Number.isFinite(px) || !Number.isFinite(py)) return false;
+            const [mapX, mapY] = currentTransform.apply([px, py]);
+            const point = new DOMPoint(px, py);
+            const screen = point.matrixTransform(screenMatrix);
+            return mapX > 12 && mapX < WIDTH - 12 && mapY > 12 && mapY < mapHeight - 12
+                && screen.y > 24 && screen.y < window.innerHeight - 18 && path.isPointInFill(point);
+        };
+        if (!validPosition(x, y)) {
+            const [[left, top], [right, bottom]] = geoPath.bounds(feature);
+            const points = [];
+            if (Number.isFinite(left) && Number.isFinite(top)) {
+                for (const a of [.5, .3, .7, .15, .85]) {
+                    for (const b of [.5, .3, .7]) {
+                        points.push([left + a * (right - left), top + b * (bottom - top)]);
+                    }
+                }
+            }
+            [x, y] = points.find(([px, py]) => validPosition(px, py)) || d3.pointer(event, root.node());
+        }
+        path.dataset.placeTarget = 'true';
+        const scale = currentTransform?.k || 1;
+        placeName.text(name)
+            .attr('transform', `translate(${x},${y}) scale(${1 / scale})`)
+            .attr('visibility', 'visible');
     }
 
     function zoomToEvents(events) {
         if (!events.length) return;
+        if (isGlobe() && userLocation) {
+            const coordinates = [userLocation.longitude, userLocation.latitude];
+            return focusCamera(projection(coordinates), 3.2, coordinates, () => {});
+        }
         if (events.length === 1) return zoomToPoint(events[0].x, events[0].y, 4);
         const xs = events.map(event => event.x);
         const ys = events.map(event => event.y);
@@ -1477,24 +1625,35 @@
         d3.select(svgNode).transition().duration(280).call(zoomBehavior.transform, transform);
     }
 
-    function zoomToState(code) {
+    function zoomToState(code, path) {
         const feature = stateFeatureByCode.get(code);
         if (!feature) return;
         const bounds = geoPath.bounds(feature);
         const dx = bounds[1][0] - bounds[0][0], dy = bounds[1][1] - bounds[0][1];
         const x = (bounds[0][0] + bounds[1][0]) / 2, y = (bounds[0][1] + bounds[1][1]) / 2;
         const scale = clamp(1, 0.78 / Math.max(dx / WIDTH, dy / HEIGHT), 8);
-        const transform = d3.zoomIdentity.translate(WIDTH / 2, HEIGHT / 2).scale(scale).translate(-x, -y);
-        d3.select(svgNode).transition().duration(260).call(zoomBehavior.transform, transform);
+        const events = filteredEvents.filter(event => event.stateCode === code);
+        focusCamera([x, y], scale, null, () => {
+            if (events.length) renderClusterDetail({ events }, STATES[code][0]);
+            else showEmptyDetail();
+        }, path);
     }
 
     function renderMarkers() {
-        const clusters = clusterEvents(filteredEvents);
+        const center = isGlobe() ? globeCenter() : null;
+        const clusters = clusterEvents(center
+            ? filteredEvents.map(event => globeMarker(event, center)).filter(Boolean)
+            : filteredEvents);
         const scale = currentTransform?.k || 1;
-        markerLayer.selectAll('*').remove();
         const groups = markerLayer.selectAll('g.event-map-pin-group')
             .data(clusters, clusterKey)
-            .join('g')
+            .join(enter => {
+                const pins = enter.append('g');
+                pins.append('circle').attr('class', 'event-map-pin-halo');
+                pins.append('circle').attr('class', 'event-map-pin');
+                pins.append('text').attr('class', 'event-map-pin-count');
+                return pins;
+            })
             .attr('class', cluster => `event-map-pin-group${cluster.events.length > 1 ? ' event-map-cluster' : ''}`)
             .attr('tabindex', 0)
             .attr('role', 'button')
@@ -1514,28 +1673,28 @@
   })
   .attr('transform', cluster => `translate(${cluster.x},${cluster.y}) scale(${1 / scale})`);
 
-        groups.append('circle').attr('class', 'event-map-pin-halo').attr('r', cluster => {
-  if (coarsePointer.matches) return cluster.events.length > 1 ? 21 : 18;
-  return cluster.events.length > 1 ? 15 : 11;
+        groups.select('.event-map-pin-halo').attr('r', cluster => {
+            if (coarsePointer.matches) return cluster.events.length > 1 ? 22 : 18;
+            return cluster.events.length > 1 ? 15 : 11;
         });
-        groups.append('circle').attr('class', 'event-map-pin').attr('r', cluster => cluster.events.length > 1 ? 10 : 6.5);
-        groups.filter(cluster => cluster.events.length > 1)
-            .append('text').attr('class', 'event-map-pin-count')
-            .text(cluster => cluster.events.length > 99 ? '99+' : cluster.events.length);
+        groups.select('.event-map-pin').attr('r', cluster => cluster.events.length > 1 ? 10 : 6.5);
+        groups.select('.event-map-pin-count').text(cluster =>
+            cluster.events.length > 99 ? '99+' : cluster.events.length > 1 ? cluster.events.length : '');
         groups
   .on('click', (event, cluster) => {
       event.stopPropagation();
+      if (event.defaultPrevented || performance.now() < touchClickBlockedUntil) return;
       cluster.events.length > 1
-          ? selectCluster(cluster)
-          : selectEvent(cluster.events[0], { scroll: false });
+          ? selectCluster(cluster, { scroll: false })
+          : selectEvent(cluster.events[0], { zoom: true, scroll: false });
   })
   .on('keydown', (event, cluster) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
       event.stopPropagation();
       cluster.events.length > 1
-          ? selectCluster(cluster)
-          : selectEvent(cluster.events[0], { scroll: false });
+          ? selectCluster(cluster, { scroll: false })
+          : selectEvent(cluster.events[0], { zoom: true, scroll: false });
   });
     }
 
@@ -1766,7 +1925,7 @@
     }
 
     function chooseRegion(next) {
-        if (!REGIONS[next] || next === currentRegion) return;
+        if (!REGIONS[next] || (next === currentRegion && currentCountry === 'all')) return;
         currentRegion = next;
         if (next === 'asia') currentAsiaSubregion = 'east-asia';
         if (next === 'north-america') currentNorthAmericaSubregion = 'mainland';
@@ -1788,7 +1947,12 @@
 
     function rebuildMap({ resetZoom = false } = {}) {
         updateRegionNavigation();
-        const worldOverview = currentRegion === 'world' && currentCountry === 'all';
+        cancelCamera();
+        clearPlaceLabel();
+        const worldOverview = isGlobe();
+        page.querySelectorAll('[data-globe-controls]').forEach(control => { control.hidden = !worldOverview; });
+        globeLayer.attr('display', worldOverview ? null : 'none');
+        graticuleLayer.attr('display', worldOverview ? null : 'none');
         mapHeight = worldOverview ? WORLD_OVERVIEW_HEIGHT : HEIGHT;
         page.dataset.worldOverview = String(worldOverview);
         svgNode.setAttribute('viewBox', `0 0 ${WIDTH} ${mapHeight}`);
@@ -1862,11 +2026,16 @@
                     .fitExtent([[24, 24], [WIDTH - 24, HEIGHT - 24]], europeWindow)
                     .clipExtent([[0, 0], [WIDTH, HEIGHT]]);
             } else {
-                projection = (worldOverview ? d3.geoNaturalEarth1() : d3.geoMercator())
-                    .fitExtent([[24, 24], [WIDTH - 24, mapHeight - 24]], geo);
+                projection = worldOverview
+                    ? d3.geoOrthographic().translate([WIDTH / 2, mapHeight / 2]).scale(mapHeight / 2 - 15).clipAngle(90).rotate(globeRotation)
+                    : d3.geoMercator().fitExtent([[24, 24], [WIDTH - 24, mapHeight - 24]], geo);
             }
         }
         geoPath = d3.geoPath(projection);
+        if (worldOverview) {
+            globeLayer.selectAll('path').attr('d', geoPath);
+            graticuleLayer.attr('d', geoPath);
+        }
         stateLayer.selectAll('path')
             .data(stateFeatures, feature => String(feature.id))
             .join('path')
@@ -1875,18 +2044,35 @@
             .attr('data-place-name', feature => normalizeText(feature.properties?.name) ||
                 (selectedUs ? STATES[STATE_BY_FIPS.get(String(feature.id))]?.[0] : '') || '')
             .attr('data-state', feature => selectedUs ? STATE_BY_FIPS.get(String(feature.id)) || '' : '')
+            .on('pointerenter', showPlaceLabel)
+            .on('pointerleave', clearPlaceLabel)
             .on('click', (event, feature) => {
                 event.stopPropagation();
-                if (selectedUs) {
-                    const code = STATE_BY_FIPS.get(String(feature.id));
-                    if (code) zoomToState(code);
+                if (event.defaultPrevented || performance.now() < touchClickBlockedUntil) return;
+                const code = selectedUs ? STATE_BY_FIPS.get(String(feature.id)) : null;
+                const country = selectedUs ? null : activeCountrySlugs().find(slug =>
+                    Number(COUNTRIES[slug].iso) === Number(feature.id)
+                );
+                if (!code && !country) return;
+                const hadSelection = Boolean(selectedEventId || selectedClusterKey);
+                selectedEventId = '';
+                selectedClusterKey = '';
+                renderSelectedState();
+                renderResultSelectedState();
+                if (code) {
+                    if (hadSelection) syncUrl({ mode: 'push' });
+                    zoomToState(code, event.currentTarget);
                     return;
                 }
-                const country = Object.keys(COUNTRIES).find(slug =>
-                    String(Number(COUNTRIES[slug].iso)) === String(Number(feature.id))
-                );
-                if (country && (currentRegion === 'world' || activeCountrySlugs().includes(country)))
-                    chooseCountry(country);
+                const point = d3.pointer(event, root.node());
+                const coordinates = isGlobe() ? projection.invert(point) : null;
+                focusCamera(point, 2.2, coordinates, () => {
+                    if (currentCountry === country) {
+                        if (hadSelection) syncUrl({ mode: 'push' });
+                    } else chooseCountry(country);
+                    const events = filteredEvents.filter(item => item.countrySlug === country);
+                    if (events.length) renderClusterDetail({ events }, COUNTRIES[country].name);
+                }, event.currentTarget);
             });
 
         listedEvents = rawEvents.map((event, index) => locateEvent(event, index) || {
@@ -1933,8 +2119,29 @@
             applyFilters();
         }));
         resetButton?.addEventListener('click', resetMap);
-        zoomInButton.addEventListener('click', () => d3.select(svgNode).transition().duration(180).call(zoomBehavior.scaleBy, 1.5));
-        zoomOutButton.addEventListener('click', () => d3.select(svgNode).transition().duration(180).call(zoomBehavior.scaleBy, 1 / 1.5));
+        page.querySelectorAll('[data-map-rotate]').forEach(button => {
+            button.addEventListener('click', () => {
+                d3.select(svgNode).interrupt();
+                clearPlaceLabel();
+                globeRotation[0] += 30 * Number(button.dataset.mapRotate);
+                paintGlobe();
+            });
+        });
+        const zoomBy = factor => {
+            const svg = d3.select(svgNode).interrupt();
+            clearPlaceLabel();
+            const target = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? svg : svg.transition().duration(180);
+            target.call(zoomBehavior.scaleBy, factor);
+        };
+        zoomInButton.addEventListener('click', () => zoomBy(1.5));
+        zoomOutButton.addEventListener('click', () => zoomBy(1 / 1.5));
+        page.querySelector('[data-map-zoom-reset]').addEventListener('click', () => {
+            d3.select(svgNode).interrupt();
+            clearPlaceLabel();
+            globeRotation = [...INITIAL_GLOBE_ROTATION];
+            paintGlobe();
+            d3.select(svgNode).call(zoomBehavior.transform, d3.zoomIdentity);
+        });
     }
 
     async function init() {
@@ -1974,12 +2181,18 @@
 
             const svg = d3.select(svgNode);
             root = svg.append('g').attr('class', 'event-map-root');
+            globeLayer = root.append('g').attr('class', 'event-map-globe');
+            globeLayer.append('path').attr('class', 'event-map-globe-sphere').datum({ type: 'Sphere' });
             stateLayer = root.append('g').attr('class', 'event-map-states');
+            graticuleLayer = root.append('path').attr('class', 'event-map-globe-graticule').datum(d3.geoGraticule10());
             markerLayer = root.append('g').attr('class', 'event-map-markers');
+            placeName = root.append('text').attr('class', 'event-map-place-label').attr('visibility', 'hidden').attr('aria-hidden', 'true');
             zoomBehavior = d3.zoom()
                 .scaleExtent([1, 8])
                 .clickDistance(8)
                 .tapDistance(12)
+                .filter(event => (!event.ctrlKey || event.type === 'wheel') && !event.button && (!isGlobe() || event.type === 'wheel'))
+                .on('start', event => { if (event.sourceEvent) clearPlaceLabel(); })
                 .on('zoom', event => {
                     currentTransform = event.transform;
                     root.attr('transform', currentTransform);
@@ -1990,7 +2203,24 @@
                     if (event.sourceEvent) setTimeout(renderMarkers, 0);
                     else renderMarkers();
                 });
-            svg.call(zoomBehavior).on('dblclick.zoom', null);
+            svg.call(zoomBehavior).on('dblclick.zoom', null).call(d3.drag()
+                .clickDistance(8)
+                .filter(event => isGlobe() && !event.ctrlKey && !event.button && (!event.touches || event.touches.length === 1))
+                .subject(() => ({ x: 0, y: 0 }))
+                .on('drag', event => {
+                    if (event.sourceEvent.type === 'touchmove' && Math.hypot(event.x, event.y) > 18) {
+                        touchClickBlockedUntil = performance.now() + 350;
+                    }
+                    if (afterCamera) svg.interrupt();
+                    clearPlaceLabel();
+                    const degreesPerPixel = .28 / (currentTransform?.k || 1);
+                    globeRotation[0] += event.dx * degreesPerPixel;
+                    globeRotation[1] = clamp(-85, globeRotation[1] - event.dy * degreesPerPixel, 85);
+                    if (!dragFrame) dragFrame = requestAnimationFrame(() => {
+                        dragFrame = 0;
+                        paintGlobe();
+                    });
+                }));
             currentTransform = d3.zoomIdentity;
 
             rebuildMap({ resetZoom: false });

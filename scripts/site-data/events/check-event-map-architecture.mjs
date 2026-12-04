@@ -56,7 +56,7 @@ forbid(tickerScript, 'MAX_TICKER_EVENTS', 'The ticker must not impose an arbitra
 
 requireText(core, "window.addEventListener('popstate', restoreHistorySelection)", 'Core must restore event selection on browser back/forward.');
 requireText(core, "window.history.pushState", 'Committed Event Map selections must create history entries.');
-requireText(core, "selectEvent(cluster.events[0], { scroll: false })", 'Single-pin map taps must keep the mobile map in place for repeated exploration.');
+requireText(core, "selectEvent(cluster.events[0], { zoom: true, scroll: false })", 'Single-pin map taps must focus the event without scrolling the mobile map away.');
 requireText(core, '.clickDistance(8)', 'Map zoom must suppress accidental click-after-drag selection.');
 requireText(core, '.tapDistance(12)', 'Map zoom must use a touch tap-distance threshold.');
 requireText(core, 'setTimeout(renderMarkers, 0)', 'Input-driven zoom end must not replace a marker before its native click commits.');
@@ -74,7 +74,7 @@ forbid(enhancements, "fetch(page.dataset.eventsUrl", 'Enhancements must not fetc
 forbid(deferred, 'event-map-detail.js', 'Retired duplicate detail controller must not be deferred.');
 forbid(html, '/assets/event-map-detail.js', 'Retired duplicate detail controller must not be loaded by the page.');
 requireText(html, '/assets/event-map-regions.js', 'Event Map must load the shared regional engine.');
-requireText(html, '/assets/event-map-enhancements.js', 'The place and pin popover must be available on the first hover.');
+requireText(html, '/assets/event-map-enhancements.js', 'The reticle and pin popover must be available on the first hover.');
 requireText(html, 'data-country-filter', 'Country filter must be available.');
 requireText(html, 'data-region="south-america"', 'South America must be a supported region.');
 requireText(html, 'data-map-view="events"', 'Mobile list/map switching must be available.');

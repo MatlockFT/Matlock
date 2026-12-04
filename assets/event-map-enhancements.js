@@ -4,6 +4,7 @@
 
     const stage = page.querySelector('.event-map-stage');
     const svg = page.querySelector('[data-map-svg]');
+    const reticle = page.querySelector('[data-map-reticle]');
     const detailCard = page.querySelector('[data-event-detail-card]');
     const detailTitle = page.querySelector('[data-detail-title]');
     const detailPromotion = page.querySelector('[data-detail-promotion]');
@@ -144,13 +145,13 @@
     popover.setAttribute('aria-hidden', 'true');
     stage.append(popover);
 
-    function positionPopover(group, pointer) {
+    function positionPopover(group) {
         if (popover.hidden) return;
         const stageRect = stage.getBoundingClientRect();
         const pinRect = group.getBoundingClientRect();
-        const centerX = (pointer?.clientX ?? pinRect.left + pinRect.width / 2) - stageRect.left;
-        const pinTop = (pointer?.clientY ?? pinRect.top) - stageRect.top;
-        const pinBottom = (pointer?.clientY ?? pinRect.bottom) - stageRect.top;
+        const centerX = pinRect.left + pinRect.width / 2 - stageRect.left;
+        const pinTop = pinRect.top - stageRect.top;
+        const pinBottom = pinRect.bottom - stageRect.top;
         const width = popover.offsetWidth;
         const height = popover.offsetHeight;
         const left = Math.max(8, Math.min(centerX - width / 2, stageRect.width - width - 8));
@@ -166,7 +167,6 @@
         if (!cluster || !Array.isArray(cluster.events) || !cluster.events.length) return;
         const events = [...cluster.events].sort((a, b) => (eventDate(a)?.getTime() || Infinity) - (eventDate(b)?.getTime() || Infinity));
         popover.replaceChildren();
-        popover.classList.remove('event-map-popover--place');
 
         if (events.length > 1) {
             const label = document.createElement('span');
@@ -207,14 +207,6 @@
         positionPopover(group);
     }
 
-    function showPlace(path, pointer) {
-        popover.classList.add('event-map-popover--place');
-        popover.textContent = path.dataset.placeName;
-        popover.hidden = false;
-        popover.setAttribute('aria-hidden', 'false');
-        positionPopover(path, pointer);
-    }
-
     function hidePopover() {
         popover.hidden = true;
         popover.setAttribute('aria-hidden', 'true');
@@ -222,10 +214,6 @@
 
     function groupFromTarget(target) {
         return target instanceof Element ? target.closest('.event-map-pin-group') : null;
-    }
-
-    function placeFromTarget(target) {
-        return target instanceof Element ? target.closest('[data-place-name]:not([data-place-name=""])') : null;
     }
 
     function scheduleRefresh() {
@@ -239,22 +227,26 @@
     }
 
     stage.addEventListener('pointerover', event => {
-        if (!hoverCapable.matches || event.pointerType === 'touch' || event.buttons) return;
+        if (!hoverCapable.matches || event.pointerType === 'touch' || event.buttons || page.dataset.mapFocusing) return;
         const group = groupFromTarget(event.target);
         if (group && !group.contains(event.relatedTarget)) showPopover(group);
-        const place = placeFromTarget(event.target);
-        if (place) showPlace(place, event);
     });
     stage.addEventListener('pointermove', event => {
-        const place = placeFromTarget(event.target);
-        if (place && !popover.hidden && popover.classList.contains('event-map-popover--place')) {
-            positionPopover(place, event);
-        }
+        if (!hoverCapable.matches || event.pointerType === 'touch' || event.buttons || !svg.contains(event.target)) return hideReticle();
+        const bounds = stage.getBoundingClientRect();
+        reticle.style.transform = `translate(${event.clientX - bounds.left}px, ${event.clientY - bounds.top}px)`;
+        reticle.hidden = false;
+        stage.dataset.aiming = 'true';
     });
     stage.addEventListener('pointerout', event => {
-        const item = groupFromTarget(event.target) || placeFromTarget(event.target);
+        const item = groupFromTarget(event.target);
         if (item && !item.contains(event.relatedTarget)) hidePopover();
     });
+    function hideReticle() {
+        reticle.hidden = true;
+        delete stage.dataset.aiming;
+    }
+    stage.addEventListener('pointerleave', hideReticle);
     stage.addEventListener('focusin', event => {
         const group = groupFromTarget(event.target);
         if (group?.matches(':focus-visible')) showPopover(group);
@@ -264,7 +256,7 @@
         if (group) hidePopover();
     });
     stage.addEventListener('wheel', hidePopover, { passive: true });
-    stage.addEventListener('pointerdown', hidePopover, { passive: true });
+    stage.addEventListener('pointerdown', () => { hidePopover(); hideReticle(); }, { passive: true });
     stage.addEventListener('click', hidePopover, true);
     stage.addEventListener('keydown', event => {
         if (['Enter', ' ', 'Escape'].includes(event.key)) hidePopover();
@@ -272,7 +264,7 @@
 
     function attachMarkerObserver(layer) {
         markerObserver = new MutationObserver(() => {
-            if (!popover.classList.contains('event-map-popover--place')) hidePopover();
+            hidePopover();
             scheduleRefresh();
         });
         markerObserver.observe(layer, { childList: true });

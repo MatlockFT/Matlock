@@ -1,6 +1,13 @@
 const { test, expect } = require('@playwright/test');
 
 const BASE = process.env.EVENT_MAP_BASE_URL || 'https://mmamatlock.com/event-map/';
+const unitedStates = new URL(BASE);
+unitedStates.searchParams.set('region', 'north-america');
+unitedStates.searchParams.set('country', 'united-states');
+
+async function expectCameraFinished(page) {
+  await expect(page.locator('[data-event-map]')).not.toHaveAttribute('data-map-focusing', 'true');
+}
 
 async function ready(page, url = BASE) {
   const pageErrors = [];
@@ -39,7 +46,7 @@ async function expectActionUrls(page) {
 test.describe('Event Map desktop interaction chain', () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
-  test('world overview omits Antarctica and uses a shorter map', async ({ page }) => {
+  test('world globe rotates without selecting and resets to its initial position', async ({ page }) => {
     await ready(page);
     await page.locator('[data-region="world"]').click();
     const map = page.locator('[data-map-svg]');
@@ -47,13 +54,33 @@ test.describe('Event Map desktop interaction chain', () => {
     await expect(map.locator('[data-place-name="Brazil"]')).toHaveCount(1);
     await expect(map.locator('[data-place-name="Antarctica"]')).toHaveCount(0);
     expect((await map.boundingBox()).height).toBeLessThan(550);
+    const brazil = map.locator('[data-place-name="Brazil"]');
+    const original = await brazil.getAttribute('d');
+    const sphere = map.locator('.event-map-globe-sphere');
+    await sphere.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await sphere.boundingBox();
+    await page.mouse.move(x + width * .52, y + height * .72);
+    await page.mouse.down();
+    await page.mouse.move(x + width * .74, y + height * .75, { steps: 10 });
+    await page.mouse.up();
+    await expect(brazil).not.toHaveAttribute('d', original);
+    await expect(page.locator('[data-event-detail]')).toBeHidden();
+    expect(new URL(page.url()).searchParams.has('event')).toBe(false);
+    await page.locator('[data-map-zoom-reset]').click();
+    await expect(brazil).toHaveAttribute('d', original);
   });
 
   test('first through later selections, history, hover, zoom and results stay coherent', async ({ page }) => {
-    const pageErrors = await ready(page);
+    const pageErrors = await ready(page, unitedStates.toString());
     const singles = page.locator('.event-map-pin-group:not(.event-map-cluster)');
     const count = await singles.count();
     expect(count).toBeGreaterThan(0);
+
+    const colorado = page.locator('[data-state="CO"]');
+    const bounds = await colorado.boundingBox();
+    await colorado.hover({ position: { x: bounds.width * .33, y: bounds.height * .30 } });
+    await expect(page.locator('.event-map-place-label[visibility="visible"]')).toHaveText('Colorado');
+    await expect(page.locator('.event-map-popover')).toBeHidden();
 
     await singles.nth(0).hover();
     await expect(page.locator('.event-map-popover')).toBeVisible();
@@ -68,11 +95,13 @@ test.describe('Event Map desktop interaction chain', () => {
     await expectActionUrls(page);
 
     if (count > 1) {
+      await page.locator('[data-map-zoom-reset]').click();
       await singles.nth(1).hover();
       await page.waitForTimeout(120);
       await expect.poll(() => title(page)).toBe(firstTitle);
 
       await singles.nth(1).click();
+      await expectCameraFinished(page);
       const secondTitle = await title(page);
       const secondUrl = page.url();
       expect(secondTitle).not.toBe('');
@@ -80,7 +109,9 @@ test.describe('Event Map desktop interaction chain', () => {
       expect(secondUrl).not.toBe(firstUrl);
 
       if (count > 2) {
+        await page.locator('[data-map-zoom-reset]').click();
         await singles.nth(2).click();
+        await expectCameraFinished(page);
         const thirdTitle = await title(page);
         expect(thirdTitle).not.toBe('');
         expect(thirdTitle).not.toBe(secondTitle);
@@ -129,6 +160,7 @@ test.describe('Event Map desktop interaction chain', () => {
     const pageErrors = await ready(page);
     const single = page.locator('.event-map-pin-group:not(.event-map-cluster)').first();
     await single.click();
+    await expect(page.locator('[data-event-detail-card]')).toBeVisible();
     const selectedTitle = await title(page);
     const selectedUrl = page.url();
     expect(new URL(selectedUrl).searchParams.get('event')).toBeTruthy();
@@ -149,7 +181,7 @@ test.describe('Event Map mobile interaction chain', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
   test('repeated pin taps, history, zoom, controls and clusters remain touch-safe', async ({ page }) => {
-    const pageErrors = await ready(page);
+    const pageErrors = await ready(page, unitedStates.toString());
     await page.locator('[data-map-view="map"]').tap();
     await expect(page.locator('.event-map-pin-group').first()).toBeVisible();
     const singles = page.locator('.event-map-pin-group:not(.event-map-cluster)');
@@ -169,9 +201,11 @@ test.describe('Event Map mobile interaction chain', () => {
     const historyTitles = [firstTitle];
     const taps = Math.min(count, 3);
     for (let index = 1; index < taps; index += 1) {
+      await page.locator('[data-map-zoom-reset]').tap();
       await singles.nth(index).scrollIntoViewIfNeeded();
       const beforeTap = await page.evaluate(() => window.scrollY);
       await singles.nth(index).tap();
+      await expectCameraFinished(page);
       const currentTitle = await title(page);
       expect(currentTitle).not.toBe('');
       expect(currentTitle).not.toBe(historyTitles.at(-1));
@@ -197,6 +231,7 @@ test.describe('Event Map mobile interaction chain', () => {
     await page.locator('[data-range="all"]').tap();
     await expect(page.locator('[data-range="all"]')).toHaveAttribute('aria-pressed', 'true');
 
+    await page.locator('[data-map-zoom-reset]').tap();
     const clusters = page.locator('.event-map-pin-group.event-map-cluster');
     if (await clusters.count()) {
       await clusters.first().tap();
