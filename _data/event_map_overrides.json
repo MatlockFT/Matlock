@@ -2,8 +2,22 @@
   "cffc-cffc-162-2026-12-04": {
     "official_url": "https://cffc.tv/news/2026/12/1/cffc-162-preview-big-boys-battle-bristol-two-championship-fights-virginia",
     "venue": "Hard Rock Hotel & Casino Bristol",
+    "latitude": 36.617213,
+    "longitude": -82.157548,
+    "location_precision": "city",
+    "location_source": "US Census BAS26 incorporated places",
     "main_event": { "fighters": ["Vitor Resende", "Daniel Olajiga"], "weight_class": "Heavyweight Championship" },
     "viewing": { "date": "2026-12-04", "url": "https://ufcfightpass.com/live/320992", "provider": "UFC Fight Pass" }
+  },
+  "sherdog-warrior-fight-series-rumble-at-the-rink-2026-12-04-tonawanda": {
+    "official_url": "https://www.iskaworldhq.com/events/warrior-fight-series-rumble-at-the-rink-2026/",
+    "venue": "Rainbow Roller Rink",
+    "city": "North Tonawanda",
+    "location": "North Tonawanda, NY",
+    "latitude": 43.049157,
+    "longitude": -78.871224,
+    "location_precision": "city",
+    "location_source": "US Census BAS26 incorporated places"
   },
   "cage-warriors-216-newcastle-2026-12-05": {
     "official_url": "https://cagewarriors.com/cw-216-newcastle-final-card-broadcast-times/",

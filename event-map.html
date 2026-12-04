@@ -105,6 +105,7 @@ page_scripts:
             </section>
 
             <div class="event-map-browse">
+                <nav class="event-map-location-path" data-map-location-path aria-label="Current map location" hidden></nav>
                 <nav class="event-map-regions" aria-label="Map region" role="group">
                     <button type="button" data-region="world" aria-pressed="true">World</button>
                     <button type="button" data-region="north-america" aria-pressed="false">North America</button>
@@ -115,7 +116,10 @@ page_scripts:
                     <button type="button" data-region="africa" aria-pressed="false">Africa</button>
                 </nav>
                 <nav class="event-map-north-america-subregions" data-north-america-subregions aria-label="North America subregion" hidden>
-                    <button type="button" data-north-america-subregion="mainland" aria-pressed="true">US / Canada / Mexico</button>
+                    <button type="button" data-north-america-subregion="mainland" aria-pressed="true">Mainland</button>
+                    <button type="button" data-north-america-country="united-states" aria-pressed="false">United States</button>
+                    <button type="button" data-north-america-country="canada" aria-pressed="false">Canada</button>
+                    <button type="button" data-north-america-country="mexico" aria-pressed="false">Mexico</button>
                     <button type="button" data-north-america-subregion="central-america" aria-pressed="false">Central America</button>
                     <button type="button" data-north-america-subregion="caribbean" aria-pressed="false">Caribbean</button>
                 </nav>

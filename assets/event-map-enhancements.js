@@ -198,7 +198,9 @@
             }
             const meta = document.createElement('span');
             meta.className = 'event-map-popover-meta';
-            meta.textContent = `${shortDate(event)} · ${[event.city, event.stateCode].filter(Boolean).join(', ')}`;
+            const place = [event.city, event.stateCode].filter(Boolean).join(', ');
+            meta.textContent = [shortDate(event), place, event.locationPrecision === 'state' ? 'State-level pin' : '']
+                .filter(Boolean).join(' · ');
             popover.append(meta);
         }
 

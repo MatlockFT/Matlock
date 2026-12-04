@@ -261,6 +261,55 @@ test.describe('Event Map mobile interaction chain', () => {
 test.describe('North America regional map navigation', () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
+  test('the globe keeps state-level pins and drilling into the U.S. updates the navigation path', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-04T18:00:00Z'));
+    const fixture = { date: '2026-12-04', promotion: 'Test MMA', country: 'US' };
+    await page.route('**/assets/data/event-map-regions-live.json?**', route => route.fulfill({ json: {
+      events: [
+        { ...fixture, id: 'california-fixture', title: 'California card', city: 'Los Angeles', state: 'CA', latitude: 34.05, longitude: -118.24 },
+        { ...fixture, id: 'nebraska-fixture', title: 'Nebraska card', city: 'Lincoln', state: 'NE' },
+        { ...fixture, id: 'maine-fixture', title: 'Maine card', city: 'City without coordinates', state: 'ME' }
+      ]
+    } }));
+    const start = new URL(BASE);
+    start.searchParams.set('range', 'today');
+    const errors = await ready(page, start.toString());
+    const pins = page.locator('.event-map-pin-group');
+    const ids = () => pins.evaluateAll(groups => groups.flatMap(pin => pin.__data__.events.map(event => event.mapId)).sort());
+    const expected = ['california-fixture', 'maine-fixture', 'nebraska-fixture'];
+    expect(await ids()).toEqual(expected);
+    await expect(page.locator('.event-map-pin-group[data-location-approximate="true"]')).toHaveCount(1);
+
+    const land = page.locator('[data-place-name="United States of America"]');
+    await land.scrollIntoViewIfNeeded();
+    const inland = await land.evaluate(path => {
+      const box = path.getBBox();
+      for (const x of [.48, .61, .35, .74, .8]) {
+        for (const y of [.42, .57, .31, .7, .8]) {
+          const point = new DOMPoint(box.x + box.width * x, box.y + box.height * y).matrixTransform(path.getScreenCTM());
+          if (document.elementFromPoint(point.x, point.y) === path) return { x: point.x, y: point.y };
+        }
+      }
+      return null;
+    });
+    expect(inland).toBeTruthy();
+    await page.mouse.click(inland.x, inland.y);
+    const location = page.locator('[data-map-location-path]');
+    await expect(location.locator('[aria-current="location"]')).toHaveText('United States');
+    await expect(page.locator('[data-north-america-country="united-states"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-region="north-america"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(await ids()).toEqual(expected);
+    expect(new URL(page.url()).searchParams.get('region')).toBe('north-america');
+    expect(new URL(page.url()).searchParams.get('country')).toBe('united-states');
+    expect(new URL(page.url()).searchParams.get('range')).toBe('today');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(location.locator('[aria-current="location"]')).toHaveText('United States');
+    await location.getByRole('button', { name: 'North America' }).click();
+    await expect(location.locator('[aria-current="location"]')).toHaveText('North America');
+    expect(await page.locator('[data-place-name="Canada"]').evaluate(path => path.getBBox().y)).toBeLessThan(-100);
+    expect(errors).toEqual([]);
+  });
+
   test('Central America and Caribbean tabs filter real MMA pins and survive direct links', async ({ page }) => {
     const start = new URL(BASE);
     start.searchParams.set('region', 'north-america');

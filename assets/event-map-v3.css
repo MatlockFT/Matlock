@@ -1360,16 +1360,22 @@ html .event-map-page-v3[data-event-map] .event-map-pin-count { fill: #142711; }
 .event-map-page-v3[data-event-map] .event-map-range button { min-height: 38px; }
 
 .event-map-page-v3 .event-map-browse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .38rem .8rem;
+    align-items: center;
     margin: 0;
-    padding: .55rem .1rem;
+    padding: .65rem .12rem;
     border-bottom: 1px solid var(--v3-rule);
 }
-.event-map-page-v3[data-event-map] .event-map-browse nav {
+.event-map-page-v3[data-event-map] .event-map-browse :is(.event-map-regions, .event-map-north-america-subregions, .event-map-asia-subregions) {
+    grid-column: 1 / -1;
+    min-width: 0;
     margin: 0;
-    padding: .15rem 0;
+    padding: .15rem .1rem;
     border: 0;
 }
-.event-map-page-v3[data-event-map] .event-map-browse nav button {
+.event-map-page-v3[data-event-map] .event-map-browse :is(.event-map-regions, .event-map-north-america-subregions, .event-map-asia-subregions) button {
     min-height: 34px;
     padding: .35rem .7rem;
     border: 1px solid transparent;
@@ -1377,17 +1383,76 @@ html .event-map-page-v3[data-event-map] .event-map-pin-count { fill: #142711; }
     font: 650 .72rem/1 var(--v3-sans);
     white-space: nowrap;
 }
-.event-map-page-v3[data-event-map] :is(.event-map-browse nav button, .event-map-range button,
+.event-map-page-v3[data-event-map] .event-map-location-path {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .2rem .4rem;
+    min-width: 0;
+    color: var(--v3-ink);
+    font: 760 .85rem/1.4 var(--v3-sans);
+}
+.event-map-page-v3[data-event-map] .event-map-location-path[hidden] { display: none; }
+.event-map-page-v3[data-event-map] .event-map-location-path button {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--v3-muted);
+    font: inherit;
+    cursor: pointer;
+}
+.event-map-page-v3[data-event-map] .event-map-location-path button:hover { text-decoration: underline; }
+.event-map-page-v3[data-event-map] .event-map-location-path > * + *::before {
+    content: '';
+    display: inline-block;
+    width: .36rem;
+    height: .36rem;
+    margin: 0 .55rem .13rem .15rem;
+    border: solid #789b72;
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+}
+.event-map-page-v3[data-event-map] .event-map-browse .event-map-regions {
+    border-bottom: 1px solid #3f5844;
+    padding-bottom: 0;
+}
+.event-map-page-v3[data-event-map] .event-map-browse:has(.event-map-location-path[hidden]) .event-map-regions {
+    grid-column: 1;
+    grid-row: 1;
+}
+.event-map-page-v3[data-event-map] .event-map-browse .event-map-regions button {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+}
+.event-map-page-v3[data-event-map] .event-map-browse .event-map-regions button[aria-pressed="true"] {
+    border-bottom-color: var(--map-bright);
+    color: var(--v3-ink);
+}
+.event-map-page-v3[data-event-map] .event-map-browse :is(.event-map-north-america-subregions, .event-map-asia-subregions) button {
+    border-radius: 999px;
+    background: #182820;
+    border-color: #405a43;
+}
+.event-map-page-v3[data-event-map] :is(.event-map-north-america-subregions button, .event-map-asia-subregions button, .event-map-range button,
 .event-map-mobile-switch button, .event-map-list-scope button)[aria-pressed="true"] {
     border-color: #719369;
     background: #294332;
     color: #e6fbe0;
 }
 .event-map-page-v3[data-event-map] .event-map-region-summary {
-    display: block;
-    padding: .35rem 0 0;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    padding: 0;
     font-family: var(--v3-sans);
+    white-space: nowrap;
 }
+.event-map-page-v3[data-event-map] .event-map-cluster .event-map-pin-count { font-size: 9px; }
+.event-map-page-v3[data-event-map] [data-location-approximate="true"] .event-map-pin-halo { stroke-dasharray: 2 2; }
 
 .event-map-page-v3[data-event-map] .event-map-zoom-controls {
     inset: auto auto .8rem .8rem;

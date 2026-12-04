@@ -61,6 +61,8 @@
     const countryFilter = page.querySelector('[data-country-filter]');
     const mapViewButtons = [...page.querySelectorAll('[data-map-view]')];
     const regionSummary = page.querySelector('[data-map-region-summary]');
+    const locationPath = page.querySelector('[data-map-location-path]');
+    const northAmericaCountryButtons = [...page.querySelectorAll('[data-north-america-country]')];
     const dateNote = page.querySelector('[data-detail-date-note]');
 
     const STATES = {
@@ -236,10 +238,11 @@
     };
     // North America stays one SVG map; subregional tabs change its geographic focus.
     const NORTH_AMERICA_SUBREGIONS = {
-        mainland: { name: 'US / Canada / Mexico', countries: ['united-states', 'canada', 'mexico'], bounds: [[-168, 14], [-52, 73]] },
+        mainland: { name: 'North America', countries: ['united-states', 'canada', 'mexico'], bounds: [[-133, 14], [-50, 60]] },
         'central-america': { name: 'Central America', countries: ["belize","guatemala","el-salvador","honduras","nicaragua","costa-rica","panama"], bounds: [[-93, 6], [-77, 19]] },
         caribbean: { name: 'Caribbean', countries: ["cuba","jamaica","haiti","dominican-republic","bahamas","trinidad-and-tobago","barbados","antigua-and-barbuda","saint-kitts-and-nevis","dominica","saint-lucia","saint-vincent-and-the-grenadines","grenada","aruba","curacao","sint-maarten","saint-martin","puerto-rico","guadeloupe","martinique","cayman-islands","turks-and-caicos","us-virgin-islands","british-virgin-islands","bonaire"], bounds: [[-87, 9], [-58, 29]] }
     };
+    const SOUTHERN_CANADA_BOUNDS = [[-133, 41], [-51, 61]];
     // Coordinates frame small islands absent from low-resolution atlas geometry, never event pins.
     const NORTH_AMERICA_SMALL_COUNTRY_FOCUS = {
         'belize': [-88.5, 17.19],
@@ -454,6 +457,7 @@
     let currentTransform;
     let stateFeatures = [];
     let stateFeatureByCode = new Map();
+    let stateCenters = new Map();
     let worldFeatures = [];
     let usFeatures = [];
     let rawEvents = [];
@@ -762,13 +766,6 @@
         return { city, stateCode, stateName };
     }
 
-    function stateCentroid(code) {
-        const feature = stateFeatureByCode.get(code);
-        if (!feature) return null;
-        const point = geoPath.centroid(feature);
-        return Number.isFinite(point[0]) && Number.isFinite(point[1]) ? point : null;
-    }
-
     function locateEvent(event, index) {
         const countrySlug = countryOf(event);
         if (!countrySlug) return null;
@@ -782,16 +779,14 @@
         if (!location || (!isUs && !location.city)) return null;
         const longitude = Number(event.longitude ?? event.lng ?? known?.longitude);
         const latitude = Number(event.latitude ?? event.lat ?? known?.latitude);
-        const hasSourceCoordinates = Number.isFinite(longitude) && Number.isFinite(latitude);
+        const hasSourceCoordinates = Number.isFinite(longitude) && Math.abs(longitude) <= 180
+            && Number.isFinite(latitude) && Math.abs(latitude) <= 90;
         const cityKey = location.city.toLowerCase() + '|' + location.stateCode;
         const cityCoordinates = isUs ? CITY_COORDS[cityKey] : null;
         const coordinates = hasSourceCoordinates ? [longitude, latitude] : cityCoordinates;
-        let point = coordinates ? projection(coordinates) : null;
-        let precision = hasSourceCoordinates ? 'source' : 'city';
-        if ((!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) && isUs) {
-            point = stateCentroid(location.stateCode);
-            precision = 'state';
-        }
+        const mapCoordinates = coordinates || stateCenters.get(location.stateCode);
+        const point = mapCoordinates ? projection(mapCoordinates) : null;
+        const precision = coordinates ? (hasSourceCoordinates ? event.location_precision || 'source' : 'city') : 'state';
         if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) return null;
         return {
             ...event,
@@ -803,6 +798,7 @@
             stateCode: location.stateCode,
             stateName: location.stateName,
             locationPrecision: precision,
+            mapCoordinates,
             geoLongitude: coordinates ? coordinates[0] : null,
             geoLatitude: coordinates ? coordinates[1] : null,
             distanceMiles: null,
@@ -1020,9 +1016,7 @@
             ? params.get('subregion') : 'east-asia';
         currentNorthAmericaSubregion = Object.hasOwn(NORTH_AMERICA_SUBREGIONS, params.get('subregion'))
             ? params.get('subregion') : 'mainland';
-        currentCountry = params.has('country') ? params.get('country')
-            : (currentRegion === 'north-america' && currentNorthAmericaSubregion === 'mainland'
-                ? 'united-states' : 'all');
+        currentCountry = params.get('country') || 'all';
 
         if (currentCountry !== 'all' && !REGIONS[currentRegion].countries.includes(currentCountry))
             currentCountry = 'all';
@@ -1030,16 +1024,11 @@
         if (!params.has('region') && !params.has('country') && initialEventId) {
             const raw = rawEvents.find(event => String(event.id) === initialEventId);
             const country = raw && countryOf(raw);
-            if (country) {
-                currentRegion = COUNTRIES[country].region;
-                currentCountry = country;
-            }
+            if (country) currentCountry = country;
         }
-        if (currentRegion === 'north-america') {
-            const groupForCountry = Object.keys(NORTH_AMERICA_SUBREGIONS).find(id =>
-                NORTH_AMERICA_SUBREGIONS[id].countries.includes(currentCountry));
-            if (groupForCountry) currentNorthAmericaSubregion = groupForCountry;
-            else if (initialEventId && !params.has('subregion')) {
+        if (currentCountry !== 'all') setCountryScope(currentCountry);
+        else if (currentRegion === 'north-america') {
+            if (initialEventId && !params.has('subregion')) {
                 const raw = rawEvents.find(event => String(event.id) === initialEventId);
                 const country = raw && countryOf(raw);
                 const matchedGroup = Object.keys(NORTH_AMERICA_SUBREGIONS).find(id =>
@@ -1048,11 +1037,7 @@
             }
         }
         if (currentRegion === 'asia') {
-            const groupForCountry = Object.keys(ASIA_SUBREGIONS).find(id =>
-                ASIA_SUBREGIONS[id].countries.includes(currentCountry));
-            // A country-specific URL always opens the right Asian subregion.
-            if (groupForCountry) currentAsiaSubregion = groupForCountry;
-            else if (initialEventId && !params.has('subregion')) {
+            if (initialEventId && !params.has('subregion')) {
                 const raw = rawEvents.find(event => String(event.id) === initialEventId);
                 const country = raw && countryOf(raw);
                 const matchedGroup = Object.keys(ASIA_SUBREGIONS).find(id =>
@@ -1093,9 +1078,7 @@
         if (currentRegion === 'asia') params.set('subregion', currentAsiaSubregion);
         if (currentRegion === 'north-america' && currentNorthAmericaSubregion !== 'mainland')
             params.set('subregion', currentNorthAmericaSubregion);
-        const defaultCountry = currentRegion === 'north-america' && currentNorthAmericaSubregion === 'mainland'
-            ? 'united-states' : 'all';
-        if (currentCountry !== defaultCountry) params.set('country', currentCountry);
+        if (currentCountry !== 'all') params.set('country', currentCountry);
         if (searchInput?.value.trim()) params.set('q', searchInput.value.trim());
         if (promotionFilter?.value) params.set('promotion', promotionFilter.value);
         if (selectedEventId) params.set('event', selectedEventId);
@@ -1138,8 +1121,8 @@
       || listEvents.find(item => item.mapId === selectedEventId)
   : null;
         if (event) {
-            if (isGlobe() && event.geoLongitude != null && event.geoLatitude != null) {
-                globeRotation = [-event.geoLongitude, -event.geoLatitude];
+            if (isGlobe() && event.mapCoordinates) {
+                globeRotation = event.mapCoordinates.map(value => -value);
                 paintGlobe();
             }
             renderEventDetail(event);
@@ -1219,7 +1202,6 @@
     }
 
     function withinMapSelection(event) {
-        if (isGlobe() && (event.geoLongitude == null || event.geoLatitude == null)) return false;
         if (currentRegion !== 'world' && COUNTRIES[event.countrySlug]?.region !== currentRegion) return false;
         if (currentRegion === 'asia'
             && !ASIA_SUBREGIONS[currentAsiaSubregion].countries.includes(event.countrySlug)) return false;
@@ -1244,7 +1226,8 @@
                 : currentRegion === 'asia' ? ASIA_SUBREGIONS[currentAsiaSubregion].name
                 : currentRegion === 'north-america' ? NORTH_AMERICA_SUBREGIONS[currentNorthAmericaSubregion].name
                 : REGIONS[currentRegion].name;
-            regionSummary.textContent = scope + ' · ' + filteredEvents.length + ' event' + (filteredEvents.length === 1 ? '' : 's');
+            const count = filteredEvents.length;
+            regionSummary.textContent = (locationPath.hidden ? scope + ' · ' : '') + count + ' event' + (count === 1 ? '' : 's');
         }
         if (selectedEventId && !listEvents.some(event => event.mapId === selectedEventId)) {
             cancelCamera();
@@ -1261,7 +1244,7 @@
 
     function clusterEvents(events) {
         const scale = currentTransform?.k || 1;
-        const threshold = 26 / scale;
+        const threshold = (isGlobe() ? 22 : 26) / scale;
         const cellSize = Math.max(threshold, 1);
         const cells = new Map();
         const clusters = [];
@@ -1274,7 +1257,8 @@
             for (let dx = -1; dx <= 1 && !cluster; dx += 1) {
                 for (let dy = -1; dy <= 1 && !cluster; dy += 1) {
                     const candidates = cells.get(cellKey(cx + dx, cy + dy)) || [];
-                    cluster = candidates.find(candidate => Math.hypot(event.x - candidate.x, event.y - candidate.y) <= threshold) || null;
+                    cluster = candidates.find(candidate => candidate.events[0].countrySlug === event.countrySlug
+                        && Math.hypot(event.x - candidate.x, event.y - candidate.y) <= threshold) || null;
                 }
             }
             if (!cluster) {
@@ -1363,7 +1347,8 @@
         detailWeight.hidden = !info.weight;
         renderPoster(event);
 
-        detailLocation.textContent = placeLabel(event);
+        detailLocation.textContent = [placeLabel(event), event.locationPrecision === 'state' ? 'State-level pin' : '']
+            .filter(Boolean).join(' · ');
         detailLocation.hidden = !detailLocation.textContent;
         if (dateNote) { dateNote.textContent = normalizeText(event.date_note); dateNote.hidden = !dateNote.textContent; }
         if (Number.isFinite(event.distanceMiles)) {
@@ -1447,9 +1432,7 @@
             if (scroll) scrollDetailOnMobile();
         };
         if (zoom && Number.isFinite(event.x)) {
-            const coordinates = Number.isFinite(event.geoLongitude) && Number.isFinite(event.geoLatitude)
-                ? [event.geoLongitude, event.geoLatitude] : null;
-            focusCamera([event.x, event.y], 2.35, coordinates, reveal, { drawer: true });
+            focusCamera([event.x, event.y], 2.35, event.mapCoordinates, reveal, { drawer: true });
         } else {
             cancelCamera();
             reveal();
@@ -1497,8 +1480,8 @@
     }
 
     function globeMarker(event, center) {
-        if (event.geoLongitude == null || event.geoLatitude == null) return null;
-        const coordinates = [event.geoLongitude, event.geoLatitude];
+        const coordinates = event.mapCoordinates;
+        if (!coordinates) return null;
         if (d3.geoDistance(center, coordinates) >= Math.PI / 2 - .016) return null;
         const [x, y] = projection(coordinates);
         return { ...event, x, y };
@@ -1664,12 +1647,14 @@
                 return pins;
             })
             .attr('class', cluster => `event-map-pin-group${cluster.events.length > 1 ? ' event-map-cluster' : ''}`)
+            .attr('data-location-approximate', cluster => cluster.events.length === 1 && cluster.events[0].locationPrecision === 'state' ? 'true' : null)
             .attr('tabindex', 0)
             .attr('role', 'button')
             .attr('aria-label', cluster => {
                 if (cluster.events.length > 1) return `${cluster.events.length} upcoming MMA events. Activate to choose an event.`;
                 const event = cluster.events[0];
-                return `${normalizeText(event.promotion)} ${normalizeText(event.title)}, ${dateLabel(event)}`;
+                const precision = event.locationPrecision === 'state' ? ', state-level location' : '';
+                return `${normalizeText(event.promotion)} ${normalizeText(event.title)}, ${dateLabel(event)}${precision}`;
             })
             .attr('data-selected', cluster => {
       const clusterIds = selectedClusterKey
@@ -1713,18 +1698,8 @@
 
         // A worldwide result can be outside the map's current continent/country.
         // Navigate to its country, then select the reprojected map point.
-        const region = COUNTRIES[event.countrySlug]?.region;
-        if (region) {
-            currentRegion = region;
-            if (region === 'asia') {
-                currentAsiaSubregion = Object.keys(ASIA_SUBREGIONS).find(id =>
-                    ASIA_SUBREGIONS[id].countries.includes(event.countrySlug)) || 'east-asia';
-            }
-            if (region === 'north-america') {
-                currentNorthAmericaSubregion = Object.keys(NORTH_AMERICA_SUBREGIONS).find(id =>
-                    NORTH_AMERICA_SUBREGIONS[id].countries.includes(event.countrySlug)) || 'mainland';
-            }
-            currentCountry = event.countrySlug;
+        if (COUNTRIES[event.countrySlug]) {
+            setCountryScope(event.countrySlug);
             nearMeActive = false;
             nearButton.setAttribute('aria-pressed', 'false');
             if (nearStatus) nearStatus.textContent = '';
@@ -1868,6 +1843,57 @@
                 : REGIONS[currentRegion].countries;
     }
 
+    function setCountryScope(country) {
+        currentCountry = country;
+        if (country === 'all') return;
+        currentRegion = COUNTRIES[country].region;
+        if (currentRegion === 'north-america') {
+            currentNorthAmericaSubregion = Object.keys(NORTH_AMERICA_SUBREGIONS).find(group =>
+                NORTH_AMERICA_SUBREGIONS[group].countries.includes(country)) || 'mainland';
+        } else if (currentRegion === 'asia') {
+            currentAsiaSubregion = Object.keys(ASIA_SUBREGIONS).find(group =>
+                ASIA_SUBREGIONS[group].countries.includes(country)) || 'east-asia';
+        }
+    }
+
+    function renderLocationPath() {
+        locationPath.hidden = isGlobe();
+        if (locationPath.hidden) {
+            locationPath.replaceChildren();
+            return;
+        }
+        const region = currentRegion;
+        const steps = [
+            { label: 'World', select: () => chooseRegion('world') },
+            { label: REGIONS[region].name, select: () => chooseRegion(region) }
+        ];
+        const northGroup = currentNorthAmericaSubregion;
+        if (region === 'north-america' && northGroup !== 'mainland') {
+            steps.push({ label: NORTH_AMERICA_SUBREGIONS[northGroup].name, select: () => chooseNorthAmericaSubregion(northGroup) });
+        }
+        const asiaGroup = currentAsiaSubregion;
+        if (region === 'asia') {
+            steps.push({ label: ASIA_SUBREGIONS[asiaGroup].name, select: () => chooseAsiaSubregion(asiaGroup) });
+        }
+        if (currentCountry !== 'all') steps.push({ label: COUNTRIES[currentCountry].name });
+        locationPath.replaceChildren(...steps.map((step, index) => {
+            const current = index === steps.length - 1;
+            const item = document.createElement(current ? 'span' : 'button');
+            item.textContent = step.label;
+            if (current) item.setAttribute('aria-current', 'location');
+            else {
+                item.type = 'button';
+                item.addEventListener('click', () => {
+                    step.select();
+                    const target = locationPath.querySelector('[aria-current]') || regionButtons.find(button => button.dataset.region === 'world');
+                    if (target?.tagName === 'SPAN') target.tabIndex = -1;
+                    target?.focus({ preventScroll: true });
+                });
+            }
+            return item;
+        }));
+    }
+
     function updateRegionNavigation() {
         regionButtons.forEach(button =>
             button.setAttribute('aria-pressed', String(button.dataset.region === currentRegion)));
@@ -1875,7 +1901,10 @@
         if (northAmericaSubregionNav) northAmericaSubregionNav.hidden = currentRegion !== 'north-america';
         northAmericaSubregionButtons.forEach(button =>
             button.setAttribute('aria-pressed', String(
-                currentRegion === 'north-america' && button.dataset.northAmericaSubregion === currentNorthAmericaSubregion)));
+                currentRegion === 'north-america' && button.dataset.northAmericaSubregion === currentNorthAmericaSubregion
+                && (currentNorthAmericaSubregion !== 'mainland' || currentCountry === 'all'))));
+        northAmericaCountryButtons.forEach(button =>
+            button.setAttribute('aria-pressed', String(button.dataset.northAmericaCountry === currentCountry)));
         asiaSubregionButtons.forEach(button =>
             button.setAttribute('aria-pressed', String(
                 currentRegion === 'asia' && button.dataset.asiaSubregion === currentAsiaSubregion)));
@@ -1886,6 +1915,7 @@
         if (currentCountry !== 'all' && !countries.includes(currentCountry)) currentCountry = 'all';
         countryFilter.value = currentCountry;
         page.dataset.mexicoSelected = String(currentCountry === 'mexico');
+        renderLocationPath();
         const label = currentCountry !== 'all' ? COUNTRIES[currentCountry].name
             : currentRegion === 'asia' ? ASIA_SUBREGIONS[currentAsiaSubregion].name
             : currentRegion === 'north-america' ? NORTH_AMERICA_SUBREGIONS[currentNorthAmericaSubregion].name
@@ -1894,12 +1924,11 @@
     }
 
     function chooseCountry(next, { history = 'push' } = {}) {
-        if (next !== 'all' && !activeCountrySlugs().includes(next)) return;
+        if (next !== 'all' && !Object.hasOwn(COUNTRIES, next)) return;
         if (currentCountry === next) return;
-        currentCountry = next;
+        setCountryScope(next);
         selectedEventId = '';
         selectedClusterKey = '';
-        if (promotionFilter) promotionFilter.value = '';
         rebuildMap({ resetZoom: true });
         showEmptyDetail();
         applyFilters({ sync: false });
@@ -1908,12 +1937,11 @@
 
     function chooseNorthAmericaSubregion(next) {
         if (currentRegion !== 'north-america' || !Object.hasOwn(NORTH_AMERICA_SUBREGIONS, next)
-            || currentNorthAmericaSubregion === next) return;
+            || (currentNorthAmericaSubregion === next && currentCountry === 'all')) return;
         currentNorthAmericaSubregion = next;
         currentCountry = 'all';
         selectedEventId = '';
         selectedClusterKey = '';
-        if (promotionFilter) promotionFilter.value = '';
         rebuildMap({ resetZoom: true });
         showEmptyDetail();
         applyFilters({ sync: false });
@@ -1921,12 +1949,12 @@
     }
 
     function chooseAsiaSubregion(next) {
-        if (currentRegion !== 'asia' || !Object.hasOwn(ASIA_SUBREGIONS, next) || currentAsiaSubregion === next) return;
+        if (currentRegion !== 'asia' || !Object.hasOwn(ASIA_SUBREGIONS, next)
+            || (currentAsiaSubregion === next && currentCountry === 'all')) return;
         currentAsiaSubregion = next;
         currentCountry = 'all';
         selectedEventId = '';
         selectedClusterKey = '';
-        if (promotionFilter) promotionFilter.value = '';
         rebuildMap({ resetZoom: true });
         showEmptyDetail();
         applyFilters({ sync: false });
@@ -1934,14 +1962,16 @@
     }
 
     function chooseRegion(next) {
-        if (!REGIONS[next] || (next === currentRegion && currentCountry === 'all')) return;
+        const atRegionHome = currentCountry === 'all'
+            && (next !== 'north-america' || currentNorthAmericaSubregion === 'mainland')
+            && (next !== 'asia' || currentAsiaSubregion === 'east-asia');
+        if (!REGIONS[next] || (next === currentRegion && atRegionHome)) return;
         currentRegion = next;
         if (next === 'asia') currentAsiaSubregion = 'east-asia';
         if (next === 'north-america') currentNorthAmericaSubregion = 'mainland';
         currentCountry = 'all';
         selectedEventId = '';
         selectedClusterKey = '';
-        if (promotionFilter) promotionFilter.value = '';
         rebuildMap({ resetZoom: true });
         showEmptyDetail();
         applyFilters({ sync: false });
@@ -2034,6 +2064,12 @@
                 projection = d3.geoMercator()
                     .fitExtent([[24, 24], [WIDTH - 24, HEIGHT - 24]], europeWindow)
                     .clipExtent([[0, 0], [WIDTH, HEIGHT]]);
+            } else if (currentRegion === 'north-america' && ['all', 'canada'].includes(currentCountry)) {
+                const bounds = currentCountry === 'canada' ? SOUTHERN_CANADA_BOUNDS : NORTH_AMERICA_SUBREGIONS.mainland.bounds;
+                // Start around the southern population centres. The full geography stays available when panning.
+                projection = d3.geoMercator().fitExtent([[20, 22], [WIDTH - 20, HEIGHT - 22]], {
+                    type: 'MultiPoint', coordinates: bounds
+                });
             } else {
                 projection = worldOverview
                     ? d3.geoOrthographic().translate([WIDTH / 2, mapHeight / 2]).scale(mapHeight / 2 - 15).clipAngle(90).rotate(globeRotation)
@@ -2089,17 +2125,20 @@
                 }, { featurePath: event.currentTarget });
             });
 
-        listedEvents = rawEvents.map((event, index) => locateEvent(event, index) || {
-            ...event,
-            mapId: event.id || ('event-' + index),
-            dateObject: eventDate(event),
-            calendarDay: eventCalendarDay(event),
-            countrySlug: countryOf(event),
-            city: normalizeText(event.city),
-            stateCode: normalizeText(event.state_code || event.state),
-            stateName: normalizeText(event.state),
-            distanceMiles: null,
-            x: null, y: null
+        listedEvents = rawEvents.map((event, index) => {
+            const resolved = { ...event, ...eventOverrides[event.id] };
+            return locateEvent(resolved, index) || {
+                ...resolved,
+                mapId: resolved.id || ('event-' + index),
+                dateObject: eventDate(resolved),
+                calendarDay: eventCalendarDay(resolved),
+                countrySlug: countryOf(resolved),
+                city: normalizeText(resolved.city),
+                stateCode: normalizeText(resolved.state_code || resolved.state),
+                stateName: normalizeText(resolved.state),
+                distanceMiles: null,
+                x: null, y: null
+            };
         }).filter(isFuture)
             .sort((a, b) => (a.calendarDay?.getTime() ?? Infinity) - (b.calendarDay?.getTime() ?? Infinity));
         allEvents = listedEvents.filter(event => Number.isFinite(event.x) && Number.isFinite(event.y));
@@ -2135,6 +2174,8 @@
             button.addEventListener('click', () => chooseAsiaSubregion(button.dataset.asiaSubregion)));
         northAmericaSubregionButtons.forEach(button =>
             button.addEventListener('click', () => chooseNorthAmericaSubregion(button.dataset.northAmericaSubregion)));
+        northAmericaCountryButtons.forEach(button =>
+            button.addEventListener('click', () => chooseCountry(button.dataset.northAmericaCountry)));
         countryFilter.addEventListener('change', () => chooseCountry(countryFilter.value));
         mapViewButtons.forEach(button => button.addEventListener('click', () => setMobileView(button.dataset.mapView)));
         searchInput?.addEventListener('input', () => applyFilters());
@@ -2205,6 +2246,7 @@
             stateFeatureByCode = new Map(
                 usFeatures.map(feature => [STATE_BY_FIPS.get(String(feature.id)), feature]).filter(([code]) => code)
             );
+            stateCenters = new Map([...stateFeatureByCode].map(([code, feature]) => [code, d3.geoCentroid(feature)]));
             worldFeatures = topojson.feature(world, world.objects.countries).features
                 .filter(feature => Number(feature.id) !== ANTARCTICA_ISO);
             viewingById = eventData?.viewing || {};
