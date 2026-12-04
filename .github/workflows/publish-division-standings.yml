@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   request-pages:
-    if: github.event.head_commit.message == 'Publish refreshed UFC division standings'
+    if: github.event.head_commit.message == 'Publish refreshed Matlock division standings' || github.event.head_commit.message == 'Publish refreshed UFC division standings'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -27,8 +27,14 @@ jobs:
           PAGES_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          endpoint="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages/builds"
           headers=(-H "Authorization: Bearer $PAGES_TOKEN" -H "Accept: application/vnd.github+json")
+          pages="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages"
+          source=$(curl --fail --silent --show-error --retry 3 "${headers[@]}" "$pages" | jq -r '.build_type')
+          if [[ "$source" == workflow ]]; then
+            echo "The website publishing workflow will deploy this push."
+            exit 0
+          fi
+          endpoint="$pages/builds"
           latest=$(curl --fail --silent --show-error --retry 3 "${headers[@]}" "$endpoint/latest")
           if jq -e --arg commit "$GITHUB_SHA" '.commit == $commit and (.status | IN("queued", "building", "built"))' <<< "$latest" >/dev/null; then
             echo "This revision already has a Pages build."

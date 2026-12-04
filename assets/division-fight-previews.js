@@ -84,13 +84,13 @@
     function display(fights, preview) {
         list.replaceChildren();
         if (!fights.length) {
-            status.textContent = 'No UFC bouts on record.';
-            if (preview.announce) announcement.textContent = `No UFC bouts on record for ${preview.name}.`;
+            status.textContent = 'No bouts on record.';
+            if (preview.announce) announcement.textContent = `No bouts on record for ${preview.name}.`;
             position();
             return;
         }
 
-        const title = `Last ${fights.length} UFC bout${fights.length === 1 ? '' : 's'}`;
+        const title = `Last ${fights.length} fight${fights.length === 1 ? '' : 's'}`;
         status.textContent = title;
         const items = fights.map((fight) => {
             const item = document.createElement('li');
@@ -109,7 +109,7 @@
             opponent.textContent = fight.opponent;
             const method = document.createElement('span');
             method.className = 'division-rankings__preview-method';
-            method.textContent = methods[fight.method] || fight.method;
+            method.textContent = [fight.promotion, methods[fight.method] || fight.method].filter(Boolean).join(' · ');
             details.append(opponent, method);
             const time = document.createElement('time');
             time.dateTime = fight.date;

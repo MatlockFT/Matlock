@@ -14,6 +14,16 @@
         {% if title_status == 'interim' %}Interim champion{% else %}Champion{% endif %}
     </span>
     {% endif %}
+    {% if listed_fighter.promotion %}
+        {% unless listed_fighter.championships contains listed_fighter.promotion %}
+        <span class="division-rankings__promotion division-rankings__promotion--{{ listed_fighter.promotion | downcase | escape }}">{{ listed_fighter.promotion | escape }}</span>
+        {% endunless %}
+    {% endif %}
+    {% if listed_fighter.championships and listed_fighter.championships.size > 0 %}
+    <span class="division-rankings__belt division-rankings__belt--promotion">
+        <span aria-hidden="true"></span>{{ listed_fighter.championships | join: "/" | escape }} champion
+    </span>
+    {% endif %}
     {% if listed_fighter.rank and rank_move %}
         {% if rank_move == 'new' %}
         <span class="division-rankings__movement division-rankings__movement--new" title="New to this division’s rankings">New</span>

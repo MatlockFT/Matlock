@@ -45,6 +45,13 @@
 .division-rankings h1 span { color: var(--ranking-cream); }
 .division-rankings__hero p { margin: 0; color: #e2ceba; font-size: .85rem; }
 .division-rankings__hero time { color: var(--ranking-cream); font-weight: 750; }
+.division-rankings__hero .division-rankings__coverage {
+    margin-top: .3rem;
+    color: var(--ranking-gold);
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .09em;
+}
 
 .division-rankings__grid {
     display: grid;
@@ -124,7 +131,39 @@
 .division-rankings__leader-form span { color: #e6cbb4; }
 .division-rankings__fighter { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .23rem .44rem; }
 .division-rankings__name { color: inherit; font-weight: 750; text-decoration: none; }
-.division-rankings__name:hover { text-decoration: underline; text-underline-offset: .18em; }
+.division-rankings__name:hover { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.division-rankings__promotion {
+    align-self: center;
+    flex-shrink: 0;
+    padding: .13rem .3rem;
+    border: 1px solid var(--promotion-rule, var(--v3-rule));
+    border-radius: .23rem;
+    background: var(--promotion-paper, transparent);
+    color: var(--promotion-ink, var(--v3-muted));
+    font-size: .64rem;
+    font-weight: 800;
+    letter-spacing: .035em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.division-rankings__promotion--rizin {
+    --promotion-rule: #b16b7e;
+    --promotion-paper: #f9e6eb;
+    --promotion-ink: #78223a;
+}
+
+.division-rankings__promotion--pfl,
+.division-rankings__promotion--mvp {
+    --promotion-rule: #608e84;
+    --promotion-paper: #e4f3ec;
+    --promotion-ink: #224f44;
+}
+
+.division-rankings__leader .division-rankings__promotion--ufc {
+    --promotion-rule: #f8dfad70;
+    --promotion-ink: var(--ranking-cream);
+}
 
 .division-rankings__belt {
     display: inline-flex;
@@ -141,6 +180,7 @@
 }
 
 .division-rankings__belt--interim { background: #e0e4ec; color: #2d3a56; }
+.division-rankings__belt--promotion { background: #eee7d7; color: #584c33; }
 .division-rankings__belt > span {
     width: 1.2rem;
     height: .62rem;
@@ -269,6 +309,7 @@
     text-decoration: underline;
     text-underline-offset: .18em;
 }
+.division-rankings__preview-members:hover { color: var(--v3-red); }
 .division-rankings__preview li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) max-content;

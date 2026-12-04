@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Matlock’s Divisional Rankings"
-description: "MMA Matlock’s independent UFC divisional top 10, titleholders, and fighter records."
+description: "MMA Matlock’s independent divisional MMA rankings across UFC, RIZIN, and PFL/MVP, with fighter records and recent results."
 permalink: /ufc-rankings/
 v3_text_masthead: true
 hide_site_banner: true
@@ -14,19 +14,23 @@ page_scripts:
 
 {% assign rankings = site.data.ufc_division_rankings %}
 {% assign changes = site.data.ufc_division_rank_changes %}
-{% assign order = "heavyweight,light-heavyweight,middleweight,welterweight,lightweight,featherweight,bantamweight,flyweight,womens-bantamweight,womens-flyweight,womens-strawweight" | split: "," %}
+{% assign order = "heavyweight,light-heavyweight,middleweight,welterweight,lightweight,featherweight,bantamweight,flyweight,womens-featherweight,womens-bantamweight,womens-flyweight,womens-strawweight,womens-super-atomweight" | split: "," %}
 <article class="division-rankings" data-division-rankings data-editorial-v3
     data-fight-history-url="{{ '/assets/data/ufc-division-fight-history.json' | relative_url }}?v={{ rankings.asOf }}-{{ rankings.latestResultDate }}-{{ changes.revision }}"
     data-rankings-as-of="{{ rankings.asOf }}" data-rankings-through="{{ rankings.latestResultDate }}"
     data-rankings-revision="{{ changes.revision }}">
     <header class="division-rankings__hero">
-        <h1>Matlock’s <span>Divisional Rankings</span></h1>
+        <div>
+            <h1>Matlock’s <span>Divisional Rankings</span></h1>
+            {% if rankings.version >= 3 %}<p class="division-rankings__coverage">UFC · RIZIN · PFL/MVP</p>{% endif %}
+        </div>
         <p>Results through <time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time></p>
     </header>
 
     <div class="division-rankings__grid">
         {% for slug in order %}
         {% assign division = rankings.divisions | where: "slug", slug | first %}
+        {% unless division %}{% continue %}{% endunless %}
         {% assign titleholders = site.data.ufc_titleholders.divisions[slug] %}
         {% assign division_changes = changes.divisions[slug] %}
         {% assign leader = division.ranked | first %}
@@ -37,6 +41,7 @@ page_scripts:
                 <span>{{ division.limit }} lb</span>
             </header>
 
+            {% if leader %}
             <div class="division-rankings__leader">
                 <span class="division-rankings__lead-rank"><span class="division-rankings__sr">Rank </span>01</span>
                 <div class="division-rankings__leader-copy">
@@ -44,9 +49,12 @@ page_scripts:
                     <span class="division-rankings__leader-form">{{ leader.record }} <span>in division</span></span>
                 </div>
             </div>
+            {% endif %}
 
-            {% assign top_rows = division.ranked | slice: 1, 9 %}
-            {% include matlock-ranking-table.html rows=top_rows division=division titleholders=titleholders movement=division_changes caption="ranks 2–10" %}
+            {% if division.ranked.size > 1 %}
+                {% assign top_rows = division.ranked | slice: 1, 9 %}
+                {% include matlock-ranking-table.html rows=top_rows division=division titleholders=titleholders movement=division_changes caption="contenders" %}
+            {% endif %}
 
             {% if division.ranked.size > 10 or division.unranked.size > 0 %}
             <details class="division-rankings__more" data-ranking-more>
