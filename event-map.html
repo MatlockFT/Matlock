@@ -42,6 +42,7 @@ page_scripts:
             <span>Find an event</span>
             <input type="search" data-event-search placeholder="Promotion, city or event" autocomplete="off" aria-label="Search MMA events">
         </label>
+        <button type="button" class="event-map-near-button" data-near-me aria-pressed="false" aria-describedby="event-map-near-status">Near me</button>
         <details class="event-map-filter-menu">
             <summary>Filters</summary>
             <div class="event-map-filter-fields">
@@ -55,10 +56,6 @@ page_scripts:
                     <span>Promotion</span>
                     <select data-promotion-filter aria-label="Filter by MMA promotion"><option value="">All promotions</option></select>
                 </label>
-                <div class="event-map-near-controls">
-                    <button type="button" class="event-map-near-button" data-near-me aria-pressed="false">Near me</button>
-                    <span class="event-map-near-status" data-near-status aria-live="polite"></span>
-                </div>
             </div>
         </details>
         <div class="event-map-range" role="group" aria-label="Date range">
@@ -68,16 +65,77 @@ page_scripts:
             <button type="button" data-range="30">30 days</button>
             <button type="button" data-range="all">All upcoming</button>
         </div>
+        <div class="event-map-near-controls" data-near-controls hidden>
+            <label class="event-map-near-radius" data-near-radius hidden>
+                Within
+                <select data-radius-filter aria-label="Nearby search radius">
+                    <option value="50">50 mi</option>
+                    <option value="100">100 mi</option>
+                    <option value="250" selected>250 mi</option>
+                    <option value="500">500 mi</option>
+                    <option value="1000">1,000 mi</option>
+                </select>
+            </label>
+            <span class="event-map-near-status" id="event-map-near-status" data-near-status role="status"></span>
+        </div>
 
     </div>
 
     <div class="event-map-mobile-switch" role="group" aria-label="Mobile map display">
-        <button type="button" data-map-view="events" aria-pressed="false">Events</button>
+        <button type="button" data-map-view="events" aria-pressed="false">Events <span data-mobile-count></span></button>
         <button type="button" data-map-view="map" aria-pressed="true">Map</button>
     </div>
 
     <div class="event-map-layout">
         <div class="event-map-workspace">
+            <div class="event-map-browse">
+                <nav class="event-map-location-path" data-map-location-path aria-label="Current map location" hidden></nav>
+                <label class="event-map-region-picker">
+                    <select data-map-region-picker aria-label="Browse map region">
+                        <option value="world">World</option>
+                        <option value="north-america">North America</option>
+                        <option value="south-america">South America</option>
+                        <option value="asia">Asia</option>
+                        <option value="europe">Europe</option>
+                        <option value="oceania">Oceania</option>
+                        <option value="africa">Africa</option>
+                    </select>
+                </label>
+                <nav class="event-map-regions" aria-label="Map region" role="group">
+                    <button type="button" data-region="world" aria-pressed="true">World</button>
+                    <button type="button" data-region="north-america" aria-pressed="false">North America</button>
+                    <button type="button" data-region="south-america" aria-pressed="false">South America</button>
+                    <button type="button" data-region="asia" aria-pressed="false">Asia</button>
+                    <button type="button" data-region="europe" aria-pressed="false">Europe</button>
+                    <button type="button" data-region="oceania" aria-pressed="false">Oceania</button>
+                    <button type="button" data-region="africa" aria-pressed="false">Africa</button>
+                </nav>
+                <nav class="event-map-north-america-subregions" data-north-america-subregions aria-label="North America subregion" hidden>
+                    <button type="button" data-north-america-subregion="mainland" aria-pressed="true">Mainland</button>
+                    <button type="button" data-north-america-country="united-states" aria-pressed="false">United States</button>
+                    <button type="button" data-north-america-country="canada" aria-pressed="false">Canada</button>
+                    <button type="button" data-north-america-country="mexico" aria-pressed="false">Mexico</button>
+                    <button type="button" data-north-america-subregion="central-america" aria-pressed="false">Central America</button>
+                    <button type="button" data-north-america-subregion="caribbean" aria-pressed="false">Caribbean</button>
+                </nav>
+                <nav class="event-map-asia-subregions" data-asia-subregions aria-label="Asia subregion" hidden>
+                    <button type="button" data-asia-subregion="east-asia" aria-pressed="true">East Asia</button>
+                    <button type="button" data-asia-subregion="southeast-asia" aria-pressed="false">Southeast Asia</button>
+                    <button type="button" data-asia-subregion="south-asia" aria-pressed="false">South Asia</button>
+                    <button type="button" data-asia-subregion="central-asia" aria-pressed="false">Central Asia</button>
+                    <button type="button" data-asia-subregion="west-asia" aria-pressed="false">West Asia</button>
+                </nav>
+                <label class="event-map-state-picker" data-us-state-picker hidden>
+                    <select data-state-filter aria-label="Browse U.S. state"><option value="">All U.S. states</option></select>
+                </label>
+                <nav class="event-map-australia-states" data-australia-states aria-label="Australian states and territories" hidden></nav>
+                <div class="event-map-projection" data-map-projection role="group" aria-label="World map style">
+                    <button type="button" data-projection="globe" aria-pressed="true">Globe</button>
+                    <button type="button" data-projection="flat" aria-pressed="false">Flat map</button>
+                </div>
+                <span class="event-map-region-summary" data-map-region-summary aria-live="polite">World</span>
+                <span class="event-map-event-counter" data-event-count aria-live="off" hidden></span>
+            </div>
             <section class="event-map-stage" aria-label="Interactive MMA event map">
                 <div class="event-map-loading" data-map-loading>
                     Loading event map…
@@ -105,39 +163,9 @@ page_scripts:
                 </div>
             </section>
 
-            <div class="event-map-browse">
-                <nav class="event-map-location-path" data-map-location-path aria-label="Current map location" hidden></nav>
-                <nav class="event-map-regions" aria-label="Map region" role="group">
-                    <button type="button" data-region="world" aria-pressed="true">World</button>
-                    <button type="button" data-region="north-america" aria-pressed="false">North America</button>
-                    <button type="button" data-region="south-america" aria-pressed="false">South America</button>
-                    <button type="button" data-region="asia" aria-pressed="false">Asia</button>
-                    <button type="button" data-region="europe" aria-pressed="false">Europe</button>
-                    <button type="button" data-region="oceania" aria-pressed="false">Oceania</button>
-                    <button type="button" data-region="africa" aria-pressed="false">Africa</button>
-                </nav>
-                <nav class="event-map-north-america-subregions" data-north-america-subregions aria-label="North America subregion" hidden>
-                    <button type="button" data-north-america-subregion="mainland" aria-pressed="true">Mainland</button>
-                    <button type="button" data-north-america-country="united-states" aria-pressed="false">United States</button>
-                    <button type="button" data-north-america-country="canada" aria-pressed="false">Canada</button>
-                    <button type="button" data-north-america-country="mexico" aria-pressed="false">Mexico</button>
-                    <button type="button" data-north-america-subregion="central-america" aria-pressed="false">Central America</button>
-                    <button type="button" data-north-america-subregion="caribbean" aria-pressed="false">Caribbean</button>
-                </nav>
-                <nav class="event-map-asia-subregions" data-asia-subregions aria-label="Asia subregion" hidden>
-                    <button type="button" data-asia-subregion="east-asia" aria-pressed="true">East Asia</button>
-                    <button type="button" data-asia-subregion="southeast-asia" aria-pressed="false">Southeast Asia</button>
-                    <button type="button" data-asia-subregion="south-asia" aria-pressed="false">South Asia</button>
-                    <button type="button" data-asia-subregion="central-asia" aria-pressed="false">Central Asia</button>
-                    <button type="button" data-asia-subregion="west-asia" aria-pressed="false">West Asia</button>
-                </nav>
-                <nav class="event-map-australia-states" data-australia-states aria-label="Australian states and territories" hidden></nav>
-                <span class="event-map-region-summary" data-map-region-summary aria-live="polite">World</span>
-                <span class="event-map-event-counter" data-event-count aria-live="off" hidden></span>
-                <small class="event-map-boundary-credit" data-australia-boundary-credit hidden>
-                    Boundaries adapted from <a href="https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files">Australian Bureau of Statistics ASGS 2026</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-                </small>
-            </div>
+            <small class="event-map-boundary-credit" data-australia-boundary-credit hidden>
+                Boundaries adapted from <a href="https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files">Australian Bureau of Statistics ASGS 2026</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+            </small>
             <details class="event-map-country-watch" data-mexico-watchlist>
                 <summary>Other Mexican MMA promotions</summary>
                 <div>
@@ -168,6 +196,7 @@ page_scripts:
                     <time data-detail-date></time>
                 </div>
                 <h2 data-detail-title></h2>
+                <p class="event-map-start-times" data-detail-start-times hidden></p>
                 <p class="event-map-date-note" data-detail-date-note hidden></p>
 
                 <figure class="event-map-detail-poster" data-detail-poster-wrap data-poster-ready="false" hidden>
@@ -188,6 +217,7 @@ page_scripts:
                     <a data-detail-watch target="_blank" rel="noopener noreferrer" hidden>Where to watch</a>
                     <a data-detail-calendar download hidden>Add to calendar</a>
                 </div>
+                <a class="event-map-prelims-link" data-detail-prelims target="_blank" rel="noopener noreferrer" hidden></a>
             </article>
         </aside>
     </div>
@@ -199,7 +229,7 @@ page_scripts:
             </div>
             <div class="event-map-list-scope" role="group" aria-label="Upcoming events locations">
                 <button type="button" data-event-list-scope="all" aria-pressed="true">Worldwide</button>
-                <button type="button" data-event-list-scope="map" aria-pressed="false">On map</button>
+                <button type="button" data-event-list-scope="map" aria-pressed="false">Selected area</button>
             </div>
         </header>
         <div class="event-map-results-list" data-event-list></div>

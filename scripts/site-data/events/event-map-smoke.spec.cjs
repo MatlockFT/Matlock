@@ -398,3 +398,96 @@ test('Australia supports state boundaries, state event lists and shareable state
   expect(new URL(page.url()).searchParams.has('state')).toBe(false);
   expect(errors).toEqual([]);
 });
+
+
+test.describe('Event Map discovery and view options', () => {
+  const date = '2026-12-05';
+  const source = 'https://www.ufc.com/event/test-riyadh';
+  const common = { date, promotion: 'UFC', official_url: source };
+  const events = [
+    { ...common, id: 'legacy-riyadh', title: 'Old matchup', country: 'Saudi Arabia',
+      city: 'Riyadh', venue: 'The Venue', latitude: 24.71, longitude: 46.67 },
+    { ...common, id: 'current-riyadh', title: 'Current matchup', venue: 'Venue TBA',
+      official_url: source + '?campaign=fixture', sections: [{ title: 'Main Card', time: '1:00 PM ET',
+        bouts: [{ label: 'Main Event', fighters: [{ name: 'New fighter' }, { name: 'Opponent' }] }] }] },
+    { date, id: 'chicago', promotion: 'Regional MMA', title: 'Chicago card', country: 'US',
+      city: 'Chicago', state: 'IL', latitude: 41.88, longitude: -87.63 },
+    { date, id: 'cleveland', promotion: 'Regional MMA', title: 'Cleveland card', country: 'US',
+      city: 'Cleveland', state: 'OH', latitude: 41.50, longitude: -81.69 }
+  ];
+  test.beforeEach(async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-04T18:00:00Z'));
+    await page.route('**/assets/data/event-map-regions-live.json?**', route => route.fulfill({ json: {
+      events, viewing: { 'current-riyadh': { date, url: 'https://www.paramountplus.com/shows/ufc/', provider: 'Paramount+' } }
+    } }));
+  });
+
+  test('world projections, geographic defaults and legacy links use the same event records', async ({ page }) => {
+    await ready(page);
+    const projection = page.locator('[data-event-map]');
+    await page.locator('button[data-projection="flat"]').click();
+    await expect(projection).toHaveAttribute('data-projection', 'flat');
+    await expect(page.locator('.event-map-pin-group').first()).toBeVisible();
+    await expect(page.locator('.event-map-result')).toHaveCount(3);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('button[data-projection="flat"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-region="north-america"]').click();
+    await page.locator('[data-north-america-country="united-states"]').click();
+    await expect(page.locator('[data-event-list-scope="map"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.event-map-result')).toHaveCount(2);
+    await page.locator('[data-state-filter]').selectOption('IL');
+    await expect(page.locator('[aria-current="location"]')).toHaveText('Illinois');
+    await expect(page.locator('.event-map-result')).toHaveCount(1);
+    await page.locator('[data-region="world"]').click();
+    await expect(page.locator('button[data-projection="flat"]')).toHaveAttribute('aria-pressed', 'true');
+
+    const direct = new URL(BASE);
+    direct.searchParams.set('event', 'legacy-riyadh');
+    direct.searchParams.set('q', 'Old matchup');
+    await ready(page, direct.toString());
+    await expect(page.locator('[data-detail-title]')).toHaveText('Current matchup');
+    await expect(page.locator('[data-detail-location]')).toHaveText('Riyadh, Saudi Arabia');
+    await expect(page.locator('[data-detail-watch]')).toBeVisible();
+    const calendar = await page.locator('[data-detail-calendar]').evaluate(async link => (await fetch(link.href)).text());
+    expect(calendar).toContain('DTSTART:20261205T180000Z');
+    expect(new URL(page.url()).searchParams.get('event')).toBe('current-riyadh');
+  });
+
+  test('nearby filters and mobile card selection preserve the results list', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+      geolocation: { latitude: 41.88, longitude: -87.63 }, permissions: ['geolocation'], timezoneId: 'America/Chicago' });
+    try {
+      const page = await context.newPage();
+      await page.clock.setFixedTime(new Date('2026-12-04T18:00:00Z'));
+      await page.route('**/assets/data/event-map-regions-live.json?**', route => route.fulfill({ json: { events } }));
+      await ready(page);
+      await page.locator('[data-event-search]').fill('Cleveland');
+      await expect(page.locator('[data-map-view="events"]')).toHaveAttribute('aria-pressed', 'true');
+      const cleveland = page.locator('[data-event-id="cleveland"]');
+      await expect(cleveland).toBeVisible();
+      await cleveland.tap();
+      await expect(page.locator('[data-detail-title]')).toHaveText('Cleveland card');
+      await page.locator('[data-map-close-detail]').tap();
+      await expect(cleveland).toBeFocused();
+      await expect(page.locator('[data-map-view="events"]')).toHaveAttribute('aria-pressed', 'true');
+      await page.locator('[data-near-me]').tap();
+      await expect(page.locator('.event-map-result')).toHaveCount(0);
+      await expect(page.locator('[data-near-status]')).toHaveText('No events within 250 mi for these filters');
+      await page.locator('[data-radius-filter]').selectOption('500');
+      await expect(page.locator('.event-map-result')).toHaveCount(1);
+      await expect(page.locator('[data-near-status]')).toContainText('1 event within 500 mi');
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('search and event details work when the map CDN is unavailable', async ({ page }) => {
+    await page.route('https://cdn.jsdelivr.net/**', route => route.abort());
+    await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('[data-map-loading]')).toContainText('Map unavailable');
+    await expect(page.locator('.event-map-result')).toHaveCount(3);
+    await page.locator('[data-event-search]').fill('Chicago');
+    await page.locator('.event-map-result').click();
+    await expect(page.locator('[data-detail-title]')).toHaveText('Chicago card');
+  });
+});

@@ -46,7 +46,10 @@ requireText(core, "currentRange === 'next-week'", 'Next week must have its own c
 requireText(html, 'data-event-list-scope="all"', 'The worldwide event ledger must be available.');
 requireText(html, 'data-event-list-scope="map"', 'The ledger must offer an explicit map-only scope.');
 requireText(core, "listedEvents = rawEvents.map", 'The ledger must retain location-TBA events.');
-requireText(core, "listEvents = currentListScope === 'map'", 'The ledger must be independent of the map viewport by default.');
+requireText(core, "listEvents = currentListScope === 'map' || nearMeActive ? scoped : matching", 'The list must follow the geographic or nearby search scope while offering Worldwide.');
+requireText(core, 'reconcileEvents(eventData)', 'Event identities must be reconciled before projecting pins.');
+requireText(core, 'function showMapFailure()', 'The event list must remain usable when the map cannot load.');
+requireText(html, 'data-projection="flat"', 'The world map must offer a flat projection.');
 requireText(core, "displayOrder(listEvents)", 'The ledger must render its own complete filtered dataset.');
 requireText(regionalFeed, 'site.data.upcoming_events.events', 'The shared feed must include UFC, PFL and other major events.');
 requireText(regionalFeed, 'concat: major_events', 'Major events without map coordinates must remain in the worldwide ledger.');

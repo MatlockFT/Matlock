@@ -6,13 +6,15 @@
     const loading = page.querySelector('[data-map-loading]');
     const eventCount = page.querySelector('[data-event-count]');
     const stateFilter = page.querySelector('[data-state-filter]');
+    const statePicker = page.querySelector('[data-us-state-picker]');
     const promotionFilter = page.querySelector('[data-promotion-filter]');
     const searchInput = page.querySelector('[data-event-search]');
     const rangeButtons = [...page.querySelectorAll('[data-range]')];
     const listScopeButtons = [...page.querySelectorAll('[data-event-list-scope]')];
-    const resetButton = page.querySelector('[data-map-reset]');
     const nearButton = page.querySelector('[data-near-me]');
     const radiusFilter = page.querySelector('[data-radius-filter]');
+    const nearControls = page.querySelector('[data-near-controls]');
+    const nearRadius = page.querySelector('[data-near-radius]');
     const nearStatus = page.querySelector('[data-near-status]');
     const zoomInButton = page.querySelector('[data-map-zoom-in]');
     const zoomOutButton = page.querySelector('[data-map-zoom-out]');
@@ -22,6 +24,7 @@
     const detailCard = page.querySelector('[data-event-detail-card]');
     const detailPromotion = page.querySelector('[data-detail-promotion]');
     const detailDate = page.querySelector('[data-detail-date]');
+    const detailStartTimes = page.querySelector('[data-detail-start-times]');
     const detailTitle = page.querySelector('[data-detail-title]');
     const detailFighters = page.querySelector('[data-detail-fighters]');
     const detailWeight = page.querySelector('[data-detail-weight]');
@@ -32,16 +35,19 @@
     const detailVenue = page.querySelector('[data-detail-venue]');
     const detailSource = page.querySelector('[data-detail-source]');
     const detailWatch = page.querySelector('[data-detail-watch]');
+    const detailPrelims = page.querySelector('[data-detail-prelims]');
     const detailMatchup = page.querySelector('.event-map-detail-matchup');
     const detailCalendar = page.querySelector('[data-detail-calendar]');
     const clusterCard = page.querySelector('[data-cluster-card]');
     const clusterCount = page.querySelector('[data-cluster-count]');
     const clusterTitle = page.querySelector('[data-cluster-title]');
     const clusterList = page.querySelector('[data-cluster-list]');
-    const summaryCount = page.querySelector('[data-summary-count]');
-    const summaryNext = page.querySelector('[data-summary-next]');
-    const summaryNear = page.querySelector('[data-summary-near]');
     const resultsCount = page.querySelector('[data-results-count]');
+    const mobileCount = page.querySelector('[data-mobile-count]');
+    const projectionControl = page.querySelector('[data-map-projection]');
+    const projectionButtons = [...projectionControl.querySelectorAll('button')];
+    const regionPicker = page.querySelector('[data-map-region-picker]');
+    const mobile = window.matchMedia('(max-width: 820px)');
     const eventList = page.querySelector('[data-event-list]');
     const eventListEmpty = page.querySelector('[data-event-list-empty]');
 
@@ -471,21 +477,23 @@
     let worldFeatures = [];
     let usFeatures = [];
     let rawEvents = [];
-    let allEvents = [];
     let listedEvents = [];
     let listEvents = [];
     let currentListScope = 'all';
     let currentRegion = 'world';
     let currentCountry = 'all';
     let currentAustraliaState = '';
+    let currentUsState = '';
     let currentAsiaSubregion = 'east-asia';
     let currentNorthAmericaSubregion = 'mainland';
     let filteredEvents = [];
-    let eventOverrides = {};
+    const eventAliases = new Map();
+    let worldProjection = 'globe';
+    let detailOrigin = null;
+    let mapFailed = false;
     let currentRange = 'all';
     let selectedEventId = '';
     let selectedClusterKey = '';
-    let viewingById = {};
     let userLocation = null;
     let nearMeActive = false;
     let currentRadius = DEFAULT_RADIUS;
@@ -810,9 +818,9 @@
         const cityCoordinates = isUs ? CITY_COORDS[cityKey] : null;
         const coordinates = sourceCoordinates || cityCoordinates;
         const mapCoordinates = coordinates || (isAustralia ? australiaCenters : stateCenters).get(location.stateCode);
-        const point = mapCoordinates ? projection(mapCoordinates) : null;
+        const point = mapCoordinates && projection ? projection(mapCoordinates) : null;
         const precision = coordinates ? (hasSourceCoordinates ? event.location_precision || 'source' : 'city') : 'state';
-        if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) return null;
+        const isProjected = point?.every(Number.isFinite);
         return {
             ...event,
             mapId: event.id || ('event-' + index),
@@ -827,27 +835,54 @@
             geoLongitude: coordinates ? coordinates[0] : null,
             geoLatitude: coordinates ? coordinates[1] : null,
             distanceMiles: null,
-            x: point[0], y: point[1]
+            x: isProjected ? point[0] : null, y: isProjected ? point[1] : null
         };
     }
 
-    function mergedEvent(event) {
-        if (!event) return null;
-        const override = eventOverrides[event.id] || eventOverrides[event.mapId] || {};
-        return {
-  ...event,
-  ...override,
-  mapId: event.mapId,
-  id: event.id,
-  x: event.x,
-  y: event.y,
-  calendarDay: event.calendarDay,
-  dateObject: event.dateObject,
-  distanceMiles: event.distanceMiles,
-  main_event: override.main_event
-      ? { ...(event.main_event || {}), ...override.main_event }
-      : event.main_event
-        };
+    function canonicalEventKey(event) {
+        const url = externalEventUrl(event.official_url);
+        if (!url) return '';
+        const { hostname, pathname } = new URL(url);
+        const path = pathname.replace(/\/+$/, '');
+        if (!/\/(?:events?|tournamentnext)\/[^/]+$/i.test(path) || /\/(?:upcoming|schedule|tickets|calendar|results)$/i.test(path)) return '';
+        return hostname.replace(/^www\./, '').toLowerCase() + path;
+    }
+
+    function reconcileEvents(data) {
+        const overrides = data?.event_overrides || {};
+        const viewing = data?.viewing || {};
+        const records = new Map();
+        const byId = new Map((Array.isArray(data?.events) ? data.events : [])
+            .filter(event => event?.id).map(event => [String(event.id), event]));
+        for (const [id, source] of byId) {
+            const event = { ...source, ...(overrides[id] || {}), id };
+            const key = canonicalEventKey(source) || canonicalEventKey(event) || id;
+            const group = records.get(key) || [];
+            group.push(event);
+            records.set(key, group);
+        }
+        return [...records.values()].map(events => {
+            // The structured card supplies current participants. A regional
+            // listing can supply the pin and venue for the same event.
+            const preferred = events.findLast(event => event.sections?.some(section => section.bouts?.length)) || events[0];
+            const merged = { ...preferred };
+            const location = events.find(event => countryOf(event) && event.city && Number.isFinite(event.latitude)
+                && Number.isFinite(event.longitude)) || events.find(event => countryOf(event) && event.city) || preferred;
+            for (const field of ['city', 'state', 'state_code', 'country', 'location', 'latitude', 'longitude',
+                'location_precision', 'location_source', 'map_location_precision']) {
+                if (location[field] != null && location[field] !== '') merged[field] = location[field];
+            }
+            if (!merged.venue || /\b(?:venue )?tba\b/i.test(merged.venue)) merged.venue = location.venue || '';
+            merged.date_note ??= location.date_note;
+            merged.poster_url ||= location.poster_url;
+            merged.starts_at ||= location.starts_at;
+            for (const event of events) eventAliases.set(event.id, preferred.id);
+            const candidates = [preferred, ...events.filter(event => event !== preferred)];
+            const verified = candidates.flatMap(event => [viewing[event.id], event.viewing])
+                .filter(entry => entry?.date === merged.date);
+            merged.viewing = verified.find(entry => entry.url) || verified[0];
+            return merged;
+        });
     }
 
     function titleMatchup(title) {
@@ -998,7 +1033,7 @@
 
     function computeDistances() {
         if (!userLocation) return;
-        allEvents.forEach(event => {
+        listedEvents.forEach(event => {
             if (!Number.isFinite(event.geoLatitude) || !Number.isFinite(event.geoLongitude)) {
                 event.distanceMiles = null;
                 return;
@@ -1014,12 +1049,8 @@
 
     function populateCompatibilityFilters() {
         const previousPromotion = promotionFilter?.value || '';
-        const stateCodes = [...new Set(allEvents.map(event => event.stateCode).filter(code => STATES[code]))]
-            .sort((a, b) => STATES[a][0].localeCompare(STATES[b][0]));
         const promotions = [...new Set(listedEvents.map(event => normalizeText(event.promotion)).filter(Boolean))]
             .sort((a, b) => a.localeCompare(b));
-        stateFilter?.replaceChildren(new Option('All states', ''));
-        stateCodes.forEach(code => stateFilter?.append(new Option(STATES[code][0], code)));
         promotionFilter?.replaceChildren(new Option('All promotions', ''));
         promotions.forEach(name => promotionFilter?.append(new Option(name, name)));
         if (promotionFilter && promotions.includes(previousPromotion)) promotionFilter.value = previousPromotion;
@@ -1033,8 +1064,9 @@
     function applyUrlState() {
         const params = new URLSearchParams(window.location.search);
         currentRange = normalizedRange(params.get('range') || (params.has('event') ? 'all' : 'week'));
-        currentListScope = params.get('list') === 'map' ? 'map' : 'all';
-        initialEventId = params.get('event') || '';
+        const requestedEvent = params.get('event') || '';
+        initialEventId = eventAliases.get(requestedEvent) || requestedEvent;
+        worldProjection = params.get('view') === 'flat' ? 'flat' : 'globe';
         const requestedRegion = params.get('region');
         currentRegion = Object.hasOwn(REGIONS, requestedRegion) ? requestedRegion : (COUNTRIES[params.get('country')]?.region || 'world');
         currentAsiaSubregion = Object.hasOwn(ASIA_SUBREGIONS, params.get('subregion'))
@@ -1070,8 +1102,12 @@
                 if (matchedGroup) currentAsiaSubregion = matchedGroup;
             }
         }
+        currentListScope = params.get('list') === 'all' ? 'all'
+            : params.get('list') === 'map' || !isWorldOverview() ? 'map' : 'all';
         const requestedState = australiaStateCode(params.get('state'));
-        currentAustraliaState = currentCountry === 'australia' && australiaCenters.has(requestedState) ? requestedState : '';
+        currentAustraliaState = currentCountry === 'australia' ? requestedState : '';
+        const usState = normalizeText(params.get('state')).toUpperCase();
+        currentUsState = currentCountry === 'united-states' && Object.hasOwn(STATES, usState) ? usState : '';
         if (searchInput) searchInput.value = params.get('q') || '';
         rangeButtons.forEach(button =>
             button.setAttribute('aria-pressed', String(button.dataset.range === currentRange)));
@@ -1088,7 +1124,7 @@
       cluster: selectedClusterKey,
       region: currentRegion,
       country: currentCountry,
-      state: currentAustraliaState,
+      state: currentAustraliaState || currentUsState,
       subregion: currentRegion === 'asia' ? currentAsiaSubregion
           : currentRegion === 'north-america' ? currentNorthAmericaSubregion : ''
   }
@@ -1101,13 +1137,14 @@
         ['range', 'list', 'state', 'promotion', 'level', 'q', 'radius', 'event', 'region', 'country', 'subregion', 'view'].forEach(key => params.delete(key));
         // The URL's implicit range is 'week'; preserve explicit All Upcoming on reload.
         if (currentRange !== 'week') params.set('range', currentRange);
-        if (currentListScope === 'map') params.set('list', 'map');
-        if (!isGlobe() || selectedEventId || selectedClusterKey) params.set('region', currentRegion);
+        if (currentListScope !== (isWorldOverview() ? 'all' : 'map')) params.set('list', currentListScope);
+        if (!isWorldOverview() || selectedEventId || selectedClusterKey) params.set('region', currentRegion);
+        if (worldProjection === 'flat') params.set('view', 'flat');
         if (currentRegion === 'asia') params.set('subregion', currentAsiaSubregion);
         if (currentRegion === 'north-america' && currentNorthAmericaSubregion !== 'mainland')
             params.set('subregion', currentNorthAmericaSubregion);
         if (currentCountry !== 'all') params.set('country', currentCountry);
-        if (currentAustraliaState) params.set('state', currentAustraliaState);
+        if (currentAustraliaState || currentUsState) params.set('state', currentAustraliaState || currentUsState);
         if (searchInput?.value.trim()) params.set('q', searchInput.value.trim());
         if (promotionFilter?.value) params.set('promotion', promotionFilter.value);
         if (selectedEventId) params.set('event', selectedEventId);
@@ -1118,7 +1155,7 @@
   || previous.range !== currentRange
   || previous.region !== currentRegion
   || previous.country !== currentCountry
-  || previous.state !== currentAustraliaState
+  || previous.state !== (currentAustraliaState || currentUsState)
   || previous.subregion !== (currentRegion === 'asia' ? currentAsiaSubregion
       : currentRegion === 'north-america' ? currentNorthAmericaSubregion : '');
         const state = eventMapHistoryState();
@@ -1139,6 +1176,7 @@
     }
 
     function restoreHistorySelection() {
+        if (nearMeActive) setNearMode(false);
         applyUrlState();
         selectedEventId = initialEventId;
         selectedClusterKey = selectedEventId ? '' : String(window.history.state?.eventMap?.cluster || '');
@@ -1151,7 +1189,7 @@
       || listEvents.find(item => item.mapId === selectedEventId)
   : null;
         if (event) {
-            if (isGlobe() && event.mapCoordinates) {
+            if (root && isGlobe() && event.mapCoordinates) {
                 globeRotation = event.mapCoordinates.map(value => -value);
                 paintGlobe();
             }
@@ -1165,6 +1203,8 @@
   }
         } else if (currentAustraliaState) {
             renderAustraliaStateEvents();
+        } else if (currentUsState && root) {
+            zoomToState(currentUsState);
         } else {
             showEmptyDetail();
         }
@@ -1200,28 +1240,14 @@
         });
     }
 
-    function updateCompatibilitySummary() {
-        if (summaryCount) summaryCount.textContent = String(filteredEvents.length);
-        const dated = displayOrder(filteredEvents).filter(event => event.calendarDay);
-        if (summaryNext) {
-            summaryNext.textContent = dated[0]
-                ? `Next: ${normalizeText(dated[0].promotion) || 'MMA'} · ${shortDateLabel(dated[0])} · ${dated[0].city || dated[0].stateCode}`
-                : 'Next event unavailable';
-        }
-        if (summaryNear) {
-            if (nearMeActive) {
-                const nearest = filteredEvents
-                    .filter(event => Number.isFinite(event.distanceMiles))
-                    .sort((a, b) => a.distanceMiles - b.distanceMiles)[0];
-                summaryNear.hidden = false;
-                summaryNear.textContent = nearest
-                    ? `${filteredEvents.length} within ${currentRadius} mi · nearest ${Math.round(nearest.distanceMiles)} mi away`
-                    : `No precisely located events within ${currentRadius} mi`;
-            } else {
-                summaryNear.hidden = true;
-                summaryNear.textContent = '';
-            }
-        }
+    function updateNearStatus() {
+        if (!nearMeActive) return;
+        const nearest = Math.min(...listEvents.map(event => event.distanceMiles));
+        const radius = currentRadius.toLocaleString();
+        const count = listEvents.length;
+        nearStatus.textContent = count
+            ? count + (count === 1 ? ' event' : ' events') + ' within ' + radius + ' mi · nearest ' + Math.round(nearest) + ' mi'
+            : 'No events within ' + radius + ' mi for these filters';
     }
 
     function matchesEventFacets(event, queryTerms) {
@@ -1242,39 +1268,35 @@
         if (currentRegion === 'north-america'
             && !NORTH_AMERICA_SUBREGIONS[currentNorthAmericaSubregion].countries.includes(event.countrySlug)) return false;
         if (currentCountry !== 'all' && event.countrySlug !== currentCountry) return false;
-        if (currentAustraliaState && event.stateCode !== currentAustraliaState) return false;
-        if (nearMeActive && (!Number.isFinite(event.distanceMiles) || event.distanceMiles > currentRadius)) return false;
-        return true;
+        const state = currentAustraliaState || currentUsState;
+        if (state && event.stateCode !== state) return false;
+        return !nearMeActive || (Number.isFinite(event.distanceMiles) && event.distanceMiles <= currentRadius);
     }
 
     function applyFilters({ sync = true } = {}) {
         currentRadius = Number(radiusFilter?.value) || DEFAULT_RADIUS;
         const queryTerms = normalizeText(searchInput?.value).toLowerCase().split(/\s+/).filter(Boolean);
-        filteredEvents = allEvents.filter(event => withinMapSelection(event) && matchesEventFacets(event, queryTerms));
-        // The ledger is independent of the map viewport unless explicitly scoped to the map.
-        listEvents = currentListScope === 'map'
-            ? filteredEvents
-            : listedEvents.filter(event => matchesEventFacets(event, queryTerms));
+        const matching = listedEvents.filter(event => matchesEventFacets(event, queryTerms));
+        const scoped = matching.filter(withinMapSelection);
+        filteredEvents = scoped.filter(event => Number.isFinite(event.x) && Number.isFinite(event.y));
+        listEvents = currentListScope === 'map' || nearMeActive ? scoped : matching;
+        listScopeButtons.forEach(button => button.setAttribute('aria-pressed',
+            String(button.dataset.eventListScope === currentListScope)));
         if (eventCount) eventCount.textContent = String(filteredEvents.length);
-        if (regionSummary) {
-            const scope = currentCountry !== 'all' ? COUNTRIES[currentCountry].name
-                : currentRegion === 'asia' ? ASIA_SUBREGIONS[currentAsiaSubregion].name
-                : currentRegion === 'north-america' ? NORTH_AMERICA_SUBREGIONS[currentNorthAmericaSubregion].name
-                : REGIONS[currentRegion].name;
-            const count = filteredEvents.length;
-            regionSummary.textContent = (locationPath.hidden ? scope + ' · ' : '') + count + ' event' + (count === 1 ? '' : 's');
-        }
+        if (regionSummary) regionSummary.textContent = scoped.length + (scoped.length === 1 ? ' event' : ' events');
         if (selectedEventId && !listEvents.some(event => event.mapId === selectedEventId)) {
             cancelCamera();
             selectedEventId = '';
             selectedClusterKey = '';
             showEmptyDetail();
         }
-        renderStateActivity();
-        renderMarkers();
+        if (root) {
+            renderStateActivity();
+            renderMarkers();
+        }
         renderResults();
         if (currentAustraliaState && !selectedEventId && !selectedClusterKey && !clusterCard.hidden) renderAustraliaStateEvents();
-        updateCompatibilitySummary();
+        updateNearStatus();
         if (sync) syncUrl();
     }
 
@@ -1328,7 +1350,41 @@
         return String(value || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
     }
 
-    function calendarHref(event) {
+    const scheduleZones = {
+        ET: 'America/New_York', CT: 'America/Chicago', MT: 'America/Denver', PT: 'America/Los_Angeles'
+    };
+
+    function scheduledTime(date, text) {
+        const match = normalizeText(text).match(/^(\d{1,2}):([0-5]\d)\s*(AM|PM)\s*(ET|CT|MT|PT)$/i);
+        if (!date || !match) return null;
+        const [, hour, minute, period, zone] = match;
+        if (+hour < 1 || +hour > 12) return null;
+        const hours = (+hour % 12) + (period.toUpperCase() === 'PM' ? 12 : 0);
+        const wallTime = Date.parse(date + 'T' + String(hours).padStart(2, '0') + ':' + minute + ':00Z');
+        if (!Number.isFinite(wallTime)) return null;
+        const zoneName = new Intl.DateTimeFormat('en-US', {
+            timeZone: scheduleZones[zone.toUpperCase()], timeZoneName: 'longOffset'
+        }).formatToParts(wallTime).find(part => part.type === 'timeZoneName')?.value;
+        const offset = zoneName?.match(/^GMT([+-])(\d{2}):(\d{2})$/);
+        if (!offset) return null;
+        const minutes = (Number(offset[2]) * 60 + Number(offset[3])) * (offset[1] === '-' ? -1 : 1);
+        return new Date(wallTime - minutes * 60_000);
+    }
+
+    function verifiedTimes(event) {
+        const parts = event.viewing?.schedule || event.sections || [];
+        const times = parts.map(part => ({ label: normalizeText(part.title), start: scheduledTime(event.date, part.time) }))
+            .filter(part => part.start)
+            .sort((a, b) => a.start - b.start);
+        if (times.length) return times;
+        const raw = event.starts_at || '';
+        const exact = /T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw) ? new Date(raw) : null;
+        return exact && Number.isFinite(exact.getTime()) ? [{ label: 'Start', start: exact }] : [];
+    }
+
+    const icsTimestamp = date => date.toISOString().replace(/[-:]|\.\d{3}/g, '');
+
+    function calendarHref(event, times) {
         if (calendarObjectUrl) URL.revokeObjectURL(calendarObjectUrl);
         calendarObjectUrl = null;
         const day = event.calendarDay;
@@ -1337,11 +1393,14 @@
         const endDay = addCalendarDays(day, 1);
         const end = `${endDay.getFullYear()}${String(endDay.getMonth() + 1).padStart(2, '0')}${String(endDay.getDate()).padStart(2, '0')}`;
         const summary = normalizeText(event.title) || normalizeText(event.promotion) || 'MMA event';
-        const location = [normalizeText(event.venue), placeLabel(event)].filter(Boolean).join(', ');
+        const location = [normalizeText(event.venue), placeLabel(event)].filter(value => value && !/\bTBA\b/i.test(value)).join(', ');
         const lines = [
             'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MMA Matlock//Event Map//EN', 'BEGIN:VEVENT',
-            `UID:${escapeIcs(event.mapId)}@mmamatlock.com`, `DTSTART;VALUE=DATE:${start}`, `DTEND;VALUE=DATE:${end}`,
+            `UID:${escapeIcs(event.mapId)}@mmamatlock.com`, `DTSTAMP:${icsTimestamp(new Date())}`,
+            times.length ? `DTSTART:${icsTimestamp(times[0].start)}` : `DTSTART;VALUE=DATE:${start}`,
+            times.length ? '' : `DTEND;VALUE=DATE:${end}`,
             `SUMMARY:${escapeIcs(summary)}`, `LOCATION:${escapeIcs(location)}`,
+            times.length ? `DESCRIPTION:${escapeIcs(times.map(part => part.label + ' · ' + part.start.toISOString()).join('\n'))}` : '',
             event.official_url ? `URL:${event.official_url}` : '', 'END:VEVENT', 'END:VCALENDAR'
         ].filter(Boolean).join('\r\n');
         calendarObjectUrl = URL.createObjectURL(new Blob([lines], { type: 'text/calendar;charset=utf-8' }));
@@ -1365,8 +1424,7 @@
         else link.removeAttribute('href');
     }
 
-    function renderEventDetail(sourceEvent) {
-        const event = mergedEvent(sourceEvent);
+    function renderEventDetail(event) {
         if (!event) return;
         detailEmpty.hidden = true;
         clusterCard.hidden = true;
@@ -1375,6 +1433,10 @@
         detailDate.textContent = dateLabel(event);
         detailDate.dateTime = event.date || event.dateObject?.toISOString() || '';
         detailTitle.textContent = normalizeText(event.title) || normalizeText(event.promotion) || 'MMA event';
+        const times = verifiedTimes(event);
+        detailStartTimes.hidden = !times.length;
+        const timeFormat = new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+        detailStartTimes.textContent = times.map(part => part.label + ' ' + timeFormat.format(part.start)).join(' · ');
 
         const info = mainInfo(event);
         detailMatchup.hidden = info.fighters.length < 2;
@@ -1400,12 +1462,14 @@
 
         const sourceUrl = [event.official_url, event.source_url, event.ticket_url].map(externalEventUrl).find(Boolean);
         setDetailLink(detailSource, sourceUrl);
-        const viewing = viewingById[event.id];
-        const watchUrl = viewing?.date === event.date ? externalEventUrl(viewing.url) : '';
+        const viewing = event.viewing;
+        const watchUrl = externalEventUrl(viewing?.url);
         setDetailLink(detailWatch, watchUrl);
         detailWatch.textContent = watchUrl ? ['Where to watch', viewing.provider, viewing.market].filter(Boolean).join(' · ') : 'Where to watch';
+        setDetailLink(detailPrelims, externalEventUrl(viewing?.prelims?.url));
+        detailPrelims.textContent = viewing?.prelims ? 'Prelims · ' + viewing.prelims.provider : '';
 
-        const calendarUrl = calendarHref(event);
+        const calendarUrl = calendarHref(event, times);
         setDetailLink(detailCalendar, calendarUrl);
         detailCalendar.download = `${normalizeText(event.title || event.promotion || 'mma-event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mma-event'}.ics`;
 
@@ -1431,7 +1495,7 @@
   meta.textContent = `${shortDateLabel(event)} · ${normalizeText(event.promotion) || 'MMA'}${distance}`;
   button.append(title, meta);
 
-  const info = mainInfo(mergedEvent(event));
+  const info = mainInfo(event);
   if (info.fighters.length >= 2) {
       const matchup = document.createElement('span');
       matchup.className = 'event-map-cluster-matchup';
@@ -1447,7 +1511,7 @@
     }
 
     function scrollDetailOnMobile({ smooth = true } = {}) {
-        if (!window.matchMedia('(max-width: 820px)').matches) return;
+        if (!mobile.matches || page.dataset.mobileView === 'events' || mapFailed) return;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         detailPanel.scrollIntoView({
             behavior: smooth && !reduceMotion ? 'smooth' : 'auto',
@@ -1462,12 +1526,11 @@
         renderSelectedState();
         renderResultSelectedState();
         syncUrl({ mode: changed ? history : 'replace' });
-        if (scroll) setMobileView('map');
         const reveal = () => {
             renderEventDetail(event);
             if (scroll) scrollDetailOnMobile();
         };
-        if (zoom && Number.isFinite(event.x)) {
+        if (zoom && root && Number.isFinite(event.x) && !(mobile.matches && page.dataset.mobileView === 'events')) {
             focusCamera([event.x, event.y], 2.35, event.mapCoordinates, reveal, { drawer: true });
         } else {
             cancelCamera();
@@ -1476,6 +1539,7 @@
     }
 
     function selectCluster(cluster, { scroll = true, history = 'push' } = {}) {
+        detailOrigin = null;
         const nextKey = clusterKey(cluster);
         const changed = selectedClusterKey !== nextKey || Boolean(selectedEventId);
         selectedEventId = '';
@@ -1494,7 +1558,7 @@
         const clusterIds = selectedClusterKey
   ? new Set(selectedClusterKey.split('|').filter(Boolean))
   : null;
-        markerLayer.selectAll('.event-map-pin-group')
+        markerLayer?.selectAll('.event-map-pin-group')
   .attr('data-selected', cluster => String(
       cluster.events.some(event => event.mapId === selectedEventId)
       || Boolean(clusterIds && cluster.events.some(event => clusterIds.has(event.mapId)))
@@ -1507,8 +1571,12 @@
         });
     }
 
-    function isGlobe() {
+    function isWorldOverview() {
         return currentRegion === 'world' && currentCountry === 'all';
+    }
+
+    function isGlobe() {
+        return isWorldOverview() && worldProjection === 'globe';
     }
 
     function globeCenter() {
@@ -1637,11 +1705,12 @@
     }
 
     function zoomToEvents(events) {
-        if (!events.length) return;
+        if (!root) return;
         if (isGlobe() && userLocation) {
             const coordinates = [userLocation.longitude, userLocation.latitude];
             return focusCamera(projection(coordinates), 3.2, coordinates, () => {});
         }
+        if (!events.length) return;
         if (events.length === 1) return zoomToPoint(events[0].x, events[0].y, 4);
         const xs = events.map(event => event.x);
         const ys = events.map(event => event.y);
@@ -1728,7 +1797,13 @@
   });
     }
 
-    function selectResultEvent(event) {
+    function selectResultEvent(event, trigger = null) {
+        detailOrigin = trigger;
+        if (mobile.matches && page.dataset.mobileView === 'events') {
+            selectEvent(event, { scroll: false });
+            if (trigger) closeDetailButton.focus({ preventScroll: true });
+            return;
+        }
         const visible = filteredEvents.find(item => item.mapId === event.mapId);
         if (visible) return selectEvent(visible, { zoom: true });
 
@@ -1736,9 +1811,7 @@
         // Navigate to its country, then select the reprojected map point.
         if (COUNTRIES[event.countrySlug]) {
             setCountryScope(event.countrySlug);
-            nearMeActive = false;
-            nearButton.setAttribute('aria-pressed', 'false');
-            if (nearStatus) nearStatus.textContent = '';
+            useGeographicScope();
             rebuildMap({ resetZoom: true });
             applyFilters({ sync: false });
             const located = filteredEvents.find(item => item.mapId === event.mapId);
@@ -1774,13 +1847,17 @@
             distance.textContent = `${Math.round(event.distanceMiles)} mi`;
             button.append(distance);
         }
-        button.addEventListener('click', () => selectResultEvent(event));
+        button.addEventListener('click', () => selectResultEvent(event, button));
         return button;
     }
 
     function renderResults() {
         const ordered = displayOrder(listEvents);
         if (resultsCount) resultsCount.textContent = `(${ordered.length})`;
+        mobileCount.textContent = `(${ordered.length})`;
+        eventListEmpty.textContent = nearMeActive
+            ? 'Try a wider radius or another date range.'
+            : 'No scheduled events match. Try a wider date range or clear a filter.';
         eventList.replaceChildren();
         eventListEmpty.hidden = ordered.length !== 0;
         if (!ordered.length) return;
@@ -1808,64 +1885,60 @@
         eventList.append(fragment);
     }
 
-    function resetMap() {
-        currentRange = 'all';
-        currentRadius = DEFAULT_RADIUS;
-        if (radiusFilter) {
-            radiusFilter.value = String(DEFAULT_RADIUS);
-            radiusFilter.disabled = true;
-        }
-        nearMeActive = false;
-        nearButton.setAttribute('aria-pressed', 'false');
-        nearStatus.textContent = '';
-        selectedEventId = '';
-        selectedClusterKey = '';
-        rangeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.range === 'all')));
-        d3.select(svgNode).transition().duration(240).call(zoomBehavior.transform, d3.zoomIdentity);
-        showEmptyDetail();
-        applyFilters();
-    }
-
     function setNearMode(enabled) {
         nearMeActive = enabled;
         nearButton.setAttribute('aria-pressed', String(enabled));
-        if (radiusFilter) radiusFilter.disabled = !enabled;
-        if (!enabled) nearStatus.textContent = userLocation ? 'Location saved for this visit' : '';
+        nearRadius.hidden = !enabled;
+        nearControls.hidden = !enabled;
+        if (!enabled) nearStatus.textContent = '';
+    }
+
+    function startNearSearch() {
+        currentRegion = 'world';
+        setCountryScope('all');
+        currentListScope = 'map';
+        selectedEventId = '';
+        selectedClusterKey = '';
+        showEmptyDetail();
+        setNearMode(true);
+        rebuildMap({ resetZoom: true });
+        if (mobile.matches) setMobileView('events');
+        applyFilters();
+        zoomToEvents(filteredEvents);
     }
 
     function activateNearMe() {
         if (nearMeActive) {
             setNearMode(false);
+            currentListScope = isWorldOverview() ? 'all' : 'map';
+            rebuildMap({ resetZoom: true });
             applyFilters();
             return;
         }
-        if (userLocation) {
-            setNearMode(true);
-            computeDistances();
-            applyFilters();
-            zoomToEvents(filteredEvents);
+        if (userLocation) return startNearSearch();
+        nearControls.hidden = false;
+        if (!navigator.geolocation) {
+            nearStatus.textContent = 'Location is unavailable in this browser';
             return;
         }
-        if (!('geolocation' in navigator)) {
-            nearStatus.textContent = 'Location is not available in this browser';
-            return;
-        }
-        nearStatus.textContent = 'Requesting location…';
+        nearStatus.textContent = 'Finding nearby events…';
         nearButton.disabled = true;
+        nearButton.setAttribute('aria-busy', 'true');
+        function completeRequest() {
+            nearButton.disabled = false;
+            nearButton.removeAttribute('aria-busy');
+        }
         navigator.geolocation.getCurrentPosition(
             position => {
-                nearButton.disabled = false;
+                completeRequest();
                 userLocation = { latitude: position.coords.latitude, longitude: position.coords.longitude };
-                computeDistances();
-                setNearMode(true);
-                nearStatus.textContent = 'Location active';
-                applyFilters();
-                zoomToEvents(filteredEvents);
+                startNearSearch();
             },
             error => {
-                nearButton.disabled = false;
-                setNearMode(false);
-                nearStatus.textContent = error.code === 1 ? 'Location permission denied' : 'Could not determine location';
+                completeRequest();
+                nearStatus.textContent = error.code === 1
+                    ? 'Location permission blocked. You can still search by city.'
+                    : 'Could not find your location. Tap Near me to retry.';
             },
             { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
         );
@@ -1882,6 +1955,7 @@
     function setCountryScope(country) {
         currentCountry = country;
         currentAustraliaState = '';
+        currentUsState = '';
         if (country === 'all') return;
         currentRegion = COUNTRIES[country].region;
         if (currentRegion === 'north-america') {
@@ -1894,7 +1968,7 @@
     }
 
     function renderLocationPath() {
-        locationPath.hidden = isGlobe();
+        locationPath.hidden = isWorldOverview();
         if (locationPath.hidden) {
             locationPath.replaceChildren();
             return;
@@ -1913,9 +1987,11 @@
             steps.push({ label: ASIA_SUBREGIONS[asiaGroup].name, select: () => chooseAsiaSubregion(asiaGroup) });
         }
         if (currentCountry !== 'all') {
-            steps.push({ label: COUNTRIES[currentCountry].name, select: () => chooseAustraliaState('') });
+            steps.push({ label: COUNTRIES[currentCountry].name,
+                select: () => currentUsState ? chooseUsState('') : chooseAustraliaState('') });
         }
         if (currentAustraliaState) steps.push({ label: AUSTRALIAN_STATES[currentAustraliaState] });
+        if (currentUsState) steps.push({ label: STATES[currentUsState][0] });
         locationPath.replaceChildren(...steps.map((step, index) => {
             const current = index === steps.length - 1;
             const item = document.createElement(current ? 'span' : 'button');
@@ -1935,6 +2011,10 @@
     }
 
     function updateRegionNavigation() {
+        regionPicker.value = currentRegion;
+        projectionControl.hidden = !isWorldOverview() || mapFailed;
+        projectionButtons.forEach(button => button.setAttribute('aria-pressed',
+            String(button.dataset.projection === worldProjection)));
         regionButtons.forEach(button =>
             button.setAttribute('aria-pressed', String(button.dataset.region === currentRegion)));
         if (asiaSubregionNav) asiaSubregionNav.hidden = currentRegion !== 'asia';
@@ -1955,13 +2035,16 @@
         if (currentCountry !== 'all' && !countries.includes(currentCountry)) currentCountry = 'all';
         countryFilter.value = currentCountry;
         page.dataset.mexicoSelected = String(currentCountry === 'mexico');
-        const showAustraliaStates = currentCountry === 'australia' && australiaFeatures.length > 0;
+        const showAustraliaStates = currentCountry === 'australia';
         australiaNavigation.hidden = !showAustraliaStates;
-        australiaBoundaryCredit.hidden = !showAustraliaStates;
+        australiaBoundaryCredit.hidden = !showAustraliaStates || !australiaFeatures.length;
         australiaNavigation.querySelectorAll('button').forEach(button =>
             button.setAttribute('aria-pressed', String(button.dataset.australiaState === currentAustraliaState)));
         renderLocationPath();
-        const label = currentAustraliaState ? AUSTRALIAN_STATES[currentAustraliaState]
+        statePicker.hidden = currentCountry !== 'united-states';
+        stateFilter.value = currentUsState;
+        const label = currentUsState ? STATES[currentUsState][0]
+            : currentAustraliaState ? AUSTRALIAN_STATES[currentAustraliaState]
             : currentCountry !== 'all' ? COUNTRIES[currentCountry].name
             : currentRegion === 'asia' ? ASIA_SUBREGIONS[currentAsiaSubregion].name
             : currentRegion === 'north-america' ? NORTH_AMERICA_SUBREGIONS[currentNorthAmericaSubregion].name
@@ -1969,10 +2052,16 @@
         svgNode.setAttribute('aria-label', 'Map of ' + label + ' showing upcoming MMA events');
     }
 
+    function useGeographicScope() {
+        if (nearMeActive) setNearMode(false);
+        currentListScope = isWorldOverview() ? 'all' : 'map';
+    }
+
     function chooseCountry(next, { history = 'push' } = {}) {
         if (next !== 'all' && !Object.hasOwn(COUNTRIES, next)) return;
         if (currentCountry === next) return;
         setCountryScope(next);
+        useGeographicScope();
         selectedEventId = '';
         selectedClusterKey = '';
         rebuildMap({ resetZoom: true });
@@ -1987,13 +2076,14 @@
     }
 
     function chooseAustraliaState(next) {
-        if (currentCountry !== 'australia' || (next && !australiaCenters.has(next))) return;
+        if (currentCountry !== 'australia' || (next && !Object.hasOwn(AUSTRALIAN_STATES, next))) return;
         if (currentAustraliaState === next && !selectedEventId && !selectedClusterKey) {
             if (next) renderAustraliaStateEvents();
             return;
         }
         const changed = currentAustraliaState !== next;
         currentAustraliaState = next;
+        useGeographicScope();
         selectedEventId = '';
         selectedClusterKey = '';
         rebuildMap({ resetZoom: true });
@@ -2001,9 +2091,22 @@
         applyFilters({ sync: false });
         if (next) renderAustraliaStateEvents();
         syncUrl({ mode: 'push' });
-        if (changed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (changed && root && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             root.node().animate([{ opacity: .5 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
         }
+    }
+
+    function chooseUsState(next, path) {
+        if (currentCountry !== 'united-states' || (next && !Object.hasOwn(STATES, next))) return;
+        currentUsState = next;
+        useGeographicScope();
+        selectedEventId = '';
+        selectedClusterKey = '';
+        showEmptyDetail();
+        rebuildMap({ resetZoom: true });
+        applyFilters({ sync: false });
+        syncUrl({ mode: 'push' });
+        if (next && root) zoomToState(next, path);
     }
 
     function chooseNorthAmericaSubregion(next) {
@@ -2011,6 +2114,7 @@
             || (currentNorthAmericaSubregion === next && currentCountry === 'all')) return;
         currentNorthAmericaSubregion = next;
         setCountryScope('all');
+        useGeographicScope();
         selectedEventId = '';
         selectedClusterKey = '';
         rebuildMap({ resetZoom: true });
@@ -2024,6 +2128,7 @@
             || (currentAsiaSubregion === next && currentCountry === 'all')) return;
         currentAsiaSubregion = next;
         setCountryScope('all');
+        useGeographicScope();
         selectedEventId = '';
         selectedClusterKey = '';
         rebuildMap({ resetZoom: true });
@@ -2041,6 +2146,7 @@
         if (next === 'asia') currentAsiaSubregion = 'east-asia';
         if (next === 'north-america') currentNorthAmericaSubregion = 'mainland';
         setCountryScope('all');
+        useGeographicScope();
         selectedEventId = '';
         selectedClusterKey = '';
         rebuildMap({ resetZoom: true });
@@ -2051,20 +2157,32 @@
 
     function setMobileView(next) {
         if (next !== 'map' && next !== 'events') return;
+        if (mapFailed && next === 'map') return;
         page.dataset.mobileView = next;
         mapViewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mapView === next)));
     }
 
+    function updateMapAspect() {
+        svgNode.setAttribute('preserveAspectRatio', mobile.matches && isGlobe() ? 'xMidYMid slice' : 'xMidYMid meet');
+    }
+
     function rebuildMap({ resetZoom = false } = {}) {
         updateRegionNavigation();
+        if (!root) {
+            rebuildEvents();
+            return;
+        }
         cancelCamera();
         clearPlaceLabel();
-        const worldOverview = isGlobe();
-        page.querySelectorAll('[data-globe-controls]').forEach(control => { control.hidden = !worldOverview; });
-        globeLayer.attr('display', worldOverview ? null : 'none');
+        const worldOverview = isWorldOverview();
+        const globe = isGlobe();
+        page.querySelectorAll('[data-globe-controls]').forEach(control => { control.hidden = !globe; });
+        globeLayer.attr('display', globe ? null : 'none');
         graticuleLayer.attr('display', worldOverview ? null : 'none');
         mapHeight = worldOverview ? WORLD_OVERVIEW_HEIGHT : HEIGHT;
         page.dataset.worldOverview = String(worldOverview);
+        page.dataset.projection = globe ? 'globe' : 'flat';
+        updateMapAspect();
         svgNode.setAttribute('viewBox', `0 0 ${WIDTH} ${mapHeight}`);
         zoomBehavior.translateExtent([[-80, -80], [WIDTH + 80, mapHeight + 80]]);
         const selectedUs = currentCountry === 'united-states';
@@ -2148,15 +2266,22 @@
                     type: 'MultiPoint', coordinates: bounds
                 });
             } else {
-                projection = worldOverview
-                    ? d3.geoOrthographic().translate([WIDTH / 2, mapHeight / 2]).scale(mapHeight / 2 - 15).clipAngle(90).rotate(globeRotation)
-                    : d3.geoMercator().fitExtent([[24, 24], [WIDTH - 24, mapHeight - 24]], geo);
+                const frame = [[24, 24], [WIDTH - 24, mapHeight - 24]];
+                if (globe) {
+                    projection = d3.geoOrthographic().translate([WIDTH / 2, mapHeight / 2])
+                        .scale(mapHeight / 2 - 15).clipAngle(90).rotate(globeRotation);
+                } else if (worldOverview) {
+                    projection = d3.geoNaturalEarth1().fitExtent(frame, geo);
+                } else {
+                    projection = d3.geoMercator().fitExtent(frame, geo);
+                }
             }
         }
         geoPath = d3.geoPath(projection);
+        if (globe) globeLayer.select('.event-map-globe-sphere').attr('d', geoPath);
         if (worldOverview) {
-            globeLayer.selectAll('path').attr('d', geoPath);
-            graticuleLayer.attr('d', geoPath);
+            graticuleLayer.datum(globe ? d3.geoGraticule10() : d3.geoGraticule().extent([[-180, -59], [180, 86]])())
+                .attr('d', geoPath);
         }
         stateLayer.selectAll('path')
             .data(stateFeatures, feature => String(feature.id))
@@ -2166,7 +2291,9 @@
             .attr('data-place-name', feature => normalizeText(feature.properties?.name) ||
                 (selectedUs ? STATES[STATE_BY_FIPS.get(String(feature.id))]?.[0] : '') || '')
             .attr('data-state', feature => selectedUs ? STATE_BY_FIPS.get(String(feature.id)) || '' : selectedAustralia ? feature.id : '')
-            .attr('data-state-selected', feature => selectedAustralia && feature.id === currentAustraliaState ? 'true' : null)
+            .attr('data-state-selected', feature =>
+                ((selectedAustralia && feature.id === currentAustraliaState) ||
+                    (selectedUs && STATE_BY_FIPS.get(String(feature.id)) === currentUsState)) ? 'true' : null)
             .on('pointerenter', showPlaceLabel)
             .on('pointerleave', clearPlaceLabel)
             .on('click', (event, feature) => {
@@ -2177,17 +2304,13 @@
                 const country = selectedUs ? null : activeCountrySlugs().find(slug =>
                     Number(COUNTRIES[slug].iso) === Number(feature.id)
                 );
-                if (!code && !country) return;
+                if (code) return chooseUsState(code, event.currentTarget);
+                if (!country) return;
                 const hadSelection = Boolean(selectedEventId || selectedClusterKey);
                 selectedEventId = '';
                 selectedClusterKey = '';
                 renderSelectedState();
                 renderResultSelectedState();
-                if (code) {
-                    if (hadSelection) syncUrl({ mode: 'push' });
-                    zoomToState(code, event.currentTarget);
-                    return;
-                }
                 const point = d3.pointer(event, root.node());
                 const coordinates = isGlobe() ? projection.invert(point) : null;
                 focusCamera(point, 1.25, coordinates, () => {
@@ -2204,8 +2327,12 @@
                 }, { featurePath: event.currentTarget });
             });
 
-        listedEvents = rawEvents.map((event, index) => {
-            const resolved = { ...event, ...eventOverrides[event.id] };
+        rebuildEvents();
+        if (resetZoom) d3.select(svgNode).interrupt().call(zoomBehavior.transform, d3.zoomIdentity);
+    }
+
+    function rebuildEvents() {
+        listedEvents = rawEvents.map((resolved, index) => {
             return locateEvent(resolved, index) || {
                 ...resolved,
                 mapId: resolved.id || ('event-' + index),
@@ -2220,10 +2347,8 @@
             };
         }).filter(isFuture)
             .sort((a, b) => (a.calendarDay?.getTime() ?? Infinity) - (b.calendarDay?.getTime() ?? Infinity));
-        allEvents = listedEvents.filter(event => Number.isFinite(event.x) && Number.isFinite(event.y));
         computeDistances();
         populateCompatibilityFilters();
-        if (resetZoom) d3.select(svgNode).interrupt().call(zoomBehavior.transform, d3.zoomIdentity);
     }
 
     function bindControls() {
@@ -2234,11 +2359,15 @@
         });
         filterMenu.addEventListener('keydown', event => {
             if (event.key !== 'Escape' || !filterMenu.open) return;
+            event.preventDefault();
             filterMenu.open = false;
             filterMenu.querySelector('summary').focus();
         });
-        closeDetailButton.addEventListener('click', () => {
-            const selectedPin = markerLayer.select('[data-selected="true"]').node();
+        function closeDetail() {
+            const pin = markerLayer?.select('[data-selected="true"]').node();
+            const result = eventList.querySelector('[data-selected="true"]');
+            const origin = detailOrigin?.isConnected ? detailOrigin : null;
+            detailOrigin = null;
             cancelCamera();
             selectedEventId = '';
             selectedClusterKey = '';
@@ -2246,7 +2375,28 @@
             renderSelectedState();
             renderResultSelectedState();
             syncUrl({ mode: 'push' });
-            (selectedPin || page.querySelector('[data-map-zoom-reset]')).focus({ preventScroll: true });
+            const inList = mapFailed || (mobile.matches && page.dataset.mobileView === 'events');
+            (origin || (inList ? result : pin) || searchInput).focus({ preventScroll: true });
+        }
+        closeDetailButton.addEventListener('click', closeDetail);
+        page.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !event.defaultPrevented && (!detailCard.hidden || !clusterCard.hidden)) closeDetail();
+        });
+        regionPicker.addEventListener('change', () => chooseRegion(regionPicker.value));
+        mobile.addEventListener('change', updateMapAspect);
+        projectionButtons.forEach(button => button.addEventListener('click', () => {
+            const mode = button.dataset.projection;
+            if (worldProjection === mode || !root) return;
+            worldProjection = mode;
+            const selected = filteredEvents.find(event => event.mapId === selectedEventId);
+            if (isGlobe() && selected?.mapCoordinates) globeRotation = selected.mapCoordinates.map(value => -value);
+            rebuildMap({ resetZoom: true });
+            applyFilters();
+            if (nearMeActive) zoomToEvents(filteredEvents);
+        }));
+        radiusFilter.addEventListener('change', () => {
+            applyFilters();
+            zoomToEvents(filteredEvents);
         });
         regionButtons.forEach(button => button.addEventListener('click', () => chooseRegion(button.dataset.region)));
         asiaSubregionButtons.forEach(button =>
@@ -2256,8 +2406,12 @@
         northAmericaCountryButtons.forEach(button =>
             button.addEventListener('click', () => chooseCountry(button.dataset.northAmericaCountry)));
         countryFilter.addEventListener('change', () => chooseCountry(countryFilter.value));
+        stateFilter.addEventListener('change', () => chooseUsState(stateFilter.value));
         mapViewButtons.forEach(button => button.addEventListener('click', () => setMobileView(button.dataset.mapView)));
-        searchInput?.addEventListener('input', () => applyFilters());
+        searchInput?.addEventListener('input', () => {
+            if (mobile.matches) setMobileView('events');
+            applyFilters();
+        });
         promotionFilter?.addEventListener('change', () => applyFilters());
         rangeButtons.forEach(button => {
             button.addEventListener('click', () => {
@@ -2269,10 +2423,12 @@
         });
         listScopeButtons.forEach(button => button.addEventListener('click', () => {
             currentListScope = button.dataset.eventListScope === 'map' ? 'map' : 'all';
-            listScopeButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+            if (nearMeActive && currentListScope === 'all') {
+                setNearMode(false);
+                rebuildMap({ resetZoom: true });
+            }
             applyFilters();
         }));
-        resetButton?.addEventListener('click', resetMap);
         page.querySelectorAll('[data-map-rotate]').forEach(button => {
             button.addEventListener('click', () => {
                 d3.select(svgNode).interrupt();
@@ -2282,6 +2438,7 @@
             });
         });
         const zoomBy = factor => {
+            if (!root) return;
             const svg = d3.select(svgNode).interrupt();
             clearPlaceLabel();
             const target = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? svg : svg.transition().duration(180);
@@ -2290,6 +2447,7 @@
         zoomInButton.addEventListener('click', () => zoomBy(1.5));
         zoomOutButton.addEventListener('click', () => zoomBy(1 / 1.5));
         page.querySelector('[data-map-zoom-reset]').addEventListener('click', () => {
+            if (!root) return;
             d3.select(svgNode).interrupt();
             clearPlaceLabel();
             globeRotation = [...INITIAL_GLOBE_ROTATION];
@@ -2298,60 +2456,102 @@
         });
     }
 
+    async function fetchJson(url, options) {
+        const response = await fetch(url, { signal: AbortSignal.timeout(9000), ...options });
+        if (!response.ok) throw new Error('Could not load ' + url);
+        return response.json();
+    }
+
+    async function loadGeography() {
+        const [d3Module, topoModule, us, world, australia] = await Promise.all([
+            import('https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm'),
+            import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'),
+            fetchJson('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json'),
+            fetchJson('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json'),
+            fetchJson(page.dataset.australiaStatesUrl).catch(() => null)
+        ]);
+        d3 = d3Module;
+        topojson = topoModule;
+        usFeatures = topojson.feature(us, us.objects.states).features;
+        stateFeatureByCode = new Map(
+            usFeatures.map(feature => [STATE_BY_FIPS.get(String(feature.id)), feature]).filter(([code]) => code)
+        );
+        stateCenters = new Map([...stateFeatureByCode].map(([code, feature]) => [code, d3.geoCentroid(feature)]));
+        if (australia?.objects?.states && Array.isArray(australia.arcs)) {
+            australiaFeatures = topojson.feature(australia, australia.objects.states).features.map(feature => ({
+                ...feature,
+                id: AUSTRALIAN_ABS_CODES[Number(feature.properties.STE_CODE26)],
+                properties: { name: feature.properties.STE_NAME26 }
+            })).filter(feature => feature.id);
+            australiaCenters = new Map(australiaFeatures.map(feature => [feature.id, d3.geoCentroid(feature)]));
+        }
+        worldFeatures = topojson.feature(world, world.objects.countries).features
+            .filter(feature => Number(feature.id) !== ANTARCTICA_ISO);
+    }
+
+    function showMapFailure() {
+        mapFailed = true;
+        root = null;
+        projection = null;
+        page.dataset.mapFailed = 'true';
+        loading.textContent = 'Map unavailable. You can still browse upcoming events.';
+        rebuildMap();
+        setMobileView('events');
+        applyFilters({ sync: false });
+    }
+
     async function init() {
+        const geography = loadGeography().then(() => true, error => {
+            console.warn('Event Map boundaries could not load', error);
+            return false;
+        });
         try {
-            const [d3Module, topoModule, us, world, eventData, australia] = await Promise.all([
-                import('https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm'),
-                import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'),
-                fetch('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json').then(response => {
-                    if (!response.ok) throw new Error('U.S. boundary request failed');
-                    return response.json();
-                }),
-                fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(response => {
-                    if (!response.ok) throw new Error('World boundary request failed');
-                    return response.json();
-                }),
-                fetch(eventsUrl, { cache: 'no-store' }).then(response => {
-                    if (!response.ok) throw new Error('Event feed request failed');
-                    return response.json();
-                }),
-                fetch(page.dataset.australiaStatesUrl).then(response => response.ok ? response.json() : null).catch(() => null)
-            ]);
-
-            d3 = d3Module;
-            topojson = topoModule;
-            eventOverrides = eventData?.event_overrides && typeof eventData.event_overrides === 'object'
-                ? eventData.event_overrides : {};
-            usFeatures = topojson.feature(us, us.objects.states).features;
-            stateFeatureByCode = new Map(
-                usFeatures.map(feature => [STATE_BY_FIPS.get(String(feature.id)), feature]).filter(([code]) => code)
-            );
-            stateCenters = new Map([...stateFeatureByCode].map(([code, feature]) => [code, d3.geoCentroid(feature)]));
-            if (australia?.objects?.states && Array.isArray(australia.arcs)) {
-                australiaFeatures = topojson.feature(australia, australia.objects.states).features.map(feature => ({
-                    ...feature,
-                    id: AUSTRALIAN_ABS_CODES[Number(feature.properties.STE_CODE26)],
-                    properties: { name: feature.properties.STE_NAME26 }
-                })).filter(feature => feature.id);
-                australiaCenters = new Map(australiaFeatures.map(feature => [feature.id, d3.geoCentroid(feature)]));
-                const controls = [['', 'All Australia'], ...Object.entries(AUSTRALIAN_STATES)];
-                australiaNavigation.replaceChildren(...controls.map(([code, name]) => {
-                    const button = document.createElement('button');
-                    button.type = 'button';
-                    button.dataset.australiaState = code;
-                    button.textContent = name;
-                    button.addEventListener('click', () => chooseAustraliaState(code));
-                    return button;
-                }));
-            }
-            worldFeatures = topojson.feature(world, world.objects.countries).features
-                .filter(feature => Number(feature.id) !== ANTARCTICA_ISO);
-            viewingById = eventData?.viewing || {};
-            rawEvents = [...new Map((Array.isArray(eventData?.events) ? eventData.events : [])
-                .filter(event => event && event.id)
-                .map(event => [String(event.id), event])).values()];
+            const eventData = await fetchJson(eventsUrl, { cache: 'no-store' });
+            rawEvents = reconcileEvents(eventData);
+            const controls = [['', 'All Australia'], ...Object.entries(AUSTRALIAN_STATES)];
+            australiaNavigation.replaceChildren(...controls.map(([code, name]) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.australiaState = code;
+                button.textContent = name;
+                button.addEventListener('click', () => chooseAustraliaState(code));
+                return button;
+            }));
+            stateFilter.append(...Object.entries(STATES).sort((a, b) => a[1][0].localeCompare(b[1][0]))
+                .map(([code, [name]]) => new Option(name, code)));
             applyUrlState();
-
+            rebuildMap();
+            if (promotionFilter) promotionFilter.value = new URLSearchParams(window.location.search).get('promotion') || '';
+            bindControls();
+            setMobileView(searchInput.value ? 'events' : 'map');
+            applyFilters({ sync: false });
+            let initialEvent = listEvents.find(event => event.mapId === initialEventId);
+            if (!initialEvent && initialEventId) {
+                initialEvent = listedEvents.find(event => event.mapId === initialEventId);
+                if (initialEvent) {
+                    searchInput.value = '';
+                    promotionFilter.value = '';
+                    currentRange = matchesRange(initialEvent) ? currentRange : 'all';
+                    rangeButtons.forEach(button => button.setAttribute('aria-pressed',
+                        String(button.dataset.range === currentRange)));
+                    if (!withinMapSelection(initialEvent)) currentListScope = 'all';
+                    applyFilters({ sync: false });
+                }
+            }
+            if (initialEvent) {
+                if (mobile.matches) setMobileView('events');
+                selectEvent(initialEvent, { scroll: false, history: 'replace' });
+            } else syncUrl({ mode: 'replace' });
+        } catch (error) {
+            loading.textContent = 'Upcoming events could not load. Refresh to try again.';
+            console.error('Event Map feed failed', error);
+            return;
+        }
+        if (!await geography) {
+            showMapFailure();
+            return;
+        }
+        try {
             const svg = d3.select(svgNode);
             root = svg.append('g').attr('class', 'event-map-root');
             globeLayer = root.append('g').attr('class', 'event-map-globe');
@@ -2397,26 +2597,22 @@
                 }));
             currentTransform = d3.zoomIdentity;
 
-            rebuildMap({ resetZoom: false });
-            const params = new URLSearchParams(window.location.search);
-            if (promotionFilter) promotionFilter.value = params.get('promotion') || '';
-            bindControls();
+            rebuildMap();
             applyFilters({ sync: false });
-
-            if (initialEventId) {
-                const initialEvent = listEvents.find(event => event.mapId === initialEventId);
-                if (initialEvent) {
-                    selectResultEvent(initialEvent);
-                } else syncUrl({ mode: 'replace' });
-            } else {
-                syncUrl({ mode: 'replace' });
-                if (currentAustraliaState) renderAustraliaStateEvents();
+            const selected = filteredEvents.find(event => event.mapId === selectedEventId);
+            if (selected && isGlobe() && selected.mapCoordinates) {
+                globeRotation = selected.mapCoordinates.map(value => -value);
+                paintGlobe();
+            } else if (currentAustraliaState && !selectedEventId) {
+                renderAustraliaStateEvents();
+            } else if (currentUsState && !selectedEventId) {
+                zoomToState(currentUsState);
             }
-            setMobileView('map');
+            if (nearMeActive) zoomToEvents(filteredEvents);
             loading.hidden = true;
         } catch (error) {
-            loading.textContent = 'Event Map is temporarily unavailable.';
-            console.error('Event Map failed to initialize', error);
+            showMapFailure();
+            console.error('Event Map could not render', error);
         }
     }
 

@@ -7,7 +7,16 @@
     "location_precision": "city",
     "location_source": "US Census BAS26 incorporated places",
     "main_event": { "fighters": ["Vitor Resende", "Daniel Olajiga"], "weight_class": "Heavyweight Championship" },
-    "viewing": { "date": "2026-12-04", "url": "https://ufcfightpass.com/live/320992", "provider": "UFC Fight Pass" }
+    "viewing": {
+      "date": "2026-12-04",
+      "url": "https://ufcfightpass.com/live/320992",
+      "provider": "UFC Fight Pass",
+      "prelims": { "url": "https://onlyfans.com/cffcmma", "provider": "OnlyFans" },
+      "schedule": [
+        { "title": "Prelims", "time": "7:00 PM ET" },
+        { "title": "Main Card", "time": "8:30 PM ET" }
+      ]
+    }
   },
   "sherdog-warrior-fight-series-rumble-at-the-rink-2026-12-04-tonawanda": {
     "official_url": "https://www.iskaworldhq.com/events/warrior-fight-series-rumble-at-the-rink-2026/",
@@ -22,6 +31,10 @@
   "cage-warriors-216-newcastle-2026-12-05": {
     "official_url": "https://cagewarriors.com/cw-216-newcastle-final-card-broadcast-times/",
     "viewing": { "date": "2026-12-05", "url": "https://ufcfightpass.com/", "provider": "UFC Fight Pass" }
+  },
+  "asia-ufc-adesanya-magomedov-riyadh-2026-12-05": {
+    "venue": "The Venue",
+    "date_note": ""
   },
   "lfa_official-lfa-242-lozej-vs-bittencourt-2026-09-18": {
     "poster_url": "https://www.lfa.com/wp-content/uploads/2026/07/LFA-242-Standard-Poster-WEB-scaled.jpg",

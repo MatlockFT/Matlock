@@ -9,7 +9,41 @@
     "date": "2026-12-04",
     "url": "https://ufcfightpass.com/live/320992",
     "provider": "UFC Fight Pass",
+    "prelims": {
+      "url": "https://onlyfans.com/cffcmma",
+      "provider": "OnlyFans"
+    },
+    "schedule": [
+      {
+        "title": "Prelims",
+        "time": "7:00 PM ET"
+      },
+      {
+        "title": "Main Card",
+        "time": "8:30 PM ET"
+      }
+    ],
     "evidence": "https://cffc.tv/news/2026/12/1/cffc-162-preview-big-boys-battle-bristol-two-championship-fights-virginia"
+  },
+  "fury-fury-fc-126-2026-12-06": {
+    "date": "2026-12-06",
+    "url": "https://ufcfightpass.com/home",
+    "provider": "UFC Fight Pass",
+    "evidence": "https://www.furyfc.tv/events",
+    "prelims": {
+      "url": "https://onlyfans.com/furyfighting",
+      "provider": "OnlyFans"
+    },
+    "schedule": [
+      {
+        "title": "Prelims",
+        "time": "1:00PM CT"
+      },
+      {
+        "title": "Main Card",
+        "time": "4:30PM CT"
+      }
+    ]
   },
   "oktagon-99-aras-vs-flores-2026-12-05": {
     "date": "2026-12-05",

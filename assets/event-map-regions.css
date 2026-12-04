@@ -241,7 +241,7 @@
         background: var(--v3-ink);
         color: var(--v3-paper);
     }
-    .event-map-page-v3[data-mobile-view="events"] .event-map-layout { display: none !important; }
+    .event-map-page-v3[data-mobile-view="events"]:not([data-map-failed]) .event-map-workspace { display: none !important; }
     .event-map-page-v3[data-mobile-view="map"] .event-map-results { display: none !important; }
     .event-map-page-v3 .event-map-results-list { max-height: none; overflow: visible; }
     .event-map-page-v3 .event-map-stage,
@@ -253,7 +253,7 @@
     .event-map-page-v3 .event-map-control { min-width: 0; }
 }
 
-/* The ledger defaults to all events, independent of the map's geographic viewport. */
+/* The event list follows geographic selections and offers a worldwide view. */
 .event-map-page-v3 .event-map-results-total {
     font: 750 .68rem/1.5 var(--v3-sans);
     color: var(--v3-muted);

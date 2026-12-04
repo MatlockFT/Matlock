@@ -3,7 +3,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const providerIndex = 'https://combatsportsnow.com/';
 const approvedPromoters = new Set([
-    'cffc.tv', 'cagewarriors.com', 'ufc.com', 'pflmma.com', 'onefc.com', 'rizinff.com',
+    'cffc.tv', 'furyfc.tv', 'cagewarriors.com', 'ufc.com', 'pflmma.com', 'onefc.com', 'rizinff.com',
     'oktagonmma.com', 'kswmma.com', 'aresfighting.com', 'hexagonemma.fr', 'fnc.hr',
     'eternalmma.com', 'deep2001.com', 'shooto-mma.com', 'fightmfl.com',
     'unifiedmma.ca', 'fcrmma.com', 'tuffnuff.com', 'welovemma.de', 'efcworldwide.com'
@@ -97,6 +97,36 @@ function eventPageStream({ url, html }, event) {
     return { url: stream, provider, evidence: url };
 }
 
+function furyViewing({ url, html }, event) {
+    const source = webUrl(url);
+    if (!source || host(source) !== 'furyfc.tv' || source.pathname.replace(/\/$/, '') !== '/events') return null;
+    const cards = [...html.matchAll(/<h[2-6]\b[^>]*>([^]*?)<\/h[2-6]>/gi)]
+        .filter(([, content]) => /\bFURY FC \d+\b/i.test(cleanHtml(content)));
+    const index = cards.findIndex(([, content]) => hasEventName(cleanHtml(content), eventKey(event)));
+    if (index === -1) return null;
+    const card = html.slice(cards[index].index, cards[index + 1]?.index);
+    const text = cleanHtml(card.split(/<\/main>/i)[0]);
+    const day = new Date(event.date + 'T12:00:00Z');
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const datePattern = new RegExp('\\b' + months[day.getUTCMonth()] + '[a-z]* ' +
+        day.getUTCDate() + '(?:st|nd|rd|th)?[,]? ' + day.getUTCFullYear() + '\\b', 'i');
+    if (!datePattern.test(text)) return null;
+
+    const candidates = links(card.split(/<\/main>/i)[0], url);
+    const main = candidates.find(link => /^watch main card$/i.test(link.label) &&
+        host(link.url) === 'ufcfightpass.com' && /^(?:\/(?:home)?\/?|\/live\/\d+\/?)$/.test(link.url.pathname));
+    if (!main) return null;
+    const prelims = candidates.find(link => /^watch prelims$/i.test(link.label) &&
+        host(link.url) === 'onlyfans.com' && /^\/furyfighting\/?$/i.test(link.url.pathname));
+    const schedule = [...text.matchAll(/\b(PRELIMS|MAIN CARD):\s*\d{1,2}:\d{2}\s*(?:am|pm)\s*PT\s*\/\s*(\d{1,2}:\d{2}\s*(?:am|pm)\s*CT)\b/gi)]
+        .map(([, part, time]) => ({ title: /^prelims$/i.test(part) ? 'Prelims' : 'Main Card', time: time.toUpperCase() }));
+    return {
+        url: main.url.href, provider: 'UFC Fight Pass', evidence: url,
+        ...(prelims && { prelims: { url: prelims.url.href, provider: 'OnlyFans' } }),
+        ...(schedule.length && { schedule })
+    };
+}
+
 function isLiveListing({html}, event) {
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
     const headings = [...main.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
@@ -136,6 +166,14 @@ if (process.argv.includes('--self-test')) {
     const listing = { html: '<main><h1>CFFC 162</h1><h2>December 4th, 2026</h2><p>Watch Live</p></main>' };
     assert.equal(isLiveListing(listing, event), true);
     assert.equal(isLiveListing(listing, {...event, date: '2026-12-05'}), false);
+    const fury = { title: 'FURY FC 126', date: '2026-12-06' };
+    const schedule = { url: 'https://www.furyfc.tv/events', html: '<main><h4>FURY FC 126</h4><h2>SUN DEC 6 2026</h2>' +
+        '<p>PRELIMS: 11:00am PT/ 1:00pm CT MAIN CARD: 2:30pm PT/ 4:30pm CT</p>' +
+        '<a href="https://onlyfans.com/furyfighting">Watch prelims</a>' +
+        '<a href="https://ufcfightpass.com/home">Watch main card</a><h4>FURY FC 127</h4></main>' };
+    assert.equal(furyViewing(schedule, fury)?.prelims.url, 'https://onlyfans.com/furyfighting');
+    assert.equal(furyViewing(schedule, fury)?.schedule[1].time, '4:30PM CT');
+    assert.equal(furyViewing(schedule, {...fury, date: '2026-12-07'}), null);
     console.log('Event Map viewing checks passed: official evidence, event identity, dates and live main-card links.');
     process.exit(0);
 }
@@ -147,7 +185,7 @@ const feeds = await Promise.all([...names, 'event_map_us', 'upcoming_events'].ma
 const today = new Date(Date.now() - 16 * 3600000).toISOString().slice(0, 10);
 const events = [...new Map(feeds.flatMap(feed => (feed.events || []).map(event => [event.id, event]))).values()]
     .filter(event => event.id && /^\d{4}-\d{2}-\d{2}$/.test(event.date || '') && event.date >= today)
-    .sort((a, b) => a.id.localeCompare(b.id));
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 const lineup = await get(providerIndex, 'combatsportsnow.com');
 const listings = lineup
     ? [...new Set(links(lineup.html, lineup.url).filter(link => destination(link.url) === 'Combat Sports Now').map(link => link.url.href))]
@@ -164,11 +202,11 @@ async function findViewing(event) {
     const manual = override?.viewing;
     const manualUrl = webUrl(manual?.url);
     if (manual?.date === event.date && manual.provider && manualUrl && source && approvedPromoters.has(host(source))) {
-        return { url: manualUrl.href, provider: manual.provider, evidence: source.href };
+        return { ...manual, url: manualUrl.href, evidence: source.href };
     }
     if (source && source.pathname !== '/' && approvedPromoters.has(host(source))) {
         const page = await fetchPage(source);
-        const stream = page && eventPageStream(page, event);
+        const stream = page && (furyViewing(page, event) || eventPageStream(page, event));
         if (stream) return stream;
     }
     const listing = listings.find(url => hasEventName(new URL(url).pathname.replace(/^\/event\//, ''), eventKey(event)));
@@ -186,6 +224,6 @@ for (let index = 0; index < events.length; index += 8) {
         return viewing ? [event.id, { date: event.date, ...viewing }] : null;
     })));
 }
-const data = Object.fromEntries(found.filter(Boolean));
+const data = Object.fromEntries(found.filter(Boolean).sort(([a], [b]) => a.localeCompare(b)));
 await writeFile('_data/event_map_viewing.json', JSON.stringify(data, null, 2) + '\n');
 console.log(`Verified viewing for ${Object.keys(data).length} upcoming events.`);
