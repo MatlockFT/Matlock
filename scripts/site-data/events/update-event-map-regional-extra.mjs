@@ -1,4 +1,5 @@
-import { loadCamoCalendar, sameCamoEvent } from './camo-calendar.mjs';
+import { loadCamoCalendar } from './camo-calendar.mjs';
+import { sameRegionalEvent as sameEvent } from './event-map-identity.mjs';
 import fs from 'node:fs/promises';
 
 const DATA_PATH = '_data/event_map_regional.json';
@@ -191,7 +192,6 @@ async function loadCfc(source){ const html=await fetchHtml(source.url); const fl
 
 function canonicalPromotion(value){ const n=norm(value); if(/^(legacy fighting alliance|lfa)\b/.test(n)) return 'lfa'; if(/^(fighting alliance championship|fac)\b/.test(n)) return 'fac'; if(/^cage titans/.test(n)) return 'cage titans'; if(/^alaska fighting championship/.test(n)||n==='afc') return 'afc'; if(/^caged thunder/.test(n)) return 'caged thunder'; if(/^gladiator challenge/.test(n)) return 'gladiator challenge'; if(/^combat fighting championship/.test(n)||n==='cfc') return 'cfc'; if(/^tuff n uff/.test(n)) return 'tuff n uff'; if(/^xtreme fight night/.test(n)||/^xfn\b/.test(n)) return 'xfn'; if(/^ruf nation/.test(n)||/^ruf\b/.test(n)) return 'ruf'; if(/^559 fights/.test(n)) return '559 fights'; return n.replace(/\b\d+\b.*$/,'').trim(); }
 function eventNumber(value){ return norm(value).match(/\b(\d{1,4})\b/)?.[1]||''; }
-function sameEvent(a,b){ if(a.source_key==='camomma'||b.source_key==='camomma') return sameCamoEvent(a,b); if(a.date!==b.date) return false; const pa=canonicalPromotion(a.promotion), pb=canonicalPromotion(b.promotion); if(pa&&pb&&pa===pb) return true; const na=eventNumber(a.title), nb=eventNumber(b.title); return Boolean(na&&nb&&na===nb&&norm(a.location)===norm(b.location)); }
 function priority(event){ return SOURCE_PRIORITY[event.source_key] ?? 50; }
 function mergeEvents(existing,incoming){
   const incomingWins=priority(incoming)>=priority(existing); const primary=incomingWins?incoming:existing; const secondary=incomingWins?existing:incoming;
