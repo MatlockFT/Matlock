@@ -226,7 +226,9 @@ I think Rodrigues’ speed and volume could give Duclos problems early. Duclos w
 
 But Duclos’ left hook makes that aggression dangerous for Rodrigues too. He knocked Dias out by stepping back and catching him coming forward, so Rodrigues could walk onto the same shot if he gets too eager. I like that counter for Duclos in this matchup, but his defense gives me some pause. He showed he can find a knockout in a competitive exchange; whether he can do it under Rodrigues’ pressure is what makes this difficult to call.
 
-
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Mathieu%20Duclos%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Mathieu Duclos</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">KO/TKO</span><span class="article-pick-card__dot" aria-hidden="true"></span><span class="article-pick-card__round">Round 1</span></span></div></aside>
+</section>
 ---
 
 ### Bruno Silva vs. Jafel Filho
