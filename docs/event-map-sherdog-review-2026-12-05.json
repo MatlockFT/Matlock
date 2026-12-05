@@ -1,0 +1,59 @@
+{
+  "source_run": 47487315593,
+  "artifact": 15917964881,
+  "from": "2026-12-04",
+  "to": "2027-01-03",
+  "sherdog": {
+    "observed": 48,
+    "exact": 40,
+    "reviewed_alias_matches": 7,
+    "excluded_grappling": 1,
+    "unmatched": 0
+  },
+  "reviewed_aliases": [
+    [
+      "Fury FC 126",
+      "Houston, TX",
+      "2026-12-06"
+    ],
+    [
+      "Ignite Fights 115",
+      "Shakopee, MN",
+      "2026-12-12"
+    ],
+    [
+      "FAC 37",
+      "Independence, MO",
+      "2026-12-12"
+    ],
+    [
+      "WFC 200",
+      "Ridgefield, WA",
+      "2026-12-19"
+    ],
+    [
+      "Ring of Combat 92",
+      "Atlantic City, NJ",
+      "2026-12-04"
+    ],
+    [
+      "Island Fights 102",
+      "Pensacola, FL",
+      "2026-12-04"
+    ],
+    [
+      "CFFC 162",
+      "Bristol, VA",
+      "2026-12-04"
+    ]
+  ],
+  "tapology": {
+    "status": "unavailable",
+    "http": 403
+  },
+  "limitations": [
+    "47/47 eligible observed Sherdog listings match the branch dataset at the audit snapshot, not all U.S. events.",
+    "No confirmed missing events in this sample; previously suppressed distinct events may appear under stricter matching.",
+    "CAMO start times retained from verified snapshot, not refreshed from detail pages."
+  ]
+}

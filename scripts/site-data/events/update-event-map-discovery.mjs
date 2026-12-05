@@ -1,3 +1,4 @@
+import { sameRegionalEvent as sameEvent } from './event-map-identity.mjs';
 import fs from 'node:fs/promises';
 
 const DATA_PATH = '_data/event_map_regional.json';
@@ -265,23 +266,6 @@ function dedupe(events) {
     });
   }
   return [...map.values()];
-}
-
-function sameEvent(a, b) {
-  if (a.date !== b.date) return false;
-  const aLoc = norm(a.location);
-  const bLoc = norm(b.location);
-  const sameLocation = aLoc && bLoc && aLoc === bLoc;
-  const aPromotion = norm(a.promotion);
-  const bPromotion = norm(b.promotion);
-  const promotionMatch = aPromotion && bPromotion && (aPromotion === bPromotion || aPromotion.includes(bPromotion) || bPromotion.includes(aPromotion));
-  const aNum = eventNumber(a.title);
-  const bNum = eventNumber(b.title);
-  const numberMatch = aNum && bNum && aNum === bNum;
-  const aTitle = norm(a.title);
-  const bTitle = norm(b.title);
-  const titleMatch = aTitle === bTitle || aTitle.includes(bTitle) || bTitle.includes(aTitle);
-  return (sameLocation && (promotionMatch || numberMatch || titleMatch)) || (promotionMatch && numberMatch);
 }
 
 function walkJson(value, visit) {
