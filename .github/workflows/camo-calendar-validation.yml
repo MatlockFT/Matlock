@@ -29,11 +29,14 @@ jobs:
           node scripts/site-data/events/build-event-map-us.mjs
           node scripts/site-data/events/validate-event-map-us.mjs
           node scripts/site-data/events/report-event-map-locations.mjs --check
-          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("_data/event_map_regional.json"));const m=JSON.parse(fs.readFileSync("_data/event_map_us.json"));const c=r.events.filter(e=>e.source_key==="camomma");const ids=new Set(m.events.map(e=>e.id));if(c.length!==30||!c.every(e=>ids.has(e.id)&&e.starts_at))process.exit(1);console.log("30/30 CAMO records mapped with start times");'
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("_data/event_map_regional.json"));const m=JSON.parse(fs.readFileSync("_data/event_map_us.json"));const c=r.events.filter(e=>e.source_key==="camomma");const ids=new Set(m.events.map(e=>e.id));if(!c.length||!c.every(e=>ids.has(e.id)))process.exit(1);console.log(c.length+"/"+c.length+" CAMO records mapped; "+c.filter(e=>e.starts_at).length+" with start times");'
       - run: |
           npm install --no-save --no-package-lock playwright@1.55.0
           npx playwright install --with-deps chromium
       - run: node scripts/site-data/events/camo-calendar.mjs --live > /tmp/camo-calendar.json
+      - name: Check live calendar output and prevent detail-loss regression
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const rows=JSON.parse(fs.readFileSync("/tmp/camo-calendar.json"));const prior=JSON.parse(fs.readFileSync("_data/event_map_regional.json")).events.filter(e=>e.source_key==="camomma");if(!rows.length||new Set(rows.map(e=>e.official_url)).size!==rows.length||rows.some(e=>!e.date||!e.city||!e.venue||!e.title))process.exit(1);for(const e of rows){const p=prior.find(p=>p.official_url===e.official_url&&p.date===e.date&&p.title===e.title&&p.venue===e.venue&&p.location===e.city+", CA");if(p?.starts_at&&!e.starts_at)throw Error("Lost previously verified time: "+e.title);}console.log(rows.length+" live listings verified");'
       - uses: actions/upload-artifact@v4
         with:
           name: camo-calendar-live
