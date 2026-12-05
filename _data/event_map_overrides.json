@@ -1,7 +1,6 @@
 {
   "asia-rfc-004-amman-2026-12-04": {
-    "official_url": "https://www.rfcmma.com/events/rfc-004",
-    "viewing": {"date":"2026-12-04","url":"https://roya.tv/live-stream/50","provider":"Roya TV"}
+    "official_url": "https://www.rfcmma.com/events/rfc-004"
   },
   "cffc-cffc-162-2026-12-04": {
     "official_url": "https://cffc.tv/news/2026/12/1/cffc-162-preview-big-boys-battle-bristol-two-championship-fights-virginia",
@@ -10,15 +9,30 @@
     "longitude": -82.157548,
     "location_precision": "city",
     "location_source": "US Census BAS26 incorporated places",
-    "main_event": { "fighters": ["Vitor Resende", "Daniel Olajiga"], "weight_class": "Heavyweight Championship" },
+    "main_event": {
+      "fighters": [
+        "Vitor Resende",
+        "Daniel Olajiga"
+      ],
+      "weight_class": "Heavyweight Championship"
+    },
     "viewing": {
       "date": "2026-12-04",
       "url": "https://ufcfightpass.com/live/320992",
       "provider": "UFC Fight Pass",
-      "prelims": { "url": "https://onlyfans.com/cffcmma", "provider": "OnlyFans" },
+      "prelims": {
+        "url": "https://onlyfans.com/cffcmma",
+        "provider": "OnlyFans"
+      },
       "schedule": [
-        { "title": "Prelims", "time": "7:00 PM ET" },
-        { "title": "Main Card", "time": "8:30 PM ET" }
+        {
+          "title": "Prelims",
+          "time": "7:00 PM ET"
+        },
+        {
+          "title": "Main Card",
+          "time": "8:30 PM ET"
+        }
       ]
     }
   },
@@ -34,7 +48,11 @@
   },
   "cage-warriors-216-newcastle-2026-12-05": {
     "official_url": "https://cagewarriors.com/cw-216-newcastle-final-card-broadcast-times/",
-    "viewing": { "date": "2026-12-05", "url": "https://ufcfightpass.com/", "provider": "UFC Fight Pass" }
+    "viewing": {
+      "date": "2026-12-05",
+      "url": "https://ufcfightpass.com/",
+      "provider": "UFC Fight Pass"
+    }
   },
   "asia-ufc-adesanya-magomedov-riyadh-2026-12-05": {
     "venue": "The Venue",
