@@ -1,0 +1,202 @@
+{
+  "observed_at": "2026-12-04",
+  "sources": [
+    "https://camomma.org/events",
+    "https://camomma.org/events?page=2"
+  ],
+  "previous_records": 4,
+  "official_listings": 30,
+  "net_new": 26,
+  "corrected": [
+    "559 Fights 130 on February 7 corrected to 131; January 8 added separately",
+    "Fresno Fair Grounds city corroborated at https://cdtfa.ca.gov/taxes-and-fees/state-fairgrounds-list.htm"
+  ],
+  "notes": [
+    "Details independently checked from individual CAMO URLs; some cached detail pages dated up to a week before review.",
+    "No broadcast assignments inferred. Coordinates use existing adapter city registry only; absent coordinates not fabricated.",
+    "Live browser adapter detail request timed out in initial CI; snapshot preserves events while retry fix is validated.",
+    "Hendo's weigh-in date appears inconsistent; not imported."
+  ],
+  "events": [
+    {
+      "id": "camomma-559-fights-129-2026-12-06",
+      "url": "https://camomma.org/events/559-fights-129-l1828",
+      "date": "2026-12-06",
+      "starts_at": "2026-12-06T15:00:00-08:00"
+    },
+    {
+      "id": "camomma-fxc-battle-at-the-hive-5-2026-12-11",
+      "url": "https://camomma.org/events/fxc-battle-at-the-hive-4-muq40uhr",
+      "date": "2026-12-11",
+      "starts_at": "2026-12-11T18:00:00-08:00"
+    },
+    {
+      "id": "camomma-ssp-mma-2026-12-12",
+      "url": "https://camomma.org/events/ssp-mma-l1919",
+      "date": "2026-12-12",
+      "starts_at": "2026-12-12T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-unf-37-2026-12-19",
+      "url": "https://camomma.org/events/unf-37-mv5sus8m",
+      "date": "2026-12-19",
+      "starts_at": "2026-12-19T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-559-fights-130-2027-01-08",
+      "url": "https://camomma.org/events/559-fights-130-mun6f9ok",
+      "date": "2027-01-08",
+      "starts_at": "2027-01-08T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-fxc-mma-2027-01-23",
+      "url": "https://camomma.org/events/fxc-mma-mw5k3ndt",
+      "date": "2027-01-23",
+      "starts_at": "2027-01-23T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-sundown-003-2027-01-23",
+      "url": "https://camomma.org/events/sundown-003-mvhddgkg",
+      "date": "2027-01-23",
+      "starts_at": "2027-01-23T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-chaos-in-the-coop-chicken-ranch-casino-resort-2027-01-23",
+      "url": "https://camomma.org/events/chaos-in-the-coop-chicken-ranch-casino-resort-mvixliwr",
+      "date": "2027-01-23",
+      "starts_at": "2027-01-23T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-unf-38-2027-01-29",
+      "url": "https://camomma.org/events/unf-38-mwtn8ry0",
+      "date": "2027-01-29",
+      "starts_at": "2027-01-29T18:00:00-08:00"
+    },
+    {
+      "id": "camomma-fxc-mma-2027-01-30",
+      "url": "https://camomma.org/events/fxc-mma-mw5jtd29",
+      "date": "2027-01-30",
+      "starts_at": "2027-01-30T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-knockout-promotions-2027-01-30",
+      "url": "https://camomma.org/events/knockout-promotions-mwpj3trw",
+      "date": "2027-01-30",
+      "starts_at": "2027-01-30T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-hendo-s-fight-night-27-2027-02-06",
+      "url": "https://camomma.org/events/hendo-s-fight-night-27-mw2m20qv",
+      "date": "2027-02-06",
+      "starts_at": "2027-02-06T16:00:00-08:00"
+    },
+    {
+      "id": "camomma-559-fights-131-2027-02-07",
+      "url": "https://camomma.org/events/559-fights-130-l1932",
+      "date": "2027-02-07",
+      "starts_at": "2027-02-07T15:00:00-08:00"
+    },
+    {
+      "id": "camomma-new-money-fight-club-9-2027-02-20",
+      "url": "https://camomma.org/events/new-money-fight-club-9-mx55wiek",
+      "date": "2027-02-20",
+      "starts_at": "2027-02-20T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-absolute-combat-fighting-iii-2027-02-20",
+      "url": "https://camomma.org/events/absolute-combat-fighting-iii-mx82f1wa",
+      "date": "2027-02-20",
+      "starts_at": "2027-02-20T18:00:00-08:00"
+    },
+    {
+      "id": "camomma-beatdown-promotions-2027-02-27",
+      "url": "https://camomma.org/events/fight-night-12-mw5cp6l6",
+      "date": "2027-02-27",
+      "starts_at": "2027-02-27T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-bakersfieldcombat-2027-02-27",
+      "url": "https://camomma.org/events/bakersfieldcombat-mwe3mgnz",
+      "date": "2027-02-27",
+      "starts_at": "2027-02-27T18:00:00-08:00"
+    },
+    {
+      "id": "camomma-zhong-luo-cage-fight-series-2027-03-20",
+      "url": "https://camomma.org/events/zhong-luo-cage-fight-series-l1933",
+      "date": "2027-03-20",
+      "starts_at": "2027-03-20T16:00:00-07:00"
+    },
+    {
+      "id": "camomma-559-fights-132-2027-04-04",
+      "url": "https://camomma.org/events/559-fights-132-muoku0v0",
+      "date": "2027-04-04",
+      "starts_at": "2027-04-04T15:00:00-07:00"
+    },
+    {
+      "id": "camomma-559-fights-133-2027-05-01",
+      "url": "https://camomma.org/events/559-fights-133-muokw0w2",
+      "date": "2027-05-01",
+      "starts_at": "2027-05-01T17:00:00-07:00"
+    },
+    {
+      "id": "camomma-chaos-in-the-coop-chicken-ranch-casino-resort-2027-05-15",
+      "url": "https://camomma.org/events/chaos-in-the-coop-chicken-ranch-casino-resort-mvixqnc3",
+      "date": "2027-05-15",
+      "starts_at": "2027-05-15T17:00:00-07:00"
+    },
+    {
+      "id": "camomma-559-fights-134-2027-06-06",
+      "url": "https://camomma.org/events/559-fights-134-muokxvnu",
+      "date": "2027-06-06",
+      "starts_at": "2027-06-06T15:00:00-07:00"
+    },
+    {
+      "id": "camomma-559-fights-135-2027-07-02",
+      "url": "https://camomma.org/events/559-fights-135-muol0vwu",
+      "date": "2027-07-02",
+      "starts_at": "2027-07-02T17:00:00-07:00"
+    },
+    {
+      "id": "camomma-559-fights-136-2027-08-08",
+      "url": "https://camomma.org/events/559-fights-136-muol2wlk",
+      "date": "2027-08-08",
+      "starts_at": "2027-08-08T15:00:00-07:00"
+    },
+    {
+      "id": "camomma-chaos-in-the-coop-chicken-ranch-casino-resort-2027-08-21",
+      "url": "https://camomma.org/events/chaos-in-the-coop-chicken-ranch-casino-resort-mvixwiby",
+      "date": "2027-08-21",
+      "starts_at": "2027-08-21T17:00:00-07:00"
+    },
+    {
+      "id": "camomma-559-fights-137-2027-09-03",
+      "url": "https://camomma.org/events/559-fights-137-muol4mdw",
+      "date": "2027-09-03",
+      "starts_at": "2027-09-03T17:00:00-07:00"
+    },
+    {
+      "id": "camomma-559-fights-138-2027-10-03",
+      "url": "https://camomma.org/events/559-fights-138-muol6mnl",
+      "date": "2027-10-03",
+      "starts_at": "2027-10-03T15:00:00-07:00"
+    },
+    {
+      "id": "camomma-559-fights-139-2027-11-12",
+      "url": "https://camomma.org/events/559-fights-139-muol8n4d",
+      "date": "2027-11-12",
+      "starts_at": "2027-11-12T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-chaos-in-the-coop-chicken-ranch-casino-resort-2027-11-13",
+      "url": "https://camomma.org/events/chaos-in-the-coop-chicken-ranch-casino-resort-mvixymyd",
+      "date": "2027-11-13",
+      "starts_at": "2027-11-13T17:00:00-08:00"
+    },
+    {
+      "id": "camomma-559-fights-140-2027-12-05",
+      "url": "https://camomma.org/events/559-fights-140-muolag4k",
+      "date": "2027-12-05",
+      "starts_at": "2027-12-05T15:00:00-08:00"
+    }
+  ]
+}

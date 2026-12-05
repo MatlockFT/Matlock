@@ -23,6 +23,13 @@ jobs:
           node --check scripts/site-data/events/update-event-map-regional-more.mjs
           node scripts/site-data/events/camo-calendar.mjs --self-test
           node scripts/site-data/events/report-event-map-coverage.mjs --self-test
+      - name: Validate reconciled map data
+        run: |
+          node scripts/site-data/events/validate-event-map-regional.mjs
+          node scripts/site-data/events/build-event-map-us.mjs
+          node scripts/site-data/events/validate-event-map-us.mjs
+          node scripts/site-data/events/report-event-map-locations.mjs --check
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("_data/event_map_regional.json"));const m=JSON.parse(fs.readFileSync("_data/event_map_us.json"));const c=r.events.filter(e=>e.source_key==="camomma");const ids=new Set(m.events.map(e=>e.id));if(c.length!==30||!c.every(e=>ids.has(e.id)&&e.starts_at))process.exit(1);console.log("30/30 CAMO records mapped with start times");'
       - run: |
           npm install --no-save --no-package-lock playwright@1.55.0
           npx playwright install --with-deps chromium

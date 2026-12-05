@@ -93,17 +93,25 @@ export async function loadCamoCalendar(){
     }
     if(!total||links.size!==total)throw Error('Incomplete CAMO calendar: '+links.size+'/'+total);
     const items=[...links];const out=[];
-    for(let i=0;i<items.length;i+=4){
-      const group=items.slice(i,i+4);
-      out.push(...await Promise.all(group.map(async ([url,listingCity])=>{
+    async function detail([url,listingCity]){
+      let last;
+      for(let attempt=1;attempt<=3;attempt++){
         const p=await context.newPage();
         try{
-          const response=await p.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
+          const response=await p.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
           if(!response?.ok())throw Error('HTTP '+response?.status());
-          await p.waitForFunction(()=>document.querySelector('h1')&&/\bWhen\b/.test(document.body.innerText)&&/\bVenue\b/.test(document.body.innerText),null,{timeout:25000});
+          await p.waitForFunction(()=>document.querySelector('h1')&&/\bWhen\b/.test(document.body.innerText)&&/\bVenue\b/.test(document.body.innerText),null,{timeout:20000});
           return parseCamoDetail({url,title:await p.locator('h1').first().innerText(),text:await p.locator('body').innerText(),listingCity});
-        }finally{await p.close();}
-      })));
+        }catch(e){last=e;console.warn('CAMO detail '+url+' attempt '+attempt+': '+e.message);}
+        finally{await p.close();}
+        if(attempt<3)await new Promise(resolve=>setTimeout(resolve,1000*attempt));
+      }
+      throw Error('CAMO detail failed: '+url+' ('+last?.message+')');
+    }
+    // Low concurrency and fresh tabs to avoid saturating the public calendar.
+    for(let i=0;i<items.length;i+=2){
+      const results=await Promise.allSettled(items.slice(i,i+2).map(detail));
+      for(const result of results){if(result.status==='rejected')throw result.reason;out.push(result.value);}
     }
     return out;
   }finally{await browser.close();}
