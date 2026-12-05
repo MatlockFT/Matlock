@@ -24,6 +24,8 @@ on:
       - "scripts/site-data/events/validate-event-map-posters.mjs"
       - "scripts/site-data/events/preserve-event-map-discovery.mjs"
       - "scripts/site-data/events/validate-event-map-regional.mjs"
+      - "scripts/site-data/events/report-event-map-coverage.mjs"
+      - "scripts/site-data/events/camo-calendar.mjs"
   schedule:
     - cron: "23 */6 * * *"
 
@@ -75,19 +77,31 @@ jobs:
         run: cp _data/event_map_regional.json /tmp/event-map-regional-before.json
 
       - name: Read official regional promotion schedules
-        run: node scripts/site-data/events/update-event-map-regional.mjs
+        shell: bash
+        run: set -o pipefail; node scripts/site-data/events/update-event-map-regional.mjs 2>&1 | tee -a /tmp/event-map-source.log
 
       - name: Preserve discovery source fallback data
         run: node scripts/site-data/events/preserve-event-map-discovery.mjs /tmp/event-map-regional-before.json
 
       - name: Read regional discovery feeds
-        run: node scripts/site-data/events/update-event-map-discovery.mjs
+        shell: bash
+        run: set -o pipefail; node scripts/site-data/events/update-event-map-discovery.mjs 2>&1 | tee -a /tmp/event-map-source.log
+
+      - name: Install CAMO browser runtime
+        run: |
+          npm install --no-save --no-package-lock playwright@1.55.0
+          npx playwright install --with-deps chromium
+
+      - name: Test CAMO parsing
+        run: node scripts/site-data/events/camo-calendar.mjs --self-test
 
       - name: Read additional official and commission schedules
-        run: node scripts/site-data/events/update-event-map-regional-extra.mjs
+        shell: bash
+        run: set -o pipefail; node scripts/site-data/events/update-event-map-regional-extra.mjs 2>&1 | tee -a /tmp/event-map-source.log
 
       - name: Read broad U.S. regional MMA discovery
-        run: node scripts/site-data/events/update-event-map-regional-more.mjs
+        shell: bash
+        run: set -o pipefail; node scripts/site-data/events/update-event-map-regional-more.mjs 2>&1 | tee -a /tmp/event-map-source.log
 
       - name: Clean regional discovery classifications
         run: node scripts/site-data/events/cleanup-event-map-regional.mjs
@@ -115,6 +129,19 @@ jobs:
           node scripts/site-data/events/validate-event-map-posters.mjs
           node scripts/site-data/events/validate-event-map-us.mjs
           node scripts/site-data/events/report-event-map-locations.mjs --check
+
+      - name: Generate internal coverage audit
+        run: |
+          node scripts/site-data/events/report-event-map-coverage.mjs --self-test
+          node scripts/site-data/events/report-event-map-coverage.mjs /tmp/event-map-source.log /tmp/event-map-regional-before.json /tmp/event-map-coverage.json
+
+      - name: Upload internal coverage audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: event-map-coverage
+          path: /tmp/event-map-coverage.json
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Commit Event Map data changes
         shell: bash

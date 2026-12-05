@@ -1,0 +1,33 @@
+{
+  "observed_on": "2026-12-05",
+  "scope": "Stage 4 preliminary audit; not full external recall",
+  "camomma": {
+    "source": "https://camomma.org/events",
+    "latest_ci_failure": "listing classification suffix Pro Am after location; regression added"
+  },
+  "confirmed_exclusion": {
+    "previous": {
+      "id": "sherdog-cffc-bjj-18-2026-12-29-phildelphia",
+      "promotion": "CFFC",
+      "promotion_key": "sherdog_discovery",
+      "title": "CFFC: BJJ 18",
+      "date": "2026-12-29",
+      "venue": "2300 Arena",
+      "location": "Phildelphia, PA",
+      "broadcast": "",
+      "official_url": "https://www.sherdog.com/events/CFFC-BJJ-18-115618",
+      "regional": true,
+      "level": "regional",
+      "source_key": "sherdog_discovery",
+      "source_label": "Sherdog regional discovery"
+    },
+    "reason": "Official promotion announces BJJ and submission grappling only, CFFC BJJ 19; Sherdog title is BJJ 18.",
+    "official_source": "https://cagefury.squarespace.com/news/2026/11/25/four-incredible-championship-matchups-headline-cffc-bjj-19-philadelphias-legendary-2300-arena",
+    "sherdog_source": "https://www.sherdog.com/events/CFFC-BJJ-18-115618"
+  },
+  "external_access": {
+    "tapology": "direct calendar unavailable in chat web retrieval; CI first-page probe pending",
+    "sherdog": "direct calendar unavailable in chat web retrieval; existing parser available on GitHub runner; fresh comparison pending"
+  },
+  "next": "Review source-observed candidates against official promotion and commission schedules; do not auto-import."
+}
