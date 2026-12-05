@@ -125,7 +125,7 @@ Santos’s straight right and low kicks could make Abdullaev pay for closing the
 
 Santos showed good urgency getting back to his feet against Yusuff, but Abdullaev’s top control and ground strikes make those exchanges a concern. Abdullaev also maintained that offense into the fifth round against Tang Kai, so I wouldn’t assume surviving the early pressure makes things easier. Santos needs to punish the entries and consistently create space afterward; Abdullaev’s best opportunity is to keep him occupied with punches before changing levels and making him defend on the ground.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Akbar%20Abdullaev%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Akbar%20Abdullaev%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Mairon%20Santos%20-%20KO%2FTKO%2C%20Head%20Kick%20-%20Round%202%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Akbar Abdullaev</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
 </section>
 ---
@@ -146,7 +146,7 @@ Cutelaba’s pressure and right hand could give Tuchalov problems, especially af
 
 Tuchalov should have opportunities to counter Cutelaba’s wider punches, particularly if he can make him fall short and move before the takedown follows. Keeping those exchanges brief could also make Cutelaba work harder to sustain his offense, an area where he’s been inconsistent. Tuchalov showed he can adjust after a rough start, but he needs to establish his distance early enough that he isn’t relying on another comeback.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Magomed%20Tuchalov%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Magomed%20Tuchalov%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Magomed%20Tuchalov%20-%20Decision%2C%20Split%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Magomed Tuchalov</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
 </section>
 ---
@@ -169,7 +169,7 @@ Both men can hit hard, but I think Satybaldiev would be better off using his pun
 
 I’d give Satybaldiev the advantage on the ground, particularly if he can establish top position and attack submissions. Church was able to take Gnizditskiy down, but couldn’t keep the fight there. Satybaldiev needs to maintain that position and make him defend, because we haven’t seen much of Gnizditskiy in prolonged grappling exchanges. Satybaldiev’s 15-month layoff gives me some pause, though, especially against someone who starts as aggressively as Gnizditskiy.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Ivan%20Gnizditskiy%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%202%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Ivan%20Gnizditskiy%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%202%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Uran%20Satybaldiev%20-%20KO%2FTKO%2C%20Punches%20From%20Back%20Control%20-%204%3A03%20Round%202%20of%203%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Ivan Gnizditskiy</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">KO/TKO</span><span class="article-pick-card__dot" aria-hidden="true"></span><span class="article-pick-card__round">Round 2</span></span></div></aside>
 </section>
 ---
@@ -190,7 +190,7 @@ I think Hussein is the more dangerous finisher, but Sosa has the pace and wrestl
 
 Sosa can have success wrestling with him, though. Gibson had Hussein defending chokes in the first round, and Sosa is a good enough grappler to put him in difficult positions too. What impressed me about Hussein was that he stayed calm, got through that trouble and finished Gibson in the third. I like the pressure Sosa brings, but Hussein showed he can still be dangerous after spending a round defending.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Abdul%20Hussein%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Abdul%20Hussein%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Abdul%20Hussein%20-%20Decision%2C%20Unanimous%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Abdul Hussein</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
 </section>
 ---
@@ -211,7 +211,7 @@ I think Rębecki’s wrestling is the biggest concern for Brener. Both are willi
 
 But Rębecki gives opponents plenty of chances when he can’t get his wrestling going. Klein stopped his takedowns and caught him with clean counters, and Brener has enough power in either hand to hurt him in those exchanges. Brener also showed against Kutateladze that he can keep fighting through a bad start. I trust Rębecki more when he’s mixing everything together, but if he gets drawn into trading punches, I think this becomes a much closer fight.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Elves%20Brener%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Elves%20Brener%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Elves%20Brener%20-%20KO%2FTKO%2C%20Punches%20From%20Back%20Mount%20-%204%3A01%20Round%202%20of%203%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Elves Brener</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
 </section>
 ---
@@ -232,7 +232,7 @@ I think Rodrigues’ speed and volume could give Duclos problems early. Duclos w
 
 But Duclos’ left hook makes that aggression dangerous for Rodrigues too. He knocked Dias out by stepping back and catching him coming forward, so Rodrigues could walk onto the same shot if he gets too eager. I like that counter for Duclos in this matchup, but his defense gives me some pause. He showed he can find a knockout in a competitive exchange; whether he can do it under Rodrigues’ pressure is what makes this difficult to call.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Mathieu%20Duclos%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Mathieu%20Duclos%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22M.%20Letho-Duclos%20-%20Decision%2C%20Unanimous%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Mathieu Duclos</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">KO/TKO</span><span class="article-pick-card__dot" aria-hidden="true"></span><span class="article-pick-card__round">Round 1</span></span></div></aside>
 </section>
 ---
@@ -253,7 +253,7 @@ I think Silva is the more dangerous puncher, but his tendency to rush forward co
 
 Filho can lose position chasing those attacks, though. Nascimento reversed him twice, and Silva has enough grappling ability to take advantage of similar mistakes and land from on top. Filho’s ability to sustain that effort is another concern after he faded against Durden. Making him repeatedly work for position could benefit Silva over three rounds, provided he gets through those submission threats without getting caught. However, since I see this as a close fight, I'll take the younger, taller fighter with the longer reach.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Jafel%20Filho%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Jafel%20Filho%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Jafel%20Filho%20-%20Submission%2C%20Triangle%20Choke%20-%20%203%3A23%20Round%201%20of%203%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Jafel Filho</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
 </section>
 ---
@@ -274,7 +274,7 @@ Andrusca did a good job mixing his punches and takedowns against Wood, and that 
 
 Osmanli is also dangerous underneath, but I wouldn’t assume he can submit Andrusca just because Andrusca is willing to wrestle. Andrusca has shown he can control an experienced opponent and land from top position. If Osmanli can’t finish those attacks or use them to improve position, he could spend too much of the fight on his back. His submission threat makes this interesting, but Andrusca has a way to win rounds without avoiding the ground altogether.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Pavel%20Andrusca%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Pavel%20Andrusca%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Pavel%20Andrusca%20-%20Decision%2C%20Split%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Pavel Andrusca</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
 </section>
 ---
@@ -297,7 +297,7 @@ Park’s jab and pressure can still make this uncomfortable for Tulio, who can g
 
 I just think Tulio is the better overall fighter here and should be able to get the victory.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Marco%20Tulio%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Marco%20Tulio%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22JunYong%20Park%20-%20Decision%2C%20Split%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Marco Tulio</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
 </section>
 ---
@@ -318,6 +318,6 @@ I think Daniyalbekov’s kicks are the biggest problem for Bryczek here. Tavares
 
 That’s the concern with Daniyalbekov coming forward. He’ll also be entering the range where Bryczek is most dangerous, and the Tavares fight showed how quickly Bryczek follows up once he hurts someone. I wouldn’t assume Daniyalbekov can overwhelm him just because he has a high finishing rate. Bryczek carried his power into the third round, so Daniyalbekov still has to respect those exchanges even if he’s having success early.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Anvarbek%20Daniyalbekov%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Anvarbek%20Daniyalbekov%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22A.%20Daniyalbekov%20-%20Unanimous%20Decision%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Anvarbek Daniyalbekov</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">KO/TKO</span><span class="article-pick-card__dot" aria-hidden="true"></span><span class="article-pick-card__round">Round 1</span></span></div></aside>
 </section>
