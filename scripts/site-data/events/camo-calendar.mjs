@@ -121,7 +121,7 @@ function selfTest(){
   assert.equal(pacificStart('2027-07-02','Starts 6:00 PM'),'2027-07-02T18:00:00-07:00');
   const y=parseCamoDetail({url:BASE+'/events/example',title:'Absolute Combat Fighting III',text:'amateur\nAbsolute Combat Fighting III\nWhen\nSaturday, February 20, 2027\nStarts 6:00 PM\nVenue\nFresno Fair Grounds\n1121 S. Chance Ave, CA 93702\nDirections →\nWeigh-in'});
   assert.equal(y.city,'Fresno');assert.equal(y.level,'amateur');
-  assert.deepEqual(listRange('Showing 16–30 of 30'),[16,30]);
+  assert.deepEqual(listRange('Showing 16–30 of 30'),[16,30,30]);
   assert.equal(sameCamoEvent({title:'559 Fights 130',date:'2027-02-07',location:'Porterville, CA'},{title:'559 Fights 131',date:'2027-02-07',location:'Porterville, CA'}),false);
   assert.equal(sameCamoEvent({title:'FXC MMA',date:'2027-01-23',location:'Wheatland, CA'},{title:'FXC MMA',date:'2027-01-23',location:'Pleasanton, CA'}),false);
   assert.throws(()=>parseCamoDetail({url:'x',title:'event',text:'event\nWhen\nJanuary 1, 2027\nVenue\nUnknown'}));
