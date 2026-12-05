@@ -37,6 +37,7 @@ function tuffMatchup(text) {
 
 const data = JSON.parse(await fs.readFile(DATA_PATH, 'utf8'));
 let removedMajorDiscovery = 0;
+let removedGrapplingDiscovery = 0;
 let removedPastTuff = 0;
 let repairedTuff = 0;
 let clearedDuplicateMatchups = 0;
@@ -44,6 +45,7 @@ let clearedDuplicateMatchups = 0;
 let events = (data.events || []).filter(event => {
   if (event.source_key !== 'sherdog_discovery') return true;
   const label = `${event.promotion || ''} ${event.title || ''}`;
+  if (/^CFFC\s*[:–—-]?\s*BJJ\b/i.test(event.title||'')) { removedGrapplingDiscovery += 1; return false; }
   const major = /\b(?:Dana White'?s Contender Series|Contender Series|DWCS|UFC|Professional Fighters League|PFL|ONE Championship|Bellator|BKFC)\b/i.test(label);
   if (major) removedMajorDiscovery += 1;
   return !major;
@@ -103,3 +105,5 @@ data.events = repaired
 await fs.writeFile(DATA_PATH, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
 console.log(`Regional cleanup: removed ${removedMajorDiscovery} major-promotion discovery duplicate(s), removed ${removedPastTuff} past Tuff-N-Uff card(s), repaired ${repairedTuff} Tuff-N-Uff card(s).`);
 console.log(`Regional cleanup complete: ${data.events.length} event(s); ${clearedDuplicateMatchups} duplicate placeholder matchup(s) cleared.`);
+
+console.log(`Explicit CFFC grappling listings excluded: ${removedGrapplingDiscovery}.`);

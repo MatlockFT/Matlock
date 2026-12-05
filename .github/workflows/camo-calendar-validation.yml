@@ -6,6 +6,7 @@ on:
       - "scripts/site-data/events/update-event-map-regional-extra.mjs"
       - "scripts/site-data/events/update-event-map-regional-more.mjs"
       - "scripts/site-data/events/report-event-map-coverage.mjs"
+      - "scripts/site-data/events/report-event-map-external.mjs"
       - ".github/workflows/camo-calendar-validation.yml"
 permissions:
   contents: read
@@ -33,6 +34,15 @@ jobs:
       - run: |
           npm install --no-save --no-package-lock playwright@1.55.0
           npx playwright install --with-deps chromium
+      - name: Compare external calendars (read only)
+        run: |
+          node scripts/site-data/events/report-event-map-external.mjs --self-test
+          node scripts/site-data/events/report-event-map-external.mjs /tmp/event-map-external-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: event-map-external-audit
+          path: /tmp/event-map-external-audit.json
+          if-no-files-found: error
       - run: node scripts/site-data/events/camo-calendar.mjs --live > /tmp/camo-calendar.json
       - name: Check live calendar output and prevent detail-loss regression
         run: |

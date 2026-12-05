@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { sameCamoEvent } from './camo-calendar.mjs';
 import fs from 'node:fs/promises';
 
@@ -174,7 +175,7 @@ async function loadCfcSoutheast(source) {
   return out;
 }
 
-async function loadSherdog(source) {
+export async function loadSherdog(source={key:'sherdog_discovery',name:'Sherdog regional discovery',url:'https://www.sherdog.com/events'}) {
   const html = await fetchHtml(source.url); const out = [];
   for (const row of tableRows(html)) {
     const joined = row.cells.join(' | ');
@@ -223,6 +224,7 @@ async function repairTuffNUff(events) {
   }
 }
 
+async function main(){
 const current = await readJson(DATA_PATH, { version:1, sources:[], events:[] });
 const managed = new Set(SOURCES.map(s => s.key));
 const previousBySource = new Map();
@@ -263,3 +265,6 @@ const output = {
 };
 await fs.writeFile(DATA_PATH, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
 console.log(`Broader regional discovery merged: ${output.events.length} total regional event(s).`);
+
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();

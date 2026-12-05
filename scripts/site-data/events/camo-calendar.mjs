@@ -90,22 +90,26 @@ export function parseCamoCard(card, previous=[]){
   if(!url.startsWith(BASE+'/events/'))throw Error('Invalid CAMO card URL');
   const prior=previous.find(p=>canonicalUrl(p.official_url)===url);
   const variants=cardTextVariants(card);
-  const candidates=variants.map(splitCardDate).filter(Boolean);
+  const candidates=variants.map(splitCardDate).filter(Boolean).map(candidate=>{
+    const suffix=candidate.body.match(/\s+(Pro[ _-]*Am|Amateur|Professional)\s*$/i);
+    return {...candidate,body:suffix?candidate.body.slice(0,suffix.index).trim():candidate.body,
+      level:suffix?(/^pro[ _-]*am$/i.test(suffix[1])?'pro-am':/^amateur$/i.test(suffix[1])?'amateur':'professional'):''};
+  });
   // The exact dated, visible title/venue/location can corroborate an unchanged
   // listing even when the browser renders the decorative separator differently.
-  for(const {date,body} of candidates){
+  for(const {date,body,level} of candidates){
     if(prior&&date===prior.date){
       const expected=[prior.title,prior.venue,prior.location].join(' ');
       const malformedFresno=prior.location==='Fresno, CA'&&/fresno fair\s*grounds/i.test(prior.venue)&&norm(body).startsWith(norm(prior.title+' '+prior.venue)+' 1121 s chance ave ca')&&norm(body).endsWith(' ca');
       if(norm(body)===norm(expected)||malformedFresno){
-        return {title:prior.title,venue:prior.venue,city:prior.location.replace(/,\s*CA$/i,''),state:'CA',date,promotion:prior.promotion,level:prior.level,official_url:url,
+        return {title:prior.title,venue:prior.venue,city:prior.location.replace(/,\s*CA$/i,''),state:'CA',date,promotion:prior.promotion,level:level||prior.level,official_url:url,
           camo_detail_status:prior.starts_at?'retained_verified_details':'listing_only',...(prior.starts_at?{starts_at:prior.starts_at}:{})};
       }
     }
   }
   const headings=(card.headings||[]).map(clean).filter(Boolean);
   const lines=String(card.text||'').split(/\r?\n/).map(clean).filter(Boolean);
-  for(const {date,body} of candidates){
+  for(const {date,body,level} of candidates){
     // New/changed listings require a separate visible title and city field;
     // never derive the event name or location from the URL alone.
     const title=[...headings,...lines].find(h=>body.startsWith(h+' ')&&!/^\d+$/.test(h));
@@ -115,7 +119,7 @@ export function parseCamoCard(card, previous=[]){
     if(!match)continue;
     const venue=clean(match[1]),city=normalizedCardCity(match[2],venue);
     if(!venue||!city)continue;
-    return {title,venue,city,state:'CA',date,promotion:promotionName(title),level:'regional',official_url:url,camo_detail_status:'listing_only'};
+    return {title,venue,city,state:'CA',date,promotion:promotionName(title),level:level||'regional',official_url:url,camo_detail_status:'listing_only'};
   }
   throw Error('Unrecognized CAMO card fields: '+url+'; rendered variants='+JSON.stringify(variants.map(x=>x.slice(0,500)))+'; headings='+JSON.stringify(headings));
 }
@@ -195,6 +199,9 @@ function selfTest(){
   assert.equal(retained.title,'559 Fights 131');
   assert.equal(retained.starts_at,prior.starts_at);
   assert.equal(retained.camo_detail_status,'retained_verified_details');
+  const actual=parseCamoCard({url:BASE+'/events/559-fights-129-l1828',text:'DEC 6 2026 559 Fights 129 Eagle Mountain Casino · Porterville, CA Pro Am',headings:[]},[{...prior,official_url:BASE+'/events/559-fights-129-l1828',title:'559 Fights 129',date:'2026-12-06',starts_at:'2026-12-06T15:00:00-08:00'}]);
+  assert.equal(actual.level,'pro-am');assert.equal(actual.starts_at,'2026-12-06T15:00:00-08:00');
+  assert.equal(parseCamoCard({...card,text:card.text+' Amateur'},[prior]).level,'amateur');
   assert.equal(parseCamoCard({...card,text:'Feb 7 2027 559 Fights 131 Eagle Mountain Casino Porterville, CA'},[prior]).starts_at,prior.starts_at);
   assert.equal(parseCamoCard({...card,text:'Feb 7 2027 559 Fights 131 Eagle Mountain Casino • Porterville, CA View event →'},[prior]).starts_at,prior.starts_at);
   assert.equal(parseCamoCard({...card,text:'Feb 7 2027 559 Fights 131Eagle Mountain CasinoPorterville, CA',leafText:'Feb 7 2027 559 Fights 131 Eagle Mountain Casino · Porterville, CA'},[prior]).starts_at,prior.starts_at);
