@@ -21,7 +21,10 @@ editorial_notes: >-
   Lineup and rankings follow the UFC event page checked December 4, 2026.
   Official weights are from the December 4 UFC weigh-in release.
 members_only: false
-image: ""
+image:
+  path: /assets/uploads/articles/2026/12/ufc-riyadh-full-card-breakdown/aa34d0e3-e90f-48e1-825e-e28101313f06-mx9zt8ew-4a6a5b27.png
+  alt: "UFC Riyadh: Adesanya vs. Kopylov"
+  position: center center
 ---
 
 ## Main card
