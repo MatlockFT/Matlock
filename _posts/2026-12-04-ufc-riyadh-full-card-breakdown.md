@@ -104,7 +104,7 @@ Dulatov’s length should give him an advantage at range, but Chokheli’s low k
 
 The concern for Chokheli is getting drawn into prolonged exchanges, where his own power didn’t protect him against Larkin. For Dulatov, I’m more interested in his pacing if he hurts Chokheli but can’t put him away, having briefly overextended himself chasing the finish against Antunes. Chokheli’s body work could become particularly useful in that situation, while Dulatov needs to make his length count and avoid giving Chokheli repeated chances to answer between combinations.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Levan%20Chokheli%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Levan%20Chokheli%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Levan%20Chokheli%20-%20Decision%2C%20Split%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Levan Chokheli</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">KO/TKO</span><span class="article-pick-card__dot" aria-hidden="true"></span><span class="article-pick-card__round">Round 1</span></span></div></aside>
 </section>
 ---
