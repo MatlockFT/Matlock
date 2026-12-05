@@ -27,6 +27,11 @@
       "url": "https://islandfights.com/fights"
     },
     {
+      "key": "ring_of_combat",
+      "name": "Ring of Combat official",
+      "url": "https://louneglia.com/ring-of-combat"
+    },
+    {
       "key": "spectation",
       "name": "Spectation Sports",
       "url": "https://spectationsports.com/"
@@ -105,11 +110,6 @@
       "key": "sherdog_discovery",
       "name": "Sherdog regional discovery",
       "url": "https://www.sherdog.com/events"
-    },
-    {
-      "key": "ring_of_combat",
-      "name": "Ring of Combat official",
-      "url": "https://louneglia.com/ring-of-combat"
     }
   ],
   "events": [
@@ -181,9 +181,9 @@
       "level": "professional",
       "source_key": "ring_of_combat",
       "source_label": "Ring of Combat official",
-      "starts_at": "2026-12-04T20:30:00-05:00",
       "latitude": 39.3643,
-      "longitude": -74.4229
+      "longitude": -74.4229,
+      "starts_at": "2026-12-04T20:30:00-05:00"
     },
     {
       "id": "sherdog-tuff-n-uff-tuff-n-uff-159-2026-12-04-las-vegas",
