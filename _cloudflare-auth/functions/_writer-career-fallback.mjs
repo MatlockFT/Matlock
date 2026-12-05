@@ -194,7 +194,8 @@ function decisionBreakdownFromHistory(source, decisionWins) {
   const result = {unanimous:0, split:0, majority:0, other:0};
   for (const row of String(source || '').matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const text = clean(row[1]).replace(/[–—]/g, '-');
-    if (!/(?:^|\s)W(?:\s|\(|$)/i.test(text) || !/Decision/i.test(text)) continue;
+    const won = /^win(?:\s|\(|$)/i.test(text) || /(?:^|\s)W(?:\s|\(|$)/i.test(text);
+    if (!won || !/Decision/i.test(text)) continue;
     if (/Decision\s*(?:-|\()?\s*Unanimous/i.test(text)) result.unanimous++;
     else if (/Decision\s*(?:-|\()?\s*Split/i.test(text)) result.split++;
     else if (/Decision\s*(?:-|\()?\s*Majority/i.test(text)) result.majority++;
@@ -400,7 +401,28 @@ async function directLookup(expected) {
   }
 }
 
+// These aliases are tied to one reviewed source profile and matching birth dates.
+// Keep this separate from fuzzy name matching: source height formats may differ.
+const REVIEWED_SHERDOG_PROFILES = [{
+  names:['matthieu duclos', 'matthieu letho duclos'],
+  dob:'1995-04-04',
+  sourceUrl:SHERDOG_BASE + '/fighter/Matthieu-Letho-Duclos-350789'
+}];
+
 async function sherdogLookup(expected) {
+  const reviewed = REVIEWED_SHERDOG_PROFILES.find(entry =>
+    entry.names.includes(normalizeName(expected?.name)) && dateKey(expected?.dob) === entry.dob
+  );
+  if (reviewed) {
+    try {
+      const html = await get(reviewed.sourceUrl, {attempts:1,timeout:4500});
+      const profile = parseSherdogCareerProfile(html, reviewed.sourceUrl);
+      if (profile?.career &&
+          reviewed.names.includes(normalizeName(profile.name)) &&
+          dateKey(profile.bio?.dob) === reviewed.dob) return profile;
+    } catch {}
+  }
+
   try {
     const search = await get(SHERDOG_BASE + '/stats/fightfinder?SearchTxt=' + encodeURIComponent(expected.name), {attempts:1,timeout:4500});
     const candidates = parseSherdogSearchProfiles(search);
