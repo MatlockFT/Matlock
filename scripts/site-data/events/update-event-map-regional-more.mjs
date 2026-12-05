@@ -1,3 +1,4 @@
+import { sameCamoEvent } from './camo-calendar.mjs';
 import fs from 'node:fs/promises';
 
 const DATA_PATH = '_data/event_map_regional.json';
@@ -120,6 +121,7 @@ function sourcePriority(event) {
   return 100;
 }
 function sameEvent(a, b) {
+  if (a.source_key==='camomma'||b.source_key==='camomma') return sameCamoEvent(a,b);
   if (a.date !== b.date) return false;
   const pa = canonicalPromotion(a.promotion || a.title), pb = canonicalPromotion(b.promotion || b.title);
   if (pa && pb && pa === pb) return true;

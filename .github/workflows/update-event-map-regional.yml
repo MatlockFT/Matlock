@@ -25,6 +25,7 @@ on:
       - "scripts/site-data/events/preserve-event-map-discovery.mjs"
       - "scripts/site-data/events/validate-event-map-regional.mjs"
       - "scripts/site-data/events/report-event-map-coverage.mjs"
+      - "scripts/site-data/events/camo-calendar.mjs"
   schedule:
     - cron: "23 */6 * * *"
 
@@ -77,22 +78,30 @@ jobs:
 
       - name: Read official regional promotion schedules
         shell: bash
-        run: node scripts/site-data/events/update-event-map-regional.mjs 2>&1 | tee -a /tmp/event-map-source.log
+        run: set -o pipefail; node scripts/site-data/events/update-event-map-regional.mjs 2>&1 | tee -a /tmp/event-map-source.log
 
       - name: Preserve discovery source fallback data
         run: node scripts/site-data/events/preserve-event-map-discovery.mjs /tmp/event-map-regional-before.json
 
       - name: Read regional discovery feeds
         shell: bash
-        run: node scripts/site-data/events/update-event-map-discovery.mjs 2>&1 | tee -a /tmp/event-map-source.log
+        run: set -o pipefail; node scripts/site-data/events/update-event-map-discovery.mjs 2>&1 | tee -a /tmp/event-map-source.log
+
+      - name: Install CAMO browser runtime
+        run: |
+          npm install --no-save --no-package-lock playwright@1.55.0
+          npx playwright install --with-deps chromium
+
+      - name: Test CAMO parsing
+        run: node scripts/site-data/events/camo-calendar.mjs --self-test
 
       - name: Read additional official and commission schedules
         shell: bash
-        run: node scripts/site-data/events/update-event-map-regional-extra.mjs 2>&1 | tee -a /tmp/event-map-source.log
+        run: set -o pipefail; node scripts/site-data/events/update-event-map-regional-extra.mjs 2>&1 | tee -a /tmp/event-map-source.log
 
       - name: Read broad U.S. regional MMA discovery
         shell: bash
-        run: node scripts/site-data/events/update-event-map-regional-more.mjs 2>&1 | tee -a /tmp/event-map-source.log
+        run: set -o pipefail; node scripts/site-data/events/update-event-map-regional-more.mjs 2>&1 | tee -a /tmp/event-map-source.log
 
       - name: Clean regional discovery classifications
         run: node scripts/site-data/events/cleanup-event-map-regional.mjs

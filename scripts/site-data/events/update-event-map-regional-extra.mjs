@@ -1,3 +1,4 @@
+import { loadCamoCalendar, sameCamoEvent } from './camo-calendar.mjs';
 import fs from 'node:fs/promises';
 
 const DATA_PATH = '_data/event_map_regional.json';
@@ -15,7 +16,7 @@ const SOURCES = [
   { key: 'tuff_n_uff', name: 'Tuff-N-Uff', url: 'https://tuffnuff.com/events/', loader: loadTuffNUff },
   { key: 'xfn_official', name: 'Xtreme Fight Night', url: 'https://www.xfnfighting.com/', loader: loadXfn },
   { key: 'ruf_official', name: 'RUF Nation', url: 'https://rufnation.com/events', loader: loadRuf },
-  { key: 'camomma', name: 'California Amateur Mixed Martial Arts Organization', url: 'https://camomma.org/Events-upcoming&sort_dir=ASC&showall=1', loader: loadCamo },
+  { key: 'camomma', name: 'California Amateur Mixed Martial Arts Organization', url: 'https://camomma.org/events', loader: loadCamo },
   { key: 'florida_commission', name: 'Florida Athletic Commission', url: 'https://www2.myfloridalicense.com/athletic-commission/commission-upcoming-events-professional/', loader: loadFloridaCommission },
   { key: 'cfc_el_paso', name: 'Combat Fighting Championship', url: 'https://www.cfcshow.com/', loader: loadCfc }
 ];
@@ -184,13 +185,13 @@ async function loadRuf(source){
 }
 
 function tableRows(html){ const rows=[]; for(const m of String(html||'').matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)){ const cells=[]; for(const c of m[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)){ const cellHtml=c[1]; const link=cellHtml.match(/<a\b[^>]*href=["']([^"']+)["']/i); cells.push({text:stripTags(cellHtml),href:link?decodeEntities(link[1]):''}); } if(cells.length) rows.push(cells); } return rows; }
-async function loadCamo(source){ const html=await fetchHtml(source.url); const out=[]; for(const row of tableRows(html)){ if(row.length<4) continue; const title=clean(row[0].text); const date=parseDate(row[1].text); const city=clean(row[2].text); const venue=clean(row[3].text); if(!date||!title||/event name/i.test(title)) continue; const event=eventFromValues(source,{promotion:title.replace(/\s+\d+\b.*$/,'').trim(),title,date,city,state:'CA',venue,official_url:row[0].href?absoluteUrl(source.url,row[0].href):source.url,level:'amateur'}); if(event) out.push(event); } return out; }
+async function loadCamo(source){ const records=await loadCamoCalendar(); return records.map(values=>eventFromValues(source,values)).filter(Boolean); }
 async function loadFloridaCommission(source){ const html=await fetchHtml(source.url); const out=[]; for(const row of tableRows(html)){ const cells=row.map(c=>clean(c.text)); if(cells.length<5) continue; const date=parseDate(cells[0]); const cityState=cells[2]||''; if(!date||!/^MMA$/i.test(cells[3]||'')) continue; const m=cityState.match(/^(.+?),\s*FL\b/i); if(!m) continue; const promotion=clean(cells[4]).replace(/\s*\(.*$/,'').replace(/,?\s*LLC\b.*$/i,''); const event=eventFromValues(source,{promotion,title:promotion,date,city:m[1],state:'FL',venue:'',official_url:source.url,level:'professional'}); if(event) out.push(event); } return out; }
 async function loadCfc(source){ const html=await fetchHtml(source.url); const flat=stripTags(html); const title=flat.match(/\bCFC\s+\d+\s*:\s*[^.!?]{2,80}/i)?.[0]||flat.match(/\bCFC\s+\d+\b/i)?.[0]||''; const date=parseDate(flat); const e=eventFromValues(source,{promotion:'Combat Fighting Championship',title,date,city:'El Paso',state:'TX',venue:'El Paso County Coliseum',official_url:source.url,poster_url:posterFromHtml(html,source.url),level:'regional'}); return e?[e]:[]; }
 
 function canonicalPromotion(value){ const n=norm(value); if(/^(legacy fighting alliance|lfa)\b/.test(n)) return 'lfa'; if(/^(fighting alliance championship|fac)\b/.test(n)) return 'fac'; if(/^cage titans/.test(n)) return 'cage titans'; if(/^alaska fighting championship/.test(n)||n==='afc') return 'afc'; if(/^caged thunder/.test(n)) return 'caged thunder'; if(/^gladiator challenge/.test(n)) return 'gladiator challenge'; if(/^combat fighting championship/.test(n)||n==='cfc') return 'cfc'; if(/^tuff n uff/.test(n)) return 'tuff n uff'; if(/^xtreme fight night/.test(n)||/^xfn\b/.test(n)) return 'xfn'; if(/^ruf nation/.test(n)||/^ruf\b/.test(n)) return 'ruf'; if(/^559 fights/.test(n)) return '559 fights'; return n.replace(/\b\d+\b.*$/,'').trim(); }
 function eventNumber(value){ return norm(value).match(/\b(\d{1,4})\b/)?.[1]||''; }
-function sameEvent(a,b){ if(a.date!==b.date) return false; const pa=canonicalPromotion(a.promotion), pb=canonicalPromotion(b.promotion); if(pa&&pb&&pa===pb) return true; const na=eventNumber(a.title), nb=eventNumber(b.title); return Boolean(na&&nb&&na===nb&&norm(a.location)===norm(b.location)); }
+function sameEvent(a,b){ if(a.source_key==='camomma'||b.source_key==='camomma') return sameCamoEvent(a,b); if(a.date!==b.date) return false; const pa=canonicalPromotion(a.promotion), pb=canonicalPromotion(b.promotion); if(pa&&pb&&pa===pb) return true; const na=eventNumber(a.title), nb=eventNumber(b.title); return Boolean(na&&nb&&na===nb&&norm(a.location)===norm(b.location)); }
 function priority(event){ return SOURCE_PRIORITY[event.source_key] ?? 50; }
 function mergeEvents(existing,incoming){
   const incomingWins=priority(incoming)>=priority(existing); const primary=incomingWins?incoming:existing; const secondary=incomingWins?existing:incoming;

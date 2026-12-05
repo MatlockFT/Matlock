@@ -1,0 +1,34 @@
+name: CAMO calendar validation
+on:
+  pull_request:
+    paths:
+      - "scripts/site-data/events/camo-calendar.mjs"
+      - "scripts/site-data/events/update-event-map-regional-extra.mjs"
+      - "scripts/site-data/events/update-event-map-regional-more.mjs"
+      - "scripts/site-data/events/report-event-map-coverage.mjs"
+      - ".github/workflows/camo-calendar-validation.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --check scripts/site-data/events/update-event-map-regional-extra.mjs
+          node --check scripts/site-data/events/update-event-map-regional-more.mjs
+          node scripts/site-data/events/camo-calendar.mjs --self-test
+          node scripts/site-data/events/report-event-map-coverage.mjs --self-test
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - run: node scripts/site-data/events/camo-calendar.mjs --live > /tmp/camo-calendar.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: camo-calendar-live
+          path: /tmp/camo-calendar.json
+          if-no-files-found: error
