@@ -66,43 +66,58 @@ function listRange(text){
 }
 const canonicalUrl=value=>{try{const u=new URL(value);return u.origin+u.pathname.replace(/\/$/,'');}catch{return '';}};
 const monthShort=months.map(x=>x.slice(0,3));
+function stripCardCTA(value){
+  return clean(value).replace(/(?:\s+(?:view(?: event)? details|view event|learn more|event details|details|see event|see details|read more|view card|more info))?\s*[→›»➜]?\s*$/i,'').trim();
+}
+function cardTextVariants(card){
+  return [...new Set([card.text,card.leafText,card.contentText,card.ariaLabel].filter(Boolean).map(stripCardCTA))];
+}
+function splitCardDate(text){
+  const m=text.match(/^([A-Za-z]{3,9})\s*(\d{1,2})\s*,?\s*(20\d{2})\s*/);
+  if(!m)return null;
+  const mo=monthShort.indexOf(m[1].toLowerCase().slice(0,3));
+  const date=mo<0?'':dateFrom(months[mo]+' '+m[2]+' '+m[3]);
+  return date?{date,body:text.slice(m[0].length).trim()}:null;
+}
+function normalizedCardCity(city,venue){
+  city=clean(city);
+  if(/fresno fair\s*grounds/i.test(venue)&&/^1121\s+s\.?\s*chance/i.test(city))return 'Fresno';
+  if(!/^[A-Za-z][A-Za-z .'-]+$/.test(city))return '';
+  return city===city.toUpperCase()?city.toLowerCase().replace(/\b[a-z]/g,x=>x.toUpperCase()):city;
+}
 export function parseCamoCard(card, previous=[]){
   const url=canonicalUrl(card.url);
   if(!url.startsWith(BASE+'/events/'))throw Error('Invalid CAMO card URL');
-  const text=clean(card.text);
-  const dateMatch=text.match(/^([A-Za-z]{3,9})\s*(\d{1,2})\s*,?\s*(20\d{2})\s*/);
-  if(!dateMatch)throw Error('Unrecognized CAMO card date: '+url);
-  const mo=monthShort.indexOf(dateMatch[1].toLowerCase().slice(0,3));
-  const date=mo<0?'':dateFrom(months[mo]+' '+dateMatch[2]+' '+dateMatch[3]);
-  if(!date)throw Error('Invalid CAMO card date: '+url);
-  const body=text.slice(dateMatch[0].length);
-  const match=body.match(/^(.*?)\s*·\s*(.+?),\s*CA$/i);
-  if(!match)throw Error('Unrecognized CAMO venue/city: '+url);
-  const left=clean(match[1]);let city=clean(match[2]);
-  if(/fresno fair\s*grounds/i.test(left)&&/^1121\s+s\.?\s*chance/i.test(city))city='Fresno';
-  if(!/^[A-Za-z][A-Za-z .'-]+$/.test(city))throw Error('Unresolved CAMO city: '+url);
-  if(city===city.toUpperCase())city=city.toLowerCase().replace(/\b[a-z]/g,x=>x.toUpperCase());
   const prior=previous.find(p=>canonicalUrl(p.official_url)===url);
-  // Never infer title or date from a slug; older slugs can carry wrong event numbers.
-  // Existing metadata is reusable only when the entire visible listing agrees.
-  const priorMatch=prior&&prior.date===date&&norm(prior.location)===norm(city+', CA')&&norm(left)===norm(prior.title+' '+prior.venue);
-  let title='',venue='';
-  if(priorMatch){title=prior.title;venue=prior.venue;}
-  else{
-    const headings=(card.headings||[]).map(clean).filter(Boolean);
-    title=headings.find(h=>left.startsWith(h+' '))||'';
-    if(!title){
-      const lines=String(card.text).split(/\r?\n/).map(clean).filter(Boolean);
-      const candidate=lines.find(h=>left.startsWith(h+' ')&&!/^\d+$/.test(h));
-      if(candidate)title=candidate;
+  const variants=cardTextVariants(card);
+  const candidates=variants.map(splitCardDate).filter(Boolean);
+  // The exact dated, visible title/venue/location can corroborate an unchanged
+  // listing even when the browser renders the decorative separator differently.
+  for(const {date,body} of candidates){
+    if(prior&&date===prior.date){
+      const expected=[prior.title,prior.venue,prior.location].join(' ');
+      const malformedFresno=prior.location==='Fresno, CA'&&/fresno fair\s*grounds/i.test(prior.venue)&&norm(body).startsWith(norm(prior.title+' '+prior.venue)+' 1121 s chance ave ca')&&norm(body).endsWith(' ca');
+      if(norm(body)===norm(expected)||malformedFresno){
+        return {title:prior.title,venue:prior.venue,city:prior.location.replace(/,\s*CA$/i,''),state:'CA',date,promotion:prior.promotion,level:prior.level,official_url:url,
+          camo_detail_status:prior.starts_at?'retained_verified_details':'listing_only',...(prior.starts_at?{starts_at:prior.starts_at}:{})};
+      }
     }
-    if(!title)throw Error('Unable to separate CAMO title and venue: '+url);
-    venue=clean(left.slice(title.length));
-    if(!venue)throw Error('Missing CAMO venue: '+url);
   }
-  return {title,venue,city,state:'CA',date,promotion:priorMatch?prior.promotion:promotionName(title),level:priorMatch?prior.level:'regional',official_url:url,
-    camo_detail_status:priorMatch&&prior.starts_at?'retained_verified_details':'listing_only',
-    ...(priorMatch&&prior.starts_at?{starts_at:prior.starts_at}:{})};
+  const headings=(card.headings||[]).map(clean).filter(Boolean);
+  const lines=String(card.text||'').split(/\r?\n/).map(clean).filter(Boolean);
+  for(const {date,body} of candidates){
+    // New/changed listings require a separate visible title and city field;
+    // never derive the event name or location from the URL alone.
+    const title=[...headings,...lines].find(h=>body.startsWith(h+' ')&&!/^\d+$/.test(h));
+    if(!title)continue;
+    const tail=clean(body.slice(title.length));
+    const match=tail.match(/^(.*?)\s*[·•∙⋅|]\s*(.+?),\s*CA$/i);
+    if(!match)continue;
+    const venue=clean(match[1]),city=normalizedCardCity(match[2],venue);
+    if(!venue||!city)continue;
+    return {title,venue,city,state:'CA',date,promotion:promotionName(title),level:'regional',official_url:url,camo_detail_status:'listing_only'};
+  }
+  throw Error('Unrecognized CAMO card fields: '+url+'; rendered variants='+JSON.stringify(variants.map(x=>x.slice(0,500)))+'; headings='+JSON.stringify(headings));
 }
 export async function loadCamoCalendar(previous=[]){
   const {chromium}=await import('playwright');
@@ -119,7 +134,12 @@ export async function loadCamoCalendar(previous=[]){
       const range=listRange(await page.locator('body').innerText());
       if(!range||range[0]!==expected||(total!==null&&range[2]!==total))throw Error('CAMO pagination changed or incomplete at page '+n);
       total=range[2];
-      const cards=await page.locator('a[href*="/events/"]').evaluateAll(as=>as.map(a=>({url:a.href,text:a.innerText,headings:[...a.querySelectorAll('h1,h2,h3,h4,[role="heading"]')].map(h=>h.innerText)})));
+      const cards=await page.locator('a[href*="/events/"]').evaluateAll(as=>as.map(a=>{
+        const walker=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);
+        const parts=[];let node;
+        while((node=walker.nextNode())){const t=node.textContent.trim();if(t)parts.push(t);}
+        return {url:a.href,text:a.innerText,leafText:parts.join(' '),contentText:a.textContent,ariaLabel:a.getAttribute('aria-label'),headings:[...a.querySelectorAll('h1,h2,h3,h4,[role="heading"]')].map(h=>h.innerText)};
+      }));
       const found=new Map();
       for(const card of cards){
         const u=canonicalUrl(card.url);
@@ -175,6 +195,11 @@ function selfTest(){
   assert.equal(retained.title,'559 Fights 131');
   assert.equal(retained.starts_at,prior.starts_at);
   assert.equal(retained.camo_detail_status,'retained_verified_details');
+  assert.equal(parseCamoCard({...card,text:'Feb 7 2027 559 Fights 131 Eagle Mountain Casino Porterville, CA'},[prior]).starts_at,prior.starts_at);
+  assert.equal(parseCamoCard({...card,text:'Feb 7 2027 559 Fights 131 Eagle Mountain Casino • Porterville, CA View event →'},[prior]).starts_at,prior.starts_at);
+  assert.equal(parseCamoCard({...card,text:'Feb 7 2027 559 Fights 131Eagle Mountain CasinoPorterville, CA',leafText:'Feb 7 2027 559 Fights 131 Eagle Mountain Casino · Porterville, CA'},[prior]).starts_at,prior.starts_at);
+  const f={...prior,official_url:BASE+'/events/fresno',title:'Absolute Combat Fighting III',venue:'Fresno Fair Grounds',location:'Fresno, CA',date:'2027-02-20',starts_at:'2027-02-20T18:00:00-08:00'};
+  assert.equal(parseCamoCard({url:f.official_url,text:'Feb 20 2027 Absolute Combat Fighting III Fresno Fair Grounds · 1121 S. Chance Ave, CA'},[f]).city,'Fresno');
   const changed=parseCamoCard({...card,text:card.text.replace('Feb\n7','Feb\n8'),headings:['559 Fights 131']},[prior]);
   assert.equal(changed.date,'2027-02-08');assert.equal(changed.starts_at,undefined);
   assert.equal(changed.level,'regional');
