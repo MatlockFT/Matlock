@@ -6,7 +6,7 @@ const approvedPromoters = new Set([
     'islandfights.com', 'cffc.tv', 'furyfc.tv', 'cagewarriors.com', 'ufc.com', 'pflmma.com', 'onefc.com', 'rizinff.com',
     'oktagonmma.com', 'kswmma.com', 'aresfighting.com', 'hexagonemma.fr', 'fnc.hr',
     'eternalmma.com', 'deep2001.com', 'shooto-mma.com', 'fightmfl.com',
-    'rfcmma.com', 'unifiedmma.ca', 'fcrmma.com', 'tuffnuff.com', 'welovemma.de', 'efcworldwide.com'
+    'louneglia.com', 'rfcmma.com', 'unifiedmma.ca', 'fcrmma.com', 'tuffnuff.com', 'welovemma.de', 'efcworldwide.com'
 ]);
 const numberedEvent = /(?<!\d)\d{1,3}$/;
 const watchLanguage = /\b(?:watch live|watch (?:the )?(?:event|stream|ppv|on)|live on|live stream|livestream|main card|buy ppv|buy pay per view|order ppv|en direct|transmisja na żywo|živě|live ansehen)\b/i;
@@ -202,7 +202,7 @@ async function findViewing(event) {
     const manual = override?.viewing;
     const manualUrl = webUrl(manual?.url);
     if (manual?.date === event.date && manual.provider && manualUrl && source && approvedPromoters.has(host(source))) {
-        return { ...manual, url: manualUrl.href, evidence: source.href };
+        return { ...manual, url: manualUrl.href, evidence: webUrl(manual.evidence)?.href || source.href };
     }
     if (source && source.pathname !== '/' && approvedPromoters.has(host(source))) {
         const page = await fetchPage(source);
