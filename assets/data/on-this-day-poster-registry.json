@@ -3850,7 +3850,7 @@
       "credit": "Tapology",
       "confidence": 0.99,
       "alt": "Bellator 99 event poster",
-      "verifiedAt": "2026-12-05T18:25:22.439Z",
+      "verifiedAt": "2026-12-05T19:19:22.598Z",
       "manualVisualVerified": true
     },
     "2013-09-14::wsof5 arlovski vs kyle": {
@@ -3864,7 +3864,7 @@
       "credit": "Tapology",
       "confidence": 0.99,
       "alt": "WSOF5: Arlovski vs. Kyle event poster",
-      "verifiedAt": "2026-12-05T18:25:22.439Z",
+      "verifiedAt": "2026-12-05T19:19:22.598Z",
       "manualVisualVerified": true
     },
     "2013-09-21::ufc 165 jones vs gustafsson": {
@@ -4086,7 +4086,7 @@
       "credit": "Tapology",
       "confidence": 0.99,
       "alt": "WSOF13: Moraes vs. Bollinger event poster",
-      "verifiedAt": "2026-12-05T18:25:22.439Z",
+      "verifiedAt": "2026-12-05T19:19:22.598Z",
       "manualVisualVerified": true
     },
     "2014-09-20::ufc fight night hunt vs nelson": {
@@ -12925,9 +12925,50 @@
       "transport": "tapology-via-public-reader-v1",
       "checkedAt": "2026-11-29T19:16:55.380Z",
       "reason": "The exact event page was verified, but its only poster asset was unusable: Poster dimensions 236x332 are too small."
+    },
+    "2005-12-04::pancrase spiral 10": {
+      "key": "2005-12-04::pancrase spiral 10",
+      "status": "verified-unavailable",
+      "date": "2005-12-04",
+      "title": "Pancrase: Spiral 10",
+      "eventTitle": "Pancrase 156: Spiral 10",
+      "eventDate": "2005-12-04",
+      "dateMatch": "exact",
+      "eventUrl": "https://www.tapology.com/fightcenter/events/1013-pancrase-156-spiral-10",
+      "titleScore": 86,
+      "transport": "tapology-via-public-reader-v1",
+      "checkedAt": "2026-12-05T19:15:30.612Z",
+      "reason": "The exact Tapology event page was verified by title and date but exposes no event poster."
+    },
+    "2015-12-04::bellator 147": {
+      "key": "2015-12-04::bellator 147",
+      "status": "verified",
+      "sourceType": "tapology-event-poster",
+      "date": "2015-12-04",
+      "title": "Bellator 147",
+      "eventTitle": "Bellator 147: Thomson vs. Villaseca",
+      "eventDate": "2015-12-04",
+      "dateMatch": "exact",
+      "eventUrl": "https://www.tapology.com/fightcenter/events/35281-bellator-147",
+      "sourceUrl": "https://www.tapology.com/fightcenter/events/35281-bellator-147",
+      "originPosterUrl": "https://images.tapology.com/poster_images/35281/profile/Bellator_147_Thomson_vs._Villaseca_Poster.jpg?1445612375",
+      "posterUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2015-12-04-bellator-147-e4e8d2a451eb08bc.jpg",
+      "sha256": "e4e8d2a451eb08bc8c894c96507f2032cb170284d8f19eee2c6afbc4d0455d5d",
+      "width": 338,
+      "height": 450,
+      "bytes": 32686,
+      "format": "jpeg",
+      "alt": "Bellator 147 event poster",
+      "credit": "Tapology",
+      "confidence": 1,
+      "titleScore": 99,
+      "eventIdBound": true,
+      "discovery": "tapology-search-unique-title-date",
+      "transport": "tapology-via-public-reader-v1",
+      "verifiedAt": "2026-12-05T19:16:20.471Z"
     }
   },
-  "updatedAt": "2026-12-05T18:25:22.688Z",
+  "updatedAt": "2026-12-05T19:19:22.802Z",
   "policy": "One event-poster registry. Restore verified assignments first; new unresolved events resolve in source priority order: Tapology, Wikipedia/Wikimedia, official/archive/manual fallback.",
   "tapologyPolicy": "Exact Tapology title and date; unique search result; event-bound poster path; image bytes dimension-checked and SHA-256 pinned; verified bytes mirrored to otd-poster-cache; failures preserve last known-good records."
 }

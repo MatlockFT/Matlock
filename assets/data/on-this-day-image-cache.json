@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-05T18:24:11.682Z",
+  "updatedAt": "2026-12-05T19:18:19.146Z",
   "entries": {
     "ufc:2018-09-08:ufc-228-woodley-vs-till": {
       "strategyVersion": 7,
@@ -5358,9 +5358,23 @@
     "bellator:2015-12-04:bellator-147": {
       "strategyVersion": 6,
       "status": "no-image-found",
-      "sourceType": "wikipedia-pageimage",
-      "checkedAt": "2026-09-09T07:53:33.503Z",
-      "wikipediaTitle": "Bellator MMA in 2015#Bellator 147"
+      "sourceType": "tapology-event-poster",
+      "checkedAt": "2026-12-05T19:16:20.471Z",
+      "wikipediaTitle": "Bellator MMA in 2015#Bellator 147",
+      "imageStatus": "resolved",
+      "imageUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2015-12-04-bellator-147-e4e8d2a451eb08bc.jpg",
+      "imageAlt": "Bellator 147 event poster",
+      "imageCredit": "Tapology",
+      "imageSourceUrl": "https://www.tapology.com/fightcenter/events/35281-bellator-147",
+      "imageSourceType": "tapology-event-poster",
+      "imageConfidence": 1,
+      "imageSubjectType": "event",
+      "imageMatchReason": "The Tapology event page matched the archive title and exact date; its event-bound poster bytes were dimension-checked, SHA-256 pinned, and mirrored to the immutable poster cache.",
+      "artworkType": "poster",
+      "tapologyPageUrl": "https://www.tapology.com/fightcenter/events/35281-bellator-147",
+      "tapologyBinding": "direct-event-page",
+      "posterSha256": "e4e8d2a451eb08bc8c894c96507f2032cb170284d8f19eee2c6afbc4d0455d5d",
+      "posterRegistryKey": "2015-12-04::bellator 147"
     },
     "pancrase:2000-12-04:pancrase-trans-7": {
       "strategyVersion": 6,
