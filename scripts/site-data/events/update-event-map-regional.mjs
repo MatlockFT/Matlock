@@ -6,6 +6,7 @@ const UA = 'Mozilla/5.0 (compatible; MMAMatlock-EventMap/1.0; +https://mmamatloc
 const TODAY = new Date(Date.now() - 12 * 3600000).toISOString().slice(0, 10); // Retain U.S. local event day through the UTC rollover.
 
 const SOURCES = [
+  { key: 'ring_of_combat', name: 'Ring of Combat official', promotion: 'Ring of Combat', url: 'https://louneglia.com/ring-of-combat', level: 'professional', parser: parseRingOfCombat },
   { key: 'island_fights', name: 'Island Fights', promotion: 'Island Fights', url: 'https://islandfights.com/fights', level: 'pro-am', parser: parseIslandFights },
   {
     key: 'fury',
@@ -337,6 +338,28 @@ function parseIslandFights(html, config) {
   }).filter(Boolean);
 }
 
+
+// The promoter's ROC index links numbered, dated announcements. Require the
+// event number in both the link and title, an explicit year in the slug and
+// Tropicana Atlantic City in the title. Do not treat past results as bookings.
+function parseRingOfCombat(html, config) {
+  const out = [];
+  for (const match of html.matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi)) {
+    let url;
+    try { url = new URL(decodeEntities(match[2]), config.url); } catch { continue; }
+    if (url.protocol !== 'https:' || url.hostname.replace(/^www\./, '') !== 'louneglia.com') continue;
+    const parts = url.pathname.match(/\/ring-of-combat-(\d+)-([a-z]+)-(\d{1,2})-(20\d{2})\/?$/i);
+    if (!parts) continue;
+    const label = clean(decodeEntities(match[3]).replace(/<[^>]+>/g, ' '));
+    if (!new RegExp('\\bRing of Combat\\s+' + parts[1] + '\\b', 'i').test(label) ||
+        !/Tropicana\s+Atlantic City/i.test(label) || /\bresults?\b/i.test(label)) continue;
+    const date = parseDate(parts[2] + ' ' + parts[3] + ' ' + parts[4]);
+    if (!date || new Date(date + 'T00:00:00Z').toISOString().slice(0,10) !== date) continue;
+    out.push(sourceEvent(config, {title:'Ring of Combat '+parts[1], date, city:'Atlantic City', state:'NJ', venue:'Tropicana Showroom at Tropicana Atlantic City', official_url:url.href}));
+  }
+  return out.filter(Boolean);
+}
+
 function walkJson(value, visit) {
   if (Array.isArray(value)) return value.forEach(item => walkJson(item, visit));
   if (!value || typeof value !== 'object') return;
@@ -456,6 +479,14 @@ for (const source of SOURCES) {
   } catch (error) {
     events = (previousBySource.get(source.key) || []).filter(event => event.date >= TODAY);
     console.warn(`${source.name}: ${error.message}; preserving ${events.length} existing future event(s)`);
+  }
+  // Preserve an independently confirmed start time for the same unchanged official event.
+  if (source.key === 'ring_of_combat') {
+    const previous = previousBySource.get(source.key) || [];
+    events = events.map(event => {
+      const match = previous.find(old => old.id === event.id && old.date === event.date && old.official_url === event.official_url);
+      return !event.starts_at && match?.starts_at ? {...event, starts_at: match.starts_at} : event;
+    });
   }
   collected.push(...events);
   await sleep(400);

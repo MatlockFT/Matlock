@@ -105,6 +105,11 @@
       "key": "sherdog_discovery",
       "name": "Sherdog regional discovery",
       "url": "https://www.sherdog.com/events"
+    },
+    {
+      "key": "ring_of_combat",
+      "name": "Ring of Combat official",
+      "url": "https://louneglia.com/ring-of-combat"
     }
   ],
   "events": [
@@ -161,6 +166,24 @@
       "longitude": -87.2169,
       "location_precision": "city",
       "location_source": "city-registry"
+    },
+    {
+      "id": "ring_of_combat-ring-of-combat-92-2026-12-04",
+      "promotion": "Ring of Combat",
+      "promotion_key": "ring_of_combat",
+      "title": "Ring of Combat 92",
+      "date": "2026-12-04",
+      "venue": "Tropicana Showroom at Tropicana Atlantic City",
+      "location": "Atlantic City, NJ",
+      "broadcast": "",
+      "official_url": "https://louneglia.com/boxing/ring-of-combat-92-december-4-2026",
+      "regional": true,
+      "level": "professional",
+      "source_key": "ring_of_combat",
+      "source_label": "Ring of Combat official",
+      "starts_at": "2026-12-04T20:30:00-05:00",
+      "latitude": 39.3643,
+      "longitude": -74.4229
     },
     {
       "id": "sherdog-tuff-n-uff-tuff-n-uff-159-2026-12-04-las-vegas",
