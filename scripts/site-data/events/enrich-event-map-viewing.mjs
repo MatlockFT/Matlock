@@ -3,7 +3,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const providerIndex = 'https://combatsportsnow.com/';
 const approvedPromoters = new Set([
-    'cffc.tv', 'furyfc.tv', 'cagewarriors.com', 'ufc.com', 'pflmma.com', 'onefc.com', 'rizinff.com',
+    'islandfights.com', 'cffc.tv', 'furyfc.tv', 'cagewarriors.com', 'ufc.com', 'pflmma.com', 'onefc.com', 'rizinff.com',
     'oktagonmma.com', 'kswmma.com', 'aresfighting.com', 'hexagonemma.fr', 'fnc.hr',
     'eternalmma.com', 'deep2001.com', 'shooto-mma.com', 'fightmfl.com',
     'unifiedmma.ca', 'fcrmma.com', 'tuffnuff.com', 'welovemma.de', 'efcworldwide.com'

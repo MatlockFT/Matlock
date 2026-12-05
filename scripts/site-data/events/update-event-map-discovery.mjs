@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 
 const DATA_PATH = '_data/event_map_regional.json';
 const UA = 'Mozilla/5.0 (compatible; MMAMatlock-EventMap/1.0; +https://mmamatlock.com/event-map/)';
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = new Date(Date.now() - 12 * 3600000).toISOString().slice(0, 10); // Retain U.S. local event day through the UTC rollover.
 
 const DISCOVERY_SOURCES = [
   {

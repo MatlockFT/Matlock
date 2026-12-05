@@ -2,8 +2,8 @@ import fs from 'node:fs/promises';
 
 const CURRENT_PATH = '_data/event_map_regional.json';
 const SNAPSHOT_PATH = process.argv[2] || '/tmp/event-map-regional-before.json';
-const TODAY = new Date().toISOString().slice(0, 10);
-const DIRECT_SOURCE_KEYS = new Set(['fury', 'cffc', '559', 'peak']);
+const TODAY = new Date(Date.now() - 12 * 3600000).toISOString().slice(0, 10); // Retain U.S. local event day through the UTC rollover.
+const DIRECT_SOURCE_KEYS = new Set(['fury', 'cffc', '559', 'peak', 'island_fights']);
 
 const clean = value => String(value || '').trim();
 const eventKey = event => [

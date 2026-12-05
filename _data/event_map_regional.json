@@ -100,6 +100,11 @@
       "key": "sherdog_discovery",
       "name": "Sherdog regional discovery",
       "url": "https://www.sherdog.com/events"
+    },
+    {
+      "key": "island_fights",
+      "name": "Island Fights",
+      "url": "https://islandfights.com/fights"
     }
   ],
   "events": [
@@ -132,6 +137,30 @@
       "level": "regional",
       "source_key": "sherdog_discovery",
       "source_label": "Sherdog regional discovery"
+    },
+    {
+      "id": "island_fights-island-fights-102-2026-12-04",
+      "promotion": "Island Fights",
+      "promotion_key": "island_fights",
+      "title": "Island Fights 102",
+      "date": "2026-12-04",
+      "venue": "Pensacola Bay Center",
+      "location": "Pensacola, FL",
+      "broadcast": "YouTube",
+      "official_url": "https://islandfights.com/fightcard",
+      "regional": true,
+      "level": "pro-am",
+      "source_key": "island_fights",
+      "source_label": "Island Fights",
+      "starts_at": "2026-12-04T18:30:00-06:00",
+      "city": "Pensacola",
+      "state": "FL",
+      "state_code": "FL",
+      "country": "US",
+      "latitude": 30.4213,
+      "longitude": -87.2169,
+      "location_precision": "city",
+      "location_source": "city-registry"
     },
     {
       "id": "sherdog-tuff-n-uff-tuff-n-uff-159-2026-12-04-las-vegas",

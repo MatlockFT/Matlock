@@ -3,9 +3,10 @@ import fs from 'node:fs/promises';
 const DATA_PATH = '_data/event_map_regional.json';
 const MAJOR_PATH = '_data/upcoming_events.json';
 const UA = 'Mozilla/5.0 (compatible; MMAMatlock-EventMap/1.0; +https://mmamatlock.com/event-map/)';
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = new Date(Date.now() - 12 * 3600000).toISOString().slice(0, 10); // Retain U.S. local event day through the UTC rollover.
 
 const SOURCES = [
+  { key: 'island_fights', name: 'Island Fights', promotion: 'Island Fights', url: 'https://islandfights.com/fights', level: 'pro-am', parser: parseIslandFights },
   {
     key: 'fury',
     name: 'Fury Fighting Championship',
@@ -313,6 +314,26 @@ function parsePeak(html, config) {
       state: location.state,
       venue: venueFromPipe || nearbyVenue(block.lines, location.lineIndex)
     });
+  }).filter(Boolean);
+}
+
+// Numbered promoter cards with an explicit full date and a matching local venue.
+// Do not assign a venue or city from a promotion name, or roll old dates into next year.
+function parseIslandFights(html, config) {
+  const lines = htmlLines(html).map(line => clean(line.replace(/[•·]/g, ' ')));
+  const venues = [
+    { name: 'Pensacola Bay Center', city: 'Pensacola', state: 'FL' },
+    { name: 'Hard Rock Live', city: 'Biloxi', state: 'MS' },
+    { name: 'Mobile Convention Center', city: 'Mobile', state: 'AL' }
+  ];
+  return headingBlocks(lines, /\bIsland Fights\s+\d{1,4}\b/i).map(block => {
+    const body = block.lines.join(' ');
+    const explicit = body.match(DATE_RE);
+    if (!explicit) return null;
+    const date = parseDate(explicit[0]);
+    const venue = venues.find(v => norm(body).includes(norm(v.name)) && norm(body).includes(norm(v.city)) && new RegExp('\\b'+v.state+'\\b','i').test(body));
+    if (!date || !venue) return null;
+    return sourceEvent(config, { title: 'Island Fights '+eventNumber(block.heading), date, city: venue.city, state: venue.state, venue: venue.name, official_url: config.url });
   }).filter(Boolean);
 }
 
