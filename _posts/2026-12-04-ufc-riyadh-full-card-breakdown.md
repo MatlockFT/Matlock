@@ -83,7 +83,7 @@ I give Riley the edge in the boxing exchanges, where his power and left hook mak
 
 Riley also needs to be careful following Santos to the ground after hurting him, given how quickly Santos threatened Jenkins with a triangle after being dropped. For Santos, the challenge is getting close enough to wrestle without absorbing too much damage, especially coming off such a long layoff. Riley can make him pay if those attempts become predictable, but if Santos mixes his striking and wrestling effectively, he can keep Riley defending instead of settling into his boxing.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Luke%20Riley%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Luke%20Riley%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Luke%20Riley%20-%20Decision%2C%20Unanimous%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Luke Riley</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">KO/TKO</span><span class="article-pick-card__dot" aria-hidden="true"></span><span class="article-pick-card__round">Round 1</span></span></div></aside>
 </section>
 ---
