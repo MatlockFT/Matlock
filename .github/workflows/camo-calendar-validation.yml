@@ -7,6 +7,9 @@ on:
       - "scripts/site-data/events/update-event-map-regional-more.mjs"
       - "scripts/site-data/events/report-event-map-coverage.mjs"
       - "scripts/site-data/events/report-event-map-external.mjs"
+      - "scripts/site-data/events/event-map-identity.mjs"
+      - "scripts/site-data/events/update-event-map-discovery.mjs"
+      - "scripts/site-data/events/update-event-map-regional.mjs"
       - ".github/workflows/camo-calendar-validation.yml"
 permissions:
   contents: read
@@ -20,6 +23,9 @@ jobs:
         with:
           node-version: 22
       - run: |
+          node scripts/site-data/events/event-map-identity.mjs --self-test
+          node --check scripts/site-data/events/update-event-map-regional.mjs
+          node --check scripts/site-data/events/update-event-map-discovery.mjs
           node --check scripts/site-data/events/update-event-map-regional-extra.mjs
           node --check scripts/site-data/events/update-event-map-regional-more.mjs
           node scripts/site-data/events/camo-calendar.mjs --self-test
