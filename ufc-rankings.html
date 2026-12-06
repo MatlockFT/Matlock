@@ -14,17 +14,18 @@ page_scripts:
 
 {% assign rankings = site.data.ufc_division_rankings %}
 {% assign changes = site.data.ufc_division_rank_changes %}
+{% assign record_results_through = rankings.recordResultsThrough | default: rankings.latestResultDate %}
 {% assign order = "heavyweight,light-heavyweight,middleweight,welterweight,lightweight,featherweight,bantamweight,flyweight,womens-featherweight,womens-bantamweight,womens-flyweight,womens-strawweight,womens-super-atomweight" | split: "," %}
 <article class="division-rankings" data-division-rankings data-editorial-v3
-    data-fight-history-url="{{ '/assets/data/ufc-division-fight-history.json' | relative_url }}?v={{ rankings.asOf }}-{{ rankings.latestResultDate }}-{{ changes.revision }}"
-    data-rankings-as-of="{{ rankings.asOf }}" data-rankings-through="{{ rankings.latestResultDate }}"
+    data-fight-history-url="{{ '/assets/data/ufc-division-fight-history.json' | relative_url }}?v={{ rankings.asOf }}-{{ record_results_through }}-{{ changes.revision }}"
+    data-rankings-as-of="{{ rankings.asOf }}" data-rankings-through="{{ record_results_through }}"
     data-rankings-revision="{{ changes.revision }}">
     <header class="division-rankings__hero">
         <div>
             <h1>Matlock’s <span>Divisional Rankings</span></h1>
             {% if rankings.version >= 3 %}<p class="division-rankings__coverage">UFC · RIZIN · PFL/MVP</p>{% endif %}
         </div>
-        <p>Results through <time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time></p>
+        <p>Rankings through <time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time>{% if record_results_through != rankings.latestResultDate %} · UFC records through <time datetime="{{ record_results_through }}">{{ record_results_through | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time>{% endif %}</p>
     </header>
 
     <div class="division-rankings__grid">
