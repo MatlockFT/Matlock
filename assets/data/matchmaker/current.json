@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-06T03:31:38.781Z"
+      "checkedAt": "2026-12-06T12:30:30.092Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-06T03:32:03.664Z",
+      "checkedAt": "2026-12-06T12:30:56.010Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -108886,13 +108886,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": {
-        "event": "Van vs Kape",
-        "date": "2027-01-30",
-        "source": "https://www.ufc.com/event/ufc-336",
-        "opponent": "Terrance Chatman",
-        "opponentId": "terrance-chatman"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -314987,13 +314981,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-11-21"
       },
-      "booking": {
-        "event": "Van vs Kape",
-        "date": "2027-01-30",
-        "source": "https://www.ufc.com/event/ufc-336",
-        "opponent": "Gable Steveson",
-        "opponentId": "gable-steveson"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
