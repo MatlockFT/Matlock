@@ -1,5 +1,9 @@
   async function memberWriterFetch(suffix = '', options = {}) {
-    const endpoint = 'https://members.mmamatlock.com/api/admin/writer/posts' + suffix;
+    return memberWriterRequest('/posts' + suffix, options);
+  }
+
+  async function memberWriterRequest(path, options = {}) {
+    const endpoint = 'https://members.mmamatlock.com/api/admin/writer' + path;
     let response;
     try {
       response = await fetch(endpoint, { credentials: 'include', mode: 'cors', cache: 'no-store', ...options });

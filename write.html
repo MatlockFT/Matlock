@@ -25,6 +25,20 @@ page_scripts:
 ---
 
 <section class="writer-app" data-writer-app data-writer-screen="library" data-repo="MatlockFT/Matlock" data-media-repo="MatlockFT/Matlock" data-auth-base="https://mmamatlock-writer-auth.fighttalkmma.workers.dev" data-media-base="https://mmamatlock-writer-auth.netlify.app">
+  <script type="application/json" data-writer-member-fighters>
+    [
+      {%- assign separator = '' -%}
+      {%- for division in site.data.ufc_division_rankings.divisions -%}
+        {%- assign fighters = division.ranked | concat: division.unranked -%}
+        {%- for fighter in fighters -%}
+          {%- if fighter.promotion == 'UFC' and fighter.id and fighter.memberId and fighter.memberId != '' -%}
+            {{ separator }}[{{ fighter.id | jsonify }},{{ fighter.memberId | jsonify }}]
+            {%- assign separator = ',' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    ]
+  </script>
   <header class="writer-topbar">
     <div>
       <p class="eyebrow">Publishing workspace</p>

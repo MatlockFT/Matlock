@@ -33,6 +33,7 @@ on:
       - "live-notes.html"
       - "scripts/writer/writer-smoke.spec.cjs"
       - "scripts/writer/writer-fighter-autofill-smoke.spec.cjs"
+      - "scripts/writer/writer-members-stats.spec.cjs"
       - "scripts/writer/writer-wordtools-smoke.spec.cjs"
       - "scripts/writer/writer-layout-smoke.spec.cjs"
       - "scripts/writer/writer-splitflow-smoke.spec.cjs"
@@ -78,6 +79,7 @@ on:
       - "live-notes.html"
       - "scripts/writer/writer-smoke.spec.cjs"
       - "scripts/writer/writer-fighter-autofill-smoke.spec.cjs"
+      - "scripts/writer/writer-members-stats.spec.cjs"
       - "scripts/writer/writer-wordtools-smoke.spec.cjs"
       - "scripts/writer/writer-layout-smoke.spec.cjs"
       - "scripts/writer/writer-splitflow-smoke.spec.cjs"
@@ -149,7 +151,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.55.0
           npx playwright install --with-deps chromium
-          npx playwright test scripts/writer/writer-preview-embeds.spec.cjs scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-qa-regressions.spec.cjs scripts/writer/writer-video-hybrid.spec.cjs --workers=1 --reporter=line
+          npx playwright test scripts/writer/writer-preview-embeds.spec.cjs scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-qa-regressions.spec.cjs scripts/writer/writer-video-hybrid.spec.cjs scripts/writer/writer-members-stats.spec.cjs --workers=1 --reporter=line
 
   production-smoke:
     if: github.event_name != 'pull_request'

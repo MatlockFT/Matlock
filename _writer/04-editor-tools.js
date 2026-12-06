@@ -421,6 +421,18 @@ function insertBlock(text, { preserveScroll = false } = {}) {
 
   let writerFighterDirectoryPromise = null;
   const writerFighterLiveCache = new Map();
+  const writerFighterSelections = new WeakMap();
+  const writerMemberIds = new Map();
+  try {
+    const source = JSON.parse(app.querySelector('[data-writer-member-fighters]')?.textContent || '[]');
+    for (const [writerId, memberId] of source) {
+      if (!/^[a-z0-9-]+$/.test(writerId) || !/^master-FTR-\d{4,8}$/.test(memberId)) continue;
+      if (!writerMemberIds.has(writerId)) writerMemberIds.set(writerId,memberId);
+      else if (writerMemberIds.get(writerId) !== memberId) writerMemberIds.set(writerId,null);
+    }
+  } catch {
+    writerMemberIds.clear();
+  }
 
   function normalizeFighterLookup(value) {
     return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -1115,12 +1127,64 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       method:'GET',
       mode:'cors',
       cache:'no-store',
+      signal:AbortSignal.timeout(8000),
       headers:{Accept:'application/json'}
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.ok || !data.profile) throw new Error(data.error || 'Live fighter lookup failed.');
     writerFighterLiveCache.set(cacheKey,{savedAt:Date.now(),data});
     return data;
+  }
+
+  async function fetchMemberWriterFighter(fighter) {
+    const id = writerMemberIds.get(fighter.id);
+    const ufcStatsId = fighter.ufcStatsId;
+    if (fighter.ambiguousName || (!id && !/^[a-f0-9]{16}$/.test(ufcStatsId))) return null;
+    const query = new URLSearchParams(id ? { id } : { ufcStatsId });
+    const data = await memberWriterRequest('/fighter-stats?' + query, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(3500)
+    });
+    if (!data.ok || !/^master-FTR-\d{4,8}$/.test(data.fighterId || '') ||
+        (id ? data.fighterId !== id : data.ufcStatsId !== ufcStatsId) || !/^[a-f0-9]{64}$/.test(data.revision || '') ||
+        !data.profile?.name || normalizeFighterLookup(data.profile.name) !== normalizeFighterLookup(fighter.name)) return null;
+    return data;
+  }
+
+  function applyMemberWriterFighter(dialog,type,side,fighter,member,provider) {
+    if (!member) return false;
+    const profile = member.profile;
+    if (type === 'stats') {
+      const through = profile.stats?.sample?.latestBoutDate;
+      const providerThrough = provider?.profile?.stats?.sample?.latestBoutDate ||
+        (provider?.liveUfcStats ? provider.profile?.latestBoutDate : null);
+      if (provider?.liveUfcStats && provider.profile?.stats && !providerThrough) return false;
+      const displayed = providerThrough || fighter.stats?.sample?.latestBoutDate;
+      if (!through || (displayed && through < displayed)) return false;
+      applyLiveWriterFighter(dialog,type,side,fighter,{ profile: { stats: profile.stats } });
+      return true;
+    }
+    const rows = dialog.querySelector('[data-tale-row-list]');
+    setComparisonValue(rows,'Age',side,profile.age);
+    setComparisonValue(rows,'Height',side,profile.height);
+    setComparisonValue(rows,'Arm Reach',side,profile.reach);
+    const recent = new Map();
+    // Keep verified external fights outside archive coverage and overlay exact official results.
+    const providerRecent = provider?.profile?.recent?.length ? provider.profile.recent : fighter.history;
+    const memberRecent = Array.isArray(profile.recent) ? profile.recent : [];
+    for (const fight of [...(providerRecent || []), ...memberRecent]) {
+      const opponent = normalizeFighterLookup(fight.opponent || fight.opponentName);
+      if (opponent && /^\d{4}-\d{2}-\d{2}$/.test(fight.date || '')) recent.set(fight.date + '|' + opponent,fight);
+    }
+    if (recent.size && memberRecent.length) {
+      const latest = [...recent.values()].sort((a,b) => b.date.localeCompare(a.date)).slice(0,5);
+      const form = recentRowsFromFighter(fighter,{ recent: latest });
+      renderRecentRows(dialog.querySelector('[data-tale-form-list="' + side + '"]'),form);
+      const lastFive = dialog.querySelector('[data-tale-last5="' + side + '"]');
+      if (lastFive) lastFive.value = lastFiveFromRows(form);
+      return latest.some(fight => memberRecent.includes(fight)) || Boolean(profile.age || profile.height || profile.reach);
+    }
+    return Boolean(profile.age || profile.height || profile.reach);
   }
 
   function parseOpponentRecord(value) {
@@ -1403,6 +1467,8 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   async function selectWriterFighter(input, fighter, type, side) {
     const dialog = type === 'stats' ? app.querySelector('[data-stats-dialog]') : app.querySelector('[data-tale-dialog]');
     if (!input || !fighter || !dialog) return;
+    const selection = {};
+    writerFighterSelections.set(input,selection);
     input.dataset.fighterId = fighter.id;
     input.dataset.ufcStatsId = fighter.ufcStatsId || '';
     input.dataset.bookingDate = fighter.booking?.date || '';
@@ -1422,9 +1488,28 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     setLookupStatus(input,cachedState.state,cachedState.text + ' · checking live…');
 
     try {
-      const payload = await fetchLiveWriterFighter(fighter);
-      if (input.dataset.fighterId !== fighter.id) return;
-      applyLiveWriterFighter(dialog,type,side,fighter,payload);
+      const memberLookup = fetchMemberWriterFighter(fighter).catch(() => null);
+      const payload = await fetchLiveWriterFighter(fighter).catch(() => null);
+      if (writerFighterSelections.get(input) !== selection) return;
+      if (payload) applyLiveWriterFighter(dialog,type,side,fighter,payload);
+      const member = await memberLookup;
+      if (writerFighterSelections.get(input) !== selection) return;
+      const usedMember = applyMemberWriterFighter(dialog,type,side,fighter,member,payload);
+      if (usedMember) {
+        input.dataset.sourceMode = 'referee-report';
+        input.dataset.sourceFetchedAt = new Date().toISOString();
+        const through = type === 'stats' ? member.profile.stats.sample.latestBoutDate : member.profile.recent?.[0]?.date;
+        const latest = [through,payload?.profile?.latestBoutDate,input.dataset.latestBoutDate].filter(Boolean).sort().at(-1);
+        if (latest) input.dataset.latestBoutDate = latest;
+        const pending = type === 'stats' && (
+          through < member.profile.recent?.[0]?.date ||
+          (fighter.booking?.date && fighter.booking.date <= today() && through < fighter.booking.date)
+        );
+        setLookupStatus(input,pending ? 'warning' : 'verified','Referee Report data loaded' +
+          (through ? ' · through ' + formatLookupDate(through) : '') + (pending ? ' · known bout pending in stat sample' : ''));
+        return;
+      }
+      if (!payload) throw new Error('Live refresh unavailable.');
       input.dataset.sourceMode = payload.liveUfcStats
         ? 'live'
         : (payload.liveCareerFallback || payload.liveUfcProfile ? 'live-profile' : 'verified-cache');
@@ -1439,7 +1524,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       const sourceState = sourceStateForFighter(fighter,payload);
       setLookupStatus(input,sourceState.state,sourceState.text);
     } catch (error) {
-      if (input.dataset.fighterId !== fighter.id) return;
+      if (writerFighterSelections.get(input) !== selection) return;
       input.dataset.sourceMode = 'verified-cache';
       input.dataset.sourceFetchedAt = fighter.statsBuiltAt || fighter.checkedAt || '';
       input.dataset.latestBoutDate = fighter.latestBoutDate || fighter.stats?.sample?.latestBoutDate || fighter.history?.[0]?.date || '';
@@ -1483,6 +1568,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     };
 
     input.addEventListener('input',() => {
+      writerFighterSelections.delete(input);
       delete input.dataset.fighterId;
       delete input.dataset.ufcStatsId;
       delete input.dataset.sourceMode;
@@ -1754,6 +1840,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     ['a','b'].forEach(side=>{ dialog.querySelector('[data-stats-meta-rank="'+side+'"]').value=side==='a'?(config.rankA||''):(config.rankB||''); });
     ['a','b'].forEach(side => {
       const input=dialog.querySelector('[data-stats-fighter="'+side+'"]');
+      writerFighterSelections.delete(input);
       const source=side==='a'?(config.sourceA||{}):(config.sourceB||{});
       for (const key of ['fighterId','ufcStatsId','sourceMode','sourceFetchedAt','latestBoutDate','bookingDate','sourceUrl']) delete input.dataset[key];
       if (source.fighterId) input.dataset.fighterId=source.fighterId;
@@ -1888,6 +1975,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     dialog.querySelector('[data-tale-b]').value=b.name||'';
     ['a','b'].forEach(side => {
       const input=dialog.querySelector(side==='a'?'[data-tale-a]':'[data-tale-b]');
+      writerFighterSelections.delete(input);
       const fighter=side==='a'?a:b;
       const source=fighter.source||{};
       for (const key of ['fighterId','ufcStatsId','sourceMode','sourceFetchedAt','latestBoutDate','bookingDate','sourceUrl']) delete input.dataset[key];
