@@ -33,3 +33,40 @@ for(const width of [320,390,768,1440])test('readable preview and reachable heade
  }
  await page.screenshot({path:require('path').join(__dirname,'../../test-results','writer-fixed-'+width+'.png'),fullPage:true});
 });
+
+
+test('shared fighter record rules preserve NC and reject incompatible totals',()=>{
+ const r=require('../../_writer/fighter-records.js');
+ const rows=[
+  {event:'UFC 300',result:'W',fightId:'one'},
+  {event:'UFC 300',result:'W',fightId:'one'},
+  {event:'The Ultimate Fighter 23 Finale',result:'L'},
+  {event:'Noche UFC',result:'NC'},
+  {event:"Dana White's Contender Series",result:'W'},
+  {event:'The Ultimate Fighter: Team A vs. Team B',result:'W'}
+ ];
+ expect(r.record(rows,new Set(['ufc']))).toBe('1-1-0 (1 NC)');
+ expect(r.record([{event:'UFC 300',result:'L',method:'No contest'}])).toBe('0-0-0 (1 NC)');
+ expect(r.record([{result:'W'}],new Set(['ufc']))).toBe('');
+ expect(r.subtract('12-5-0 (2 NC)','8-3-0 (1 NC)')).toBe('4-2-0 (1 NC)');
+ expect(r.subtract('1-0-0','2-0-0')).toBe('');
+});
+test('all custom stat rows render and existing win-method labels are mapped',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const code=fs.readFileSync(path.join(__dirname,'../../_writer/04-editor-tools.js'),'utf8');
+ const extract=(a,b)=>code.slice(code.indexOf('  function '+a+'('),code.indexOf('  function '+b+'('));
+ const render=new Function('normalizeComparisonRows','statsDefaultRowLabels','escapeHtml','metaRankMarkup','structuredSection',extract('buildStatsVisual','recentFormMarkup')+'\nreturn buildStatsVisual;')(
+   rows=>rows,[],String,()=>'',(_type,_cfg,html)=>html
+ );
+ const rows=Array.from({length:10},(_,i)=>({label:'Custom stat '+(i+1),a:'1',b:'2'}));
+ expect(render({fighterA:'A',fighterB:'B',rows})).toContain('Custom stat 10');
+ const applied={};
+ const apply=new Function('setComparisonValue','displayComparisonValue',extract('applyCareerComparisonValues','fighterSourceMeta')+'\nreturn applyCareerComparisonValues;')(
+   (_c,label,_s,value)=>applied[label]=value,v=>v??'N/A'
+ );
+ apply(null,'a',{winsByKnockout:5,winsBySubmission:2,decisionWins:3,decisionBreakdownComplete:false,splitDecisionWins:0});
+ expect(applied['KO / TKO Wins']).toBe(5);
+ expect(applied['Submission Wins']).toBe(2);
+ expect(applied['Decision Wins']).toBe(3);
+ expect(applied['Split Decision Wins']).toBe('N/A');
+});

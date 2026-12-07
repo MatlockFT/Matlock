@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import { clean, key } from './sources/ufc.mjs';
 import { parseCsv, statsId } from './sources/ufcstats.mjs';
 import { completeDisplayedCareer } from './sources/sherdog.mjs';
+import writerFighterRecords from '../../_writer/fighter-records.js';
 
 const DATA_PATH = 'assets/data/matchmaker/current.json';
 const OUTPUT_PATH = 'assets/data/writer-fighters.json';
@@ -126,19 +127,11 @@ function metrics(totals) {
 }
 
 function countRecord(history, allowed = null) {
-  const counts = { W: 0, L: 0, D: 0 };
-  for (const fight of history || []) {
-    if (allowed && !allowed.has(fight.competitionClass)) continue;
-    if (Object.hasOwn(counts, fight.result)) counts[fight.result]++;
-  }
-  return counts.W + '-' + counts.L + '-' + counts.D;
+  return writerFighterRecords.record(history, allowed) || null;
 }
 
 function subtractRecords(overall, ufc) {
-  const parse = value => clean(value).match(/^(\d+)-(\d+)-(\d+)/)?.slice(1, 4).map(Number);
-  const a = parse(overall), b = parse(ufc);
-  if (!a || !b) return null;
-  return a.map((value, index) => Math.max(0, value - b[index])).join('-');
+  return writerFighterRecords.subtract(overall, ufc) || null;
 }
 
 function decisionBreakdown(history) {
@@ -384,14 +377,10 @@ for (const fighter of currentFighters) {
     ? cachedCareerHistory
     : (mirrorHistory.length ? mirrorHistory : verifiedHistory);
   const career = normalizedCareer(fighter.career, cachedCareerHistory.length ? cachedCareerHistory : (mirrorHistory.length ? mirrorHistory : verifiedHistory), fighter.record);
-  const ufcMirrorHistory = mirrorHistory.filter(fight => /^(?:UFC\b|Noche UFC\b)/i.test(fight.event || ''));
+  const ufcMirrorHistory = mirrorHistory.filter(fight => writerFighterRecords.competition(fight) === 'ufc');
   const ufcRecord = ufcMirrorHistory.length
-    ? (() => {
-        const counts = { W:0,L:0,D:0 };
-        for (const fight of ufcMirrorHistory) if (Object.hasOwn(counts,fight.result)) counts[fight.result]++;
-        return counts.W + '-' + counts.L + '-' + counts.D;
-      })()
-    : (ambiguousName ? null : countRecord(verifiedHistory, new Set(['ufc'])));
+    ? countRecord(ufcMirrorHistory)
+    : (mirrorHistory.some(fight => writerFighterRecords.outcome(fight)) ? '0-0-0' : (ambiguousName ? null : countRecord(verifiedHistory, new Set(['ufc']))));
   if (stats) withStats++;
   if (bio) withBio++;
   fighters.push({
@@ -447,7 +436,7 @@ for (const mirror of mirrorFighters.values()) {
 
   const history = resultHistoryByStatsId.get(mirror.id) || [];
   const recent = history.slice(0, 5);
-  const ufcHistory = history.filter(fight => /^(?:UFC\b|Noche UFC\b)/i.test(fight.event || ''));
+  const ufcHistory = history.filter(fight => writerFighterRecords.competition(fight) === 'ufc');
   fighters.push({
     id: 'ufcstats-' + mirror.id,
     athleteSlug: null,
@@ -457,7 +446,7 @@ for (const mirror of mirrorFighters.values()) {
     division: bio?.weight || null,
     // UFCStats only provides the UFC record; never label it as the overall pro record.
     record: null,
-    ufcRecord: ufcHistory.length ? countRecord(ufcHistory) : null,
+    ufcRecord: ufcHistory.length ? countRecord(ufcHistory) : (history.some(fight => writerFighterRecords.outcome(fight)) ? '0-0-0' : null),
     recordOutsideUfc: null,
     rank: null,
     image: null,

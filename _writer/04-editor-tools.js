@@ -1044,20 +1044,11 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   }
 
   function recordFromHistory(history, classes = null) {
-    const counts = { W:0,L:0,D:0 };
-    for (const fight of history || []) {
-      if (classes && !classes.has(fight.competitionClass || 'ufc')) continue;
-      if (Object.hasOwn(counts,fight.result)) counts[fight.result]++;
-    }
-    return (counts.W + counts.L + counts.D) ? counts.W + '-' + counts.L + '-' + counts.D : '';
+    return writerFighterRecords.record(history, classes);
   }
 
   function subtractRecords(overall, ufc) {
-    const parse = value => String(value || '').match(/^(\d+)-(\d+)-(\d+)/)?.slice(1,4).map(Number);
-    const total = parse(overall), inside = parse(ufc);
-    if (!total || !inside) return '';
-    const result = total.map((value,index) => Math.max(0,value - inside[index]));
-    return result.join('-');
+    return writerFighterRecords.subtract(overall, ufc);
   }
 
   function lastFiveFromRows(rows) {
@@ -1068,8 +1059,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     }
     const total = counts.W + counts.L + counts.D + counts.NC;
     if (!total) return '';
-    const third = counts.D + counts.NC;
-    return counts.W + '-' + counts.L + (third ? '-' + third : '');
+    return counts.W + '-' + counts.L + (counts.D ? '-' + counts.D : '') + (counts.NC ? ' (' + counts.NC + ' NC)' : '');
   }
 
   function displayComparisonValue(value) {
@@ -1089,11 +1079,16 @@ function insertBlock(text, { preserveScroll = false } = {}) {
 
   function applyCareerComparisonValues(container, side, career) {
     const source = career || {};
-    setComparisonValue(container,'Total Finishes',side,displayComparisonValue(source.totalFinishes));
-    setComparisonValue(container,'TKO / KO',side,displayComparisonValue(source.winsByKnockout));
-    setComparisonValue(container,'Submission',side,displayComparisonValue(source.winsBySubmission));
-    setComparisonValue(container,'Unanimous Decision',side,displayComparisonValue(source.unanimousDecisionWins));
-    setComparisonValue(container,'Split Decision',side,displayComparisonValue(source.splitDecisionWins));
+    const entries = [
+      [['Total Finishes'], source.totalFinishes],
+      [['TKO / KO','KO / TKO','KO / TKO Wins','TKO / KO Wins','Knockout Wins'], source.winsByKnockout],
+      [['Submission','Submission Wins'], source.winsBySubmission],
+      [['Decision Wins','Decisions'], source.decisionWins],
+      [['Unanimous Decision','Unanimous Decision Wins'], source.decisionBreakdownComplete === false ? null : source.unanimousDecisionWins],
+      [['Split Decision','Split Decision Wins'], source.decisionBreakdownComplete === false ? null : source.splitDecisionWins],
+      [['Majority Decision','Majority Decision Wins'], source.decisionBreakdownComplete === false ? null : source.majorityDecisionWins]
+    ];
+    for (const [labels,value] of entries) for (const label of labels) setComparisonValue(container,label,side,displayComparisonValue(value));
   }
 
   function fighterSourceMeta(input) {
@@ -1325,7 +1320,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     const last5 = dialog.querySelector('[data-tale-last5="' + side + '"]');
     if (last5 && recent.length) last5.value = lastFiveFromRows(recent);
     const rows = dialog.querySelector('[data-tale-row-list]');
-    const ufcRecord = fighter.ufcRecord || recordFromHistory(fighter.history,new Set(['ufc']));
+    const ufcRecord = fighter.ufcRecord || (fighter.historyComplete ? recordFromHistory(fighter.history,new Set(['ufc'])) : '');
     setComparisonValue(rows,'Record',side,displayComparisonValue(fighter.record));
     setComparisonValue(rows,'Age',side,displayComparisonValue(ageFromDob(fighter.bio?.dob)));
     setComparisonValue(rows,'Height',side,displayComparisonValue(fighter.bio?.height));
@@ -1376,17 +1371,18 @@ function insertBlock(text, { preserveScroll = false } = {}) {
 
     const rows = dialog.querySelector('[data-tale-row-list]');
     const overall = profile.record || fighter.record || '';
-    const ufcRecord = profile.ufcRecord || recordFromHistory(fighter.history,new Set(['ufc']));
+    const ufcRecord = profile.ufcRecord || fighter.ufcRecord || (fighter.historyComplete ? recordFromHistory(fighter.history,new Set(['ufc'])) : '');
     setComparisonValue(rows,'Record',side,overall);
     setComparisonValue(rows,'Age',side,ageFromDob(profile.dob));
     setComparisonValue(rows,'Height',side,profile.height);
     setComparisonValue(rows,'Arm Reach',side,profile.reach);
     setComparisonValue(rows,'UFC Record',side,ufcRecord);
     setComparisonValue(rows,'Record Outside UFC',side,subtractRecords(overall,ufcRecord));
-    applyCareerComparisonValues(rows,side,{
-      ...(fighter.career || {}),
-      ...(profile.career || {})
-    });
+    const mergedCareer = {...(fighter.career || {})};
+    for (const [key,value] of Object.entries(profile.career || {})) {
+      if (value !== null && value !== undefined && value !== '') mergedCareer[key] = value;
+    }
+    applyCareerComparisonValues(rows,side,mergedCareer);
 
     const recent = recentRowsFromFighter(fighter,profile);
     if (recent.length) {
@@ -1464,6 +1460,20 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     };
   }
 
+  // A delayed provider response must not overwrite a correction made during lookup.
+  function fighterSideSnapshot(dialog,type,side) {
+    const valueNodes = [...dialog.querySelectorAll('[data-structured-'+side+'], [data-structured-label]')];
+    const ownFields = type === 'tale'
+      ? ['tale-division','tale-meta-rank','tale-odds','tale-last5','tale-image-path','tale-image-x','tale-image-y','tale-image-zoom']
+      : ['stats-meta-rank'];
+    for (const key of ownFields) {
+      const field=dialog.querySelector('[data-'+key+'="'+side+'"]');
+      if (field) valueNodes.push(field);
+    }
+    if (type === 'tale') valueNodes.push(...dialog.querySelectorAll('[data-tale-form-list="'+side+'"] input, [data-tale-form-list="'+side+'"] select'));
+    return JSON.stringify(valueNodes.map(node=>node.value));
+  }
+
   async function selectWriterFighter(input, fighter, type, side) {
     const dialog = type === 'stats' ? app.querySelector('[data-stats-dialog]') : app.querySelector('[data-tale-dialog]');
     if (!input || !fighter || !dialog) return;
@@ -1475,6 +1485,14 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     input.value = fighter.name;
     applyCachedWriterFighter(dialog,type,side,fighter);
     const cachedState = cachedSourceStateForFighter(fighter);
+    let baseline = fighterSideSnapshot(dialog,type,side);
+    const canApply = () => {
+      if (writerFighterSelections.get(input) !== selection || !dialog.open) return false;
+      if (fighterSideSnapshot(dialog,type,side) === baseline) return true;
+      input.dataset.sourceMode = 'manual-review';
+      setLookupStatus(input,'warning','Manual edits preserved · automatic refresh skipped');
+      return false;
+    };
     input.dataset.sourceMode = 'verified-cache';
     input.dataset.sourceFetchedAt = fighter.statsBuiltAt || fighter.checkedAt || '';
     input.dataset.latestBoutDate = fighter.latestBoutDate || fighter.stats?.sample?.latestBoutDate || fighter.history?.[0]?.date || '';
@@ -1490,11 +1508,16 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     try {
       const memberLookup = fetchMemberWriterFighter(fighter).catch(() => null);
       const payload = await fetchLiveWriterFighter(fighter).catch(() => null);
-      if (writerFighterSelections.get(input) !== selection) return;
-      if (payload) applyLiveWriterFighter(dialog,type,side,fighter,payload);
+      if (!canApply()) return;
+      const cachedThrough = fighter.stats?.sample?.latestBoutDate || '';
+      const liveThrough = payload?.profile?.stats?.sample?.latestBoutDate || payload?.profile?.statsThrough || '';
+      const staleStats = type === 'stats' && cachedThrough && liveThrough && liveThrough < cachedThrough;
+      const applicable = staleStats ? null : payload;
+      if (applicable) applyLiveWriterFighter(dialog,type,side,fighter,applicable);
+      baseline = fighterSideSnapshot(dialog,type,side);
       const member = await memberLookup;
-      if (writerFighterSelections.get(input) !== selection) return;
-      const usedMember = applyMemberWriterFighter(dialog,type,side,fighter,member,payload);
+      if (!canApply()) return;
+      const usedMember = applyMemberWriterFighter(dialog,type,side,fighter,member,applicable);
       if (usedMember) {
         input.dataset.sourceMode = 'referee-report';
         input.dataset.sourceFetchedAt = new Date().toISOString();
@@ -1507,6 +1530,10 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         );
         setLookupStatus(input,pending ? 'warning' : 'verified','Referee Report data loaded' +
           (through ? ' · through ' + formatLookupDate(through) : '') + (pending ? ' · known bout pending in stat sample' : ''));
+        return;
+      }
+      if (staleStats) {
+        setLookupStatus(input,'warning','Older live sample ignored · cached statistics retained through '+formatLookupDate(cachedThrough));
         return;
       }
       if (!payload) throw new Error('Live refresh unavailable.');
@@ -1667,6 +1694,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     ).join('');
     const striking=rows.slice(0,4);
     const grappling=rows.slice(4,8);
+    const additional=rows.slice(8);
     const inner=
       '<div class="fight-stats-sleek"><div class="fs-shell">'+
         '<div class="fs-header">'+
@@ -1682,6 +1710,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
           '<div class="fs-section-title"><span>Grappling</span></div>'+
           renderRows(grappling)+
         '</div>'+
+        (additional.length ? '<div class="fs-section"><div class="fs-section-title"><span>Additional statistics</span></div>'+renderRows(additional)+'</div>' : '')+
       '</div></div>';
     return structuredSection('stats',config,inner);
   }

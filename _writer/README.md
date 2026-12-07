@@ -15,6 +15,7 @@ Current source order:
 ```text
 00-core.js
 publication-dates.js
+fighter-records.js
 01-preview.js
 02-state-library.js
 03-publishing.js
@@ -28,6 +29,7 @@ Responsibilities:
 
 - **core** — DOM/state setup, frontmatter, Markdown/HTML-block helpers, shared utilities.
 - **publication dates** — shared first-publication, creation, modification and stable-permalink rules, also imported by the scheduled publisher.
+- **fighter records** — shared record parsing, competition classification, NC handling and subtraction, also used by the fighter directory builder.
 - **preview** — Markdown rendering, preview patching, image/video hydration, direct media layout controls.
 - **state-library** — article state, GitHub transport, autosave, article library loading/rendering.
 - **publishing** — publish validation, conflict detection, save/publish/schedule lifecycle, live URLs.

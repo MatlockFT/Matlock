@@ -34,6 +34,7 @@ const rawBundles = [
         sources: [
             '_writer/00-core.js',
             '_writer/publication-dates.js',
+            '_writer/fighter-records.js',
             '_writer/01-preview.js',
             '_writer/02-state-library.js',
             '_writer/03-publishing.js',
