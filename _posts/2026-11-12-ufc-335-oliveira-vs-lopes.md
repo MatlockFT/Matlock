@@ -314,13 +314,7 @@ Moreno may be two years younger than Johnson, but I wouldn't necessarily conside
 </section>
 ### Fight breakdown
 
-Conceição was getting plenty done with his hands and kicks against Alexander Chavez before Chavez tried to take him down and wound up in a triangle. I like that Roque can make something happen when the first plan changes. [Contender Series recap](https://www.ufc.com/index.php/news/dana-whites-contender-series-season-10-week-9-results)
 
-Rojas gave Hasan more to deal with than the result suggests. He recovered from a rough start and put him down briefly with a push kick in the second. There's a chance Roque just walks himself onto something trying to get going early. [Hasan vs. Rojas recap](https://www.ufc.com/news/ufc-shanghai-results-nurmagomedov-vs-song)
-
-I liked the way Conceição mixed in the body kick when Chavez tried to slow him down. If he can put Rojas on the back foot without getting too eager to finish, I think he's got more ways to keep an exchange going.
-
-I'll take Conceição by second-round TKO. Small lean. We only have so much to go on with either guy.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
@@ -336,21 +330,11 @@ I'll take Conceição by second-round TKO. Small lean. We only have so much to g
 </section>
 **Damian Pinas** has won all three of his UFC fights by first-round knockout, most recently stopping Andrey Pulyaev in October. He enters this bout with an 11–1 professional record.
 
-**Christopher Ewert** is a 9–2 Chilean fighter making his UFC debut. He won the MFL light heavyweight championship in August and takes this fight on short notice. [Matchup confirmation](https://www.mmafighting.com/ufc/523986/damian-pinas-gets-replacement-opponent-for-ufc-335).
+**Christopher Ewert** is a 9–2 Chilean fighter making his UFC debut. He won the MFL light heavyweight championship in August and takes this fight on short notice.
 
 <section class="article-html-visual" data-writer-block="stats" data-writer-config="%7B%22version%22%3A3%2C%22fighterA%22%3A%22Damian%20Pinas%22%2C%22fighterB%22%3A%22Christopher%20Ewert%22%2C%22rankA%22%3A%22%22%2C%22rankB%22%3A%22%22%2C%22rows%22%3A%5B%7B%22label%22%3A%22Significant%20Strikes%20%2F%20Minute%22%2C%22a%22%3A%225.30%22%2C%22b%22%3A%22N%2FA%22%7D%2C%7B%22label%22%3A%22Sig.%20Strikes%20Absorbed%20%2F%20Minute%22%2C%22a%22%3A%225.19%22%2C%22b%22%3A%22N%2FA%22%7D%2C%7B%22label%22%3A%22Striking%20Accuracy%22%2C%22a%22%3A%2271%25%22%2C%22b%22%3A%22N%2FA%22%7D%2C%7B%22label%22%3A%22Striking%20Defense%22%2C%22a%22%3A%2241%25%22%2C%22b%22%3A%22N%2FA%22%7D%2C%7B%22label%22%3A%22Takedowns%20%2F%2015%20Minutes%22%2C%22a%22%3A%220.00%22%2C%22b%22%3A%22N%2FA%22%7D%2C%7B%22label%22%3A%22Takedown%20Accuracy%22%2C%22a%22%3A%220%25%22%2C%22b%22%3A%22N%2FA%22%7D%2C%7B%22label%22%3A%22Takedown%20Defense%22%2C%22a%22%3A%2286%25%22%2C%22b%22%3A%22N%2FA%22%7D%2C%7B%22label%22%3A%22Submission%20Attempts%20%2F%2015%22%2C%22a%22%3A%220.00%22%2C%22b%22%3A%22N%2FA%22%7D%5D%2C%22sourceA%22%3A%7B%22fighterId%22%3A%22damian-pinas%22%2C%22ufcStatsId%22%3A%22fdd22e895a70e4a8%22%2C%22mode%22%3A%22site-ufcstats-mirror%22%2C%22fetchedAt%22%3A%222026-12-01%22%2C%22latestBoutDate%22%3A%222026-10-03%22%2C%22bookingDate%22%3A%222026-12-12%22%2C%22sourceUrl%22%3A%22https%3A%2F%2Fufcstats.com%2Ffighter-details%2Ffdd22e895a70e4a8%22%7D%2C%22sourceB%22%3A%7B%22fighterId%22%3A%22ufcstats-54c2576b7f2f1f57%22%2C%22ufcStatsId%22%3A%2254c2576b7f2f1f57%22%2C%22mode%22%3A%22site-ufcstats-mirror%22%2C%22fetchedAt%22%3A%222026-12-01%22%2C%22latestBoutDate%22%3A%22%22%2C%22bookingDate%22%3A%222026-12-12%22%2C%22sourceUrl%22%3A%22https%3A%2F%2Fufcstats.com%2Ffighter-details%2F54c2576b7f2f1f57%22%7D%7D">
 <div class="fight-stats-sleek"><div class="fs-shell"><div class="fs-header"><div class="fs-fighter fs-fighter-left"><span class="fs-side-label">RED CORNER</span><strong>Damian Pinas</strong></div><div class="fs-header-center"><strong>STATS</strong><i></i></div><div class="fs-fighter fs-fighter-right"><span class="fs-side-label">BLUE CORNER</span><strong>Christopher Ewert</strong></div></div><div class="fs-section"><div class="fs-section-title"><span>Striking</span></div><div class="fs-stat-row"><strong>5.30</strong><span>Significant Strikes / Minute</span><strong>N/A</strong></div><div class="fs-stat-row"><strong>5.19</strong><span>Sig. Strikes Absorbed / Minute</span><strong>N/A</strong></div><div class="fs-stat-row"><strong>71%</strong><span>Striking Accuracy</span><strong>N/A</strong></div><div class="fs-stat-row"><strong>41%</strong><span>Striking Defense</span><strong>N/A</strong></div></div><div class="fs-section fs-section-grappling"><div class="fs-section-title"><span>Grappling</span></div><div class="fs-stat-row"><strong>0.00</strong><span>Takedowns / 15 Minutes</span><strong>N/A</strong></div><div class="fs-stat-row"><strong>0%</strong><span>Takedown Accuracy</span><strong>N/A</strong></div><div class="fs-stat-row"><strong>86%</strong><span>Takedown Defense</span><strong>N/A</strong></div><div class="fs-stat-row"><strong>0.00</strong><span>Submission Attempts / 15</span><strong>N/A</strong></div></div></div></div>
 </section>
-### Fight breakdown
-
-Pinas catching Pulyaev with the uppercut by the fence is what sticks with me. Once he has somebody backing straight up, he gets to his power fast. Three UFC fights and nobody's made him come out for a second round yet. [UFC 332 recap](https://www.ufc.com/news/ufc-332-silva-vs-wang-prelims-results)
-
-Ewert is a real 205er coming off a first-round finish for the MFL belt. I want to know what happens when Pinas hits a guy who's used to taking these shots at light heavyweight. Ewert has enough pop to make the first exchange interesting, too. [Ewert booking and recent form](https://www.mmafighting.com/ufc/523986/damian-pinas-gets-replacement-opponent-for-ufc-335)
-
-I'd feel better about Ewert if he'd had a full camp to make this a longer fight. Coming in late and trading with Pinas early feels like a tough way to find out how his power carries up.
-
-I'm taking Pinas by first-round KO. If Ewert can get him into the second, that's the part I really want to see.
-
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
 </section>
