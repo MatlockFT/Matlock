@@ -163,7 +163,7 @@ I'd like to see Moreno wrestle in this matchup. His takedown accuracy hasn't bee
 
 The Kavanagh fights are worth looking at, too. Johnson knocked him out in a fight he was losing, whereas Moreno had 25 minutes to work with and struggled to get much going. I don't put a whole lot of stock into MMA math, but I do think Johnson's ability to hurt opponents is being overlooked here. He's scored as many knockdowns in the UFC as Moreno despite having roughly 153 fewer minutes of fight time.
 
-I expect Moreno to have the better of the opening round, but I'm not convinced he'll be able to keep Johnson on the ground for extended periods. If this turns into a competitive kickboxing match, Johnson's work to the legs and body could pay dividends in the third round. Moreno has historically been a pretty good third-round fighter himself, though.
+I expect Moreno to have the better of the opening round, but I'm not convinced he'll be able to keep Johnson on the ground for extended periods. If this turns into a competitive kickboxing match, Johnson's work to the legs and body could pay dividends in the third round. Moreno has historically been a pretty good third round fighter himself, though.
 
 I'm going to give Moreno the slight edge here based on his boxing and ability to mix in his wrestling. I do see Johnson as a live underdog, though, especially given how well he performs in the later stages of fights. I wouldn't be surprised to see Johnson take the third round and make things uncomfortable for Moreno, but give me Moreno to edge out a competitive 29–28 decision.
 
