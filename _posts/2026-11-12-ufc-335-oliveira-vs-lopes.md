@@ -188,13 +188,7 @@ Moreno may be two years younger than Johnson, but I wouldn't necessarily conside
 </section>
 ### Fight breakdown
 
-Phillips has a real shot at making this awkward early. He's quick enough to land a kick from outside, then change levels when Ewing steps in behind his hands. I like him a lot more when he's making guys guess like that. [Phillips' UFC record](https://www.ufc.com/athlete/kyler-phillips)
 
-Ewing looked comfortable taking the extra beat in the pocket against Wellmaker, and he was still landing hard to the body in the third against Estevam. That matters more to me here than his strikes per minute off two UFC fights. [Ewing vs. Estevam](https://www.ufc.com/index.php/news/monthly-report-april-2026)
-
-I can see Phillips banking the first with the wrestling. If Ewing gets back up and goes right back to the body, how many times can Kyler get that same takedown before the entries start getting slower?
-
-Give me Ewing by decision. I think he gets more of the fight he wants as it goes.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
