@@ -145,13 +145,7 @@ I'll side with Pavlovich to catch Pereira early and win by first-round knockout.
 </section>
 ### Fight breakdown
 
-Moreno needed a third-round takedown in a close one with Joseph Morales. That's the part I want to see earlier here. His jab is a lot more useful when Johnson has to think about a shot coming behind it. [Noche UFC recap](https://www.ufc.com/index.php/news/scorecard-noche-ufc-silva-vs-delgado-glendale)
 
-Johnson switches stances, keeps working and is comfortable making you fight again as soon as you think the exchange is over. He pulled a Scottish twister out of a scramble against Chapolin, so I'd be careful assuming a takedown ends the conversation. [UFC 330 recap](https://www.ufc.com/news/ufc-330-prelims-results)
-
-If Moreno spends two rounds trading single shots, I can see Johnson taking over on volume. I trust Moreno a little more to finish the better exchanges and change the look when Johnson starts finding his rhythm.
-
-I'll take Moreno by decision. Something like 29–28 feels about right.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
