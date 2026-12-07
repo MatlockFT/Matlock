@@ -30,3 +30,30 @@ test('all eight reviewed Lord fights resolve only to the featherweight identity'
   assert.equal(reviewedRosterIdentity({...fighter,source:'https://www.ufc.com/athlete/other-jean-silva'},ids),null);
   assert.equal(reviewedRosterIdentity({...fighter,division:'Heavyweight'},ids),null);
 });
+
+import { canonicalizeWriterMirrorRows } from './ufcstats.mjs';
+
+const canonicalEvent='Noche UFC: Lopes vs. Silva';
+const aliasEvent='UFC Fight Night: Lopes vs. Silva';
+const canonicalResult={EVENT:canonicalEvent,BOUT:'Diego Lopes vs. Jean Silva',OUTCOME:'W/L',ROUND:'2',TIME:'4:48',URL:'http://ufcstats.com/fight-details/de1a3734be60e6a1'};
+const aliasResult={...canonicalResult,EVENT:aliasEvent};
+const sampleRows=[{EVENT:canonicalEvent,BOUT:canonicalResult.BOUT,ROUND:'Round 1',FIGHTER:'Jean Silva','SIG.STR.':'10 of 20'},{EVENT:canonicalEvent,BOUT:canonicalResult.BOUT,ROUND:'Round 1',FIGHTER:'Diego Lopes','SIG.STR.':'43 of 77'}];
+const aliasRows=sampleRows.map(row=>({...row,EVENT:aliasEvent}));
+const eventDates=new Map([['nocheufclopesvssilva','2025-09-13']]);
+test('mirror aliases count one dated bout and one set of round statistics',()=>{
+  const output=canonicalizeWriterMirrorRows([aliasResult,canonicalResult],[...aliasRows,...sampleRows],eventDates);
+  assert.deepEqual(output.fightRows,[canonicalResult]);
+  assert.deepEqual(output.statRows,sampleRows);
+  assert.equal(output.duplicateFightRows,1);
+  assert.equal(output.duplicateStatGroups,1);
+});
+test('stats under an alternate event name attach to the dated result',()=>{
+  const output=canonicalizeWriterMirrorRows([canonicalResult,aliasResult],aliasRows,eventDates);
+  assert.deepEqual(output.statRows,sampleRows);
+});
+test('different fight IDs remain separate, and conflicting aliases are rejected',()=>{
+  const other={...canonicalResult,EVENT:'UFC 400',URL:'http://ufcstats.com/fight-details/1234567890abcdef'};
+  assert.equal(canonicalizeWriterMirrorRows([canonicalResult,other],sampleRows,eventDates).fightRows.length,2);
+  assert.throws(()=>canonicalizeWriterMirrorRows([canonicalResult,{...aliasResult,OUTCOME:'L/W'}],[],eventDates),/Conflicting result aliases/);
+  assert.throws(()=>canonicalizeWriterMirrorRows([canonicalResult,aliasResult],[...sampleRows,{...aliasRows[0],'SIG.STR.':'11 of 20'},aliasRows[1]],eventDates),/Conflicting round-stat aliases/);
+});

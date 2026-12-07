@@ -1,4 +1,5 @@
 import { clean, key } from './ufc.mjs';
+import { fightSourceId } from './fighter-identity.mjs';
 
 const MONTHS = {
   jan: '01', january: '01', feb: '02', february: '02', mar: '03', march: '03', apr: '04', april: '04',
@@ -203,4 +204,62 @@ export function parseMirrorHistory(fightCsv, eventCsv, cutoff = new Date().toISO
     });
   }
   return [...fights.values()].sort((a, b) => b.date.localeCompare(a.date) || a.sourceUrl.localeCompare(b.sourceUrl));
+}
+
+// Writer consumes the result and round-stat mirrors together. Stable fight IDs,
+// not alternate event labels, determine the identity of a statistical sample.
+export function canonicalizeWriterMirrorRows(fightRows, statRows, eventDates) {
+  const joinKey = row => key(row.EVENT) + '|' + key(row.BOUT);
+  const rowSignature = (row, excluded) => JSON.stringify(Object.entries(row)
+    .filter(([field]) => !excluded.includes(field)).sort(([a], [b]) => a.localeCompare(b)));
+  const byId = new Map();
+  const aliases = new Map();
+  let duplicateFightRows = 0, duplicateStatGroups = 0;
+  for (const row of fightRows) {
+    const alias = joinKey(row);
+    const id = fightSourceId(row.URL) || 'unlinked:' + alias;
+    const date = eventDates.get(key(row.EVENT)) || null;
+    const prior = byId.get(id);
+    if (prior) {
+      duplicateFightRows++;
+      if (rowSignature(prior.row, ['EVENT', 'URL']) !== rowSignature(row, ['EVENT', 'URL']) ||
+          (prior.date && date && prior.date !== date)) {
+        throw new Error('Conflicting result aliases for UFCStats fight ' + id);
+      }
+      if (!prior.date && date) byId.set(id, { row, date });
+    } else byId.set(id, { row, date });
+    if (!aliases.has(alias)) aliases.set(alias, id);
+    else if (aliases.get(alias) !== id) aliases.set(alias, null);
+  }
+  const rowsByAlias = new Map();
+  for (const row of statRows) {
+    const alias = joinKey(row);
+    if (!aliases.get(alias)) continue;
+    const rows = rowsByAlias.get(alias) || [];
+    rows.push(row);
+    rowsByAlias.set(alias, rows);
+  }
+  const statGroups = new Map();
+  for (const [alias, rows] of rowsByAlias) {
+    const id = aliases.get(alias);
+    const signature = JSON.stringify(rows.map(row => rowSignature(row, ['EVENT', 'BOUT'])).sort());
+    const prior = statGroups.get(id);
+    if (prior) {
+      duplicateStatGroups++;
+      if (prior.signature !== signature) throw new Error('Conflicting round-stat aliases for UFCStats fight ' + id);
+    }
+    if (!prior || alias === joinKey(byId.get(id).row)) statGroups.set(id, { rows, signature });
+  }
+  const canonicalStats = [];
+  for (const [id, group] of statGroups) {
+    const canonical = byId.get(id).row;
+    // Relink a stats-only alias to the dated canonical result, not a guessed event.
+    for (const row of group.rows) canonicalStats.push({ ...row, EVENT: canonical.EVENT, BOUT: canonical.BOUT });
+  }
+  return {
+    fightRows: [...byId.values()].map(entry => entry.row),
+    statRows: canonicalStats,
+    duplicateFightRows,
+    duplicateStatGroups
+  };
 }

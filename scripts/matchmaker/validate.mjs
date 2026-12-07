@@ -1,3 +1,6 @@
+import { reviewedRosterIdentity } from './sources/fighter-identity.mjs';
+import { key } from './sources/ufc.mjs';
+
 export function validateData(data) {
   const assert = (ok, message) => { if (!ok) throw new Error(message); };
   assert(data.schemaVersion === 1 && Number.isFinite(Date.parse(data.generatedAt)), 'Invalid schema/date');
@@ -46,7 +49,13 @@ export function validateData(data) {
       assert(Array.isArray(f.meetingCoverage.missingProfileBouts), `Fighter missing profile reconciliation status: ${f.id}`);
       if (f.meetingCoverage.verified) {
         const method = f.meetingCoverage.identityMethod;
-        assert(['stable-ufcstats-id', 'exact-name', 'unique-alias', 'fight-signature', 'ledger-name'].includes(method), `Invalid identity method for ${f.id}`);
+        assert(['stable-ufcstats-id', 'exact-name', 'unique-alias', 'fight-signature', 'ledger-name', 'reviewed-source-identity'].includes(method), `Invalid identity method for ${f.id}`);
+        if (method === 'reviewed-source-identity') {
+          const sourceId = f.meetingCoverage.ufcStatsId;
+          // Accept this method only if the existing reviewed resolver confirms the exact identity.
+          const reviewed = reviewedRosterIdentity(f, new Map([[key(f.name), [sourceId]]]));
+          assert(reviewed && reviewed === sourceId, `Unreviewed source identity for ${f.id}`);
+        }
         if (method === 'ledger-name') {
           assert(!f.meetingCoverage.ufcStatsId && typeof f.meetingCoverage.ledgerNameKey === 'string' && f.meetingCoverage.ledgerNameKey.length >= 3, `Ledger-name identity is incomplete for ${f.id}`);
         } else {
