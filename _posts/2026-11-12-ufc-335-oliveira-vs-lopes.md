@@ -159,7 +159,13 @@ What stands out to me about Johnson is how much better he tends to perform as hi
 
 Johnson's biggest problem has been dealing with persistent wrestlers. He's conceded 43 takedowns in 16 UFC fights, most recently giving up six against Asu Almabayev before being submitted in the third round. He's good at getting back to his feet, but that doesn't necessarily stop his opponents from taking him right back down.
 
-I'd like to see Moreno wrestle in this matchup. His takedown accuracy hasn't been great lately, but he was able to complete both of
+I'd like to see Moreno wrestle in this matchup. His takedown accuracy hasn't been great lately, but he was able to complete both of his attempts against Morales, and I think there will be opportunities to take Johnson's back as he works his way back to his feet.
+
+The Kavanagh fights are worth looking at, too. Johnson knocked him out in a fight he was losing, whereas Moreno had 25 minutes to work with and struggled to get much going. I don't put a whole lot of stock into MMA math, but I do think Johnson's ability to hurt opponents is being overlooked here. He's scored as many knockdowns in the UFC as Moreno despite having roughly 153 fewer minutes of fight time.
+
+I expect Moreno to have the better of the opening round, but I'm not convinced he'll be able to keep Johnson on the ground for extended periods. If this turns into a competitive kickboxing match, Johnson's work to the legs and body could pay dividends in the third round. Moreno has historically been a pretty good third-round fighter himself, though.
+
+I'm going to give Moreno the slight edge here based on his boxing, defensive grappling and ability to mix in his wrestling. I wouldn't be surprised if Johnson takes the third round and makes things uncomfortable for Moreno, but give me Moreno to win a competitive 29–28 decision.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
