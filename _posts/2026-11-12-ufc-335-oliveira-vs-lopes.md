@@ -248,7 +248,7 @@ That being said, I like Pasley's options here. He doesn't need to get into a fir
 </section>
 Cavalcanti has quietly put together a pretty good run in the UFC, winning her first five fights before dropping a decision to Ketlen Vieira. She's a disciplined striker who uses her length well, works behind a jab and mixes in kicks to keep her opponents at range. She maintains a good pace, too, having outlanded every one of her UFC opponents in the third round.
 
-Her takedown defense has been pretty solid, but the Vieira fight exposed a weakness that's worth considering in this matchup. Cavalcanti outlanded Vieira 53–30 in significant strikes and defended three of four takedown attempts, yet spent nearly an entire round underneath her. She does a good job of keeping fights standing, but getting back to her feet is another story.
+Her takedown defense has been pretty solid, but the Vieira fight exposed a weakness that's worth considering in this matchup. Cavalcanti had the better of the striking exchanges and stuffed most of Vieira's takedowns, but the one time Vieira got her down, she kept her there for nearly an entire round. She does a good job of keeping fights standing, but my concern with Cavalcanti is how little urgency she showed in getting back to her feet once Vieira took her down.
 
 Michelle Montague is an accomplished freestyle wrestler who won her first six professional fights by rear-naked choke. She's spent nearly 21 of her 30 minutes of UFC competition controlling her opponents and does a good job of landing punches and elbows from top position.
 
