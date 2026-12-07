@@ -21,6 +21,7 @@ on:
       - "scripts/writer/opponent-quality.mjs"
       - "scripts/writer/opponent-quality.test.mjs"
       - "scripts/matchmaker/build-writer-fighters.mjs"
+      - "_writer/fighter-records.js"
       - "_netlify-auth/netlify/functions/_writer-career-fallback.mjs"
 
 permissions:
@@ -40,6 +41,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             _netlify-auth/netlify/functions
+            _writer
             _posts
             assets/data
             scripts/matchmaker

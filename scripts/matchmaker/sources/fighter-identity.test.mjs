@@ -17,3 +17,16 @@ test('reviewed roster ID requires actual profile and division',()=>{
   assert.equal(reviewedRosterIdentity(fighter,directory),fly);
   assert.equal(reviewedRosterIdentity({...fighter,division:'Middleweight'},directory),null);
 });
+
+// Same-name Jean Silva identities: Lord's verified fights never attach to White Bear.
+test('all eight reviewed Lord fights resolve only to the featherweight identity',()=>{
+  const lord='52ef95b5860fb28c', whiteBear='9211aae062b799d6';
+  const ids=new Map([['jeansilva',[whiteBear,lord]]]);
+  for(const id of ["034c04e480d87b8f","de1a3734be60e6a1","836a188a90e479a5","8c540eb4afe8c43e","8ef7723b6a8b45e1","54de03e04f571735","2b7883b304b3df1c","0494ebcee93e717b"]) assert.equal(resolveFightSide('Jean Silva',id,ids),lord);
+  assert.equal(resolveFightSide('Jean Silva','0000000000000000',ids),null);
+  assert.equal(isAmbiguousName('Jean Silva',ids),true);
+  const fighter={id:'jean-silva',name:'Jean Silva',source:'https://www.ufc.com/athlete/jean-silva',division:'Featherweight'};
+  assert.equal(reviewedRosterIdentity(fighter,ids),lord);
+  assert.equal(reviewedRosterIdentity({...fighter,source:'https://www.ufc.com/athlete/other-jean-silva'},ids),null);
+  assert.equal(reviewedRosterIdentity({...fighter,division:'Heavyweight'},ids),null);
+});
