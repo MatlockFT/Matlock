@@ -240,8 +240,15 @@ async function resolvePostPath(input) {
     const path='_posts/'+name;
     let source='';
     try { source=await fs.readFile(path,'utf8'); } catch { continue; }
+    if(!/^published:\s*false\s*$/mi.test(source)) continue;
     if(!source.includes('data-writer-block="tale"')) continue;
-    if(/^published:\s*false\s*$/mi.test(source)) return path;
+    // Selection and rewriting must use the same supported Tale markup. Custom
+    // article graphics are not safe to rewrite with the standard refresh routine.
+    if(!extractTaleConfigs(source).length){
+      console.warn('Skipping draft with custom or unsupported Tale graphics: '+path);
+      continue;
+    }
+    return path;
   }
   return null;
 }
@@ -449,7 +456,7 @@ if(!POST_PATH){
 console.log('Opponent-strength article: '+POST_PATH);
 const markdown=await fs.readFile(POST_PATH,'utf8');
 const configs=extractTaleConfigs(markdown);
-if(!configs.length) throw new Error('No Tale blocks found in '+POST_PATH);
+if(!configs.length) throw new Error('No standard Tale blocks found in '+POST_PATH+'; custom graphics require a compatible refresh path.');
 
 const writerData=await readJson(WRITER_PATH,{fighters:[]});
 const directory=new Map((writerData.fighters||[]).map(fighter=>[normalize(fighter.name),fighter]));

@@ -146,7 +146,11 @@ jobs:
           const bulldog = data.fighters.find(f => f.ufcStatsId === '294aa73dbf37d281');
           const blindado = data.fighters.find(f => f.ufcStatsId === '12ebd7d157e91701');
           if (!bulldog || !blindado || bulldog.id === blindado.id) throw new Error('Distinct Bruno Silva identities missing.');
-          if (bulldog.ufcRecord !== '5-6-0' || blindado.ufcRecord !== '4-7-0') throw new Error('Bruno Silva historical attribution changed; review new fight IDs before publishing.');
+          // The 12 reviewed Bulldog bouts include the overturned Khalid Taha fight (NC).
+          // These regression expectations cover the audited mirror; future source fight IDs require review.
+          if (bulldog.ufcRecord !== '5-6-0 (1 NC)' || blindado.ufcRecord !== '4-7-0') {
+            throw new Error(`Bruno Silva historical attribution changed (Bulldog: ${bulldog.ufcRecord}; Blindado: ${blindado.ufcRecord}); review new fight IDs before publishing.`);
+          }
           if (!bulldog.stats || !blindado.stats || bulldog.stats.sample.fights > 12 || blindado.stats.sample.fights > 11) throw new Error('Bruno Silva mixed or absent stat sample.');
           const duplicateStatsIds = data.fighters
             .filter(f => f.ufcStatsId)
