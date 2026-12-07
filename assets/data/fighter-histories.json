@@ -1,5 +1,5 @@
 {
-  "version": 93,
+  "version": 94,
   "event": "Multiple UFC events",
   "eventDate": "2026-10-31",
   "fighters": {
@@ -22881,8 +22881,8 @@
       "slug": "jared-gordon",
       "name": "Jared Gordon",
       "subtitle": "Career chronology",
-      "record": "21-9 (1 NC)",
-      "ufcRecord": "9-8-0 (1 NC)",
+      "record": "21-10-0 (1 NC)",
+      "ufcRecord": "9-9-0 (1 NC)",
       "division": "Lightweight",
       "items": [
         {
@@ -22948,14 +22948,6 @@
           "detail": "Gordon was hospitalized before a planned UFC 211 debut against Michel Quinones after developing symptoms he described as food poisoning. UFC physicians deemed him unfit to fight, and the bout was rescheduled for June 25 in Oklahoma City.",
           "sourceLabel": "UFC · official cancellation notice",
           "source": "https://www.ufc.com/news/gordon-out-ufc-211-featherweight-fight"
-        },
-        {
-          "date": "Nov. 14, 2026",
-          "label": "Scheduled: Melquizael Costa at UFC 334",
-          "kind": "upcoming",
-          "detail": "Gordon is booked to face Melquizael Costa in a lightweight bout at UFC 334: Gane vs. Hokit at Madison Square Garden in New York City. The bout is scheduled only, not a completed result; Gordon enters 21–9 with one no contest (UFC 9–8, one NC).",
-          "sourceLabel": "Heavy.com · confirmed booking report",
-          "source": "https://heavy.com/sports/ufc/ufc-lightweight-ufc-334-new-york/"
         },
         {
           "date": "Feb. 5, 2011",
@@ -23204,8 +23196,33 @@
           "detail": "Lost to Jim Miller at UFC 328: Chimaev vs. Strickland. Submission (guillotine choke), Round 1 (3:29). Jim Miller caught Gordon in a first-round guillotine choke in Newark. Gordon's record became 21–9 with one no contest (UFC 9–8, one NC). Professional MMA record after the bout: 21–9 (1 NC). UFC record: 9–8 (1 NC).",
           "sourceLabel": "UFC · completed fight history",
           "source": "https://www.ufc.com/athlete/jared-gordon"
+        },
+        {
+          "date": "Nov. 14, 2026",
+          "label": "LOSS · Melquizael Costa · UFC 334",
+          "kind": "loss",
+          "detail": "Lost by unanimous decision at Madison Square Garden, Round 3 (5:00). All three judges scored the fight 29–28 for Costa. Professional MMA record after the bout: 21–10 (1 NC). UFC record: 9–9 (1 NC).",
+          "sourceLabel": "UFC · official scorecards",
+          "source": "https://www.ufc.com/news/polymarket-ufc-334-gane-vs-hokit-official-scorecards"
+        },
+        {
+          "date": "Dec. 7, 2026",
+          "label": "Short-notice King Green rematch confirmed",
+          "kind": "booking",
+          "detail": "Booked at 165 pounds, four weeks after fighting Costa. First encounter ended in a no contest in April 2023.",
+          "sourceLabel": "Sherdog · late booking",
+          "source": "https://www.sherdog.com/news/news/UFC-335-adds-two-fights-to-card-headlined-by-Oliveira-vs-Lopes-203896"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · King Green · UFC 335",
+          "kind": "upcoming",
+          "detail": "Three-round 165-pound catchweight rematch. Scheduled at T-Mobile Arena, Las Vegas; not a completed result.",
+          "sourceLabel": "UFC · event preview",
+          "source": "https://www.ufc.com.br/news/how-watch-and-stream-ufc"
         }
-      ]
+      ],
+      "lastReviewed": "2026-12-07"
     },
     "Evan Elder": {
       "slug": "evan-elder",
@@ -42680,9 +42697,1026 @@
         }
       ],
       "lastReviewed": "2026-12-01"
+    },
+    "King Green": {
+      "slug": "king-green",
+      "name": "King Green",
+      "subtitle": "Career chronology",
+      "record": "36-18-1 (1 NC)",
+      "ufcRecord": "17-13-1 (1 NC)",
+      "division": "Lightweight",
+      "items": [
+        {
+          "date": "Sep. 9, 1986",
+          "label": "Born Bobby Green in San Bernardino, California",
+          "kind": "background",
+          "detail": "Born September 9, 1986. Known professionally as Bobby Green until his legal name change in 2024.",
+          "sourceLabel": "Sherdog · biography",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "High school years",
+          "label": "Competes in scholastic wrestling",
+          "kind": "training",
+          "detail": "Reports placing twice at the state level in high school wrestling. Exact years and placements remain unverified.",
+          "sourceLabel": "UFC · athlete Q&A",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Jan. 19, 2008",
+          "label": "WIN · Neal Abrams · TFA 9",
+          "kind": "win",
+          "detail": "Defeated Neal Abrams at TFA 9. TKO (punches), Round 3 (1:12). Professional debut. Professional MMA record after the bout: 1-0-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Feb. 23, 2008",
+          "label": "WIN · Enrique Briones · UCM 5: Deadly Zone",
+          "kind": "win",
+          "detail": "Defeated Enrique Briones at UCM 5: Deadly Zone. Submission (guillotine choke), Round 1 (0:48). Professional MMA record after the bout: 2-0-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Mar. 7, 2008",
+          "label": "LOSS · Josh Gaskins · Valor Fighting: Fight Night",
+          "kind": "loss",
+          "detail": "Lost to Josh Gaskins at Valor Fighting: Fight Night. Unanimous decision, Round 3 (3:00). Professional MMA record after the bout: 2-1-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Mar. 8, 2008",
+          "label": "WIN · Herman Terrado · Cage of Fire 11: No Mercy",
+          "kind": "win",
+          "detail": "Defeated Herman Terrado at Cage of Fire 11: No Mercy. Submission (guillotine choke), Round 3 (1:28). Professional MMA record after the bout: 3-1-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Mar. 22, 2008",
+          "label": "WIN · Raymond Ayala · TFA 10",
+          "kind": "win",
+          "detail": "Defeated Raymond Ayala at TFA 10. Submission (choke), Round 2 (1:59). Professional MMA record after the bout: 4-1-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Jun. 28, 2008",
+          "label": "WIN · Santiago Manzanares · Warriors Fighting Championship",
+          "kind": "win",
+          "detail": "Defeated Santiago Manzanares at Warriors Fighting Championship. Split decision, Round 3 (3:00). First of three wins listed on the same event date. Professional MMA record after the bout: 5-1-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Jun. 28, 2008",
+          "label": "WIN · Israel Giron · Warriors Fighting Championship",
+          "kind": "win",
+          "detail": "Defeated Israel Giron at Warriors Fighting Championship. KO, Round 1 (2:47). Professional MMA record after the bout: 6-1-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Jun. 28, 2008",
+          "label": "WIN · Rafael Salomao · Warriors Fighting Championship",
+          "kind": "win",
+          "detail": "Defeated Rafael Salomao at Warriors Fighting Championship. TKO, Round 1 (4:10). Professional MMA record after the bout: 7-1-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Jul. 12, 2008",
+          "label": "WIN · Toby Grear · TFA 11: Pounding at the Pyramid",
+          "kind": "win",
+          "detail": "Defeated Toby Grear at TFA 11: Pounding at the Pyramid. TKO (punches), Round 2 (3:25). Ended his first professional year 8–1. Professional MMA record after the bout: 8-1-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Jan. 24, 2009",
+          "label": "LOSS · Dan Lauzon · Affliction: Day of Reckoning",
+          "kind": "loss",
+          "detail": "Lost to Dan Lauzon at Affliction: Day of Reckoning. Submission (rear-naked choke), Round 1 (4:55). Professional MMA record after the bout: 8-2-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Feb. 27, 2009",
+          "label": "WIN · John Ulloa · KOTC: Immortal",
+          "kind": "win",
+          "detail": "Defeated John Ulloa at KOTC: Immortal. Submission (armbar), Round 1 (exact finishing time unavailable). A database lists 0:00; the precise time is unverified. Professional MMA record after the bout: 9-2-0.",
+          "sourceLabel": "Fight Atlas · timing unavailable",
+          "source": "https://www.fightatlasmma.com/fighters/king-green"
+        },
+        {
+          "date": "Oct. 3, 2009",
+          "label": "WIN · Jeff Torch · KOTC: Jolted",
+          "kind": "win",
+          "detail": "Defeated Jeff Torch at KOTC: Jolted. TKO (submission to punches), Round 1 (1:29). Professional MMA record after the bout: 10-2-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Nov. 20, 2009",
+          "label": "WIN · Sevak Magakian · Respect in the Cage 2",
+          "kind": "win",
+          "detail": "Defeated Sevak Magakian at Respect in the Cage 2. TKO (punches), Round 1 (2:24). Professional MMA record after the bout: 11-2-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Dec. 3, 2009",
+          "label": "LOSS · David Mitchell · TPF 2: Brawl in the Hall",
+          "kind": "loss",
+          "detail": "Lost to David Mitchell at TPF 2: Brawl in the Hall. Submission (toe hold), Round 1 (0:54). Professional MMA record after the bout: 11-3-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Dec. 17, 2009",
+          "label": "WIN · Charles Bennett · KOTC: Fight 4 Hope",
+          "kind": "win",
+          "detail": "Defeated Charles Bennett at KOTC: Fight 4 Hope. KO (punch), Round 1 (2:17). Professional MMA record after the bout: 12-3-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Feb. 25, 2010",
+          "label": "WIN · Ricky Legere Jr. · KOTC: Arrival",
+          "kind": "win",
+          "detail": "Defeated Ricky Legere Jr. at KOTC: Arrival. TKO (punches), Round 1 (4:27). Won the KOTC junior welterweight championship. Professional MMA record after the bout: 13-3-0.",
+          "sourceLabel": "KOTC title lineage",
+          "source": "https://en.wikipedia.org/wiki/List_of_King_of_the_Cage_champions"
+        },
+        {
+          "date": "Aug. 13, 2010",
+          "label": "WIN · Daron Cruickshank · KOTC: Imminent Danger",
+          "kind": "win",
+          "detail": "Defeated Daron Cruickshank at KOTC: Imminent Danger. Submission (guillotine choke), Round 2 (2:39). Defended the KOTC junior welterweight title. Professional MMA record after the bout: 14-3-0.",
+          "sourceLabel": "KOTC title lineage",
+          "source": "https://en.wikipedia.org/wiki/List_of_King_of_the_Cage_champions"
+        },
+        {
+          "date": "Oct. 7, 2010",
+          "label": "LOSS · Tim Means · KOTC: Inferno",
+          "kind": "loss",
+          "detail": "Lost to Tim Means at KOTC: Inferno. TKO (retirement), Round 2 (5:00). Lost the KOTC junior welterweight title. Professional MMA record after the bout: 14-4-0.",
+          "sourceLabel": "KOTC title lineage",
+          "source": "https://en.wikipedia.org/wiki/List_of_King_of_the_Cage_champions"
+        },
+        {
+          "date": "Apr. 21, 2011",
+          "label": "WIN · Dom O'Grady · KOTC: Moral Victory",
+          "kind": "win",
+          "detail": "Defeated Dom O'Grady at KOTC: Moral Victory. Unanimous decision, Round 5 (5:00). Won the KOTC lightweight title. Professional MMA record after the bout: 15-4-0.",
+          "sourceLabel": "KOTC title lineage",
+          "source": "https://en.wikipedia.org/wiki/List_of_King_of_the_Cage_champions"
+        },
+        {
+          "date": "Jul. 30, 2011",
+          "label": "LOSS · Gesias Cavalcante · Strikeforce: Fedor vs. Henderson",
+          "kind": "loss",
+          "detail": "Lost to Gesias Cavalcante at Strikeforce: Fedor vs. Henderson. Split decision, Round 3 (5:00). Strikeforce debut. Professional MMA record after the bout: 15-5-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Sep. 23, 2011",
+          "label": "WIN · Charon Spain · Strikeforce Challengers 19",
+          "kind": "win",
+          "detail": "Defeated Charon Spain at Strikeforce Challengers 19. Submission (arm-triangle choke), Round 2 (2:54). Professional MMA record after the bout: 16-5-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Nov. 18, 2011",
+          "label": "WIN · J.P. Reese · Strikeforce Challengers 20",
+          "kind": "win",
+          "detail": "Defeated J.P. Reese at Strikeforce Challengers 20. Submission (rear-naked choke), Round 3 (2:25). Professional MMA record after the bout: 17-5-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "May 19, 2012",
+          "label": "WIN · James Terry · Strikeforce: Barnett vs. Cormier",
+          "kind": "win",
+          "detail": "Defeated James Terry at Strikeforce: Barnett vs. Cormier. Split decision, Round 3 (5:00). Professional MMA record after the bout: 18-5-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Aug. 18, 2012",
+          "label": "WIN · Matt Ricehouse · Strikeforce: Rousey vs. Kaufman",
+          "kind": "win",
+          "detail": "Defeated Matt Ricehouse at Strikeforce: Rousey vs. Kaufman. Unanimous decision, Round 3 (5:00). Completed his Strikeforce tenure at 4–1. Professional MMA record after the bout: 19-5-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/King-Green-27953"
+        },
+        {
+          "date": "Feb. 2, 2013",
+          "label": "WIN · Jacob Volkmann · UFC 156",
+          "kind": "win",
+          "detail": "Defeated Jacob Volkmann at UFC 156. Submission (rear-naked choke), Round 3 (4:25). UFC debut. Professional MMA record after the bout: 20-5-0. UFC record: 1-0-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Nov. 6, 2013",
+          "label": "WIN · James Krause · UFC Fight Night: Fight for the Troops 3",
+          "kind": "win",
+          "detail": "Defeated James Krause at UFC Fight Night: Fight for the Troops 3. TKO (body kick), Round 1 (3:50). Professional MMA record after the bout: 21-5-0. UFC record: 2-0-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Dec. 14, 2013",
+          "label": "WIN · Pat Healy · UFC on Fox 9",
+          "kind": "win",
+          "detail": "Defeated Pat Healy at UFC on Fox 9. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 22-5-0. UFC record: 3-0-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Jul. 26, 2014",
+          "label": "WIN · Josh Thomson · UFC on Fox 12",
+          "kind": "win",
+          "detail": "Defeated Josh Thomson at UFC on Fox 12. Split decision, Round 3 (5:00). Professional MMA record after the bout: 23-5-0. UFC record: 4-0-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Nov. 22, 2014",
+          "label": "LOSS · Edson Barboza · UFC Fight Night: Edgar vs. Swanson",
+          "kind": "loss",
+          "detail": "Lost to Edson Barboza at UFC Fight Night: Edgar vs. Swanson. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 23-6-0. UFC record: 4-1-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Jun. 4, 2016",
+          "label": "LOSS · Dustin Poirier · UFC 199",
+          "kind": "loss",
+          "detail": "Lost to Dustin Poirier at UFC 199. KO (punches), Round 1 (2:53). Professional MMA record after the bout: 23-7-0. UFC record: 4-2-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Apr. 15, 2017",
+          "label": "LOSS · Rashid Magomedov · UFC on Fox 24",
+          "kind": "loss",
+          "detail": "Lost to Rashid Magomedov at UFC on Fox 24. Split decision, Round 3 (5:00). Professional MMA record after the bout: 23-8-0. UFC record: 4-3-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Oct. 7, 2017",
+          "label": "DRAW · Lando Vannata · UFC 216",
+          "kind": "draw",
+          "detail": "Fought Lando Vannata at UFC 216. Split draw, Round 3 (5:00). Professional MMA record after the bout: 23-8-1. UFC record: 4-3-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Jan. 27, 2018",
+          "label": "WIN · Erik Koch · UFC on Fox 27",
+          "kind": "win",
+          "detail": "Defeated Erik Koch at UFC on Fox 27. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 24-8-1. UFC record: 5-3-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Dec. 15, 2018",
+          "label": "LOSS · Drakkar Klose · UFC on Fox 31",
+          "kind": "loss",
+          "detail": "Lost to Drakkar Klose at UFC on Fox 31. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 24-9-1. UFC record: 5-4-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Nov. 16, 2019",
+          "label": "LOSS · Francisco Trinaldo · UFC Fight Night: Błachowicz vs. Jacaré",
+          "kind": "loss",
+          "detail": "Lost to Francisco Trinaldo at UFC Fight Night: Błachowicz vs. Jacaré. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 24-10-1. UFC record: 5-5-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Jun. 20, 2020",
+          "label": "WIN · Clay Guida · UFC on ESPN 11",
+          "kind": "win",
+          "detail": "Defeated Clay Guida at UFC on ESPN 11. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 25-10-1. UFC record: 6-5-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Aug. 1, 2020",
+          "label": "WIN · Lando Vannata · UFC Fight Night: Brunson vs. Shahbazyan",
+          "kind": "win",
+          "detail": "Defeated Lando Vannata at UFC Fight Night: Brunson vs. Shahbazyan. Unanimous decision, Round 3 (5:00). Won the rematch following their 2017 draw. Professional MMA record after the bout: 26-10-1. UFC record: 7-5-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Sep. 12, 2020",
+          "label": "WIN · Alan Patrick · UFC Fight Night: Waterson vs. Hill",
+          "kind": "win",
+          "detail": "Defeated Alan Patrick at UFC Fight Night: Waterson vs. Hill. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 27-10-1. UFC record: 8-5-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Oct. 31, 2020",
+          "label": "LOSS · Thiago Moisés · UFC Fight Night: Hall vs. Silva",
+          "kind": "loss",
+          "detail": "Lost to Thiago Moisés at UFC Fight Night: Hall vs. Silva. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 27-11-1. UFC record: 8-6-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Aug. 7, 2021",
+          "label": "LOSS · Rafael Fiziev · UFC 265",
+          "kind": "loss",
+          "detail": "Lost to Rafael Fiziev at UFC 265. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 27-12-1. UFC record: 8-7-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Nov. 6, 2021",
+          "label": "WIN · Al Iaquinta · UFC 268",
+          "kind": "win",
+          "detail": "Defeated Al Iaquinta at UFC 268. TKO (punches), Round 1 (2:25). Professional MMA record after the bout: 28-12-1. UFC record: 9-7-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Feb. 12, 2022",
+          "label": "WIN · Nasrat Haqparast · UFC 271",
+          "kind": "win",
+          "detail": "Defeated Nasrat Haqparast at UFC 271. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 29-12-1. UFC record: 10-7-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Feb. 26, 2022",
+          "label": "LOSS · Islam Makhachev · UFC Fight Night: Makhachev vs. Green",
+          "kind": "loss",
+          "detail": "Lost to Islam Makhachev at UFC Fight Night: Makhachev vs. Green. TKO (punches), Round 1 (3:23). Accepted the main event on ten days' notice, two weeks after his previous fight. Professional MMA record after the bout: 29-13-1. UFC record: 10-8-1.",
+          "sourceLabel": "MMA Fighting · short-notice history",
+          "source": "https://www.mmafighting.com/2023/11/22/23972344/bobby-green-issues-challenge-for-ufc-austin-after-dan-hooker-forced-out-all-yall-can-get-it"
+        },
+        {
+          "date": "Dec. 17, 2022",
+          "label": "LOSS · Drew Dober · UFC Fight Night: Cannonier vs. Strickland",
+          "kind": "loss",
+          "detail": "Lost to Drew Dober at UFC Fight Night: Cannonier vs. Strickland. KO (punch), Round 2 (2:45). Professional MMA record after the bout: 29-14-1. UFC record: 10-9-1.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Apr. 22, 2023",
+          "label": "NO CONTEST · Jared Gordon · UFC Fight Night: Pavlovich vs. Blaydes",
+          "kind": "nc",
+          "detail": "Fought Jared Gordon at UFC Fight Night: Pavlovich vs. Blaydes. No contest (accidental head clash), Round 1 (4:35). The initial finish was overturned after replay established an accidental head clash. Professional MMA record after the bout: 29-14-1 (1 NC). UFC record: 10-9-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Jul. 29, 2023",
+          "label": "WIN · Tony Ferguson · UFC 291",
+          "kind": "win",
+          "detail": "Defeated Tony Ferguson at UFC 291. Technical submission (arm-triangle choke), Round 3 (4:54). Professional MMA record after the bout: 30-14-1 (1 NC). UFC record: 11-9-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Oct. 7, 2023",
+          "label": "WIN · Grant Dawson · UFC Fight Night: Dawson vs. Green",
+          "kind": "win",
+          "detail": "Defeated Grant Dawson at UFC Fight Night: Dawson vs. Green. KO (punches), Round 1 (0:33). Professional MMA record after the bout: 31-14-1 (1 NC). UFC record: 12-9-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Dec. 2, 2023",
+          "label": "LOSS · Jalin Turner · UFC on ESPN 52",
+          "kind": "loss",
+          "detail": "Lost to Jalin Turner at UFC on ESPN 52. KO (punches), Round 1 (2:49). Turner replaced Dan Hooker after his withdrawal. Professional MMA record after the bout: 31-15-1 (1 NC). UFC record: 12-10-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Apr. 13, 2024",
+          "label": "WIN · Jim Miller · UFC 300",
+          "kind": "win",
+          "detail": "Defeated Jim Miller at UFC 300. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 32-15-1 (1 NC). UFC record: 13-10-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Jul. 8, 2024",
+          "label": "Announces legal name change to King Green",
+          "kind": "milestone",
+          "detail": "Confirmed he had legally changed his first name from Bobby to King. His earlier results remain part of the same career.",
+          "sourceLabel": "MMA Fighting · name change",
+          "source": "https://www.mmafighting.com/2024/7/8/24194210/bobby-green-reveals-he-officially-changed-his-name-to-king"
+        },
+        {
+          "date": "Jul. 27, 2024",
+          "label": "LOSS · Paddy Pimblett · UFC 304",
+          "kind": "loss",
+          "detail": "Lost to Paddy Pimblett at UFC 304. Technical submission (triangle choke), Round 1 (3:22). Professional MMA record after the bout: 32-16-1 (1 NC). UFC record: 13-11-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Mar. 8, 2025",
+          "label": "LOSS · Mauricio Ruffy · UFC 313",
+          "kind": "loss",
+          "detail": "Lost to Mauricio Ruffy at UFC 313. KO (spinning wheel kick), Round 1 (2:07). Professional MMA record after the bout: 32-17-1 (1 NC). UFC record: 13-12-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Dec. 13, 2025",
+          "label": "WIN · Lance Gibson Jr. · UFC Fight Night: Royval vs. Kape",
+          "kind": "win",
+          "detail": "Defeated Lance Gibson Jr. at UFC Fight Night: Royval vs. Kape. Split decision, Round 3 (5:00). Professional MMA record after the bout: 33-17-1 (1 NC). UFC record: 14-12-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Feb. 28, 2026",
+          "label": "WIN · Daniel Zellhuber · UFC Fight Night: Moreno vs. Kavanagh",
+          "kind": "win",
+          "detail": "Defeated Daniel Zellhuber at UFC Fight Night: Moreno vs. Kavanagh. TKO (punches), Round 2 (4:55). Professional MMA record after the bout: 34-17-1 (1 NC). UFC record: 15-12-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "May 9, 2026",
+          "label": "WIN · Jeremy Stephens · UFC 328",
+          "kind": "win",
+          "detail": "Defeated Jeremy Stephens at UFC 328. Submission (rear-naked choke), Round 1 (4:20). Professional MMA record after the bout: 35-17-1 (1 NC). UFC record: 16-12-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Jul. 11, 2026",
+          "label": "WIN · Terrance McKinney · UFC 329",
+          "kind": "win",
+          "detail": "Defeated Terrance McKinney at UFC 329. TKO (punches), Round 1 (4:59). Professional MMA record after the bout: 36-17-1 (1 NC). UFC record: 17-12-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Oct. 3, 2026",
+          "label": "LOSS · Esteban Ribovics · UFC 332",
+          "kind": "loss",
+          "detail": "Lost to Esteban Ribovics at UFC 332. TKO (punches), Round 1 (4:08). Professional MMA record after the bout: 36-18-1 (1 NC). UFC record: 17-13-1 (1 NC).",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Undated career milestones",
+          "label": "Additional regional titles and grappling rank",
+          "kind": "milestone",
+          "detail": "UFC biography lists Total Fighting Alliance and Warriors Fighting Championships titles in addition to KOTC titles, plus a BJJ brown belt. Individual dates for those additional titles and belt promotion are unverified.",
+          "sourceLabel": "UFC · athlete Q&A",
+          "source": "https://www.ufc.com/athlete/king-green"
+        },
+        {
+          "date": "Dec. 7, 2026",
+          "label": "Short-notice Jared Gordon rematch confirmed",
+          "kind": "booking",
+          "detail": "Booked at a 165-pound catchweight after their 2023 no contest. Fifth UFC appearance of 2026; exact acceptance date is unverified.",
+          "sourceLabel": "Sherdog · booking report",
+          "source": "https://www.sherdog.com/news/news/UFC-335-adds-two-fights-to-card-headlined-by-Oliveira-vs-Lopes-203896"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Jared Gordon · UFC 335",
+          "kind": "upcoming",
+          "detail": "Three-round 165-pound catchweight rematch. Scheduled at T-Mobile Arena, Las Vegas; not a completed result.",
+          "sourceLabel": "UFC · event preview",
+          "source": "https://www.ufc.com.br/news/how-watch-and-stream-ufc"
+        }
+      ],
+      "lastReviewed": "2026-12-07"
+    },
+    "Malcolm Wellmaker": {
+      "slug": "malcolm-wellmaker",
+      "name": "Malcolm Wellmaker",
+      "subtitle": "Career chronology",
+      "record": "10-3-0",
+      "ufcRecord": "2-3-0",
+      "division": "Bantamweight",
+      "items": [
+        {
+          "date": "Jun. 4, 1994",
+          "label": "Born in Augusta, Georgia",
+          "kind": "background",
+          "detail": "Born June 4, 1994.",
+          "sourceLabel": "Sherdog · biography",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Around 2016 (age 22)",
+          "label": "Begins MMA training at Faglier's",
+          "kind": "training",
+          "detail": "Started training for fitness at age 22. Jason Faglier became his coach; worked as a pipefitter apprentice before his UFC career.",
+          "sourceLabel": "UFC · athlete Q&A",
+          "source": "https://www.ufc.com/athlete/malcolm-wellmaker"
+        },
+        {
+          "date": "Jul. 28, 2018",
+          "label": "AMATEUR WIN · William Spann III · Conflict MMA 47",
+          "kind": "milestone",
+          "detail": "TKO (punches), Round 1 (2:12). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Dec. 8, 2018",
+          "label": "AMATEUR WIN · Alex Ashline · Conflict MMA 48",
+          "kind": "milestone",
+          "detail": "Unanimous decision, Round 3 (3:00). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "May 11, 2019",
+          "label": "AMATEUR LOSS · Carlos Andres · KOTC: Rumble on the River 2",
+          "kind": "milestone",
+          "detail": "Submission (armbar), Round 3 (0:24). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Aug. 29, 2020",
+          "label": "AMATEUR WIN · Kiara West · NFC 126",
+          "kind": "milestone",
+          "detail": "TKO (punches), Round 2 (0:34). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Dec. 11, 2020",
+          "label": "AMATEUR WIN · Anthony Angell · NFC 128",
+          "kind": "milestone",
+          "detail": "TKO (punches), Round 1 (2:59). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Jul. 10, 2021",
+          "label": "AMATEUR WIN · Josh Koser · NFC 134",
+          "kind": "milestone",
+          "detail": "TKO (punches), Round 3 (1:09). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Sep. 18, 2021",
+          "label": "AMATEUR WIN · Victor Vorgar · Impact Promotions: Beatdown at the Beach 20",
+          "kind": "milestone",
+          "detail": "TKO (punches), Round 1 (2:54). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Nov. 13, 2021",
+          "label": "AMATEUR WIN · Max Quinones · Conflict MMA 49",
+          "kind": "milestone",
+          "detail": "Unanimous decision, Round 3 (3:00). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Feb. 19, 2022",
+          "label": "AMATEUR WIN · Earl McKinney · Macon Fight Night",
+          "kind": "milestone",
+          "detail": "Submission (rear-naked choke), Round 3 (2:14). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Early 2022",
+          "label": "Amateur titles before turning professional",
+          "kind": "milestone",
+          "detail": "Reports a 9–1 amateur MMA record and NFC, Conflict and Impact titles. Nine individual bouts (8–1) are documented here; one reported win remains unidentified.",
+          "sourceLabel": "UFC · athlete Q&A",
+          "source": "https://www.ufc.com/athlete/malcolm-wellmaker"
+        },
+        {
+          "date": "Jun. 18, 2022",
+          "label": "WIN · Austin Carter · NFC x Ares FC x Conflict MMA: Augusta Fight Night",
+          "kind": "win",
+          "detail": "Defeated Austin Carter at NFC x Ares FC x Conflict MMA: Augusta Fight Night. Submission (rear-naked choke), Round 2 (4:30). Professional debut. Professional MMA record after the bout: 1-0-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Aug. 5, 2022",
+          "label": "WIN · Langston Sykes · iKon FC 4",
+          "kind": "win",
+          "detail": "Defeated Langston Sykes at iKon FC 4. KO (punch), Round 1 (3:13). Professional MMA record after the bout: 2-0-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Oct. 14, 2022",
+          "label": "WIN · Christopher Wingate · iKon FC 5",
+          "kind": "win",
+          "detail": "Defeated Christopher Wingate at iKon FC 5. Submission (rear-naked choke), Round 1 (4:18). Professional MMA record after the bout: 3-0-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "May 5, 2023",
+          "label": "WIN · Zakariya Camara · B2 Fighting Series 181",
+          "kind": "win",
+          "detail": "Defeated Zakariya Camara at B2 Fighting Series 181. Split decision, Round 3 (5:00). Professional MMA record after the bout: 4-0-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Jun. 24, 2023",
+          "label": "WIN · Justin Hughes · Conflict MMA 58",
+          "kind": "win",
+          "detail": "Defeated Justin Hughes at Conflict MMA 58. TKO (punches), Round 1 (2:27). Professional MMA record after the bout: 5-0-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Oct. 14, 2023",
+          "label": "WIN · Taylor Moore · Conflict MMA 59",
+          "kind": "win",
+          "detail": "Defeated Taylor Moore at Conflict MMA 59. Majority decision, Round 5 (5:00). Won the Conflict MMA professional title. Professional MMA record after the bout: 6-0-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://www.sherdog.com/fighter/Malcolm-Wellmaker-277031"
+        },
+        {
+          "date": "Jan. 20, 2024",
+          "label": "WIN · Chase Boutwell · NFC 161",
+          "kind": "win",
+          "detail": "Defeated Chase Boutwell at NFC 161. TKO (punches), Round 2 (4:06). Professional MMA record after the bout: 7-0-0.",
+          "sourceLabel": "Sherdog · official event result",
+          "source": "https://www.sherdog.com/events/NFC-161-National-Fighting-Championship-161-101045"
+        },
+        {
+          "date": "Aug. 27, 2024",
+          "label": "WIN · Adam Bramhald · DWCS: Season 8 Week 3",
+          "kind": "win",
+          "detail": "Defeated Adam Bramhald at DWCS: Season 8 Week 3. KO (punch), Round 1 (2:29). Earned a UFC contract. Professional MMA record after the bout: 8-0-0. Contender Series counts toward professional MMA but not the official UFC record.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/malcolm-wellmaker"
+        },
+        {
+          "date": "Apr. 26, 2025",
+          "label": "WIN · Cameron Saaiman · UFC Fight Night: Garry vs. Prates",
+          "kind": "win",
+          "detail": "Defeated Cameron Saaiman at UFC Fight Night: Garry vs. Prates. KO (punch), Round 1 (1:59). UFC debut. Professional MMA record after the bout: 9-0-0. UFC record: 1-0-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/malcolm-wellmaker"
+        },
+        {
+          "date": "Jun. 4, 2025",
+          "label": "Short-notice Kris Moutinho matchup reported",
+          "kind": "booking",
+          "detail": "Moutinho's return against Wellmaker was publicly reported ten days before UFC Atlanta.",
+          "sourceLabel": "MMA Fighting · booking report",
+          "source": "https://www.mmafighting.com/2025/6/4/24443334/kris-moutinho-returns-to-ufc-on-short-notice-faces-knockout-artist-at-ufc-atlanta"
+        },
+        {
+          "date": "Jun. 14, 2025",
+          "label": "WIN · Kris Moutinho · UFC Fight Night: Usman vs. Buckley",
+          "kind": "win",
+          "detail": "Defeated Kris Moutinho at UFC Fight Night: Usman vs. Buckley. KO (punch), Round 1 (2:37). Short-notice matchup; reached 10–0 professionally. Professional MMA record after the bout: 10-0-0. UFC record: 2-0-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/malcolm-wellmaker"
+        },
+        {
+          "date": "Nov. 13, 2025",
+          "label": "Ethyn Ewing replaces Cody Haddon",
+          "kind": "booking",
+          "detail": "Haddon withdrew through a training injury; Ewing entered on two days' notice and the matchup moved to featherweight.",
+          "sourceLabel": "MMA Fighting · booking report",
+          "source": "https://www.mmafighting.com/ufc/456002/ufc-322-malcolm-wellmaker-gets-new-opponent-on-just-2-days-notice"
+        },
+        {
+          "date": "Nov. 15, 2025",
+          "label": "LOSS · Ethyn Ewing · UFC 322",
+          "kind": "loss",
+          "detail": "Lost to Ethyn Ewing at UFC 322. Unanimous decision, Round 3 (5:00). First professional loss; opponent entered two days before the event and the bout moved to featherweight. Professional MMA record after the bout: 10-1-0. UFC record: 2-1-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/malcolm-wellmaker"
+        },
+        {
+          "date": "May 16, 2026",
+          "label": "LOSS · Juan Diaz · UFC Fight Night: Allen vs. Costa",
+          "kind": "loss",
+          "detail": "Lost to Juan Diaz at UFC Fight Night: Allen vs. Costa. Submission (rear-naked choke), Round 2 (4:08). Professional MMA record after the bout: 10-2-0. UFC record: 2-2-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/malcolm-wellmaker"
+        },
+        {
+          "date": "After May 2026, confirmed Oct. 8",
+          "label": "Moves training to American Top Team",
+          "kind": "camp",
+          "detail": "Following the Diaz loss, moved from Augusta to American Top Team in Coconut Creek for more specialized coaching and training partners.",
+          "sourceLabel": "UFC · interview",
+          "source": "https://us.ufcespanol.com/news/malcolm-wellmaker-starting-fresh-ufc-vegas-122"
+        },
+        {
+          "date": "Oct. 10, 2026",
+          "label": "LOSS · Otari Tanzilovi · UFC Fight Night: Allen vs. Duncan",
+          "kind": "loss",
+          "detail": "Lost to Otari Tanzilovi at UFC Fight Night: Allen vs. Duncan. KO/TKO (head kick and follow-up strikes), Round 2 (2:39). Third consecutive defeat. Professional MMA record after the bout: 10-3-0. UFC record: 2-3-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/malcolm-wellmaker"
+        },
+        {
+          "date": "Dec. 2, 2026",
+          "label": "Accepts short-notice UFC 335 booking",
+          "kind": "booking",
+          "detail": "Wellmaker reported receiving the manager's call Wednesday evening and accepting the fight against Yannis.",
+          "sourceLabel": "Heavy · fighter statement",
+          "source": "https://heavy.com/sports/ufc/malcolm-wellmaker-short-notice-ufc-335/"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · John Yannis · UFC 335",
+          "kind": "upcoming",
+          "detail": "Three-round featherweight matchup. Scheduled at T-Mobile Arena, Las Vegas; not a completed result.",
+          "sourceLabel": "UFC · event preview",
+          "source": "https://www.ufc.com.br/news/how-watch-and-stream-ufc"
+        }
+      ],
+      "lastReviewed": "2026-12-07"
+    },
+    "John Yannis": {
+      "slug": "john-yannis",
+      "name": "John Yannis",
+      "subtitle": "Career chronology",
+      "record": "10-5-0",
+      "ufcRecord": "1-2-0",
+      "division": "Bantamweight",
+      "items": [
+        {
+          "date": "Jul. 7, 1994",
+          "label": "Born July 7, 1994",
+          "kind": "background",
+          "detail": "Born July 7, 1994.",
+          "sourceLabel": "Sherdog · biography",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Jan. 2017",
+          "label": "Begins formal MMA training",
+          "kind": "training",
+          "detail": "Started training at age 22. Previously worked as a wind technician.",
+          "sourceLabel": "UFC · athlete Q&A",
+          "source": "https://www.ufc.com/athlete/john-yannis"
+        },
+        {
+          "date": "Mar. 11, 2017",
+          "label": "AMATEUR LOSS · Peygan Lafont · In Ya Face: Caged Warrior Championship 13",
+          "kind": "milestone",
+          "detail": "Submission (heel hook), Round 2 (0:56). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Mar. 25, 2017",
+          "label": "AMATEUR WIN · Grant Jansson · Clash on the High Planes 2",
+          "kind": "milestone",
+          "detail": "Unanimous decision, Round 3 (3:00). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Jun. 17, 2017",
+          "label": "AMATEUR WIN · Brian Perez · Force of One MMA: Will 2 Win",
+          "kind": "milestone",
+          "detail": "Unanimous decision, Round 3 (3:00). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Feb. 2, 2018",
+          "label": "AMATEUR LOSS · Jhimuel Natividad · Xtreme Fight Night 346",
+          "kind": "milestone",
+          "detail": "KO (punches), Round 1 (1:56). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Sep. 2, 2018",
+          "label": "AMATEUR LOSS · Patrick Ferguson · Fury FC 26",
+          "kind": "milestone",
+          "detail": "Unanimous decision, Round 3 (3:00). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Oct. 27, 2018",
+          "label": "AMATEUR WIN · Austin Roybal · Rumble on the Plains: Halloween Brawl 3",
+          "kind": "milestone",
+          "detail": "Submission (guillotine choke), Round 2 (0:43). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Apr. 27, 2019",
+          "label": "AMATEUR WIN · Paul Karns · Rumble on the Plains",
+          "kind": "milestone",
+          "detail": "KO (punch), Round 1 (1:13). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Jun. 1, 2019",
+          "label": "AMATEUR WIN · Mike Samadian · In Ya Face: Caged Warrior Championship 21",
+          "kind": "milestone",
+          "detail": "TKO (punches), Round 2 (1:36). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Aug. 23, 2019",
+          "label": "AMATEUR WIN · Edgardo Guzman · AKA: Rite of Passage 9",
+          "kind": "milestone",
+          "detail": "Unanimous decision, Round 3 (3:00). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "Oct. 5, 2019",
+          "label": "AMATEUR WIN · Andrew Davis · Peak Fighting 3: Showdown After Sundown",
+          "kind": "milestone",
+          "detail": "Unanimous decision, Round 5 (3:00). Documented amateur MMA bout, excluded from professional totals.",
+          "sourceLabel": "Sherdog · amateur fight history",
+          "source": "https://www.sherdog.com/fighter/John-Yannis-249443"
+        },
+        {
+          "date": "2017–2019",
+          "label": "Amateur championship and combat-sport background",
+          "kind": "milestone",
+          "detail": "Ten documented amateur MMA bouts match his reported 7–3 record. Yannis also reports an amateur title, a 2–0 amateur boxing record and a BJJ purple belt. Individual boxing results and title date remain unverified.",
+          "sourceLabel": "UFC · athlete Q&A",
+          "source": "https://www.ufc.com/athlete/john-yannis"
+        },
+        {
+          "date": "Jan. 30, 2021",
+          "label": "WIN · Nick Kambasis · Peak Fighting 7",
+          "kind": "win",
+          "detail": "Defeated Nick Kambasis at Peak Fighting 7. TKO (punches), Round 3 (4:16). Professional MMA debut; opponent also listed as Nico Kambasis. Professional MMA record after the bout: 1-0-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "Aug. 29, 2021",
+          "label": "LOSS · Eddie Torres · Fury FC 49",
+          "kind": "loss",
+          "detail": "Lost to Eddie Torres at Fury FC 49. Split decision, Round 3 (5:00). Professional MMA record after the bout: 1-1-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "Feb. 11, 2022",
+          "label": "WIN · Gabriel Echavarry · Fury FC 57",
+          "kind": "win",
+          "detail": "Defeated Gabriel Echavarry at Fury FC 57. KO (punch), Round 2 (3:48). Some databases use February 12; local event date retained. Professional MMA record after the bout: 2-1-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "Jun. 5, 2022",
+          "label": "LOSS · Cameron Smotherman · Fury FC 64",
+          "kind": "loss",
+          "detail": "Lost to Cameron Smotherman at Fury FC 64. Split decision, Round 3 (5:00). Yannis reported receiving the promotion's 2022 Fight of the Year award for this bout. Professional MMA record after the bout: 2-2-0.",
+          "sourceLabel": "UFC · athlete interview and career award",
+          "source": "https://www.ufc.com/athlete/john-yannis"
+        },
+        {
+          "date": "Jan. 29, 2023",
+          "label": "WIN · Thiago Augusto Araujo Macedo · Fury FC 73",
+          "kind": "win",
+          "detail": "Defeated Thiago Augusto Araujo Macedo at Fury FC 73. Unanimous decision, Round 3 (5:00). Professional MMA record after the bout: 3-2-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "Mar. 24, 2023",
+          "label": "WIN · Casey Jones · Fury FC 76",
+          "kind": "win",
+          "detail": "Defeated Casey Jones at Fury FC 76. Unanimous decision, Round 3 (5:00). Some UTC listings use March 25. Professional MMA record after the bout: 4-2-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "Jul. 16, 2023",
+          "label": "WIN · Mo Miller · Fury FC 81",
+          "kind": "win",
+          "detail": "Defeated Mo Miller at Fury FC 81. Split decision, Round 3 (5:00). Professional MMA record after the bout: 5-2-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "Oct. 22, 2023",
+          "label": "WIN · Eduardo Alvarado · Fury Challenger Series 8",
+          "kind": "win",
+          "detail": "Defeated Eduardo Alvarado at Fury Challenger Series 8. Split decision, Round 3 (5:00). Fourth consecutive decision victory. Professional MMA record after the bout: 6-2-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "Mar. 10, 2024",
+          "label": "LOSS · Gabriel Wanderley · Fury FC 87",
+          "kind": "loss",
+          "detail": "Lost to Gabriel Wanderley at Fury FC 87. Submission (rear-naked choke), Round 2 (3:26). Professional MMA record after the bout: 6-3-0.",
+          "sourceLabel": "Sherdog · official event result",
+          "source": "https://www.sherdog.com/events/Fury-FC-87-Fury-Fighting-Championship-87-100686"
+        },
+        {
+          "date": "Sep. 22, 2024",
+          "label": "WIN · Dimas Chapa · Fury FC 96",
+          "kind": "win",
+          "detail": "Defeated Dimas Chapa at Fury FC 96. TKO (punches), Round 2 (1:59). Professional MMA record after the bout: 7-3-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "Dec. 15, 2024",
+          "label": "WIN · Carlos Jimenez · Fury FC 99",
+          "kind": "win",
+          "detail": "Defeated Carlos Jimenez at Fury FC 99. KO (punch), Round 2 (0:09). Professional MMA record after the bout: 8-3-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "May 25, 2025",
+          "label": "WIN · Nick Aguirre · Fury FC 104",
+          "kind": "win",
+          "detail": "Defeated Nick Aguirre at Fury FC 104. TKO (punches), Round 4 (3:08). Won the Fury FC bantamweight championship. Professional MMA record after the bout: 9-3-0.",
+          "sourceLabel": "Professional fight ledger",
+          "source": "https://statwell.io/ufc/fighters/john-yannis-5145575"
+        },
+        {
+          "date": "Aug. 2, 2025",
+          "label": "LOSS · Austin Bashi · UFC Fight Night: Taira vs. Park",
+          "kind": "loss",
+          "detail": "Lost to Austin Bashi at UFC Fight Night: Taira vs. Park. Submission (rear-naked choke), Round 1 (3:39). UFC debut on four days' notice, at featherweight. Professional MMA record after the bout: 9-4-0. UFC record: 0-1-0.",
+          "sourceLabel": "Sherdog · fight and short-notice interview",
+          "source": "https://www.sherdog.com/news/news/UFC-Winnipeg-winner-accustomed-to-earning-victories-in-enemy-territory-200884/amp"
+        },
+        {
+          "date": "Apr. 18, 2026",
+          "label": "WIN · Jamie Siraj · UFC Fight Night: Burns vs. Malott",
+          "kind": "win",
+          "detail": "Defeated Jamie Siraj at UFC Fight Night: Burns vs. Malott. TKO (punches and elbows), Round 1 (2:43). First UFC win after a full training camp at bantamweight. Professional MMA record after the bout: 10-4-0. UFC record: 1-1-0.",
+          "sourceLabel": "Sherdog · UFC Winnipeg result and interview",
+          "source": "https://www.sherdog.com/news/news/UFC-Winnipeg-winner-accustomed-to-earning-victories-in-enemy-territory-200884/amp"
+        },
+        {
+          "date": "May 2026",
+          "label": "Replaces Jakub Wiklacz against Marcus McGhee",
+          "kind": "booking",
+          "detail": "UFC confirmed that Yannis accepted the replacement bout at bantamweight.",
+          "sourceLabel": "UFC · fight preview",
+          "source": "https://www.ufc.com/news/fight-fight-preview-ufc-fight-night-muhammad-vs-bonfim-vegas-118"
+        },
+        {
+          "date": "Jun. 6, 2026",
+          "label": "LOSS · Marcus McGhee · UFC Fight Night: Muhammad vs. Bonfim",
+          "kind": "loss",
+          "detail": "Lost to Marcus McGhee at UFC Fight Night: Muhammad vs. Bonfim. Unanimous decision, Round 3 (5:00). Replaced Jakub Wiklacz. Professional MMA record after the bout: 10-5-0. UFC record: 1-2-0.",
+          "sourceLabel": "UFC · official career history",
+          "source": "https://www.ufc.com/athlete/john-yannis"
+        },
+        {
+          "date": "Dec. 7, 2026",
+          "label": "Short-notice Malcolm Wellmaker fight confirmed",
+          "kind": "booking",
+          "detail": "Added to UFC 335 at featherweight. Exact date Yannis accepted the matchup is unverified.",
+          "sourceLabel": "Sherdog · booking report",
+          "source": "https://www.sherdog.com/news/news/UFC-335-adds-two-fights-to-card-headlined-by-Oliveira-vs-Lopes-203896"
+        },
+        {
+          "date": "Dec. 12, 2026",
+          "label": "Upcoming · Malcolm Wellmaker · UFC 335",
+          "kind": "upcoming",
+          "detail": "Three-round featherweight matchup. Scheduled at T-Mobile Arena, Las Vegas; not a completed result.",
+          "sourceLabel": "UFC · event preview",
+          "source": "https://www.ufc.com.br/news/how-watch-and-stream-ufc"
+        }
+      ],
+      "lastReviewed": "2026-12-07"
     }
   },
-  "updatedAt": "2026-12-01",
-  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete. UFC 335 stage 17: Chris Gutierrez complete 31-bout professional ledger, 19 provisionally documented amateur bouts, two documented striking bouts, regional titles, Factory X affiliation, UFC bonus, canceled booking and Haddon matchup added. Amateur identities and timings incomplete; conflicting debut date and booking weight qualified. Corrected stale professional and UFC records. UFC 335 stage 18: Cody Haddon complete ten-bout professional and five-bout amateur MMA ledgers, reported boxing and grappling titles, HEX championship and defense, DWCS contract, injury withdrawals, return and upcoming booking added. Individual boxing and grappling results remain incomplete; regional cancellation reasons and second UFC withdrawal diagnosis qualified. UFC 335 stage 19: Roque Conceição complete 15-bout professional ledger, three documented amateur bouts, one documented kickboxing bout, regional championships, striking background, BJJ black belt, São Paulo training, two DWCS appearances and Rojas booking added. Conflicting relocation dates, amateur coverage, regional timings and Jara title status qualified; DWCS excluded from official UFC record. UFC 335 stage 20: Nilson Rojas ten-bout professional ledger, five Sherdog amateur results and nine provisional additional amateur results, unresolved pairing, nine canceled listings, training background, UFC signing and debut added. Julio Cruz classification accounts for FightMatrix 10-1 discrepancy; birth date, same-day amateur listings, nationality versus fighting base and regional timing discrepancies qualified. UFC 335 stage 21: Damian Pinas complete 12-bout professional ledger, one contemporary documented boxing loss, reported absence of amateur MMA, VXFC title, Nova União training, DWCS contract, UFC debut and bonus, Susurkaev withdrawal and Ewert replacement added. Regional date and submission timing discrepancies qualified; UFC 335 light heavyweight booking not presumed permanent. Corrected submission and decision totals in article. UFC 335 stage 22: Christopher Ewert complete 11-bout professional ledger, reported striking background, OFL and MFL titles, Adrenaline Series title report, camp history, UFC 317 cancellation and release, DWCS loss, LFA weight miss, municipal recognition and UFC 335 replacement booking added. Individual amateur bouts and striking totals not independently reconciled; canceled UFC 317 and DWCS excluded from UFC record.",
-  "lastReviewed": "2026-12-01"
+  "updatedAt": "2026-12-07",
+  "notes": "Fourth-pass deep audit completed. Duplicate same-event notes merged; distinct same-year career events retained. Bia Mesquita timeline added. Donte Johnson timeline added. Cesar Almeida timeline added. Melquizael Costa timeline added; corrected May 2026 Arnold Allen result and move to lightweight. Jared Gordon's 31 professional bouts, CFFC championships and distinct career milestones added; same-fight notes merged. Evan Elder full professional history, amateur records and UFC 334 booking added; duplicate same-fight milestones merged. Samuel Sanches timeline added with complete 12-fight professional ledger; DWCS separated from UFC debut. Wellington Turman's 26 professional fights and four amateur bouts audited; return chronology and six dated or deliberately undated milestones expanded; disputed debut scoring and medical history clarified. Billy Elekana's 12 professional bouts and eight amateur bouts cross-checked; Tuff-N-Uff title fights, PFL weight-class shift, 2025 refereeing issue, bout narratives and injury withdrawal documented. Stage 20: Lucas Fernando's 17 professional fights and documented amateur appearance re-audited; Ruas Vale Tudo training, LFA title history, 2022 contender nomination, unbeaten comeback and UFC 330 debut expanded; title defense inconsistencies left marked as unresolved. UFC 335 stage 1: Charles Oliveira complete 49-bout professional ledger and documented amateur bout added; UFC record 25-11 with one no contest; uncertain regional timing and 2015 injury diagnosis qualified. UFC 335 stage 2: Diego Lopes complete 36-bout professional ledger and career milestones; DWCS separated from 7-3 UFC record; early regional timing and Ruelas date conflicts qualified. UFC 335 stage 3: Sergei Pavlovich complete 24-bout professional ledger, regional championship, canceled bookings and interim title context added. Unverified amateur tournament dates omitted. UFC 335 stage 4: Alex Pereira complete 17-bout MMA ledger, 33 documented kickboxing bouts, professional boxing debut, championship history and heavyweight transition added. Seven additional reported kickboxing wins and individual amateur bouts remain undocumented. UFC 335 stage 5: Brandon Moreno complete 36-bout professional ledger, separate TUF exhibition, WFF and LFA titles, UFC release and return, championship history, training changes and 2026 bookings added. Individual amateur bouts remain unverified. UFC 335 stage 6: Charles Johnson complete 29-bout professional MMA ledger, seven documented amateur bouts, ten professional boxing bouts, LFA titles and UFC milestones added. Amateur career coverage remains partial; early boxing and MMA records are separate. UFC 335 stage 7: Kyler Phillips complete 17-bout professional ledger, four amateur bouts, TUF exhibition, verified juvenile IBJJF and CIF sectional titles, canceled bookings and Nevada suspension added. Contender Series separated from official UFC record; reported judo title not independently verified. UFC 335 stage 8: Ethyn Ewing complete 12-bout professional and six-bout CAMO amateur ledgers, high school and collegiate wrestling achievements, A1 title, short-notice UFC debut and injury withdrawal added. Article win methods reconciled to 7 KO/TKO, 1 submission and 2 decisions; official-profile height and reach used with conflicting third-party listings noted. UFC 335 stage 9: Quentin Pasley complete four-bout professional MMA ledger, seven documented amateur MMA bouts, four documented grappling matches, boxing debut, ACL injuries and UFC signing added. Kickboxing ledger and precise injury dates remain unverified; DWCS excluded from official UFC record. UFC 335 stage 10: Junior Tafa complete 13-bout professional MMA ledger, partial kickboxing ledger, two reported boxing bouts, training background and canceled bookings added. Kickboxing totals differ by source; individual amateur bouts unverified. UFC 335 stage 11: Jacqueline Cavalcanti complete 12-bout professional ledger, amateur striking background, migration and training history, SCC and LFA titles, UFC signing, canceled de Randamie booking and Montague rescheduling added. Individual amateur striking and MMA bouts remain unverified. UFC 335 stage 12: Michelle Montague complete eight-bout professional ledger, 13 documented amateur bouts (two secondary-source early bouts), IMMAF titles, wrestling and injury history, UFC signing and rescheduling added. Amateur totals differ by coverage; 2018 Commonwealth Games withdrawal distinguished from 2022 participation. UFC 335 stage 13: Chase Hooper complete 23-bout professional ledger, six combined documented amateur bouts with source discrepancies, three grappling matches, regional titles, developmental deal and lightweight return added. DWCS excluded from UFC record; amateur coverage and IBJJF title dates remain uncertain. UFC 335 stage 14: Chris Padilla complete 25-bout professional and six-bout amateur ledgers, regional title challenge, competition hiatus, UFC debut and corrected UFC 327 majority draw documented. Grappling championship dates and reason for hiatus remain unverified. UFC 335 stage 15: Angela Hill complete 35-bout professional ledger, separate TUF exhibition, reported undefeated Muay Thai history, WKA titles, Invicta title and defense, two UFC runs, bonuses and canceled bookings added. Individual Muay Thai results remain incomplete. UFC 335 stage 16: Shanelle Dyer complete nine-bout professional and eleven-bout amateur MMA ledgers, three documented Muay Thai bouts, reported striking titles, PFL tournament and final withdrawal, DWCS dual contract and UFC debut added. Birth-date and amateur timing discrepancies qualified; full striking ledger incomplete. UFC 335 stage 17: Chris Gutierrez complete 31-bout professional ledger, 19 provisionally documented amateur bouts, two documented striking bouts, regional titles, Factory X affiliation, UFC bonus, canceled booking and Haddon matchup added. Amateur identities and timings incomplete; conflicting debut date and booking weight qualified. Corrected stale professional and UFC records. UFC 335 stage 18: Cody Haddon complete ten-bout professional and five-bout amateur MMA ledgers, reported boxing and grappling titles, HEX championship and defense, DWCS contract, injury withdrawals, return and upcoming booking added. Individual boxing and grappling results remain incomplete; regional cancellation reasons and second UFC withdrawal diagnosis qualified. UFC 335 stage 19: Roque Conceição complete 15-bout professional ledger, three documented amateur bouts, one documented kickboxing bout, regional championships, striking background, BJJ black belt, São Paulo training, two DWCS appearances and Rojas booking added. Conflicting relocation dates, amateur coverage, regional timings and Jara title status qualified; DWCS excluded from official UFC record. UFC 335 stage 20: Nilson Rojas ten-bout professional ledger, five Sherdog amateur results and nine provisional additional amateur results, unresolved pairing, nine canceled listings, training background, UFC signing and debut added. Julio Cruz classification accounts for FightMatrix 10-1 discrepancy; birth date, same-day amateur listings, nationality versus fighting base and regional timing discrepancies qualified. UFC 335 stage 21: Damian Pinas complete 12-bout professional ledger, one contemporary documented boxing loss, reported absence of amateur MMA, VXFC title, Nova União training, DWCS contract, UFC debut and bonus, Susurkaev withdrawal and Ewert replacement added. Regional date and submission timing discrepancies qualified; UFC 335 light heavyweight booking not presumed permanent. Corrected submission and decision totals in article. UFC 335 stage 22: Christopher Ewert complete 11-bout professional ledger, reported striking background, OFL and MFL titles, Adrenaline Series title report, camp history, UFC 317 cancellation and release, DWCS loss, LFA weight miss, municipal recognition and UFC 335 replacement booking added. Individual amateur bouts and striking totals not independently reconciled; canceled UFC 317 and DWCS excluded from UFC record. UFC 335 late-addition audit (Dec. 7): added King Green's complete 56-bout professional ledger, name change and regional titles; Malcolm Wellmaker's 13 professional bouts and nine documented amateur bouts, camp and booking changes; John Yannis's 15 professional and ten amateur bouts, regional title and replacement bookings. Replaced Jared Gordon's UFC 334 booking with his completed 32nd professional fight and added UFC 335 rematch. Regional timing discrepancies and missing amateur win qualified. Upcoming bouts excluded from records.",
+  "lastReviewed": "2026-12-07"
 }
