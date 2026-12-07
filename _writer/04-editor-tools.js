@@ -390,13 +390,58 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     });
   }
 
+
+  function collectWriterMatchups(markdown, typeForId = () => '') {
+    const text = String(markdown || '');
+    const fights = [];
+    let active = null;
+    let offset = 0;
+    let fence = null;
+    for (const raw of text.split('\n')) {
+      const line = raw.replace(/\r$/, '');
+      const start = offset;
+      const after = start + line.length;
+      offset += raw.length + 1;
+      const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+      if (fence) {
+        if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = null;
+        continue;
+      }
+      if (marker) { fence = marker[1]; continue; }
+      const heading = line.match(/^ {0,3}(#{1,2})[ \t]+(.+?)\s*$/);
+      if (heading) {
+        if (active) active.end = start;
+        active = null;
+        const title = cleanManagedMatchupHeading(heading[2]);
+        const names = heading[1] === '##' && title.match(/^(.+?)\s+(?:vs\.?|versus)\s+(.+)$/i);
+        if (names) {
+          active = { title, a: names[1].trim(), b: names[2].trim(), start, headingEnd: after, end: text.length, blocks: [] };
+          fights.push(active);
+        }
+        continue;
+      }
+      const token = active && htmlTokenMatch(line);
+      if (token) active.blocks.push({ id: token[1], type: typeForId(token[1]), start, end: after });
+    }
+    return fights;
+  }
+
+  function writerMatchupInsertionPoint(markdown, fight, type) {
+    if (type === 'tale') return fight.headingEnd;
+    if (type === 'stats') {
+      const tale = fight.blocks.filter(block => block.type === 'tale').at(-1);
+      return tale ? tale.end : fight.headingEnd;
+    }
+    // Keep an existing section divider outside the inserted pick.
+    const section = String(markdown).slice(fight.headingEnd, fight.end).trimEnd();
+    const divider = section.match(/(?:^|\n)[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/);
+    return fight.headingEnd + (divider ? divider.index : section.length);
+  }
+
   function nearestMatchupNames() {
-    const before=bodyEditor.value.slice(0,bodyEditor.selectionStart);
-    const headings=[...before.matchAll(/^##\s+(.+)$/gm)];
-    const title=headings.at(-1)?.[1]?.trim()||'';
-    const match=title.match(/^(.+?)\s+(?:vs\.?|versus)\s+(.+)$/i);
-    if(!match) return null;
-    return { a:match[1].trim(), b:match[2].trim() };
+    const cursor = bodyEditor.selectionStart;
+    const fight = collectWriterMatchups(bodyEditor.value).find(item => cursor >= item.start && (cursor < item.end || (cursor === item.end && item.end === bodyEditor.value.length)));
+    return fight ? { a: fight.a, b: fight.b } : null;
   }
 
   function applyNearestMatchup(dialog,type) {
@@ -1927,6 +1972,95 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     return rows;
   }
 
+
+  function renderWriterMatchups() {
+    const dialog = app.querySelector('[data-matchups-dialog]');
+    const list = dialog?.querySelector('[data-matchups-list]');
+    if (!list) return [];
+    const fights = collectWriterMatchups(bodyEditor.value, id => {
+      const block = htmlBlocks.get(id);
+      return block ? (structuredMeta(block.code)?.type || 'html') : 'missing';
+    });
+    const references = htmlVisualTokenRefs(bodyEditor.value);
+    const counts = new Map();
+    for (const ref of references) counts.set(ref.id, (counts.get(ref.id) || 0) + 1);
+    const labels = { tale: 'Tale of the Tape', stats: 'Stats', pick: 'Pick' };
+    const buttonClass = 'writer-button writer-button-subtle writer-button-small';
+    list.innerHTML = fights.length ? fights.map((fight, index) => {
+      const tools = ['tale','stats','pick'].map(type => {
+        const blocks = fight.blocks.filter(block => block.type === type);
+        if (!blocks.length) {
+          if (fight.blocks.some(block => block.type === 'missing')) return '';
+          return '<button type="button" class="' + buttonClass + '" data-matchup-action="add" data-matchup-type="' + type + '">Add ' + labels[type] + '</button>';
+        }
+        return blocks.map((block, n) => {
+          const shared = counts.get(block.id) !== 1;
+          return '<button type="button" class="' + buttonClass + '" data-matchup-action="edit" data-matchup-block="' + escapeHtml(block.id) + '"' +
+            (shared ? ' disabled title="Shared visual: resolve duplicate references first"' : '') + '>Edit ' + labels[type] +
+            (blocks.length > 1 ? ' ' + (n + 1) : '') + '</button>';
+        }).join('');
+      }).join('');
+      const missing = fight.blocks.some(block => block.type === 'missing');
+      return '<section class="writer-matchup-row" data-matchup-index="' + index + '">' +
+        '<div class="writer-matchup-heading"><strong>' + escapeHtml(fight.title) + '</strong>' +
+        '<button type="button" class="' + buttonClass + '" data-matchup-action="jump">Edit text</button></div>' +
+        '<div class="writer-matchup-tools">' + tools + '</div>' +
+        (missing ? '<small>Recover missing visual source before adding graphics.</small>' : '') + '</section>';
+    }).join('') : '<p class="writer-dialog-note">No fight headings found. Use a heading such as “## Fighter A vs. Fighter B”.</p>';
+    dialog.querySelector('[data-matchups-summary]').textContent = fights.length + (fights.length === 1 ? ' fight' : ' fights');
+    return fights;
+  }
+
+  function openWriterMatchups() {
+    const dialog = app.querySelector('[data-matchups-dialog]');
+    if (!dialog) return;
+    renderWriterMatchups();
+    dialog.showModal();
+  }
+
+  function handleWriterMatchupAction(event) {
+    const button = event.target.closest('[data-matchup-action]');
+    if (!button || button.disabled) return;
+    const row = button.closest('[data-matchup-index]');
+    const dialog = app.querySelector('[data-matchups-dialog]');
+    // Re-read the current draft, not a second saved matchup list.
+    const fights = collectWriterMatchups(bodyEditor.value, id => {
+      const block = htmlBlocks.get(id);
+      return block ? (structuredMeta(block.code)?.type || 'html') : 'missing';
+    });
+    const fight = fights[Number(row?.dataset.matchupIndex)];
+    if (!fight || !dialog) return;
+    const action = button.dataset.matchupAction;
+    const type = button.dataset.matchupType;
+    if (action === 'edit') {
+      const id = button.dataset.matchupBlock;
+      if (!fight.blocks.some(block => block.id === id) || htmlVisualTokenRefs(bodyEditor.value).filter(ref => ref.id === id).length !== 1) {
+        renderWriterMatchups();
+        return;
+      }
+      dialog.close();
+      openHtmlBlockById(id);
+      return;
+    }
+    if (action !== 'jump' && !(action === 'add' && ['tale','stats','pick'].includes(type))) return;
+    if (action === 'add' && fight.blocks.some(block => block.type === type || block.type === 'missing')) {
+      renderWriterMatchups();
+      return;
+    }
+    const cursor = action === 'jump' ? fight.start : writerMatchupInsertionPoint(bodyEditor.value, fight, type);
+    dialog.close();
+    // Return to the existing full article editor, including when preview-only mode was selected.
+    if (workspace.dataset.viewMode === 'preview') app.querySelector('[data-view="split"]')?.click();
+    bodyEditor.focus();
+    bodyEditor.setSelectionRange(cursor, cursor);
+    if (action === 'jump') {
+      const ratio = cursor / Math.max(1, bodyEditor.value.length);
+      bodyEditor.scrollTop = ratio * Math.max(0, bodyEditor.scrollHeight - bodyEditor.clientHeight);
+      return;
+    }
+    openTool(type === 'pick' ? 'prediction' : type);
+  }
+
   function renderPicksManager() {
     const dialog = app.querySelector('[data-picks-manager-dialog]');
     const list = dialog?.querySelector('[data-picks-manager-list]');
@@ -2109,6 +2243,10 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       editingStructuredBlockId = '';
       resetPickDialog();
       app.querySelector('[data-pick-dialog]').showModal();
+      return;
+    }
+    if (type === 'matchups') {
+      openWriterMatchups();
       return;
     }
     if (type === 'picks-manager') {

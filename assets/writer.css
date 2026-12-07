@@ -1150,3 +1150,11 @@
   .writer-picks-manager-result{grid-column:auto}
 }
 
+
+/* Matchup navigation uses existing Writer buttons and article graphics. */
+.writer-matchup-list{display:grid;gap:.65rem}
+.writer-matchup-row{display:grid;gap:.5rem;padding:.75rem;border:1px solid var(--writer-border);border-radius:8px}
+.writer-matchup-heading,.writer-matchup-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.writer-matchup-heading{justify-content:space-between}
+.writer-matchup-heading strong{font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.writer-matchup-row small{color:var(--writer-muted)}
