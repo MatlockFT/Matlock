@@ -112,7 +112,7 @@ Pavlovich does a lot of his work behind a stiff jab but is also comfortable lead
 
 All 16 of Pavlovich's career finishes have come in the first round, eight of which came in 75 seconds or less. Since his losses to Aspinall and Volkov, however, we've seen a more measured approach from Pavlovich. He's won two of his last three fights by decision and even utilized his wrestling against Jairzinho Rozenstruik, securing two takedowns and more than six minutes of control time.
 
-Pavlovich doesn't have a particularly deep striking arsenal. The overwhelming majority of his offense is directed toward the head, he rarely kicks and he can struggle with opponents who utilize lateral movement. His fight against Volkov is a good example of how an opponent can neutralize much of his offense with a jab, calf kicks and responsible distance management.
+Pavlovich is primarily a boxer and doesn't offer much variety beyond his hands. Against Volkov, he struggled to get into punching range without being intercepted by straight punches and kicks. Pereira presents a similar set of problems, although he'll be dealing with a five-inch reach disadvantage that Volkov didn't have.
 
 Stylistically, I think Pavlovich is a much better matchup for Pereira than Gane was. Pavlovich is considerably more stationary and should present plenty of opportunities for Pereira to attack the lead leg. I'd also expect Pereira to have success drawing out punches and countering with his left hook. The problem is that Pavlovich has the reach and hand speed to punish Pereira for those kicks, and I don't particularly like Pereira's chances of surviving an extended punching exchange with him.
 
