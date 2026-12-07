@@ -118,16 +118,14 @@ Stylistically, I think Pavlovich is a much better matchup for Pereira than Gane 
 
 AI tend to favor Pereira the longer this fight goes. He's finished opponents in both the fourth and fifth rounds, whereas Pavlovich has never finished anyone beyond the first and hasn't gone the full 25 minutes since 2017. If Pereira can weather the early exchanges and chip away at Pavlovich's legs, I like his chances of taking over the fight in the later rounds.
 
-I wouldn't completely dismiss the possibility of Pavlovich incorporating his wrestling either. If he's having trouble finding Pereira on the feet, that's another avenue available to him, and we haven't really seen Pereira deal with the physicality of a natural heavyweight wrestler.
+I wouldn't rule out Pavlovich wrestling in this fight either. If he's struggling to get much going on the feet, I'd be curious to see how Pereira handles his size and strength in the grappling exchanges.
 
 Ultimately, I expect Pereira to establish his calf kicks early while Pavlovich looks to find his range with the jab. My concern is what happens when Pereira has his back near the fence and Pavlovich starts putting his punches together. As much as I favor Pereira's technical striking and ability to make adjustments over the course of a fight, I'm not particularly confident in his durability at heavyweight.
 
 I'll side with Pavlovich to catch Pereira early and win by first-round knockout.
 
-
-
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
-<aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Sergei%20Pavlovich%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Sergei Pavlovich</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">KO/TKO</span><span class="article-pick-card__dot" aria-hidden="true"></span><span class="article-pick-card__round">Round 1</span></span></div></aside>
 </section>
 ---
 
