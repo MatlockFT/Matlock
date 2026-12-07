@@ -153,6 +153,13 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test scripts/writer/writer-preview-embeds.spec.cjs scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-qa-regressions.spec.cjs scripts/writer/writer-video-hybrid.spec.cjs scripts/writer/writer-members-stats.spec.cjs --workers=1 --reporter=line
 
+      # Branch-only evaluation; no package changes or production installation.
+      - name: Evaluate experimental Milkdown on a read-only article copy
+        if: github.event_name == 'pull_request' && github.head_ref == 'experiment/writer-milkdown-20261207'
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.55.0 @milkdown/kit@7.23.0 esbuild@0.25.12
+          npx playwright test scripts/writer/writer-milkdown-evaluation.spec.cjs --workers=1 --reporter=line
+
   production-smoke:
     if: github.event_name != 'pull_request'
     needs: quality
