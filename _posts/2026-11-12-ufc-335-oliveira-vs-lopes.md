@@ -145,7 +145,21 @@ I'll side with Pavlovich to catch Pereira early and win by first-round knockout.
 </section>
 ### Fight breakdown
 
+Brandon Moreno is coming off a split decision victory over Joseph Morales after consecutive losses to Tatsuro Taira and Lone'er Kavanagh. He's 3–4 in his last seven fights and hasn't finished an opponent since his fourth fight with Deiveson Figueiredo in January 2023.
 
+Moreno does some of his best work with his lead hand. He's good at varying the timing of his jab, countering with the left hook and pulling just out of range before returning with punches of his own. He'll also use his boxing to disguise his takedown attempts, often shooting underneath his opponent's punches or looking for a double-leg against the fence. He's a good submission grappler and is quick to take the back in scrambles.
+
+My concern with Moreno is that he hasn't been doing a whole lot of damage in his recent fights. He hasn't registered a knockdown in his last seven appearances and has been outlanded in five of them. Even his victory over Morales was a little underwhelming. His performance against Amir Albazi in 2024 feels like somewhat of an outlier at this point.
+
+Charles Johnson is actually two years older than Moreno at 35. He's alternated wins and losses in his last six fights, most recently submitting Eduardo Chapolin with the trendy Scottish twister after getting dropped in the second round.
+
+Johnson switches stances frequently, makes good use of his front kicks and distributes his offense pretty evenly between the head and the rest of the body. He's comfortable fighting at a distance and has caught some very good fighters coming forward. His knockout victories over Joshua Van and Kavanagh are arguably the two most impressive wins of his career.
+
+What stands out to me about Johnson is how much better he tends to perform as his fights progress. He averages 3.51 significant strikes per minute in the first round, 4.74 in the second and 5.97 in the third. His striking and takedown defense also improve with each round. All four of his UFC knockdowns have come in the second or third round. The dude was a competitive distance runner, so his conditioning shouldn't come as much of a surprise.
+
+Johnson's biggest problem has been dealing with persistent wrestlers. He's conceded 43 takedowns in 16 UFC fights, most recently giving up six against Asu Almabayev before being submitted in the third round. He's good at getting back to his feet, but that doesn't necessarily stop his opponents from taking him right back down.
+
+I'd like to see Moreno wrestle in this matchup. His takedown accuracy hasn't been great lately, but he was able to complete both of
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
