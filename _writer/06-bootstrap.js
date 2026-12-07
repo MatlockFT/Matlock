@@ -402,6 +402,7 @@ Object.values(fields).forEach(el => {
   });
 
   app.querySelector('[data-picks-manager-save]')?.addEventListener('click', savePicksManager);
+  app.querySelector('[data-matchups-list]')?.addEventListener('click', handleWriterMatchupAction);
 
   app.querySelector('[data-pick-insert]').addEventListener('click', () => {
     const dialog = app.querySelector('[data-pick-dialog]');

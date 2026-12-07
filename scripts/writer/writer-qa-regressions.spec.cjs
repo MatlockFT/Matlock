@@ -102,3 +102,57 @@ test('graphics bank follows article order and hides unreferenced visuals',async(
  await editor.fill(tokens[0]+'\n\n'+tokens[1]);
  await expect(page.locator('[data-html-block-count]')).toHaveText('2');
 });
+
+
+test('fight sections use existing graphics and preserve other article text',async({page})=>{
+ const editor=page.locator('#writer-body');
+ const initial='Opening.\n\n## A vs. B\n\nFirst breakdown.\n\n---\n\n## C vs. D\n\n### Fight breakdown\n\nSecond breakdown.\n\n## Results\n\nResults text.';
+ await editor.fill(initial);
+ await page.click('[data-tool="matchups"]');
+ const rows=page.locator('[data-matchup-index]');
+ await expect(rows).toHaveCount(2);
+ await expect(rows.nth(1)).toContainText('C vs. D');
+ await rows.nth(1).getByRole('button',{name:'Add Tale of the Tape'}).click();
+ await expect(page.locator('[data-tale-a]')).toHaveValue('C');
+ await expect(page.locator('[data-tale-b]')).toHaveValue('D');
+ await page.locator('[data-tale-dialog] button[value="cancel"]').first().click();
+ await expect(editor).toHaveValue(initial);
+ await page.click('[data-tool="matchups"]');
+ await rows.nth(1).getByRole('button',{name:'Add Pick'}).click();
+ await page.fill('[data-pick-fighter]','C');
+ await page.click('[data-pick-insert]');
+ const after=await editor.inputValue();
+ expect(after.slice(0,after.indexOf('## C vs. D'))).toBe(initial.slice(0,initial.indexOf('## C vs. D')));
+ expect(after.indexOf('[HTML VISUAL')).toBeGreaterThan(after.indexOf('Second breakdown.'));
+ expect(after.indexOf('[HTML VISUAL')).toBeLessThan(after.indexOf('## Results'));
+ await page.click('[data-tool="matchups"]');
+ await rows.nth(1).getByRole('button',{name:'Edit Pick'}).click();
+ await expect(page.locator('[data-pick-fighter]')).toHaveValue('C');
+ await page.fill('[data-pick-fighter]','D');
+ await page.click('[data-pick-insert]');
+ const updated=await editor.inputValue();
+ expect(updated.match(/\[HTML VISUAL/g)).toHaveLength(1);
+ expect(updated.slice(0,updated.indexOf('## C vs. D'))).toBe(initial.slice(0,initial.indexOf('## C vs. D')));
+ expect(updated.endsWith('## Results\n\nResults text.')).toBe(true);
+ await page.click('[data-tool="matchups"]');
+ await rows.nth(0).getByRole('button',{name:'Edit text'}).click();
+ expect(await editor.evaluate(el=>el.selectionStart)).toBe(updated.indexOf('## A vs. B'));
+ await expect(editor).toHaveValue(updated);
+});
+test('matchup section parser ignores fenced headings and nonfight sections',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const code=fs.readFileSync(path.join(__dirname,'../../_writer/04-editor-tools.js'),'utf8');
+ const start=code.indexOf('function collectWriterMatchups(');
+ const end=code.indexOf('  function nearestMatchupNames(',start);
+ const parse=new Function('cleanManagedMatchupHeading','htmlTokenMatch',code.slice(start,end)+'\nreturn {collectWriterMatchups,writerMatchupInsertionPoint};')(
+   value=>String(value).replace(/\*/g,'').trim(),
+   line=>String(line).match(/^\[HTML VISUAL · .*? · #([A-Za-z0-9_-]+)\]$/)
+ );
+ const source='## **A vs. B**\n\n[HTML VISUAL · Tale · #t1]\n### Breakdown\n\`\`\`md\n## Fake vs. Fake\n\`\`\`\n\n---\n\n## C versus D\nText\n## Results\n[HTML VISUAL · Pick · #outside]';
+ const fights=parse.collectWriterMatchups(source,id=>id==='t1'?'tale':'pick');
+ expect(fights.map(f=>f.title)).toEqual(['A vs. B','C versus D']);
+ expect(fights[0].blocks).toHaveLength(1);
+ expect(fights[1].blocks).toHaveLength(0);
+ expect(source.slice(parse.writerMatchupInsertionPoint(source,fights[0],'pick')).trimStart()).toMatch(/^---/);
+ expect(parse.writerMatchupInsertionPoint(source,fights[0],'stats')).toBe(fights[0].blocks[0].end);
+});

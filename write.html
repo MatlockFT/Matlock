@@ -296,6 +296,7 @@ page_scripts:
             <button type="button" data-tool="video" title="Upload or insert video">Video</button>
             <button type="button" data-tool="youtube" title="Insert YouTube">YouTube</button>
             <button type="button" data-tool="x" title="Insert X / Twitter post">Tweet</button>
+            <button type="button" data-tool="matchups" title="Edit the article one fight at a time">Fights</button>
             <button type="button" data-tool="stats" title="Build structured head-to-head fight stats">Stats</button>
             <button type="button" data-tool="tale" title="Build structured Tale of the Tape">Tale of Tape</button>
             <button type="button" data-tool="prediction" title="Insert styled Matlock pick">Pick</button>
@@ -649,6 +650,14 @@ page_scripts:
         <label class="writer-field"><span>Pick status</span><select data-pick-outcome><option value="">Pending</option><option value="correct">Correct</option><option value="incorrect">Incorrect</option><option value="void">No contest / void</option></select></label>
       </div>
       <footer class="writer-dialog-actions"><button class="writer-button writer-button-subtle" value="cancel">Cancel</button><button class="writer-button writer-button-primary" type="button" data-pick-insert>Insert pick</button></footer>
+    </form>
+  </dialog>
+
+  <dialog class="writer-dialog writer-dialog-wide" data-matchups-dialog aria-labelledby="writer-matchups-title">
+    <form method="dialog">
+      <header><div><h2 id="writer-matchups-title">Fights</h2><p class="writer-dialog-note" data-matchups-summary></p></div><button class="writer-dialog-close" value="cancel" aria-label="Close">×</button></header>
+      <div class="writer-dialog-body"><div class="writer-matchup-list" data-matchups-list></div></div>
+      <footer class="writer-dialog-actions"><button class="writer-button writer-button-subtle" value="cancel">Close</button></footer>
     </form>
   </dialog>
 
