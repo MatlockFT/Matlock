@@ -282,18 +282,24 @@ test.describe('Article fight navigation and spoiler picks', () => {
     const stickyGeometry = await floatingToc.evaluate(node => {
       const rect = node.getBoundingClientRect();
       const rail = node.closest('.post-rail').getBoundingClientRect();
+      const header = document.querySelector('[data-v3-sticky-shell]').getBoundingClientRect();
+      const article = document.getElementById('article-content').getBoundingClientRect();
+      const gap = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      // Measure the current header rather than assuming a fixed header height.
+      const preferredTop = Math.max(83, Math.ceil(header.bottom)) + gap;
+      const expectedTop = Math.max(rail.top, Math.min(preferredTop, Math.min(rail.bottom, article.bottom) - rect.height));
       return {
         position: getComputedStyle(node).position,
         top: Math.round(rect.top),
+        expectedTop: Math.round(expectedTop),
         width: Math.round(rect.width),
         railLeft: Math.round(rail.left),
         left: Math.round(rect.left)
       };
     });
     expect(stickyGeometry.position).toBe('relative');
-    // The TOC follows the viewport, but is translated only inside its rail.
-    expect(stickyGeometry.top).toBeGreaterThanOrEqual(50);
-    expect(stickyGeometry.top).toBeLessThan(180);
+    // The TOC follows the actual fixed header and stays within its article rail.
+    expect(Math.abs(stickyGeometry.top - stickyGeometry.expectedTop)).toBeLessThanOrEqual(3);
 
     expect(stickyGeometry.width).toBeGreaterThan(220);
     expect(Math.abs(stickyGeometry.left - stickyGeometry.railLeft)).toBeLessThan(3);
@@ -515,7 +521,7 @@ test.describe('Article native sharing on mobile', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('release-hosted clips get a Safari-readable partial MP4 response', async ({ page, request }) => {
+  test('release-hosted clips get a Safari-readable partial MP4 response', async ({ page, request, browserName }) => {
     await page.goto(targetUrl('/2026/11/07/ufc-vegas-124-live-results-scorecards.html'), {
       waitUntil: 'domcontentloaded', timeout: 45000
     });
@@ -546,9 +552,18 @@ test.describe('Article native sharing on mobile', () => {
       error: node.error?.code || 0,
       readyState: node.readyState
     }));
-    expect(playback.error, 'mobile WebKit must decode the release MP4').toBe(0);
-    expect(playback.readyState).toBeGreaterThanOrEqual(1);
-    await expect(video.locator('xpath=ancestor::figure[1]').locator('.article-inline-video-fallback')).toBeHidden();
+    const fallback = video.locator('xpath=ancestor::figure[1]').locator('.article-inline-video-fallback');
+    // Both engines must pass the transport checks above. Only WebKit is
+    // required to decode this MP4; Chromium builds may lack the codec.
+    if (browserName === 'webkit') {
+      expect(playback.error, 'mobile WebKit must decode the release MP4').toBe(0);
+      expect(playback.readyState).toBeGreaterThanOrEqual(1);
+      await expect(fallback).toBeHidden();
+    } else if (playback.error > 0) {
+      await expect(fallback).toBeVisible();
+    } else {
+      expect(playback.readyState).toBeGreaterThanOrEqual(1);
+    }
   });
 });
 
@@ -813,26 +828,11 @@ test.describe('Homepage editorial shell', () => {
     expect(masthead.top, 'ornament must NOT hang below the wordmark')
       .toBeLessThan(masthead.wordmarkBottom);
 
-    // Membership must stay gold without hover, for BOTH site themes.
-    const membershipColors = await page.evaluate(() => {
-      const linkText = document.querySelector('.navigation-list a.nav-membership-link > span:first-child');
-      const otherText = document.querySelector('.navigation-list a:not(.nav-membership-link) > span:first-child');
-      if (!linkText || !otherText) return null;
-      const root = document.documentElement;
-      const original = root.getAttribute('data-theme');
-      root.setAttribute('data-theme', 'light');
-      const light = getComputedStyle(linkText).color;
-      root.setAttribute('data-theme', 'dark');
-      const dark = getComputedStyle(linkText).color;
-      const other = getComputedStyle(otherText).color;
-      if (original === null) root.removeAttribute('data-theme');
-      else root.setAttribute('data-theme', original);
-      return { light, dark, other };
-    });
-    expect(membershipColors).not.toBeNull();
-    expect(membershipColors.light).toBe('rgb(159, 113, 31)');
-    expect(membershipColors.dark).toBe('rgb(227, 189, 115)');
-    expect(membershipColors.dark).not.toBe(membershipColors.other);
+    // The public navigation is intentionally limited to the six current destinations.
+    await expect(page.locator('.navigation-list a > span:first-child')).toHaveText([
+      'Home', 'Breakdowns', 'Rankings', 'Event Map', 'On This Day', 'News'
+    ]);
+    await expect(page.locator('.navigation-list a.nav-membership-link')).toHaveCount(0);
 
     expect(geometry.leadFont).toContain('Herkey');
     expect(geometry.sectionFont).toContain('Herkey');
@@ -1111,7 +1111,11 @@ test.describe('Long fight-card article layout regression', () => {
       await page.goto(targetUrl(articlePath), { waitUntil: 'domcontentloaded', timeout: 45000 });
       await expect(page.locator('.article-toc-floating')).toBeHidden();
       await expect(page.locator('.article-toc-inline')).toBeVisible({ timeout: 10000 });
-      await expect(page.locator('.post-share-button')).toHaveCount(8);
+      await expect(page.locator('.post-share-button')).toHaveCount(7);
+      for (const selector of ['[data-native-share]', '[data-share-x]', '[data-share-threads]', '[data-share-instagram="post"]', '[data-share-instagram="story"]', '[data-share-reddit]', '[data-copy-link]']) {
+        await expect(page.locator('.post-share-actions ' + selector)).toHaveCount(1);
+      }
+      await expect(page.locator('[data-share-facebook]')).toHaveCount(0);
       const geometry = await page.evaluate(() => {
         const card = document.querySelector('.related-breakdowns .article-card');
         const grid = document.querySelector('.related-breakdowns .article-grid');
