@@ -104,7 +104,7 @@ Alex Pereira will be making his second appearance at heavyweight following a pre
 
 Pereira is still an exceptionally technical striker. What makes him so effective isn't just his power, but his shot selection, timing and ability to draw reactions from his opponents to set up more damaging strikes. His calf kicks require very little windup, and he's particularly good at using feints and attacks to the body to set up his left hook. He's patient, rarely forces a finish and has demonstrated an ability to break opponents down over the course of a fight, as he did against Adesanya and Rountree.
 
-My concerns with Pereira at heavyweight are his speed, durability and defensive tendencies. He carries his hands relatively low, often leans straight back to evade punches and can find himself out of position when retreating from combinations. At middleweight and light heavyweight, his size and power allowed him to get away with some of those mistakes. That's not necessarily the case at heavyweight.
+My concerns with Pereira at heavyweight are his speed, durability and defensive tendencies. He carries his hands relatively low, often leans straight back to evade punches and can find himself out of position when retreating from combinations. At middleweight and light heavyweight, his size and power allowed him to get away with some of those mistakes.4 That's not necessarily the case at heavyweight.
 
 Interestingly, Pereira's first kickboxing coach, Belocqua Wera, attributed some of his shortcomings against Gane to carrying too much weight. He believes Pereira should be competing somewhere between 231 and 236 pounds to preserve his speed and explosiveness.
 
