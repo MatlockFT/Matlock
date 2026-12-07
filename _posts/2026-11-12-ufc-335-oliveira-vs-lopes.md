@@ -389,7 +389,6 @@ I'd like to see Hill be the aggressor in this fight and force Dyer to fight off 
 
 As well as Hill performed against Xiong, I think she'll have a harder time dealing with the speed and kicking game of Dyer. Hill is incredibly durable and has never been stopped by strikes, so I'm not inclined to pick a finish. I expect a competitive fight with some good exchanges in the clinch, but give me Dyer by decision.
 
-
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Shanelle%20Dyer%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Shanelle Dyer</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
 </section>
