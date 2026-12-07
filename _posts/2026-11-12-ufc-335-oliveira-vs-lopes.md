@@ -106,9 +106,7 @@ Pereira is still an exceptionally technical striker. What makes him so effective
 
 My concerns with Pereira at heavyweight are his speed, durability and defensive tendencies. He carries his hands relatively low, often leans straight back to evade punches and can find himself out of position when retreating from combinations. At middleweight and light heavyweight, his size and power allowed him to get away with some of those mistakes. That's not necessarily the case at heavyweight.
 
-Interestingly, Pereira's first kickboxing coach, Belocqua Wera, attributed some of his shortcomings against Gane to carrying too much weight. He believes Pereira should be competing somewhere between 231 and 236 pounds to preserve his speed and explosiveness.
-
-Sergei Pavlovich is five years younger, an inch shorter and has a considerable five-inch reach advantage. He's won three consecutive fights following back-to-back losses to Tom Aspinall and Alexander Volkov, most recently knocking out Tallison Teixeira in 39 seconds.
+Sergei Pavlovich is five years younger, an inch shorter and has a considerable five inch reach advantage. He's won three consecutive fights following back-to-back losses to Tom Aspinall and Alexander Volkov, most recently knocking out Tallison Teixeira in 39 seconds.
 
 Pavlovich has surprisingly quick hands for a heavyweight, a powerful jab and does a great job of extending his punching combinations. His reach allows him to connect with punches from distances where most heavyweights would be out of range. He's particularly dangerous against opponents who retreat in straight lines.
 
