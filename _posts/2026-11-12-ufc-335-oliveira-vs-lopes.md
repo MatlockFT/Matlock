@@ -252,12 +252,12 @@ Her takedown defense has been pretty solid, but the Vieira fight exposed a weakn
 
 Michelle Montague is an accomplished freestyle wrestler who won her first six professional fights by rear-naked choke. She's spent nearly 21 of her 30 minutes of UFC competition controlling her opponents and does a good job of landing punches and elbows from top position.
 
-There's a pretty substantial discrepancy in their striking abilities. Montague has been outlanded more than two to one at distance, and I expect Cavalcanti to have plenty of success on the feet. However, Cavalcanti hasn't scored a knockdown in six UFC appearances, so I'm not terribly concerned about Montague getting finished while pursuing takedowns.
+Cavalcanti is clearly the better striker of the two, but Montague doesn't need to be competitive with her at range. I'd like to see Cavalcanti use her jab and front kicks to disrupt Montague's entries without conceding too much ground. If she finds herself backed against the fence, much of her striking advantage goes out the window.
 
 I think Cavalcanti will stuff her fair share of takedowns, but Montague is persistent enough that she'll eventually get the fight to the ground. My concern is how much time Cavalcanti will spend trying to get back to her feet rather than putting her striking to work. I expect some competitive stretches on the feet, but give me Montague to win by decision.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
-<aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Michelle%20Montague%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Michelle Montague</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
 </section>
 ---
 
