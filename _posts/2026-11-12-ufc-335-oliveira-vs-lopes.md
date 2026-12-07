@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "UFC 335: Oliveira vs. Lopes"
-description: "UFC 335 fighter profiles, tale-of-the-tape comparisons, recent form and striking and grappling statistics for Oliveira vs. Lopes and the December 12 card."
+description: "Charles Oliveira defends the BMF title against Diego Lopes, and Alex Pereira faces Sergei Pavlovich. My picks and analysis for the final UFC card of 2026."
 date: "2026-12-07T21:17:01Z"
 category: Breakdown
 author: Matlock
@@ -21,8 +21,8 @@ editorial_notes: >-
   Card reconciled December 7, 2026. Thirteen reported matchups. Existing
   breakdowns and picks preserved. Green–Gordon and Wellmaker–Yannis added
   with editable tale-of-the-tape and UFC statistics from the writer directory,
-  cross-checked against current fight records. Bout order follows the complete
-  December 7 MMA Mania listing and remains provisional.
+  cross-checked against current fight records. Bout order verified against the UFC's December 7 broadcast schedule;
+  subject to change.
 image:
   path: /assets/uploads/articles/2026/11/ufc-335-oliveira-vs-lopes/ufc335thumb2-mx72nktm-ead9e121.webp
   alt: "Retro 70's style UFC 335 Promotional Banner"
