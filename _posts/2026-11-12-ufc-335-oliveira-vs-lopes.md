@@ -12,7 +12,7 @@ tags:
   - Alex Pereira
   - Sergei Pavlovich
 show_toc: true
-published: false
+published: true
 pinned: true
 listing_visibility: normal
 spoiler_warning: false
