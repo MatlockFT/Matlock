@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T20:55:49.444Z",
+  "generated_at": "2026-12-07T02:28:54.525Z",
   "events": [
     {
       "id": "ufc-335-2026-12-12-fight-card",
@@ -262,6 +262,31 @@
             },
             {
               "order": 10,
+              "label": "",
+              "weight_class": "Featherweight Bout",
+              "fighters": [
+                {
+                  "name": "Malcolm Wellmaker",
+                  "initials": "MW",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-05/WELLMAKER_MALCOM_L_05-16.png?itok=5FHWs2Te",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "-188"
+                },
+                {
+                  "name": "John Yannis",
+                  "initials": "JY",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-07/YANNIS_JOHN_R_08-02.png?itok=6f71jGGi",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "+146"
+                }
+              ],
+              "odds_source": "BestFightOdds",
+              "odds_provider": "FanDuel"
+            },
+            {
+              "order": 11,
               "label": "",
               "weight_class": "Flyweight Bout",
               "fighters": [
@@ -1280,7 +1305,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-336",
-      "updated_label": "December 5, 2026",
+      "updated_label": "December 6, 2026",
       "sections": [
         {
           "kind": "main",
