@@ -35,10 +35,6 @@ UFC 335: Oliveira vs. Lopes takes place Saturday, December 12, 2026, at T-Mobile
 
 Charles Oliveira defends the BMF title against Diego Lopes in the lightweight main event. Alex Pereira meets Sergei Pavlovich in a five-round heavyweight co-main event. Brandon Moreno faces Charles Johnson at flyweight, and Quentin Pasley makes his UFC debut against Junior Tafa at light heavyweight.
 
-Recent form shows each fighter’s latest five completed professional MMA bouts, including regional and Contender Series fights where applicable. UFC records and striking and grappling statistics use the UFC sample separately.
-
-**CURRENT MATCHUPS**
-
 ## Charles Oliveira vs. Diego Lopes
 
 **Lightweight — BMF title fight**
@@ -55,10 +51,38 @@ Recent form shows each fighter’s latest five completed professional MMA bouts,
 </section>
 ### Fight breakdown
 
+The BMF title is on the line! Whatever that means. No one knows. Baddest Mother Fucker holds no true definition, much like pound for pound. Except that BMF actually has more legitimacy than pound for pound because the BMF has an actual belt. Confused? Same.
 
+Charles Oliveira is not just competitive at 37 years old - he's still a legitimate title contender after 49 professional fights and more than 16 years in the UFC. He will compete in his 50th professional MMA fight at UFC 335.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
-<aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
+Looking through official and independent historical rankings, I couldn't find another lightweight ranked this high at his age with that many fights.
+
+Considering the level of opposition he's faced, the damage he's sustained and how unforgiving the lightweight division is to aging fighters, his longevity is extraordinary. Just take a look at the UFC's record book and you'll see that Oliveira has made his mark everywhere. Exceptional.
+
+Oliveira is six years older than Diego Lopes. He is listed as an inch shorter but has about a two-inch reach advantage.
+
+Oliveira is an elite grappler, great at chaining submissions together, with excellent back takes and sweeps. He's opportunistic and very dangerous in scrambles. In the clinch, he makes good use of collar ties and body locks. You'll want to watch for his knees to the body and his uppercuts. He's also particularly effective at transitioning from striking to wrestling in the clinch. And of course, he's dangerous off his back, both offensively and defensively.
+
+On the feet, he puts pressure on his opponents with lots of front kicks and a long jab. He's consistently attacking the body, which I think is particularly important in this fight. Despite being hurt and dropped in many of his fights, he's often kept his composure, recovered and gone on to win.
+
+As impressive as his ability to recover is, I have concerns about his durability. That doesn't get better with age and tenure in combat sports. Oliveira is often a stationary target given how frequently he kicks, and he doesn't have much head movement either. Combined with his high guard, you often see him getting hit with hooks to both the body and the head, which isn't exactly a great thing against the likes of Lopes. Oliveira is considerably less effective when he's the one being pressured. He's not much of a counter-striker off his back foot, so Lopes would be wise to come forward. Oliveira is also willing to accept being taken down because of his confidence off his back. Could someone like Lopes take advantage of that by maintaining positional control on top and doing damage? Ehh... unlikely but maybe.
+
+It's difficult to ignore how much mileage Chucky Olives has on him heading into this matchup. Oliveira is a fast starter who usually applies pressure immediately, and we've seen enough times now how vulnerable he is to getting dropped early, particularly in the first round. That said, he's scored his fair share of knockdowns as well. Oliveira has never finished an opponent beyond the third round, but he has won three of his last four fights that went to a decision.
+
+Against Lopes, though, I think it's much less likely that Oliveira scores a knockdown. It's been a long time since Lopes has been finished by strikes, although he does absorb a lot of them. He's also never been submitted. Durability is one of his strongest attributes.
+
+Nearly all of his finishes come within the first two rounds. Lopes' combination of punching power, durability and submission defense against Oliveira, who has historically been vulnerable to early knockdowns, is going to make for a very interesting opening ten minutes.
+
+That being said, I think Lopes' performance drops off pretty significantly midway through the second round. His movement becomes labored, his defense deteriorates and his punches get sloppier. What's interesting is that despite Oliveira having been scheduled for ten five-round fights in the UFC compared to Lopes' three, Lopes has actually gone the full 25 minutes twice as often in his professional career. However, Oliveira is 2–0 in five-round decisions, defeating Michael Chandler and Max Holloway, while Lopes is 1–3, having lost his last three fights that went the full 25 minutes.
+
+So if Oliveira makes it out of the first seven and a half minutes, he may be able to put some money in the bank with attacks to the body, work Lopes in the clinch, get some control time and win by decision. I see that as one of the most likely outcomes of the fight and Oliveira's best path to victory. There's a possibility Oliveira submits Lopes, of course. The dude has 22 career submission victories, and nearly 70% of his UFC wins are by sub. Crazy. But for all of Oliveira's submission victories, he's been subbed four times himself, whereas Lopes has never been submitted. Oliveira could win by TKO, too. Work the body, open up strikes to the head and wear on Lopes until he can't defend himself anymore and the ref steps in. A war of attrition. It just seems like Oliveira, with his veteran experience and proven track record, has more ways to win this fight than Lopes.
+
+Despite all of that, I'm siding with Lopes in this matchup. All three of his UFC losses have come by unanimous decision, including the two five-rounders against Volkanovski, but I still like his chances of winning by decision. Lopes may gas out, become hittable and get sloppy, but Oliveira takes a lot of shots later in fights, too. If we have to gauge durability over the course of a five-round fight, I'm siding with Lopes all the way. He could defend Oliveira's takedowns, survive the submission attempts, maintain striking distance and win rounds through effective damage. I don't particularly think Lopes has a deep striking arsenal, but the guy can thump and do damage. The optics might be in his favor.
+
+If Lopes doesn't dust him early, I think this will be a very competitive fight. I could see him winning rounds one and two and maybe taking the last round when they're both tired. Another X-factor in this matchup is Lopes' move to lightweight. Will not having to cut as much weight benefit him? I'd think so. I guess we'll find out. Perhaps a less popular pick, but give me Lopes to edge out a decision in a highly competitive and entertaining fight for the BMF title. I just hope, not matter the outcome, this will be the last time we see the BMF title... but we probably wont... 
+
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Diego%20Lopes%22%2C%22method%22%3A%22Split%20Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Diego Lopes</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Split Decision</span></span></div></aside>
 </section>
 ---
 
