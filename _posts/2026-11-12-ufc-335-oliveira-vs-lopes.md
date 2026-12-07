@@ -365,8 +365,11 @@ Both guys are taking this fight on short notice, which is nothing new for either
 
 I think this is a favorable stylistic matchup for Wellmaker considering his issues with defensive wrestling. Yannis hasn't attempted a takedown in three UFC appearances, and I expect most of this fight to take place on the feet. McGhee had some success kicking Yannis to the body, and we've already seen how effectively Wellmaker can use his body kicks to set up his right hook.
 
-My concern is that Yannis has never been knocked out professionally, and Wellmaker has yet to win a UFC fight that extends beyond the first round. I'm curious to see what improvements Wellmaker has made since moving to American Top Team, particularly now that he's coming off three consecutive losses. I favor his power and the variety of his striking, but I don't have a great deal of confidence in either fighter. Give me Wellmaker by decision.
+I'd like to see Wellmaker put together a good performance over 15 minutes. Yannis has proven to be a durable fighter, and we still haven't seen Wellmaker win a fight beyond the first round in the UFC. I'm curious to see what improvements he's made since moving to American Top Team. I favor his punching power and the variety of his striking, but it's difficult to have much confidence in either guy. Give me Wellmaker by decision.
 
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Malcolm%20Wellmaker%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Malcolm Wellmaker</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
+</section>
 ---
 
 ## Angela Hill vs. Shanelle Dyer
