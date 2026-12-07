@@ -102,7 +102,7 @@ If Lopes doesn't dust him early, I think this will be a very competitive fight. 
 </section>
 Alex Pereira will be making his second appearance at heavyweight following a pretty disastrous debut against Ciryl Gane. He was outstruck 54–12 in significant strikes, landed just three strikes to the head and was finished less than a minute and a half into the second round. He's now 39 years old and has lost two of his last three fights.
 
-Pereira is still an exceptionally technical striker. His shot selection, timing, accuracy and ability to manipulate his opponent's guard are what separate him from most heavy handed fighters. His calf kicks require very little windup, and he's particularly good at setting up his left hook with attacks elsewhere. He's patient, doesn't typically waste energy chasing a finish and has demonstrated an ability to carry his power into the championship rounds.
+
 
 My concerns with Pereira at heavyweight are his speed, durability and defensive tendencies. He carries his hands relatively low, often leans straight back to evade punches and can find himself out of position when retreating from combinations. At middleweight and light heavyweight, his physical attributes afforded him a bit more room for error. That's not necessarily the case at heavyweight.
 
