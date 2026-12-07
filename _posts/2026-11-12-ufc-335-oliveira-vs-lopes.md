@@ -178,7 +178,7 @@ Moreno may be two years younger than Johnson, but I wouldn't necessarily conside
 </section>
 King Green and Jared Gordon will be running it back more than three years after their first fight ended in a no contest following an accidental clash of heads and it was a pretty competitive opening round up until that point. Both are accepting this rematch on short notice at a catchweight of 165 pounds, although Gordon fought just four weeks ago.
 
-I love me some Bobby Green and I've been pleasantly surprised by his performances this year, particularly against Daniel Zellhuber. He outlanded him 86–17 in significant strikes and completed all three of his takedown attempts. His comeback victory over Terrance McKinney was impressive, too, although he took quite a bit of damage before turning that fight around.
+I love me some Bobby Green and I've been pleasantly surprised by his performances this year, particularly against Daniel Zellhuber. He outlanded him and completed all three of his takedown attempts. His comeback victory over Terrance McKinney was impressive, too, although he took quite a bit of damage before turning that fight around.
 
 Gordon has lost three consecutive fights, but it's worth remembering that he suffered a sprained MCL after being struck by a car the day before his fight against Rafa García. More recently, he struggled with the kicking game of Melquizael Costa and leaned heavily on his wrestling, accumulating nearly seven and a half minutes of control time but doing very little damage.
 
