@@ -102,13 +102,7 @@ If Lopes doesn't dust him early, I think this will be a very competitive fight. 
 </section>
 ### Fight breakdown
 
-Poatan can absolutely win this. Volkov used a long jab and kicks to keep Sergei reaching, and Alex can make that lead leg miserable. If Sergei starts lunging to get his shots back, the left hook is right there waiting for him. 
 
-What gives me pause is that Alex has to deal with five extra inches of reach while he's setting all of that up. Sergei's jab can touch him from farther out than he's used to, and he's quick to follow it when he gets someone backing up.
-
-I don't need Sergei to fight like Gane. I think he can show the jab, make Alex plant to answer, then send the second and third punches when Alex is still there. If he's standing at kicking range for whole minutes, I'd start to get nervous.
-
-I'm picking Pavlovich by first-round TKO. I'd feel a lot better about Poatan if this gets to the third and that calf kick has had time to do its thing.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
