@@ -13,7 +13,7 @@ tags:
   - Sergei Pavlovich
 show_toc: true
 published: false
-pinned: false
+pinned: true
 listing_visibility: normal
 spoiler_warning: false
 preserve_line_breaks: true
