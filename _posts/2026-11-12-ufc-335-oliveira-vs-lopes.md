@@ -165,7 +165,7 @@ The Kavanagh fights are worth looking at, too. Johnson knocked him out in a figh
 
 I expect Moreno to have the better of the opening round, but I'm not convinced he'll be able to keep Johnson on the ground for extended periods. If this turns into a competitive kickboxing match, Johnson's work to the legs and body could pay dividends in the third round. Moreno has historically been a pretty good third-round fighter himself, though.
 
-I'm going to give Moreno the slight edge here based on his boxing, defensive grappling and ability to mix in his wrestling. I wouldn't be surprised if Johnson takes the third round and makes things uncomfortable for Moreno, but give me Moreno to win a competitive 29–28 decision.
+I'm going to give Moreno the slight edge here based on his boxing, defensive grappling and ability to mix in his wrestling. I wouldn't be surprised if Johnson takes the third round and makes things uncomfortable for Moreno, but give me Moreno to win a competitive 29–28 decision. Johnson
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Brandon%20Moreno%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Brandon Moreno</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Decision</span></span></div></aside>
