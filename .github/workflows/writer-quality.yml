@@ -154,11 +154,31 @@ jobs:
           npx playwright test scripts/writer/writer-preview-embeds.spec.cjs scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-qa-regressions.spec.cjs scripts/writer/writer-video-hybrid.spec.cjs scripts/writer/writer-members-stats.spec.cjs --workers=1 --reporter=line
 
       # Branch-only evaluation; no package changes or production installation.
-      - name: Evaluate experimental Milkdown on a read-only article copy
+      - name: Evaluate Crepe 7.24 source preservation on a read-only article copy
         if: github.event_name == 'pull_request' && github.head_ref == 'experiment/writer-milkdown-20261207'
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.55.0 @milkdown/kit@7.23.0 esbuild@0.25.12
+          npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.55.0 @milkdown/kit@7.24.0 @milkdown/crepe@7.24.0 esbuild@0.25.12
+          npm ls @milkdown/crepe @milkdown/kit @milkdown/core --depth=2
           npx playwright test scripts/writer/writer-milkdown-evaluation.spec.cjs --workers=1 --reporter=line
+
+      - name: Audit experimental editor dependencies separately
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'experiment/writer-milkdown-20261207'
+        run: |
+          probe="$(mktemp -d)"
+          cd "$probe"
+          npm init -y >/dev/null
+          npm install --package-lock-only --ignore-scripts --no-audit --save-exact @milkdown/kit@7.24.0 @milkdown/crepe@7.24.0
+          npm audit --omit=dev --json > audit.json || true
+          node -e 'const a=require("./audit.json"); console.log("CREPE_AUDIT", JSON.stringify({metadata:a.metadata?.vulnerabilities, vulnerabilities:Object.values(a.vulnerabilities||{}).map(v=>({name:v.name,severity:v.severity,isDirect:v.isDirect,via:v.via.map(x=>typeof x==="string"?x:{title:x.title,url:x.url,range:x.range})})),error:a.error}))'
+
+      - name: Upload Crepe evaluation screenshot
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'experiment/writer-milkdown-20261207'
+        uses: actions/upload-artifact@v4
+        with:
+          name: crepe-evaluation
+          path: test-results/crepe-ufc335.png
+          if-no-files-found: ignore
+          retention-days: 7
 
   production-smoke:
     if: github.event_name != 'pull_request'

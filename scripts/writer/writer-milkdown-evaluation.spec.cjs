@@ -56,20 +56,28 @@ const initialIds = [...blocks.keys()];
 const exactSections = markdown => [...markdown.matchAll(sectionPattern)].map(m => m[0]);
 const proseOnly = markdown => markdown.replace(sectionPattern, '[GRAPHIC]');
 const originalHeadings = [...body.matchAll(/^##\s+(.+)$/gm)].map(m => m[1]);
-let bundle;
+let bundle, themeCss;
+const graphicSources = () => [...blocks.entries()].map(([id, block]) => [id, block.code]);
 test.beforeAll(async () => {
   const result = await build({
     entryPoints: [path.join(__dirname, 'writer-milkdown-prototype.mjs')],
-    bundle: true, write: false, platform: 'browser', format: 'iife', target: 'es2022', logLevel: 'warning'
+    bundle: true, write: false, platform: 'browser', format: 'iife', target: 'es2022',
+    outdir: path.join(root, 'test-results', 'crepe-bundle'),
+    loader: { '.woff': 'dataurl', '.woff2': 'dataurl', '.ttf': 'dataurl', '.eot': 'dataurl', '.svg': 'dataurl', '.png': 'dataurl' },
+    logLevel: 'warning'
   });
-  bundle = result.outputFiles[0].text;
+  bundle = result.outputFiles.find(file => file.path.endsWith('.js')).text;
+  themeCss = result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n');
+  console.log('CREPE_BUNDLE ' + JSON.stringify({ javascriptBytes: Buffer.byteLength(bundle), cssBytes: Buffer.byteLength(themeCss) }));
 });
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => route.abort());
-  await page.setContent('<!doctype html><html><body><div id="editor"></div></body></html>');
+  await page.setContent('<!doctype html><html><body><main style="max-width:900px;margin:0 auto"><div id="editor"></div></main></body></html>');
+  await page.addStyleTag({ content: themeCss });
+  await page.addStyleTag({ content: fs.readFileSync(path.join(root, 'assets/post-v3.css'), 'utf8') });
   await page.addScriptTag({ content: bundle });
 });
-test('native Milkdown import and serialization of the existing article', async ({ page }) => {
+test('native Crepe source preservation of the existing article', async ({ page }) => {
   test.setTimeout(120000);
   expect(sections).toHaveLength(39);
   expect(typeCounts(sections)).toEqual({ tale: 13, stats: 13, pick: 13 });
@@ -97,13 +105,19 @@ test('native Milkdown import and serialization of the existing article', async (
     report.error = String(error.message || error);
     delete report.initial; delete report.serialized;
   }
-  console.log('MILKDOWN_NATIVE ' + JSON.stringify(report));
-  // Diagnostic only, not an adoption gate.
+  console.log('CREPE_NATIVE ' + JSON.stringify(report));
+  expect(report.error).toBeUndefined();
+  expect(report.preserveSourceEnabled).toBe(true);
+  expect(report.headings).toBe(13);
+  expect(report.initialExact).toBe(true);
+  expect(report.editedGraphicsExact).toBe(true);
+  expect(report.editedOnlyIntendedText).toBe(true);
 });
 test('protected graphics: load, edit prose, reorder and export all 39 without source or configuration loss', async ({ page }) => {
   test.setTimeout(120000);
   expect(restore(protectedBody).restored).toBe(body);
-  const status = await page.evaluate(async markdown => window.writerMilkdownEvaluation.mount(markdown, true), protectedBody);
+  const status = await page.evaluate(async ({ markdown, sources }) => window.writerMilkdownEvaluation.mount(markdown, true, sources), { markdown: protectedBody, sources: graphicSources() });
+  expect(status.preserveSourceEnabled).toBe(true);
   const initial = await page.evaluate(() => ({
     markdown: window.writerMilkdownEvaluation.markdown(),
     snapshot: window.writerMilkdownEvaluation.snapshot()
@@ -112,6 +126,11 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   expect(initial.snapshot.tokens).toHaveLength(39);
   expect(initial.snapshot.headings.filter(h => originalHeadings.includes(h))).toHaveLength(13);
   await expect(page.locator('[data-writer-evaluation-graphic]')).toHaveCount(39);
+  await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="tale"]')).toHaveCount(13);
+  await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="stats"]')).toHaveCount(13);
+  await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="pick"]')).toHaveCount(13);
+  expect(await page.locator('[data-writer-evaluation-graphic] section[data-writer-block]').evaluateAll(nodes => nodes.map(node => [node.dataset.writerBlock, JSON.parse(decodeURIComponent(node.dataset.writerConfig))]))).toEqual(sections.map(code => { const m = metadata(code); return [m.type, m.config]; }));
+  await page.screenshot({ path: path.join(root, 'test-results', 'crepe-ufc335.png') });
   expect(initialExport.ids).toEqual(initialIds);
   expect(exactSections(initialExport.restored)).toEqual(sections);
   await page.evaluate(() => window.writerMilkdownEvaluation.selectFirstParagraphEnd());
@@ -137,7 +156,7 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
     configurationsPreserved: true,
     frontmatterPreserved: frontmatter[0] + initialExport.restored === article
   };
-  console.log('MILKDOWN_PROTECTED ' + JSON.stringify(report));
+  console.log('CREPE_PROTECTED ' + JSON.stringify(report));
   expect(report.initialExact, 'unmodified article body must be byte-for-byte identical').toBe(true);
   expect(report.editedOnlyIntendedText, 'only the intentional text edit may change source').toBe(true);
   expect(report.reorderedOnlyIntendedGraphics, 'only graphic positions and intentional edit may change source').toBe(true);
@@ -150,6 +169,57 @@ test('links, emphasis, tables and literal HTML survive export after editing', as
   await page.keyboard.insertText(editText);
   const output = await page.evaluate(() => window.writerMilkdownEvaluation.markdown());
   const expected = fixture.replace('First paragraph.', 'First paragraph.' + editText);
-  console.log('MILKDOWN_FORMAT ' + JSON.stringify({ exact: output === expected, link: output.includes('https://example.com/source'), table: output.includes('Reach'), literalHtml: output.includes('<figure class="article-inline-video">') }));
+  console.log('CREPE_FORMAT ' + JSON.stringify({ exact: output === expected, link: output.includes('https://example.com/source'), table: output.includes('Reach'), literalHtml: output.includes('<figure class="article-inline-video">') }));
   expect(output, 'unaltered markup must round-trip with a real prose edit').toBe(expected);
+});
+
+
+test('real Crepe text edits, undo, and listener output retain original source', async ({ page }) => {
+  const fixture = '\nFirst paragraph.\n\n## Heading\n\n* Unchanged list\n* Second item\n\n**Bold** and _italic_.\n';
+  const status = await page.evaluate(async markdown => window.writerMilkdownEvaluation.mount(markdown, false), fixture);
+  expect(status.preserveSourceEnabled).toBe(true);
+  expect(await page.evaluate(() => window.writerMilkdownEvaluation.markdown())).toBe(fixture);
+  await page.evaluate(() => window.writerMilkdownEvaluation.selectFirstParagraphEnd());
+  const started = Date.now();
+  await page.keyboard.insertText(editText);
+  const expected = fixture.replace('First paragraph.', 'First paragraph.' + editText);
+  await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.markdown())).toBe(expected);
+  await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.listenerState().lastUpdate)).toBe(expected);
+  console.log('CREPE_EDIT ' + JSON.stringify({ mountMs: status.mountMs, editAndListenerMs: Date.now() - started }));
+  await page.keyboard.press('Control+z');
+  await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.markdown())).toBe(fixture);
+});
+
+test('existing Writer pick renderer can change exactly one protected graphic', async ({ page }) => {
+  const toolsSource = fs.readFileSync(path.join(root, '_writer/04-editor-tools.js'), 'utf8');
+  const cut = (source, name, next) => {
+    const a = source.indexOf('function ' + name + '(');
+    const b = source.indexOf('function ' + next + '(', a);
+    if (a < 0 || b < a) throw new Error('Missing canonical Writer renderer ' + name);
+    return source.slice(a, b);
+  };
+  const renderer = new Function(
+    cut(core, 'escapeHtml', 'scalar') +
+    cut(toolsSource, 'encodedStructuredConfig', 'normalizeTalePortrait') +
+    cut(toolsSource, 'structuredSection', 'metaRankMarkup') +
+    cut(toolsSource, 'buildPickVisual', 'saveStructuredBlock') +
+    '\nreturn buildPickVisual;'
+  )();
+  const [id, originalBlock] = [...blocks].find(([,block]) => metadata(block.code).type === 'pick');
+  const config = { ...metadata(originalBlock.code).config, note: 'CREPE EVALUATION ONLY' };
+  const changedCode = renderer(config);
+  const changedToken = htmlBlockToken({ id, label: inferHtmlLabel(changedCode) });
+  await page.evaluate(async ({ markdown, sources }) => window.writerMilkdownEvaluation.mount(markdown, true, sources), { markdown: protectedBody, sources: graphicSources() });
+  await page.evaluate(({id,token,code}) => window.writerMilkdownEvaluation.updateGraphic(id,token,code), {id,token:changedToken,code:changedCode});
+  // Temporarily replace the existing block's source in the in-memory map only.
+  blocks.set(id, { code: changedCode, token: changedToken });
+  try {
+    const updated = restore(await page.evaluate(() => window.writerMilkdownEvaluation.markdown()));
+    expect(updated.ids).toEqual(initialIds);
+    expect(exactSections(updated.restored)).toEqual(sections.map(code => code === originalBlock.code ? changedCode : code));
+    expect(updated.restored).toBe(body.replace(originalBlock.code, changedCode));
+    console.log('CREPE_PICK ' + JSON.stringify({ exact: true, retainedGraphics: updated.ids.length }));
+  } finally {
+    blocks.set(id, originalBlock);
+  }
 });
