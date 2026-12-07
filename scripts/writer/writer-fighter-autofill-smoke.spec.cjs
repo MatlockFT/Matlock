@@ -551,3 +551,66 @@ test("UFCStats-only fighters populate Writer stats without a fake UFC.com slug",
   await expect(input).toHaveValue("Lone'er Kavanagh");
   expect(pageErrors).toEqual([]);
 });
+
+
+// Exercise the deployed directory, not a synthetic fixture, for the same-name collision.
+test('both Bruno Silva identities select independently from the live directory', async ({ page, request }) => {
+  test.setTimeout(60000);
+  const url = new URL('/assets/data/writer-fighters.json', BASE);
+  url.searchParams.set('identity-check', String(Date.now()));
+  const response = await request.get(url.toString());
+  expect(response.ok()).toBe(true);
+  const directory = await response.json();
+  const profiles = directory.fighters.filter(f => f.name === 'Bruno Silva');
+  const bulldog = profiles.find(f => f.ufcStatsId === '294aa73dbf37d281');
+  const blindado = profiles.find(f => f.ufcStatsId === '12ebd7d157e91701');
+  expect(bulldog?.nickname).toBe('Bulldog');
+  expect(blindado?.nickname).toBe('Blindado');
+  expect(bulldog.id).not.toBe(blindado.id);
+  expect(bulldog.ambiguousName).toBe(true);
+  expect(blindado.ambiguousName).toBe(true);
+  expect(bulldog.stats.sample.fights).toBeGreaterThanOrEqual(12);
+  expect(blindado.stats.sample.fights).toBeGreaterThanOrEqual(11);
+  const liveLookups = [];
+  page.on('request', req => {
+    if (new URL(req.url()).pathname === '/api/writer/fighter') liveLookups.push(req.url());
+  });
+  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await page.click('[data-library-new]');
+  await page.click('[data-tool="stats"]');
+  const dialog = page.locator('[data-stats-dialog]');
+  const fields = { a: bulldog, b: blindado };
+  const keys = ['slpm', 'sapm', 'strAccuracy', 'strDefense', 'tdAvg', 'tdAccuracy', 'tdDefense', 'subAvg'];
+  for (const [side, fighter] of Object.entries(fields)) {
+    const input = dialog.locator('[data-stats-fighter="' + side + '"]');
+    const host = input.locator('xpath=..');
+    await input.fill('Bruno Silva');
+    await expect(host.locator('.writer-fighter-suggestion', { hasText: 'Bulldog' })).toBeVisible();
+    await expect(host.locator('.writer-fighter-suggestion', { hasText: 'Blindado' })).toBeVisible();
+    await input.press('Enter');
+    await expect(host.locator('.writer-fighter-source-status')).toContainText('Choose the correct fighter');
+    expect(await input.getAttribute('data-fighter-id')).toBeNull();
+    await host.locator('.writer-fighter-suggestion', { hasText: fighter.nickname }).click();
+    await expect(input).toHaveAttribute('data-ufc-stats-id', fighter.ufcStatsId);
+    await expect(input).toHaveAttribute('data-source-mode', 'verified-cache');
+    const rows = dialog.locator('[data-stats-row-list] [data-structured-' + side + ']');
+    await expect(rows).toHaveCount(keys.length);
+    for (const [index, key] of keys.entries()) {
+      await expect(rows.nth(index)).toHaveValue(String(fighter.stats[key]));
+    }
+  }
+  expect(liveLookups).toEqual([]);
+  await dialog.locator('button[value="cancel"]').first().click();
+  await page.click('[data-tool="tale"]');
+  const tale = page.locator('[data-tale-dialog]');
+  for (const [side, fighter] of Object.entries(fields)) {
+    const input = tale.locator('[data-tale-' + side + ']');
+    await input.fill('Bruno Silva');
+    await input.locator('xpath=..').locator('.writer-fighter-suggestion', { hasText: fighter.nickname }).click();
+    await expect(input).toHaveAttribute('data-ufc-stats-id', fighter.ufcStatsId);
+    const rows = tale.locator('[data-tale-row-list] .writer-comparison-row');
+    await expect(rows.nth(4).locator('[data-structured-label]')).toHaveValue('UFC Record');
+    await expect(rows.nth(4).locator('[data-structured-' + side + ']')).toHaveValue(fighter.ufcRecord);
+  }
+  expect(liveLookups).toEqual([]);
+});
