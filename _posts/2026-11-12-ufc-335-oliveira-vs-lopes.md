@@ -102,11 +102,11 @@ If Lopes doesn't dust him early, I think this will be a very competitive fight. 
 </section>
 ### Fight breakdown
 
-Poatan can absolutely win this. Volkov used a long jab and kicks to keep Sergei reaching, and Alex can make that lead leg miserable. If Sergei starts lunging to get his shots back, the left hook is right there waiting for him. [Volkov vs. Pavlovich](https://www.youtube.com/watch?v=aU7nq97_k5Q)
+Poatan can absolutely win this. Volkov used a long jab and kicks to keep Sergei reaching, and Alex can make that lead leg miserable. If Sergei starts lunging to get his shots back, the left hook is right there waiting for him. 
 
 What gives me pause is that Alex has to deal with five extra inches of reach while he's setting all of that up. Sergei's jab can touch him from farther out than he's used to, and he's quick to follow it when he gets someone backing up.
 
-I don't need Sergei to fight like Gane. I think he can show the jab, make Alex plant to answer, then send the second and third punches when Alex is still there. If he's standing at kicking range for whole minutes, I'd start to get nervous. [Pereira vs. Gane](https://www.ufc.com.br/news/ufc-freedom-250-results-highlights-interviews)
+I don't need Sergei to fight like Gane. I think he can show the jab, make Alex plant to answer, then send the second and third punches when Alex is still there. If he's standing at kicking range for whole minutes, I'd start to get nervous.
 
 I'm picking Pavlovich by first-round TKO. I'd feel a lot better about Poatan if this gets to the third and that calf kick has had time to do its thing.
 
