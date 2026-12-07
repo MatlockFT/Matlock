@@ -637,7 +637,7 @@ test.describe('V3 site rollout', () => {
     ['/', '[data-globe-home]'], ['/news/', '[data-editorial-v3]'], ['/breakdowns/', '[data-editorial-v3]'],
     ['/event-map/', '[data-editorial-v3]'],
     ['/on-this-day/', '[data-editorial-v3]'],
-    ['/matchmaker/', '[data-editorial-v3]'], ['/about/', '[data-editorial-v3]'], ['/contact/', '[data-editorial-v3]'],
+    ['/about/', '[data-editorial-v3]'], ['/contact/', '[data-editorial-v3]'],
     ['/privacy/', '[data-editorial-v3]'], ['/media-kit/', '[data-editorial-v3]']
   ];
               for (const [route, ready] of routes) {

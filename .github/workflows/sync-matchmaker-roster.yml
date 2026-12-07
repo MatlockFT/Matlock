@@ -47,5 +47,5 @@ jobs:
           # snapshot if main moved while the job was running, while retaining upstream code changes.
           git pull --rebase -X theirs origin main
           git push origin HEAD:main
-          # Bot-token pushes need an explicit dispatch to rebuild the public board.
+          # Bot-token pushes need an explicit dispatch to publish updated fighter data.
           gh workflow run publish-website.yml --ref main

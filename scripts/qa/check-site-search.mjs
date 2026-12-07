@@ -12,7 +12,7 @@ const writer = await html('write/index.html');
 assert.match(home, /<form\b[^>]*class="navigation-search"[^>]*action="[^"]*\/search\/"[^>]*>\s*<input[^>]*type="search"[^>]*name="q"/, 'Header search submits the query to the results page');
 const nav = home.match(/<ul\b[^>]*id="navigation-list"[^>]*>([\s\S]*?)<\/ul>/)?.[1] || '';
 assert.deepEqual([...nav.matchAll(/<span>([^<]+)<\/span>/g)].map(([, label]) => label),
-    ['Home', 'Breakdowns', 'Rankings', 'Matchmaker', 'Event Map', 'On This Day', 'News']);
+    ['Home', 'Breakdowns', 'Rankings', 'Event Map', 'On This Day', 'News']);
 assert.match(nav, /href="[^"]*\/event-map\/"/, 'Main navigation links to the Event Map');
 assert.match(home, /<main\b[^>]*\bdata-pagefind-body\b/, 'Public homepage is indexed');
 assert.match(breakdowns, /<main\b[^>]*\bdata-pagefind-body\b/, 'Public breakdowns are indexed');

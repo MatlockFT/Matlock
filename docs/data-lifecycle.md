@@ -59,7 +59,7 @@ The registry uses these meanings:
 
 ## Important current datasets
 
-`assets/data/matchmaker/current.json` is the live Matchmaker dataset and remains at its established URL.
+`assets/data/matchmaker/current.json` is the retained fighter dataset used by Writer and remains at its established URL after retirement of the public Matchmaker page.
 
 `assets/data/matchmaker/historical-universe.json` is generated for historical validation/backtesting. Its size is intentional and Stage 8 does not relocate it.
 

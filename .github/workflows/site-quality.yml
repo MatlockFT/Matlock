@@ -162,11 +162,9 @@ jobs:
           node scripts/site-data/ufc/normalize-ufc-roster-events.mjs --self-test
           node scripts/site-data/ufc/build-ufc-canonical-roster.mjs --self-test
 
-      - name: Check Matchmaker engine and published data
+      - name: Check retained fighter data and engine
         run: |
-          node --check assets/matchmaker.js
           node --check assets/matchmaker-engine.js
-          node scripts/matchmaker/check-ui-readability.mjs
           node scripts/matchmaker/check-matchmaker.mjs
 
       - name: Check Event Map poster sanitizer behavior

@@ -58,22 +58,6 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Reuse Matchmaker board for the same data and engine
-        uses: actions/cache@v4
-        with:
-          path: ${{ runner.temp }}/matchmaker-public-board.json
-          key: matchmaker-public-board-${{ hashFiles('assets/data/matchmaker/current.json', 'assets/matchmaker-engine.js', 'assets/matchmaker-public.js', 'scripts/matchmaker/build-public-board.mjs') }}
-
-      - name: Build the public Matchmaker board
-        shell: bash
-        run: |
-          set -euo pipefail
-          board="$RUNNER_TEMP/matchmaker-public-board.json"
-          if [[ ! -s "$board" ]]; then
-            node scripts/matchmaker/build-public-board.mjs "$board"
-          fi
-          sudo install -m 0644 "$board" _site/assets/data/matchmaker/public-board.json
-
       - name: Build and check the public search index
         run: |
           npm ci
@@ -89,6 +73,8 @@ jobs:
           test -s _site/index.html
           test -s _site/breakdowns/index.html
           test -s _site/write/index.html
+          test ! -e _site/matchmaker/index.html
+          test ! -e _site/assets/data/matchmaker/public-board.json
           test -s _site/2026/11/08/ufc-334-gane-vs-hokit.html
           test -s _site/2026/11/05/ufc-vegas-124-cortes-acosta-vs-walker.html
           grep -Fq 'UFC 334: Gane vs. Hokit' _site/breakdowns/index.html

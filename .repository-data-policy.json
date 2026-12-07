@@ -538,8 +538,10 @@
         "scripts/matchmaker/sync-matchmaker-roster.mjs"
       ],
       "consumers": [
-        "matchmaker.html",
-        "assets/matchmaker-public.js"
+        "scripts/matchmaker/build-writer-fighters.mjs",
+        "assets/writer.js",
+        "_writer/04-editor-tools.js",
+        "scripts/matchmaker"
       ],
       "safeToRegenerate": true,
       "safeToDeleteFromRepository": false,
