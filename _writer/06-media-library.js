@@ -337,11 +337,9 @@
   }
 
   function showMediaLibrary({ updateRoute = true, replaceRoute = false } = {}) {
-    if (writerSaveNavigationBlocked()) return false;
-    if (dirty) {
-      persistLocalAutosave();
-      dirty = false;
-    }
+    if (writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
+    writerNavigationEpoch++;
+    dirty = false;
     app.dataset.writerScreen = 'media';
     libraryView.hidden = true;
     editorView.hidden = true;
