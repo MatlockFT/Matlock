@@ -116,7 +116,7 @@ Pavlovich is primarily a boxer and doesn't offer much variety beyond his hands. 
 
 Stylistically, I think Pavlovich is a much better matchup for Pereira than Gane was. Pavlovich is considerably more stationary and should present plenty of opportunities for Pereira to attack the lead leg. I'd also expect Pereira to have success drawing out punches and countering with his left hook. The problem is that Pavlovich has the reach and hand speed to punish Pereira for those kicks, and I don't really like Pereira's chances if the two start trading punches.
 
-Another interesting factor is the fact that this is scheduled for five rounds. Pereira has finished opponents in both the fourth and fifth rounds, whereas Pavlovich has never finished an opponent beyond the first. Pavlovich has gone the full 25 minutes once in his professional career, but that was back in 2017. If Pereira can make this an attritional fight, accumulate damage to the legs and force Pavlovich to work at a pace he's uncomfortable with, I like his chances considerably more as the fight progresses.
+AI tend to favor Pereira the longer this fight goes. He's finished opponents in both the fourth and fifth rounds, whereas Pavlovich has never finished anyone beyond the first and hasn't gone the full 25 minutes since 2017. If Pereira can weather the early exchanges and chip away at Pavlovich's legs, I like his chances of taking over the fight in the later rounds.
 
 I wouldn't completely dismiss the possibility of Pavlovich incorporating his wrestling either. If he's having trouble finding Pereira on the feet, that's another avenue available to him, and we haven't really seen Pereira deal with the physicality of a natural heavyweight wrestler.
 
