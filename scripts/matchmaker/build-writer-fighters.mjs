@@ -1,7 +1,7 @@
 import { resolveFightSide, reviewedRosterIdentity, isAmbiguousName, fightSourceId } from './sources/fighter-identity.mjs';
 import fs from 'node:fs/promises';
 import { clean, key } from './sources/ufc.mjs';
-import { parseCsv, statsId } from './sources/ufcstats.mjs';
+import { parseCsv, statsId, canonicalizeWriterMirrorRows } from './sources/ufcstats.mjs';
 import { completeDisplayedCareer } from './sources/sherdog.mjs';
 import writerFighterRecords from '../../_writer/fighter-records.js';
 
@@ -205,16 +205,18 @@ const [fightText, eventText, fighterText, tottText, statText] = await Promise.al
 ]);
 
 const eventRows = parseCsv(eventText);
-const fightRows = parseCsv(fightText);
+const rawFightRows = parseCsv(fightText);
 const fighterRows = parseCsv(fighterText);
 const tottRows = parseCsv(tottText);
-const statRows = parseCsv(statText);
+const rawStatRows = parseCsv(statText);
 
 if (fighterRows.length < 3000) throw new Error(`UFCStats fighter directory is implausibly small: ${fighterRows.length}`);
-if (fightRows.length < 8000) throw new Error(`UFCStats fight ledger is implausibly small: ${fightRows.length}`);
-if (statRows.length < 20000) throw new Error(`UFCStats stat ledger is implausibly small: ${statRows.length}`);
+if (rawFightRows.length < 8000) throw new Error(`UFCStats fight ledger is implausibly small: ${rawFightRows.length}`);
+if (rawStatRows.length < 20000) throw new Error(`UFCStats stat ledger is implausibly small: ${rawStatRows.length}`);
 
 const eventDates = new Map(eventRows.map(row => [key(row.EVENT), parseDate(row.DATE)]));
+const { fightRows, statRows, duplicateFightRows, duplicateStatGroups } = canonicalizeWriterMirrorRows(rawFightRows, rawStatRows, eventDates);
+console.log(`Writer mirror deduplication: ${duplicateFightRows} duplicate fight rows; ${duplicateStatGroups} duplicate round-stat groups removed.`);
 const fightResults = new Map();
 for (const row of fightRows) {
   const id = fightKey(row.EVENT, row.BOUT);
