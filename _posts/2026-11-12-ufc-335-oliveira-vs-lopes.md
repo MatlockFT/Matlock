@@ -252,7 +252,7 @@ Her takedown defense has been pretty solid, but the Vieira fight exposed a weakn
 
 Michelle Montague is an accomplished freestyle wrestler who won her first six professional fights by rear-naked choke. She's spent nearly 21 of her 30 minutes of UFC competition controlling her opponents and does a good job of landing punches and elbows from top position.
 
-There's a pretty substantial discrepancy in their striking abilities. Montague has been outlanded more than two to one at distance in the UFC, and I expect Cavalcanti to have plenty of success on the feet. However, Cavalcanti hasn't scored a knockdown in six UFC appearances, so I'm not terribly concerned about Montague getting finished while pursuing takedowns.
+There's a pretty substantial discrepancy in their striking abilities. Montague has been outlanded more than two to one at distance, and I expect Cavalcanti to have plenty of success on the feet. However, Cavalcanti hasn't scored a knockdown in six UFC appearances, so I'm not terribly concerned about Montague getting finished while pursuing takedowns.
 
 I think Cavalcanti will stuff her fair share of takedowns, but Montague is persistent enough that she'll eventually get the fight to the ground. My concern is how much time Cavalcanti will spend trying to get back to her feet rather than putting her striking to work. I expect some competitive stretches on the feet, but give me Montague to win by decision.
 
