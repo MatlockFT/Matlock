@@ -1403,7 +1403,7 @@
     const title = fields.title.value.trim() || 'Untitled article';
     const description = fields.description.value.trim();
     const category = fields.category.value.trim() || 'Breakdown';
-    const date = fields.date.value || today();
+    const date = (originalPublicationDate() || localInputToIso(fields.publishAt.value) || today()).slice(0, 10);
     const tags = fields.tags.value.split(',').map(v => v.trim()).filter(Boolean);
     const expandedBody = expandHtmlBlocks(bodyEditor.value, { preview: true });
     const words = countWords(expandedBody);

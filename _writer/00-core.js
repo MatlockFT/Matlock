@@ -70,7 +70,7 @@
   let splitRatio = 50;
 
   const controlledKeys = [
-    'layout','title','description','date','category','author','image','tags',
+    'layout','title','description','date','created_at','published_at','last_modified_at','permalink','category','author','image','tags',
     'show_toc','pinned','members_only','members_slug','listing_visibility','spoiler_warning','preserve_line_breaks','news_feature','news_feature_until','publish_at','published'
   ];
 
@@ -276,7 +276,9 @@
     return new Date(d.getTime() - offset * 60000).toISOString().slice(0, 16);
   }
 
-  function buildControlledBlocks(publishedValue, { clearSchedule = false } = {}) {
+  function buildControlledBlocks(publishedValue, { clearSchedule = false, firstPublishAt = '', modifiedAt = '' } = {}) {
+    const originalMeta = parseFrontmatter(`---\n${originalFrontmatter}\n---\n`).meta;
+    const dates = publicationDates.resolve({ meta: originalMeta, filename: fields.filename.value.trim(), createdDate: fields.date.value || today(), wasPublished: currentPublished, firstPublishAt: publishedValue ? firstPublishAt : '', modifiedAt });
     const tags = fields.tags.value.split(',').map(v => v.trim()).filter(Boolean);
     const imagePath = fields.imagePath.value.trim();
     const imageAlt = fields.imageAlt.value.trim();
@@ -288,7 +290,11 @@
       layout: ['layout: post'],
       title: [`title: ${yamlQuote(fields.title.value.trim())}`],
       description: [`description: ${yamlQuote(fields.description.value.trim())}`],
-      date: [`date: ${yamlQuote(fields.date.value || today())}`],
+      date: [`date: ${yamlQuote(dates.date || today())}`],
+      created_at: dates.created_at ? [`created_at: ${yamlQuote(dates.created_at)}`] : [],
+      published_at: dates.published_at ? [`published_at: ${yamlQuote(dates.published_at)}`] : [],
+      last_modified_at: dates.last_modified_at ? [`last_modified_at: ${yamlQuote(dates.last_modified_at)}`] : [],
+      permalink: dates.permalink ? [`permalink: ${yamlQuote(dates.permalink)}`] : [],
       category: [`category: ${yamlQuote(fields.category.value.trim() || 'Breakdown')}`],
       author: ['author: Matlock'],
       image: imagePath ? ['image:', `  path: ${yamlQuote(imagePath)}`, `  alt: ${yamlQuote(imageAlt || fields.title.value.trim())}`, `  position: ${yamlQuote(imagePosition || 'center center')}`] : ['image: ""'],
@@ -383,6 +389,11 @@
 
   function slugify(value) {
     return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'article';
+  }
+
+  function originalPublicationDate() {
+    const meta = parseFrontmatter(`---\n${originalFrontmatter}\n---\n`).meta;
+    return publicationDates.firstPublication(meta, currentPublished);
   }
 
   function suggestFilename() {

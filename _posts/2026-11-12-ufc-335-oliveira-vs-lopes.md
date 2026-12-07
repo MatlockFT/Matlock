@@ -2,7 +2,7 @@
 layout: post
 title: "UFC 335: Oliveira vs. Lopes"
 description: "UFC 335 fighter profiles, tale-of-the-tape comparisons, recent form and striking and grappling statistics for Oliveira vs. Lopes and the December 12 card."
-date: 2026-11-12
+date: "2026-12-07T21:17:01Z"
 category: Breakdown
 author: Matlock
 tags:
@@ -28,6 +28,9 @@ image:
   alt: "Retro 70's style UFC 335 Promotional Banner"
   position: center center
 members_only: false
+created_at: "2026-11-12T23:07:52Z"
+published_at: "2026-12-07T21:17:01Z"
+permalink: "/2026/11/12/ufc-335-oliveira-vs-lopes.html"
 ---
 
 UFC 335: Oliveira vs. Lopes takes place Saturday, December 12, 2026, at T-Mobile Arena in Las Vegas. The main card begins at 9 p.m. ET on Paramount+.

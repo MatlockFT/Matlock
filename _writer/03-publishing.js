@@ -37,13 +37,12 @@
     const add = (level, title, detail = '') => issues.push({ level, title, detail });
 
     if (!title) add('blocker', 'Title is missing', 'Add the article title before publishing.');
-    if (!articleDate) add('blocker', 'Article date is missing', 'Choose the article date before publishing.');
+    if (!articleDate) add('blocker', 'Creation date is missing', 'Reopen the article to recover its creation date.');
     if (!filename) {
       add('blocker', 'Filename is missing', 'Add a Jekyll post filename before publishing.');
     } else if (!/^\d{4}-\d{2}-\d{2}-.+\.md$/i.test(filename)) {
       add('blocker', 'Filename format is invalid', 'Use YYYY-MM-DD-article-name.md.');
     } else {
-      if (articleDate && !filename.startsWith(`${articleDate}-`)) add('warning', 'Filename date does not match article date', `Article date is ${articleDate}, but the filename is ${filename}.`);
       if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(filename)) {
         add('warning', 'Filename looks unusual', 'Lowercase words separated by single hyphens are safest for the public article URL.');
       }
@@ -119,7 +118,7 @@
     if (imageUploadInFlight) throw new Error('Wait for the cover image upload to finish.');
     if (selectedImageFile) throw new Error('Upload the selected cover image before saving.');
     if (!fields.title.value.trim()) throw new Error('Add a title first.');
-    if (!fields.date.value) throw new Error('Choose an article date.');
+    if (!fields.date.value) throw new Error('The creation date is missing. Reopen the article.');
     if (!fields.filename.value.trim()) throw new Error('Add a filename.');
     if (!/^\d{4}-\d{2}-\d{2}-.+\.md$/i.test(fields.filename.value.trim())) throw new Error('Filename must look like YYYY-MM-DD-article-name.md.');
     const beforeWasMembersOnly = /^members_only:\s*true\s*$/m.test(originalFrontmatter);
@@ -144,6 +143,9 @@
 
   function updateDocumentStatus() {
     if (!editorView || editorView.hidden) return;
+    const publishedField = app.querySelector('[data-publication-date]');
+    const firstPublished = originalPublicationDate();
+    if (publishedField) publishedField.value = firstPublished ? (firstPublished.length === 10 ? formatDate(firstPublished) : formatDateTime(firstPublished)) : fields.publishAt.value ? `Scheduled ${formatDateTime(localInputToIso(fields.publishAt.value))}` : 'Set on first publish';
     if (currentPublished) setDocumentStatus('Published');
     else if (fields.publishAt.value) setDocumentStatus(`Scheduled ${formatDateTime(localInputToIso(fields.publishAt.value))}`);
     else if (currentPath) setDocumentStatus('Draft');
@@ -189,12 +191,15 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
   const button = mode === 'publish' ? publishButton : mode === 'schedule' ? scheduleButton : saveDraftButton;
   const oldLabel = button.textContent;
   const clearSchedule = mode === 'publish';
+  // Capture once for the entire save, including the post-request dirty check.
+  const savedAt = new Date().toISOString();
+  const saveOptions = { clearSchedule, firstPublishAt: mode === 'publish' && !currentPublished ? savedAt : '', modifiedAt: savedAt };
   // Save a single revision; editing remains live while the request is pending.
-  const savedMarkdown = publicMarkdownForSave(desiredPublished, { clearSchedule });
+  const savedMarkdown = publicMarkdownForSave(desiredPublished, saveOptions);
   const privateBody = fields.membersOnly?.checked
     ? expandHtmlBlocks(normalizeMarkdownDividers(bodyEditor.value).replace(/^\s+/, '')) : '';
   const privateBodySnapshot = bodyEditor.value;
-  const savedFrontmatter = buildFrontmatter(desiredPublished, { clearSchedule });
+  const savedFrontmatter = buildFrontmatter(desiredPublished, saveOptions);
   const savedSchedule = fields.publishAt.value;
 
   // Publishing an unchanged already-live article should not create an empty commit.
@@ -258,7 +263,7 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
       method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
     }, true);
 
-    const newerEdits = publicMarkdownForSave(desiredPublished, { clearSchedule }) !== savedMarkdown
+    const newerEdits = publicMarkdownForSave(desiredPublished, saveOptions) !== savedMarkdown
       || fields.publishAt.value !== savedSchedule || (fields.membersOnly?.checked && bodyEditor.value !== privateBodySnapshot);
     currentPath = path;
     currentSha = result.content?.sha || currentSha;
@@ -266,6 +271,7 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
     if (clearSchedule && fields.publishAt.value === savedSchedule) fields.publishAt.value = '';
     originalFrontmatter = savedFrontmatter;
     fields.filename.value = filename;
+    updatePreview();
     fields.filename.disabled = true;
     filenameTouched = true;
     dirty = newerEdits;
@@ -311,9 +317,8 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
 
   function liveUrl() {
     if (!currentPath || !currentPublished) return '';
-    const file = currentPath.split('/').pop().replace(/\.md$/i,'');
-    const match = file.match(/^(\d{4})-(\d{2})-(\d{2})-(.+)$/);
-    return match ? `/${match[1]}/${match[2]}/${match[3]}/${match[4]}.html` : '';
+    const meta = parseFrontmatter(`---\n${originalFrontmatter}\n---\n`).meta;
+    return publicationDates.publicUrl(meta, currentPath);
   }
 
   function updateLiveLink() {

@@ -214,8 +214,12 @@ page_scripts:
               <textarea data-field="description" rows="2" maxlength="220" placeholder="One clean sentence describing the article."></textarea>
             </label>
             <label class="writer-field">
-              <span>Article date</span>
-              <input type="date" data-field="date">
+              <span>Created</span>
+              <input type="date" data-field="date" readonly title="The date this draft was started; does not determine publication order.">
+            </label>
+            <label class="writer-field">
+              <span>Published</span>
+              <input type="text" data-publication-date readonly value="Set on first publish" title="Assigned automatically on first publication and preserved on later edits.">
             </label>
             <label class="writer-field">
               <span>Category</span>
@@ -256,7 +260,7 @@ page_scripts:
                 </select>
               </label>
               <label class="writer-field">
-                <span>Filename</span>
+                <span>Filename <small>permanent</small></span>
                 <input type="text" data-field="filename" spellcheck="false" placeholder="2026-09-16-my-article.md">
               </label>
               <label class="writer-field writer-schedule-field">

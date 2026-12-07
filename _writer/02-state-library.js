@@ -67,7 +67,7 @@
     return {
       title: m.title || '',
       description: m.description || '',
-      date: String(m.date || '').slice(0,10) || today(),
+      date: publicationDates.draftCreated(m, path, today()).slice(0,10) || today(),
       category: m.category || (Array.isArray(m.categories) ? m.categories[0] : '') || 'Breakdown',
       tags: Array.isArray(m.tags) ? m.tags.join(', ') : (m.tags || ''),
       imagePath: image.path || '',
@@ -588,7 +588,7 @@ function scheduleAutosave() {
   async function hydrateLibrary() {
     if (!libraryEntries.length || !githubCredential) return;
     const cache = loadLibraryCache();
-    const needs = libraryEntries.filter(entry => !cache[entry.path] || cache[entry.path].sha !== entry.sha || cache[entry.path].status === 'unknown' || !Array.isArray(cache[entry.path].mediaRefs));
+    const needs = libraryEntries.filter(entry => !cache[entry.path] || cache[entry.path].sha !== entry.sha || cache[entry.path].status === 'unknown' || !Array.isArray(cache[entry.path].mediaRefs) || !Object.prototype.hasOwnProperty.call(cache[entry.path], 'publicUrl'));
     if (!needs.length) { renderLibrary(); hydrateEditedTimes(); return; }
 
     await mapLimit(needs, 6, async entry => {
@@ -604,6 +604,7 @@ function scheduleAutosave() {
           title: m.title || entry.title,
           description: m.description || '',
           date: String(m.date || entry.date).slice(0,10),
+          publicUrl: publicationDates.publicUrl(m, entry.name),
           category: m.category || '',
           tags: Array.isArray(m.tags) ? m.tags : (m.tags ? [m.tags] : []),
           imagePath: image.path || '',
@@ -700,8 +701,7 @@ function scheduleAutosave() {
 
   function libraryLiveUrl(entry) {
     if (entry.status !== 'published') return '';
-    const match = entry.name.replace(/\.md$/i,'').match(/^(\d{4})-(\d{2})-(\d{2})-(.+)$/);
-    return match ? `/${match[1]}/${match[2]}/${match[3]}/${match[4]}.html` : '';
+    return entry.publicUrl || publicationDates.publicUrl({ date: entry.date }, entry.name);
   }
 
   function markArticleUnpublished(text) {
@@ -710,6 +710,9 @@ function scheduleAutosave() {
     if (!match) throw new Error('Article frontmatter is missing.');
 
     let frontmatter = match[1];
+    const meta = parseFrontmatter(normalized).meta;
+    const firstPublished = publicationDates.firstPublication(meta, meta.published !== false);
+    if (firstPublished) frontmatter = publicationDates.setScalar(frontmatter, 'published_at', firstPublished);
     if (/^published:/m.test(frontmatter)) {
       frontmatter = frontmatter.replace(/^published:.*$/m, 'published: false');
     } else {
@@ -968,6 +971,8 @@ function scheduleAutosave() {
       state.title = `${state.title} — Copy`;
       state.filename = `${today()}-${slugify(state.title.replace(/— Copy$/, '').trim())}-copy.md`;
       state.publishAt = '';
+      state.date = today();
+      state.originalFrontmatter = blockMap(state.originalFrontmatter).filter(block => !['date','created_at','published_at','last_modified_at','permalink','slug','publish_at'].includes(block.key)).flatMap(block => block.lines).join('\n');
       state.currentPath = '';
       state.currentSha = '';
       state.currentPublished = false;

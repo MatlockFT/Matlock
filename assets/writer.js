@@ -70,7 +70,7 @@
   let splitRatio = 50;
 
   const controlledKeys = [
-    'layout','title','description','date','category','author','image','tags',
+    'layout','title','description','date','created_at','published_at','last_modified_at','permalink','category','author','image','tags',
     'show_toc','pinned','members_only','members_slug','listing_visibility','spoiler_warning','preserve_line_breaks','news_feature','news_feature_until','publish_at','published'
   ];
 
@@ -276,7 +276,9 @@
     return new Date(d.getTime() - offset * 60000).toISOString().slice(0, 16);
   }
 
-  function buildControlledBlocks(publishedValue, { clearSchedule = false } = {}) {
+  function buildControlledBlocks(publishedValue, { clearSchedule = false, firstPublishAt = '', modifiedAt = '' } = {}) {
+    const originalMeta = parseFrontmatter(`---\n${originalFrontmatter}\n---\n`).meta;
+    const dates = publicationDates.resolve({ meta: originalMeta, filename: fields.filename.value.trim(), createdDate: fields.date.value || today(), wasPublished: currentPublished, firstPublishAt: publishedValue ? firstPublishAt : '', modifiedAt });
     const tags = fields.tags.value.split(',').map(v => v.trim()).filter(Boolean);
     const imagePath = fields.imagePath.value.trim();
     const imageAlt = fields.imageAlt.value.trim();
@@ -288,7 +290,11 @@
       layout: ['layout: post'],
       title: [`title: ${yamlQuote(fields.title.value.trim())}`],
       description: [`description: ${yamlQuote(fields.description.value.trim())}`],
-      date: [`date: ${yamlQuote(fields.date.value || today())}`],
+      date: [`date: ${yamlQuote(dates.date || today())}`],
+      created_at: dates.created_at ? [`created_at: ${yamlQuote(dates.created_at)}`] : [],
+      published_at: dates.published_at ? [`published_at: ${yamlQuote(dates.published_at)}`] : [],
+      last_modified_at: dates.last_modified_at ? [`last_modified_at: ${yamlQuote(dates.last_modified_at)}`] : [],
+      permalink: dates.permalink ? [`permalink: ${yamlQuote(dates.permalink)}`] : [],
       category: [`category: ${yamlQuote(fields.category.value.trim() || 'Breakdown')}`],
       author: ['author: Matlock'],
       image: imagePath ? ['image:', `  path: ${yamlQuote(imagePath)}`, `  alt: ${yamlQuote(imageAlt || fields.title.value.trim())}`, `  position: ${yamlQuote(imagePosition || 'center center')}`] : ['image: ""'],
@@ -383,6 +389,11 @@
 
   function slugify(value) {
     return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'article';
+  }
+
+  function originalPublicationDate() {
+    const meta = parseFrontmatter(`---\n${originalFrontmatter}\n---\n`).meta;
+    return publicationDates.firstPublication(meta, currentPublished);
   }
 
   function suggestFilename() {
@@ -751,6 +762,62 @@
     } catch { return ''; }
   }
 
+/* Shared publication dates for Writer and scheduled posts. */
+const publicationDates = (function makePublicationDates(){
+  const valid=value=>{const s=typeof value==='string'?value.trim():'';return /^\d{4}-\d{2}-\d{2}(?:$|[T ])/i.test(s)&&Number.isFinite(Date.parse(s))?s:''};
+  const fileParts=filename=>String(filename||'').split('/').pop().match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/i);
+  const fileDate=filename=>fileParts(filename)?.[1]||'';
+  const firstPublication=(meta,wasPublished)=>valid(meta.published_at)||(wasPublished?valid(meta.date):'');
+  const draftCreated=(meta,filename,fallback)=>valid(meta.created_at)||fileDate(filename)||valid(meta.date)||valid(fallback);
+  function defaultUrl(filename,date,slug){
+    const m=fileParts(filename),day=valid(date).slice(0,10)||m?.[1],title=String(slug||m?.[2]||'').trim();
+    return day&&title?'/'+day.replace(/-/g,'/')+'/'+title+'.html':'';
+  }
+  function publicUrl(meta,filename){
+    const explicit=typeof meta.permalink==='string'?meta.permalink.trim():'';
+    if(explicit&&!/^\/\//.test(explicit)&&! /^[a-z]+:/i.test(explicit)){
+      const m=fileParts(filename),day=(valid(meta.date)||fileDate(filename)).slice(0,10);
+      const [year,month,d]=day.split('-'),title=String(meta.slug||m?.[2]||'');
+      const replacements={year,month,day:d,title,slug:title};
+      const resolved=explicit.replace(/:([a-z_]+)/g,(whole,key)=>Object.prototype.hasOwnProperty.call(replacements,key)?replacements[key]||whole:whole);
+      return resolved.startsWith('/')?resolved:'/'+resolved;
+    }
+    return defaultUrl(filename,meta.date,meta.slug);
+  }
+  function resolve({meta={},filename,createdDate,wasPublished=false,firstPublishAt='',modifiedAt=''}){
+    const prior=firstPublication(meta,wasPublished);
+    const created=valid(meta.created_at)||valid(createdDate)||draftCreated(meta,filename,'');
+    const published=prior||valid(firstPublishAt);
+    // Lock a draft's default URL to its filename; preserve the date-derived URL
+    // of already-live legacy posts without inventing a new publication date.
+    const permalink=typeof meta.permalink==='string'&&meta.permalink.trim()?meta.permalink:(!prior?defaultUrl(filename,fileDate(filename),meta.slug):'');
+    return {date:published||created,created_at:created,published_at:published,last_modified_at:valid(modifiedAt)||valid(meta.last_modified_at),permalink};
+  }
+  function scalar(yaml,key){const line=String(yaml).match(new RegExp('^'+key+':[ \\t]*(.*)$','m'));return line?line[1].trim().replace(/^(['"])(.*)\1$/,'$2'):''}
+  function setScalar(yaml,key,value){
+    const pattern=new RegExp('^'+key+':[ \\t]*[^\\n]*(?:\\n|$)','m'),line=key+': '+JSON.stringify(value);
+    return pattern.test(yaml)?yaml.replace(pattern,match=>line+(match.endsWith('\n')?'\n':'')):yaml.trimEnd()+'\n'+line;
+  }
+  function publishDuePost(markdown,filename,now){
+    const match=String(markdown).match(/^---\r?\n([\s\S]*?)\r?\n---(?=\r?\n|$)/);
+    if(!match)return null;
+    let yaml=match[1].replace(/\r\n/g,'\n');
+    const scheduled=scalar(yaml,'publish_at');
+    if(scalar(yaml,'published')!=='false'||!scheduled)return null;
+    const due=Date.parse(scheduled);
+    if(!Number.isFinite(due))throw Error(filename+': invalid publish_at value '+scheduled);
+    if(due>now)return null;
+    const meta=Object.fromEntries(['date','created_at','published_at','last_modified_at','permalink','slug'].map(key=>[key,scalar(yaml,key)]));
+    const stamp=new Date(now).toISOString();
+    const values=resolve({meta,filename,createdDate:draftCreated(meta,filename,''),firstPublishAt:stamp,modifiedAt:stamp});
+    for(const [key,value] of Object.entries(values))if(value)yaml=setScalar(yaml,key,value);
+    yaml=yaml.replace(/^published:[ \t]*false[ \t]*$/m,'published: true').replace(/^publish_at:[ \t]*[^\n]*(?:\n|$)/m,'').trimEnd();
+    const newline=match[0].includes('\r\n')?'\r\n':'\n';
+    return '---'+newline+yaml.replace(/\n/g,newline)+newline+'---'+markdown.slice(match[0].length);
+  }
+  return {valid,fileDate,firstPublication,draftCreated,publicUrl,resolve,scalar,setScalar,publishDuePost};
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = publicationDates;
   function renderMarkdown(markdown) {
     let source = normalizeMarkdownDividers(markdown);
     source = source.replace(/<!--\s*WRITER_(?:IMAGE|VIDEO)_UPLOAD_[\w:-]+\s*-->/g, '');
@@ -2156,7 +2223,7 @@
     const title = fields.title.value.trim() || 'Untitled article';
     const description = fields.description.value.trim();
     const category = fields.category.value.trim() || 'Breakdown';
-    const date = fields.date.value || today();
+    const date = (originalPublicationDate() || localInputToIso(fields.publishAt.value) || today()).slice(0, 10);
     const tags = fields.tags.value.split(',').map(v => v.trim()).filter(Boolean);
     const expandedBody = expandHtmlBlocks(bodyEditor.value, { preview: true });
     const words = countWords(expandedBody);
@@ -2310,7 +2377,7 @@
     return {
       title: m.title || '',
       description: m.description || '',
-      date: String(m.date || '').slice(0,10) || today(),
+      date: publicationDates.draftCreated(m, path, today()).slice(0,10) || today(),
       category: m.category || (Array.isArray(m.categories) ? m.categories[0] : '') || 'Breakdown',
       tags: Array.isArray(m.tags) ? m.tags.join(', ') : (m.tags || ''),
       imagePath: image.path || '',
@@ -2831,7 +2898,7 @@ function scheduleAutosave() {
   async function hydrateLibrary() {
     if (!libraryEntries.length || !githubCredential) return;
     const cache = loadLibraryCache();
-    const needs = libraryEntries.filter(entry => !cache[entry.path] || cache[entry.path].sha !== entry.sha || cache[entry.path].status === 'unknown' || !Array.isArray(cache[entry.path].mediaRefs));
+    const needs = libraryEntries.filter(entry => !cache[entry.path] || cache[entry.path].sha !== entry.sha || cache[entry.path].status === 'unknown' || !Array.isArray(cache[entry.path].mediaRefs) || !Object.prototype.hasOwnProperty.call(cache[entry.path], 'publicUrl'));
     if (!needs.length) { renderLibrary(); hydrateEditedTimes(); return; }
 
     await mapLimit(needs, 6, async entry => {
@@ -2847,6 +2914,7 @@ function scheduleAutosave() {
           title: m.title || entry.title,
           description: m.description || '',
           date: String(m.date || entry.date).slice(0,10),
+          publicUrl: publicationDates.publicUrl(m, entry.name),
           category: m.category || '',
           tags: Array.isArray(m.tags) ? m.tags : (m.tags ? [m.tags] : []),
           imagePath: image.path || '',
@@ -2943,8 +3011,7 @@ function scheduleAutosave() {
 
   function libraryLiveUrl(entry) {
     if (entry.status !== 'published') return '';
-    const match = entry.name.replace(/\.md$/i,'').match(/^(\d{4})-(\d{2})-(\d{2})-(.+)$/);
-    return match ? `/${match[1]}/${match[2]}/${match[3]}/${match[4]}.html` : '';
+    return entry.publicUrl || publicationDates.publicUrl({ date: entry.date }, entry.name);
   }
 
   function markArticleUnpublished(text) {
@@ -2953,6 +3020,9 @@ function scheduleAutosave() {
     if (!match) throw new Error('Article frontmatter is missing.');
 
     let frontmatter = match[1];
+    const meta = parseFrontmatter(normalized).meta;
+    const firstPublished = publicationDates.firstPublication(meta, meta.published !== false);
+    if (firstPublished) frontmatter = publicationDates.setScalar(frontmatter, 'published_at', firstPublished);
     if (/^published:/m.test(frontmatter)) {
       frontmatter = frontmatter.replace(/^published:.*$/m, 'published: false');
     } else {
@@ -3211,6 +3281,8 @@ function scheduleAutosave() {
       state.title = `${state.title} — Copy`;
       state.filename = `${today()}-${slugify(state.title.replace(/— Copy$/, '').trim())}-copy.md`;
       state.publishAt = '';
+      state.date = today();
+      state.originalFrontmatter = blockMap(state.originalFrontmatter).filter(block => !['date','created_at','published_at','last_modified_at','permalink','slug','publish_at'].includes(block.key)).flatMap(block => block.lines).join('\n');
       state.currentPath = '';
       state.currentSha = '';
       state.currentPublished = false;
@@ -3271,13 +3343,12 @@ function scheduleAutosave() {
     const add = (level, title, detail = '') => issues.push({ level, title, detail });
 
     if (!title) add('blocker', 'Title is missing', 'Add the article title before publishing.');
-    if (!articleDate) add('blocker', 'Article date is missing', 'Choose the article date before publishing.');
+    if (!articleDate) add('blocker', 'Creation date is missing', 'Reopen the article to recover its creation date.');
     if (!filename) {
       add('blocker', 'Filename is missing', 'Add a Jekyll post filename before publishing.');
     } else if (!/^\d{4}-\d{2}-\d{2}-.+\.md$/i.test(filename)) {
       add('blocker', 'Filename format is invalid', 'Use YYYY-MM-DD-article-name.md.');
     } else {
-      if (articleDate && !filename.startsWith(`${articleDate}-`)) add('warning', 'Filename date does not match article date', `Article date is ${articleDate}, but the filename is ${filename}.`);
       if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(filename)) {
         add('warning', 'Filename looks unusual', 'Lowercase words separated by single hyphens are safest for the public article URL.');
       }
@@ -3353,7 +3424,7 @@ function scheduleAutosave() {
     if (imageUploadInFlight) throw new Error('Wait for the cover image upload to finish.');
     if (selectedImageFile) throw new Error('Upload the selected cover image before saving.');
     if (!fields.title.value.trim()) throw new Error('Add a title first.');
-    if (!fields.date.value) throw new Error('Choose an article date.');
+    if (!fields.date.value) throw new Error('The creation date is missing. Reopen the article.');
     if (!fields.filename.value.trim()) throw new Error('Add a filename.');
     if (!/^\d{4}-\d{2}-\d{2}-.+\.md$/i.test(fields.filename.value.trim())) throw new Error('Filename must look like YYYY-MM-DD-article-name.md.');
     const beforeWasMembersOnly = /^members_only:\s*true\s*$/m.test(originalFrontmatter);
@@ -3378,6 +3449,9 @@ function scheduleAutosave() {
 
   function updateDocumentStatus() {
     if (!editorView || editorView.hidden) return;
+    const publishedField = app.querySelector('[data-publication-date]');
+    const firstPublished = originalPublicationDate();
+    if (publishedField) publishedField.value = firstPublished ? (firstPublished.length === 10 ? formatDate(firstPublished) : formatDateTime(firstPublished)) : fields.publishAt.value ? `Scheduled ${formatDateTime(localInputToIso(fields.publishAt.value))}` : 'Set on first publish';
     if (currentPublished) setDocumentStatus('Published');
     else if (fields.publishAt.value) setDocumentStatus(`Scheduled ${formatDateTime(localInputToIso(fields.publishAt.value))}`);
     else if (currentPath) setDocumentStatus('Draft');
@@ -3423,12 +3497,15 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
   const button = mode === 'publish' ? publishButton : mode === 'schedule' ? scheduleButton : saveDraftButton;
   const oldLabel = button.textContent;
   const clearSchedule = mode === 'publish';
+  // Capture once for the entire save, including the post-request dirty check.
+  const savedAt = new Date().toISOString();
+  const saveOptions = { clearSchedule, firstPublishAt: mode === 'publish' && !currentPublished ? savedAt : '', modifiedAt: savedAt };
   // Save a single revision; editing remains live while the request is pending.
-  const savedMarkdown = publicMarkdownForSave(desiredPublished, { clearSchedule });
+  const savedMarkdown = publicMarkdownForSave(desiredPublished, saveOptions);
   const privateBody = fields.membersOnly?.checked
     ? expandHtmlBlocks(normalizeMarkdownDividers(bodyEditor.value).replace(/^\s+/, '')) : '';
   const privateBodySnapshot = bodyEditor.value;
-  const savedFrontmatter = buildFrontmatter(desiredPublished, { clearSchedule });
+  const savedFrontmatter = buildFrontmatter(desiredPublished, saveOptions);
   const savedSchedule = fields.publishAt.value;
 
   // Publishing an unchanged already-live article should not create an empty commit.
@@ -3492,7 +3569,7 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
       method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
     }, true);
 
-    const newerEdits = publicMarkdownForSave(desiredPublished, { clearSchedule }) !== savedMarkdown
+    const newerEdits = publicMarkdownForSave(desiredPublished, saveOptions) !== savedMarkdown
       || fields.publishAt.value !== savedSchedule || (fields.membersOnly?.checked && bodyEditor.value !== privateBodySnapshot);
     currentPath = path;
     currentSha = result.content?.sha || currentSha;
@@ -3500,6 +3577,7 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
     if (clearSchedule && fields.publishAt.value === savedSchedule) fields.publishAt.value = '';
     originalFrontmatter = savedFrontmatter;
     fields.filename.value = filename;
+    updatePreview();
     fields.filename.disabled = true;
     filenameTouched = true;
     dirty = newerEdits;
@@ -3545,9 +3623,8 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
 
   function liveUrl() {
     if (!currentPath || !currentPublished) return '';
-    const file = currentPath.split('/').pop().replace(/\.md$/i,'');
-    const match = file.match(/^(\d{4})-(\d{2})-(\d{2})-(.+)$/);
-    return match ? `/${match[1]}/${match[2]}/${match[3]}/${match[4]}.html` : '';
+    const meta = parseFrontmatter(`---\n${originalFrontmatter}\n---\n`).meta;
+    return publicationDates.publicUrl(meta, currentPath);
   }
 
   function updateLiveLink() {
