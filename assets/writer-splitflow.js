@@ -51,14 +51,28 @@
   try { localStorage.removeItem('mma-writer-sync-scroll'); } catch {}
 
   function markdownHeadingMatches() {
-    return Array.from(editor.value.matchAll(/^(#{2,3})[ \t]+(.+)$/gm));
+    const headings = [];
+    let fence = '';
+    let offset = 0;
+    for (const line of editor.value.split('\n')) {
+      const marker = line.match(/^\s*(`{3,})/);
+      if (marker) {
+        if (!fence) fence = marker[1];
+        else if (marker[1].length >= fence.length) fence = '';
+      } else if (!fence && /^\s*(#{2,3})[ \t]+(.+)$/.test(line)) {
+        headings.push({index:offset});
+      }
+      offset += line.length + 1;
+    }
+    return headings;
   }
 
   previewContent.addEventListener('click', event => {
     const heading = event.target.closest('h2, h3');
-    if (!heading || !previewContent.contains(heading)) return;
+    // Only rendered document headings map to Markdown; ignore names in graphics.
+    if (!heading || heading.parentElement !== previewContent) return;
 
-    const previewHeadings = Array.from(previewContent.querySelectorAll('h2, h3'));
+    const previewHeadings = Array.from(previewContent.children).filter(node=>node.matches('h2,h3'));
     const headingIndex = previewHeadings.indexOf(heading);
     const sourceHeadings = markdownHeadingMatches();
     const source = sourceHeadings[headingIndex];

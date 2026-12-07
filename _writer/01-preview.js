@@ -1361,6 +1361,8 @@
           setPreviewTaleEditing(shell, !shell.classList.contains('is-tale-portrait-editing'));
           return;
         }
+        // Structured graphics must update their saved configuration as well as markup.
+        if (meta && openStructuredBlockById(id)) return;
         setPreviewHtmlEditing(shell, !shell.classList.contains('is-editing'));
       });
 
@@ -1477,6 +1479,7 @@
       hydratePreviewXEmbeds();
       }
       renderedPreviewBody = expandedBody;
+      renderHtmlBlockRail();
     }
 
     const topics = app.querySelector('[data-preview-topics]');

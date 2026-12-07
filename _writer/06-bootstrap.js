@@ -574,7 +574,10 @@ Object.values(fields).forEach(el => {
   });
 
   bodyEditor.addEventListener('dblclick', () => {
-    if (htmlBlockAtCursor()) openHtmlDialog();
+    const active = htmlBlockAtCursor();
+    if (!active) return;
+    if (openStructuredBlockById(active.block.id)) return;
+    openHtmlDialog();
   });
 
   htmlBlockPanelToggle?.addEventListener('click', () => {

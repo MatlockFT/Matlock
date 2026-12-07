@@ -624,8 +624,14 @@
     window.setTimeout(() => dialog.querySelector('[data-html-code]').focus(), 0);
   }
 
+  // Article order is authoritative. Retain unreferenced blocks for local recovery.
+  function referencedHtmlBlocks() {
+    const ids = [...new Set(htmlVisualTokenRefs(bodyEditor.value).map(ref => ref.id))];
+    return ids.map(id => htmlBlocks.get(id)).filter(Boolean);
+  }
+
   function setHtmlBlockPanel(open, { focus = false } = {}) {
-    const hasBlocks = htmlBlocks.size > 0;
+    const hasBlocks = referencedHtmlBlocks().length > 0;
     htmlBlockPanelOpen = Boolean(open && hasBlocks);
     if (htmlBlockRail) htmlBlockRail.hidden = !htmlBlockPanelOpen;
     if (htmlBlockPanelToggle) {
@@ -640,20 +646,27 @@
 
   function renderHtmlBlockRail() {
     if (!htmlBlockRail) return;
-    const blocks = [...htmlBlocks.values()];
+    const blocks = referencedHtmlBlocks();
     if (htmlBlockCount) htmlBlockCount.textContent = String(blocks.length);
     if (htmlBlockPanelToggle) htmlBlockPanelToggle.hidden = blocks.length === 0;
 
     if (!blocks.length) {
       htmlBlockRail.innerHTML = '';
+      delete htmlBlockRail.dataset.visualOrder;
       setHtmlBlockPanel(false);
       return;
     }
 
+    const signature = JSON.stringify(blocks.map(block => [block.id,block.label,structuredMeta(block.code)?.type || 'html']));
+    if (htmlBlockRail.dataset.visualOrder === signature) {
+      setHtmlBlockPanel(htmlBlockPanelOpen);
+      return;
+    }
+    htmlBlockRail.dataset.visualOrder = signature;
     htmlBlockRail.innerHTML = `
       <div class="writer-html-block-rail-head">
         <div>
-          <span>Embedded visuals</span>
+          <span>Article graphics</span>
           <small>${blocks.length} ${blocks.length === 1 ? 'block' : 'blocks'} · click one to edit</small>
         </div>
         <button type="button" class="writer-html-block-close" data-html-block-panel-close aria-label="Close embedded visuals">×</button>
@@ -665,9 +678,9 @@
               <span class="writer-html-block-index">${index + 1}</span>
               <span class="writer-html-block-card-copy">
                 <strong>${escapeHtml(block.label)}</strong>
-                <small>HTML visual · #${escapeHtml(block.id)}</small>
+                <small>${escapeHtml(({tale:'Tale of the Tape',stats:'Fight statistics',pick:'Pick'})[structuredMeta(block.code)?.type] || 'Custom visual')}</small>
               </span>
-              <span class="writer-html-block-action">Edit HTML</span>
+              <span class="writer-html-block-action">Edit</span>
             </button>
             <button type="button" class="writer-html-block-delete" data-html-block-delete="${escapeHtml(block.id)}" aria-label="Delete ${escapeHtml(block.label)}" title="Delete ${escapeHtml(block.label)}">Delete</button>
           </div>

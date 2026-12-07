@@ -70,3 +70,35 @@ test('all custom stat rows render and existing win-method labels are mapped',()=
  expect(applied['Decision Wins']).toBe(3);
  expect(applied['Split Decision Wins']).toBe('N/A');
 });
+
+
+test('preview headings inside graphics do not change Markdown navigation',async({page})=>{
+ const body='## First fight\n\n<section class="article-html-visual"><h2>Fighter A</h2><h2>Fighter B</h2></section>\n\n## Second fight\n\nSecond breakdown.';
+ const editor=page.locator('#writer-body');
+ await editor.fill(body);
+ await expect(page.locator('[data-preview-content] > h2').last()).toHaveText('Second fight');
+ await page.locator('[data-preview-content] > h2').last().click();
+ await expect.poll(()=>editor.evaluate(el=>el.selectionStart)).toBe(body.indexOf('## Second fight'));
+});
+test('graphics bank follows article order and hides unreferenced visuals',async({page})=>{
+ const editor=page.locator('#writer-body');
+ const insert=async label=>{
+  await page.click('[data-tool="html"]');
+  await page.fill('[data-html-code]','<section class="article-html-visual"><h2>'+label+'</h2></section>');
+  await page.click('[data-html-insert]');
+ };
+ await insert('First graphic');
+ await insert('Second graphic');
+ await expect(page.locator('[data-html-block-count]')).toHaveText('2');
+ const tokens=(await editor.inputValue()).match(/^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\]$/gm);
+ expect(tokens).toHaveLength(2);
+ const ids=tokens.map(token=>token.match(/#([A-Za-z0-9_-]+)\]$/)[1]);
+ await editor.fill(tokens[1]+'\n\n'+tokens[0]);
+ await page.click('[data-html-block-panel-toggle]');
+ await expect(page.locator('[data-html-block-edit]').first()).toHaveAttribute('data-html-block-edit',ids[1]);
+ await editor.fill(tokens[0]);
+ await expect(page.locator('[data-html-block-count]')).toHaveText('1');
+ await expect(page.locator('[data-html-block-edit]').first()).toHaveAttribute('data-html-block-edit',ids[0]);
+ await editor.fill(tokens[0]+'\n\n'+tokens[1]);
+ await expect(page.locator('[data-html-block-count]')).toHaveText('2');
+});

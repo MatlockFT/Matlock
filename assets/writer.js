@@ -624,8 +624,14 @@
     window.setTimeout(() => dialog.querySelector('[data-html-code]').focus(), 0);
   }
 
+  // Article order is authoritative. Retain unreferenced blocks for local recovery.
+  function referencedHtmlBlocks() {
+    const ids = [...new Set(htmlVisualTokenRefs(bodyEditor.value).map(ref => ref.id))];
+    return ids.map(id => htmlBlocks.get(id)).filter(Boolean);
+  }
+
   function setHtmlBlockPanel(open, { focus = false } = {}) {
-    const hasBlocks = htmlBlocks.size > 0;
+    const hasBlocks = referencedHtmlBlocks().length > 0;
     htmlBlockPanelOpen = Boolean(open && hasBlocks);
     if (htmlBlockRail) htmlBlockRail.hidden = !htmlBlockPanelOpen;
     if (htmlBlockPanelToggle) {
@@ -640,20 +646,27 @@
 
   function renderHtmlBlockRail() {
     if (!htmlBlockRail) return;
-    const blocks = [...htmlBlocks.values()];
+    const blocks = referencedHtmlBlocks();
     if (htmlBlockCount) htmlBlockCount.textContent = String(blocks.length);
     if (htmlBlockPanelToggle) htmlBlockPanelToggle.hidden = blocks.length === 0;
 
     if (!blocks.length) {
       htmlBlockRail.innerHTML = '';
+      delete htmlBlockRail.dataset.visualOrder;
       setHtmlBlockPanel(false);
       return;
     }
 
+    const signature = JSON.stringify(blocks.map(block => [block.id,block.label,structuredMeta(block.code)?.type || 'html']));
+    if (htmlBlockRail.dataset.visualOrder === signature) {
+      setHtmlBlockPanel(htmlBlockPanelOpen);
+      return;
+    }
+    htmlBlockRail.dataset.visualOrder = signature;
     htmlBlockRail.innerHTML = `
       <div class="writer-html-block-rail-head">
         <div>
-          <span>Embedded visuals</span>
+          <span>Article graphics</span>
           <small>${blocks.length} ${blocks.length === 1 ? 'block' : 'blocks'} · click one to edit</small>
         </div>
         <button type="button" class="writer-html-block-close" data-html-block-panel-close aria-label="Close embedded visuals">×</button>
@@ -665,9 +678,9 @@
               <span class="writer-html-block-index">${index + 1}</span>
               <span class="writer-html-block-card-copy">
                 <strong>${escapeHtml(block.label)}</strong>
-                <small>HTML visual · #${escapeHtml(block.id)}</small>
+                <small>${escapeHtml(({tale:'Tale of the Tape',stats:'Fight statistics',pick:'Pick'})[structuredMeta(block.code)?.type] || 'Custom visual')}</small>
               </span>
-              <span class="writer-html-block-action">Edit HTML</span>
+              <span class="writer-html-block-action">Edit</span>
             </button>
             <button type="button" class="writer-html-block-delete" data-html-block-delete="${escapeHtml(block.id)}" aria-label="Delete ${escapeHtml(block.label)}" title="Delete ${escapeHtml(block.label)}">Delete</button>
           </div>
@@ -2225,6 +2238,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
           setPreviewTaleEditing(shell, !shell.classList.contains('is-tale-portrait-editing'));
           return;
         }
+        // Structured graphics must update their saved configuration as well as markup.
+        if (meta && openStructuredBlockById(id)) return;
         setPreviewHtmlEditing(shell, !shell.classList.contains('is-editing'));
       });
 
@@ -2341,6 +2356,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
       hydratePreviewXEmbeds();
       }
       renderedPreviewBody = expandedBody;
+      renderHtmlBlockRail();
     }
 
     const topics = app.querySelector('[data-preview-topics]');
@@ -3418,10 +3434,13 @@ function scheduleAutosave() {
       : 'This new article has not yet been saved to GitHub. Publishing will save the current version.');
 
     const tokenMatches = [...body.matchAll(/^\[HTML VISUAL · .*? · #([A-Za-z0-9_-]+)\]\s*$/gm)];
+    const seenVisuals = new Set();
     for (const match of tokenMatches) {
-      if (!htmlBlocks.has(match[1])) add('blocker', 'HTML visual reference is broken', `Writer cannot find the saved HTML for block #${match[1]}.`);
+      if (!htmlBlocks.has(match[1])) add('blocker', 'Graphic reference is broken', 'A graphic is missing its saved source. Reopen or replace it before publishing.');
+      else if (seenVisuals.has(match[1])) add('warning', 'Graphic is referenced twice', 'Edits to this graphic can affect both copies. Insert a separate graphic if they should differ.');
+      seenVisuals.add(match[1]);
     }
-    for (const block of htmlBlocks.values()) {
+    for (const block of referencedHtmlBlocks()) {
       const code = String(block.code || '').trim();
       if (!/^<section\b[\s\S]*<\/section>\s*$/i.test(code)) add('blocker', `HTML visual is malformed: ${cleanHtmlLabel(block.label)}`, 'Each visual must be one complete <section>...</section> block.');
       if (/<script\b/i.test(code)) add('blocker', `HTML visual contains a script: ${cleanHtmlLabel(block.label)}`, 'Script tags are not supported in article visuals.');
@@ -7810,7 +7829,10 @@ Object.values(fields).forEach(el => {
   });
 
   bodyEditor.addEventListener('dblclick', () => {
-    if (htmlBlockAtCursor()) openHtmlDialog();
+    const active = htmlBlockAtCursor();
+    if (!active) return;
+    if (openStructuredBlockById(active.block.id)) return;
+    openHtmlDialog();
   });
 
   htmlBlockPanelToggle?.addEventListener('click', () => {

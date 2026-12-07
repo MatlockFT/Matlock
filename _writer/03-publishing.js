@@ -68,10 +68,13 @@
       : 'This new article has not yet been saved to GitHub. Publishing will save the current version.');
 
     const tokenMatches = [...body.matchAll(/^\[HTML VISUAL · .*? · #([A-Za-z0-9_-]+)\]\s*$/gm)];
+    const seenVisuals = new Set();
     for (const match of tokenMatches) {
-      if (!htmlBlocks.has(match[1])) add('blocker', 'HTML visual reference is broken', `Writer cannot find the saved HTML for block #${match[1]}.`);
+      if (!htmlBlocks.has(match[1])) add('blocker', 'Graphic reference is broken', 'A graphic is missing its saved source. Reopen or replace it before publishing.');
+      else if (seenVisuals.has(match[1])) add('warning', 'Graphic is referenced twice', 'Edits to this graphic can affect both copies. Insert a separate graphic if they should differ.');
+      seenVisuals.add(match[1]);
     }
-    for (const block of htmlBlocks.values()) {
+    for (const block of referencedHtmlBlocks()) {
       const code = String(block.code || '').trim();
       if (!/^<section\b[\s\S]*<\/section>\s*$/i.test(code)) add('blocker', `HTML visual is malformed: ${cleanHtmlLabel(block.label)}`, 'Each visual must be one complete <section>...</section> block.');
       if (/<script\b/i.test(code)) add('blocker', `HTML visual contains a script: ${cleanHtmlLabel(block.label)}`, 'Script tags are not supported in article visuals.');
