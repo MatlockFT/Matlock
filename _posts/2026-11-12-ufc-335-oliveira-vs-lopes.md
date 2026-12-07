@@ -227,8 +227,6 @@ My reservations with Pasley stem from his inexperience. He's had barely ten minu
 
 That being said, I like Pasley's options here. He doesn't need to get into a firefight with Tafa when there are such obvious opportunities to exploit his kicking defense and ground game. I wouldn't be surprised if Pasley secured his first professional submission victory, but I'll take him to finish Tafa with ground-and-pound in the first round.
 
-
-
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Not%20selected%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Draft%20placeholder%20only.%20Prediction%20not%20yet%20entered.%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Not selected</strong></div><p class="article-pick-card__note">Draft placeholder only. Prediction not yet entered.</p></aside>
 </section>
