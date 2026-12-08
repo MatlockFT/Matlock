@@ -895,7 +895,10 @@ test('default visual file transfers upload pasted images and dropped videos at t
  await expect(video).toHaveCount(1,{timeout:45000});
  expect(state.parts).toHaveLength(1);expect(state.parts[0].toString()).toBe('dropped video QA bytes');
  const rawVideo=await video.getAttribute('data-writer-crepe-media-value');
- const afterVideo=afterImage.replace('Closing paragraph.','Closing paragraph.\n\n'+rawVideo);
+ // The shared insertion path preserves the existing final line ending and
+ // adds the remaining separator for a raw HTML block at the end of the article.
+ expect(afterImage.endsWith('Closing paragraph.\n')).toBe(true);
+ const afterVideo=afterImage.replace('Closing paragraph.\n','Closing paragraph.\n\n'+rawVideo+'\n\n');
  await expect(source).toHaveValue(afterVideo);
  expect(afterVideo).not.toMatch(/(?:blob:|WRITER_VIDEO_UPLOAD|WRITER_IMAGE_UPLOAD)/);
  await root.focus();await page.keyboard.press('Control+z');await expect(source).toHaveValue(afterImage);
