@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./writer-markdown-test.cjs');
 
 const BASE = process.env.WRITER_BASE_URL || 'https://mmamatlock.com/write/';
 const PATH = '_posts/2026-09-25-visual-recovery-smoke.md';

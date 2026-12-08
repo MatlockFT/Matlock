@@ -48,6 +48,7 @@ on:
       - "scripts/writer/writer-save-failures.spec.cjs"
       - "scripts/writer/writer-qa-regressions.spec.cjs"
       - "scripts/writer/writer-preview-fixture.cjs"
+      - "scripts/writer/writer-markdown-test.cjs"
       - "_netlify-auth/**"
       - ".github/workflows/writer-quality.yml"
   push:
@@ -97,6 +98,7 @@ on:
       - "scripts/writer/writer-save-failures.spec.cjs"
       - "scripts/writer/writer-qa-regressions.spec.cjs"
       - "scripts/writer/writer-preview-fixture.cjs"
+      - "scripts/writer/writer-markdown-test.cjs"
       - "_netlify-auth/**"
       - ".github/workflows/writer-quality.yml"
 
@@ -285,7 +287,7 @@ jobs:
           WRITER_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-smoke.spec.cjs scripts/writer/writer-wordtools-smoke.spec.cjs scripts/writer/writer-layout-smoke.spec.cjs scripts/writer/writer-splitflow-smoke.spec.cjs scripts/writer/writer-preview-scroll-contract.spec.cjs --workers=1 --reporter=line
 
-      - name: Exercise deployed opt-in visual editor (local drafts and mocked writes)
+      - name: Exercise deployed visual-first editor (local drafts and mocked writes)
         env:
           WRITER_CREPE_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line

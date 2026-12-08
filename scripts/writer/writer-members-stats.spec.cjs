@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./writer-markdown-test.cjs');
 const { startWriterFixture } = require('./writer-preview-fixture.cjs');
 
 const name = 'Mapped Fighter';
