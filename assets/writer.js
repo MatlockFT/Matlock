@@ -7692,6 +7692,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   let pendingCrepeInsertion = null;
   let pendingCrepeHtmlEdit = null;
   let pendingCrepeManager = null;
+  let pendingCrepeFind = null;
   let pendingCrepeLink = null;
   let capturedCrepeLink = null;
   let pendingCrepeMediaEdit = null;
@@ -8002,6 +8003,11 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     pendingCrepeMediaEdit=null;
     if(crepeMediaEditDialog?.open)crepeMediaEditDialog.close();
     capturedCrepeLink=null;
+    if(pendingCrepeFind){
+      pendingCrepeFind=null;
+      const dialog=app.querySelector('[data-wordtools-find-dialog]');
+      if(dialog?.open)dialog.close();
+    }
     if(pendingCrepeManager){
       pendingCrepeManager=null;
       for(const selector of ['[data-matchups-dialog]','[data-picks-manager-dialog]']){
@@ -8196,10 +8202,35 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         publishCrepeNavigation(session.api.readNavigationContext());
       }
     });
+    app.addEventListener('matlock-writer:visual-find-open',event=>{
+      const session=crepeSession;
+      guardCrepeHost();
+      if(!session||session!==crepeSession)return;
+      pendingCrepeFind={session,state:session.state};
+      event.detail.result={selected:session.api.readNavigationContext().selectedText};
+    });
+    app.addEventListener('matlock-writer:visual-find-action',event=>{
+      const pending=pendingCrepeFind,session=crepeSession,request=event.detail;
+      if(!pending||!session||pending.session!==session||
+        !equalCrepeState(pending.state,session.state)||!equalCrepeState(canonicalCrepeState(),session.state)){
+        request.error='The article changed. Close and reopen Find & Replace.';return;
+      }
+      try{
+        const result=session.api.visualFind(request.operation,request.pattern,request.replacement,request.fromStart);
+        if(result.state&&!equalCrepeState(canonicalCrepeState(),result.state))throw new Error('Replacement did not synchronize.');
+        pending.state=session.state;
+        request.result=result;
+      }catch(error){console.error('Visual find:',error);request.error=error.message;}
+    });
+    app.addEventListener('matlock-writer:visual-find-close',()=>{
+      const pending=pendingCrepeFind;
+      pendingCrepeFind=null;
+      if(pending?.session===crepeSession&&crepeSession)crepeSession.api.focus();
+    });
     // Other cursor-based tools must not use the hidden source caret.
     app.addEventListener('click',event=>{
       const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete],[data-wordtool],[data-wordtools-outline-offset]');
-      const layoutTool=control && (['focus','fullscreen','outline','outline-close'].includes(control.dataset.wordtool)||control.hasAttribute('data-wordtools-outline-offset'));
+      const layoutTool=control && (['focus','fullscreen','outline','outline-close','find'].includes(control.dataset.wordtool)||control.hasAttribute('data-wordtools-outline-offset'));
       if(!crepeSession && control && !layoutTool) keepCurrentMarkdown();
       if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool) && !crepeLinkTools.has(control.dataset.tool) && !crepeManagerTools.has(control.dataset.tool)) {
         event.stopImmediatePropagation(); event.preventDefault();

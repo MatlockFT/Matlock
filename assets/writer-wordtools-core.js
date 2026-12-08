@@ -485,7 +485,22 @@
     findStatus.textContent = message || '';
   }
 
+  function runVisualFind(operation,{fromStart=false}={}){
+    const query=findInput.value;
+    if(!query){updateFindStatus('Type something to find.');return null;}
+    const request={operation,pattern:regexForFind(query,getFindOptions()),replacement:replaceInput.value,fromStart};
+    app.dispatchEvent(new CustomEvent('matlock-writer:visual-find-action',{detail:request}));
+    if(request.error||!request.result){updateFindStatus(request.error||'Visual editor unavailable. Reopen Find & Replace.');return null;}
+    const result=request.result;
+    if(operation==='find'&&result.count)updateFindStatus((result.wrapped?'Wrapped · ':'')+'Match '+result.index+' of '+result.count+' · '+result.text);
+    else if(result.unchanged)updateFindStatus('Matching text is already unchanged.');
+    else if(!result.count)updateFindStatus('No matches in editable text.');
+    else updateFindStatus('Replaced '+result.count+(result.count===1?' match.':' matches.'));
+    return result;
+  }
+
   function findNext({ fromStart = false } = {}) {
+    if(app.dataset.crepeActive==='true')return runVisualFind('find',{fromStart});
     const query = findInput.value;
     if (!query) { updateFindStatus('Type something to find.'); return null; }
     const regex = regexForFind(query, getFindOptions());
@@ -508,6 +523,7 @@
   }
 
   function replaceCurrent() {
+    if(app.dataset.crepeActive==='true')return runVisualFind('replace');
     const query = findInput.value;
     if (!query) { updateFindStatus('Type something to find.'); return; }
     const options = getFindOptions();
@@ -526,6 +542,7 @@
   }
 
   function replaceAll() {
+    if(app.dataset.crepeActive==='true')return runVisualFind('replace-all');
     const query = findInput.value;
     if (!query) { updateFindStatus('Type something to find.'); return; }
     const regex = regexForFind(query, getFindOptions());
@@ -539,7 +556,14 @@
   }
 
   function openFindDialog(replace = false) {
-    const selected = editor.value.slice(editor.selectionStart, editor.selectionEnd).trim();
+    let selected;
+    if(app.dataset.crepeActive==='true'){
+      const request={};
+      app.dispatchEvent(new CustomEvent('matlock-writer:visual-find-open',{detail:request}));
+      if(!request.result)return;
+      selected=request.result.selected.trim();
+      updateFindStatus('Editable text only. Graphics, code and media URLs are protected.');
+    }else selected=editor.value.slice(editor.selectionStart,editor.selectionEnd).trim();
     if (selected && !selected.includes('\n') && selected.length <= 120) findInput.value = selected;
     if (!findDialog.open) findDialog.showModal();
     requestAnimationFrame(() => (replace ? replaceInput : findInput).focus());
@@ -709,6 +733,7 @@
     updateOutlineActive();
   });
 
+  findDialog.addEventListener('close',()=>app.dispatchEvent(new CustomEvent('matlock-writer:visual-find-close')));
   app.querySelector('[data-wordtools-find-next]').addEventListener('click', () => findNext());
   app.querySelector('[data-wordtools-replace-one]').addEventListener('click', replaceCurrent);
   app.querySelector('[data-wordtools-replace-all]').addEventListener('click', replaceAll);
@@ -766,7 +791,7 @@
     const key = event.key.toLowerCase();
     const editing = !editorView?.hidden && (document.activeElement === editor || app.contains(document.activeElement));
 
-    if (modifier && editing && key === 'h' && app.dataset.crepeActive!=='true') {
+    if (modifier && editing && key === 'h') {
       event.preventDefault();
       openFindDialog(true);
       return;
