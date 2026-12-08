@@ -123,8 +123,9 @@ async function closeDialog(page,dialog,method='escape'){
 }
 
 for(const visual of [false,true]){
+ const mode=visual?'visual':'Markdown';
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
-  const desktop=viewport.width>1000,mode=visual?'visual':'Markdown';
+  const desktop=viewport.width>1000;
   test.describe(mode+' '+(desktop?'desktop':'phone-width'),()=>{
    test.use({viewport});
    test('menus, article details, view switches, scroll, layout and export buttons',async({page})=>{
