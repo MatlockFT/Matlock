@@ -247,3 +247,74 @@ test('visual editor is discoverable after ordinary library navigation and reload
  await expect(page.locator('#writer-body')).toBeVisible();
  await expect(page.locator('#writer-body')).toHaveValue(before);
 });
+
+
+test('visual mode inserts all three canonical graphic types without changing existing source',async({page})=>{
+ test.setTimeout(90000);
+ let before=await openVisual(page);
+ const source=page.locator('#writer-body'),root=page.locator('[data-writer-crepe-root] .ProseMirror');
+ const graphic=root.locator('[data-writer-crepe-graphic]');
+ const ids=()=>graphic.evaluateAll(nodes=>nodes.map(n=>({token:n.dataset.writerCrepeGraphic,config:n.querySelector('section[data-writer-block]').dataset.writerConfig})));
+ const original=await ids();
+ const cases=[
+  {tool:'tale',type:'tale',fill:async d=>{await d.locator('[data-tale-a]').fill('QA Fighter A');await d.locator('[data-tale-b]').fill('QA Fighter B')}},
+  {tool:'stats',type:'stats',fill:async d=>{await d.locator('[data-stats-fighter="a"]').fill('QA Fighter A');await d.locator('[data-stats-fighter="b"]').fill('QA Fighter B')}},
+  {tool:'prediction',type:'pick',fill:async d=>{await d.locator('[data-pick-fighter]').fill('QA Fighter A');await d.locator('[data-pick-note]').fill('Visual insertion QA')}}
+ ];
+ for(const item of cases){
+  await root.locator(':scope > p').first().click();
+  await page.keyboard.press('End');
+  const count=await graphic.count();
+  await page.locator('[data-tool="'+item.tool+'"]').click();
+  const dialog=page.locator('[data-'+item.type+'-dialog]');
+  await expect(dialog).toBeVisible();
+  await item.fill(dialog);
+  await dialog.locator('[data-'+item.type+'-insert]').click();
+  await expect(dialog).toBeHidden();
+  await expect(graphic).toHaveCount(count+1);
+  const token=await graphic.first().getAttribute('data-writer-crepe-graphic');
+  expect(token).toMatch(/^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\]$/);
+  await expect(graphic.first().locator('section')).toHaveAttribute('data-writer-block',item.type);
+  const after=before.replace('Opening paragraph.','Opening paragraph.\n\n'+token);
+  expect(await source.inputValue()).toBe(after);
+  expect((await ids()).slice(-3)).toEqual(original);
+  await root.focus();
+  await page.keyboard.press('Control+z');
+  await expect(graphic).toHaveCount(count);
+  expect(await source.inputValue()).toBe(before);
+  await page.keyboard.press('Control+Shift+z');
+  await expect(graphic).toHaveCount(count+1);
+  expect(await source.inputValue()).toBe(after);
+  before=after;
+ }
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(before);
+ const final=await ids();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(source).toBeVisible();
+ await expect(source).toHaveValue(before);
+ await page.reload();
+ await expect(source).toHaveValue(before);
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(graphic).toHaveCount(6);
+ expect(await ids()).toEqual(final);
+});
+
+test('visual graphic insertion cancellation leaves article and undo history unchanged',async({page})=>{
+ const before=await openVisual(page);
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror');
+ await root.locator(':scope > p').first().click();
+ await page.keyboard.press('End');
+ await page.keyboard.insertText(' Prior edit.');
+ const changed=before.replace('Opening paragraph.','Opening paragraph. Prior edit.');
+ await expect(page.locator('#writer-body')).toHaveValue(changed);
+ await page.locator('[data-tool="prediction"]').click();
+ const dialog=page.locator('[data-pick-dialog]');
+ await dialog.locator('[data-pick-fighter]').fill('Cancelled QA');
+ await page.keyboard.press('Escape');
+ await expect(dialog).toBeHidden();
+ await expect(page.locator('#writer-body')).toHaveValue(changed);
+ await expect(root.locator('[data-writer-crepe-graphic]')).toHaveCount(3);
+ await root.focus();
+ await page.keyboard.press('Control+z');
+ await expect(page.locator('#writer-body')).toHaveValue(before);
+});

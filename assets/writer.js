@@ -5690,6 +5690,8 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       htmlBlocks.set(editingStructuredBlockId, block);
       replaceHtmlToken(editingStructuredBlockId, htmlBlockToken(block));
       syncCrepeGraphic(editingStructuredBlockId);
+    } else if (crepeSession || pendingCrepeInsertion) {
+      if (!commitCrepeInsertion(type,label,code)) return false;
     } else {
       const id = htmlBlockId();
       const block = { id, label, code };
@@ -5701,6 +5703,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     renderHtmlBlockRail();
     scheduleAutosave();
     updatePreview();
+    return true;
   }
 
   function taleImagePreview(side, localUrl = '') {
@@ -6010,6 +6013,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     const block = htmlBlocks.get(id);
     const meta = structuredMeta(block?.code);
     if (!meta) return false;
+    pendingCrepeInsertion = null;
     editingStructuredBlockId = id;
     if (meta.type === 'stats') {
       resetStatsDialog(meta.config);
@@ -6034,6 +6038,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   }
 
   function openTool(type) {
+    if (crepeStructuredTools.has(type) && !prepareCrepeInsertion(type)) return;
     if (type === 'link' || type === 'citation') {
       linkMode = type;
       const dialog = app.querySelector('[data-link-dialog]');
@@ -7562,6 +7567,57 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   const crepeToggle = app.querySelector('[data-writer-crepe-toggle]');
   const crepeRoot = app.querySelector('[data-writer-crepe-root]');
   let crepeSession = null, crepeLoading = false, crepeGeneration = 0, crepeDialogWrite = false;
+  let pendingCrepeInsertion = null;
+  const crepeStructuredTools = new Set(['tale','stats','prediction']);
+  function prepareCrepeInsertion(type) {
+    pendingCrepeInsertion = null;
+    if (!crepeSession) return true;
+    const session=crepeSession;
+    guardCrepeHost();
+    if (crepeSession!==session) return false;
+    try {
+      const anchor=session.api.prepareGraphicInsertion();
+      // Existing matchup autofill still reads the canonical source caret.
+      // Map the visual block's source offset rather than guessing a fighter.
+      bodyEditor.setSelectionRange(anchor.contextOffset,anchor.contextOffset);
+      pendingCrepeInsertion={session,anchor,type:type==='prediction'?'pick':type};
+      return true;
+    } catch(error) {
+      showToast(error.message+' Switch to Markdown if needed.',6500);
+      return false;
+    }
+  }
+  function commitCrepeInsertion(type,label,code) {
+    const pending=pendingCrepeInsertion,session=crepeSession;
+    if (!pending || !session || pending.session!==session || pending.type!==type ||
+        !equalCrepeState(canonicalCrepeState(),session.state)) {
+      showToast('The article changed. Close this dialog and reopen the graphic tool.',6500);
+      return false;
+    }
+    let id;
+    do { id=htmlBlockId(); } while (htmlBlocks.has(id));
+    const block={id,label,code};
+    // Register the payload with the existing Writer map before the visual
+    // transaction projects its new reference into the canonical body.
+    htmlBlocks.set(id,block);
+    try {
+      const next=session.api.insertGraphic(pending.anchor,id,htmlBlockToken(block),code);
+      if (!equalCrepeState(canonicalCrepeState(),next)) throw new Error('Canonical graphic insertion mismatch.');
+      pendingCrepeInsertion=null;
+      return true;
+    } catch(error) {
+      const retained=htmlVisualTokenRefs(bodyEditor.value).some(ref=>ref.id===id);
+      if (retained) {
+        pendingCrepeInsertion=null;
+        leaveCrepe('Graphic retained in Markdown. Visual mode closed to protect the article.');
+        return true;
+      }
+      htmlBlocks.delete(id);
+      showToast('Graphic not inserted. '+error.message,6500);
+      console.error('Visual graphic insertion',error);
+      return false;
+    }
+  }
   function canonicalCrepeState() {
     return {body: bodyEditor.value, blocks: htmlVisualTokenRefs(bodyEditor.value).map(ref => ({
       id:ref.id, token:ref.token, code:htmlBlocks.get(ref.id)?.code || ''
@@ -7691,13 +7747,19 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         showToast('Switch to Markdown editor to upload images or videos.');
       },true);
     }
-    // Existing cursor-based insertion tools must not use the hidden source caret.
+    // Only the existing structured tools are integrated at this stage.
+    // Other cursor-based tools must not use the hidden source caret.
     app.addEventListener('click',event=>{
-      if(crepeSession && event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete]')) {
+      const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete]');
+      if(crepeSession && control && !crepeStructuredTools.has(control.dataset.tool)) {
         event.stopImmediatePropagation(); event.preventDefault();
         showToast('Switch to Markdown editor to use this insertion tool.');
       }
     },true);
+    for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]']) {
+      const dialog=app.querySelector(selector);
+      dialog?.addEventListener('close',()=>{if(!dialog.open) pendingCrepeInsertion=null;});
+    }
   }
 
 initializeWriterAutoCorrect();
@@ -8022,8 +8084,7 @@ Object.values(fields).forEach(el => {
       sourceB:fighterSourceMeta(statsDialog.querySelector('[data-stats-fighter="b"]'))
     };
     const label=fighterA&&fighterB?fighterA+' vs. '+fighterB+' · Stats':'Fight Stats';
-    saveStructuredBlock('stats',label,buildStatsVisual(cfg));
-    statsDialog.close();
+    if (saveStructuredBlock('stats',label,buildStatsVisual(cfg))) statsDialog.close();
   });
 
   app.querySelector('[data-tale-insert]').addEventListener('click',()=>{
@@ -8059,8 +8120,7 @@ Object.values(fields).forEach(el => {
     }
     if(!cfg.a.name||!cfg.b.name){showToast('Add both fighter names.');return;}
     if(!cfg.rows.length) cfg.rows=normalizeComparisonRows([],taleDefaultRowLabels);
-    saveStructuredBlock('tale',cfg.a.name+' vs. '+cfg.b.name,buildTaleVisual(cfg));
-    taleDialog.close();
+    if (saveStructuredBlock('tale',cfg.a.name+' vs. '+cfg.b.name,buildTaleVisual(cfg))) taleDialog.close();
   });
 
   app.querySelector('[data-picks-manager-save]')?.addEventListener('click', savePicksManager);
@@ -8077,8 +8137,7 @@ Object.values(fields).forEach(el => {
       outcome: dialog.querySelector('[data-pick-outcome]')?.value || ''
     };
     if (!cfg.fighter) { showToast('Add the fighter you are picking.'); return; }
-    saveStructuredBlock('pick', 'Pick · ' + cfg.fighter, buildPickVisual(cfg));
-    dialog.close();
+    if (saveStructuredBlock('pick', 'Pick · ' + cfg.fighter, buildPickVisual(cfg))) dialog.close();
   });
 
   async function uploadTalePortrait(side, file) {
