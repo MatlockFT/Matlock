@@ -675,6 +675,7 @@
   }
 
   function persistPreviewMediaLayout(figure) {
+    if(crepeSession)return false;
     if (!ensurePreviewMediaIdentity(figure)) {
       showToast('Could not match that media block back to the article source.', 5000);
       return false;
@@ -693,7 +694,10 @@
   }
 
   function flushPreviewMediaLayoutsToSource() {
-    if (!previewContent || !bodyEditor) return false;
+    // Visual media nodes already project the original canonical HTML. The
+    // preview is read-only in visual mode, so do not rewrite its DOM back
+    // into the source and break the visual undo history during Save.
+    if(crepeSession || !previewContent || !bodyEditor) return false;
     const figures = [...previewContent.querySelectorAll('figure.article-inline-image, figure.article-inline-video')];
     if (!figures.length) return false;
 

@@ -2,7 +2,7 @@
 .writer-crepe-note{display:none}
 [data-crepe-active="true"] .writer-html-block-rail,
 [data-crepe-active="true"] .writer-toolbar-group:not(.writer-toolbar-rich),
-[data-crepe-active="true"] .writer-toolbar-rich button:not([data-tool="tale"]):not([data-tool="stats"]):not([data-tool="prediction"]){display:none!important}
+[data-crepe-active="true"] .writer-toolbar-rich button:not([data-tool="tale"]):not([data-tool="stats"]):not([data-tool="prediction"]):not([data-tool="image"]):not([data-tool="video"]):not([data-tool="youtube"]):not([data-tool="x"]){display:none!important}
 [data-crepe-active="true"] .writer-toolbar-rich{border-left:0;padding-left:0}
 [data-crepe-active="true"] .writer-crepe-note{display:block;color:#aaa;font-size:.72rem;margin:.25rem 0}
 .writer-crepe-root{height:100%;min-height:320px;max-height:72vh;overflow:auto;background:#fff;color:#161616;border-radius:8px}
@@ -61,3 +61,19 @@
   max-width:900px;margin-inline:auto;padding:1.5rem clamp(1rem,3vw,2.75rem) 5rem;
   font-size:16px;line-height:1.65;
 }
+
+.writer-crepe-root .writer-crepe-media{
+  display:grid;gap:.45rem;padding:.65rem;margin:12px 0;
+  border:1px solid var(--crepe-color-outline);border-radius:6px;
+  background:var(--crepe-color-surface-low);color:var(--crepe-color-on-surface);
+  min-width:0;overflow-wrap:anywhere;
+}
+.writer-crepe-root .writer-crepe-media-label{font:600 12px/1.4 Arial,sans-serif;color:var(--crepe-color-on-surface-variant)}
+.writer-crepe-root .writer-crepe-media img,.writer-crepe-root .writer-crepe-media video{
+  display:block;width:auto;max-width:100%;max-height:480px;object-fit:contain;margin-inline:auto;
+}
+.writer-crepe-root .writer-crepe-media video{width:100%;background:#000}
+.writer-crepe-root .writer-crepe-media-caption,.writer-crepe-root .writer-crepe-media small{font-size:12px;color:var(--crepe-color-on-surface-variant)}
+.writer-crepe-root .writer-crepe-media a{color:var(--crepe-color-on-surface);text-decoration:underline}
+[data-crepe-active="true"] .writer-preview-pane .writer-media-toolbar,
+[data-crepe-active="true"] .writer-preview-pane .writer-media-resize-handle{display:none!important}

@@ -313,9 +313,13 @@
       .replace(/'/g, '&#39;');
   }
 
+  let renderedOutlineSignature=null;
   function renderOutline() {
     if (!outlineList) return;
     const headings = parseOutline();
+    const signature=JSON.stringify(headings);
+    if(signature===renderedOutlineSignature){updateOutlineActive();return;}
+    renderedOutlineSignature=signature;
     outlineCount.textContent = `${headings.length} ${headings.length === 1 ? 'section' : 'sections'}`;
     if (!headings.length) {
       outlineList.innerHTML = '<p class="writer-wordtools-outline-empty">Add H2 or H3 headings to build the outline.</p>';
@@ -343,7 +347,14 @@
       if (selected) button.setAttribute('aria-current', 'location');
       else button.removeAttribute('aria-current');
     }
-    if (!outlinePanel.hidden && active) active.scrollIntoView({ block: 'nearest' });
+    // Scroll only the outline's own list, not the outer editor pane. The
+    // old scrollIntoView could scroll the clipped desktop workspace and
+    // leave a sticky formatting toolbar covering the target heading.
+    if(!outlinePanel.hidden&&active&&outlineList.clientHeight){
+      const list=outlineList.getBoundingClientRect(),item=active.getBoundingClientRect();
+      if(item.top<list.top)outlineList.scrollTop+=item.top-list.top;
+      else if(item.bottom>list.bottom)outlineList.scrollTop+=item.bottom-list.bottom;
+    }
   }
 
   function safeLink(url) {

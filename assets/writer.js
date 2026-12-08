@@ -1593,6 +1593,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
   }
 
   function persistPreviewMediaLayout(figure) {
+    if(crepeSession)return false;
     if (!ensurePreviewMediaIdentity(figure)) {
       showToast('Could not match that media block back to the article source.', 5000);
       return false;
@@ -1611,7 +1612,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
   }
 
   function flushPreviewMediaLayoutsToSource() {
-    if (!previewContent || !bodyEditor) return false;
+    // Visual media nodes already project the original canonical HTML. The
+    // preview is read-only in visual mode, so do not rewrite its DOM back
+    // into the source and break the visual undo history during Save.
+    if(crepeSession || !previewContent || !bodyEditor) return false;
     const figures = [...previewContent.querySelectorAll('figure.article-inline-image, figure.article-inline-video')];
     if (!figures.length) return false;
 
@@ -6040,7 +6044,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   }
 
   function openTool(type) {
-    if (crepeStructuredTools.has(type) && !prepareCrepeInsertion(type)) return;
+    if ((crepeStructuredTools.has(type) || crepeMediaTools.has(type)) && !prepareCrepeInsertion(type)) return;
     if (type === 'link' || type === 'citation') {
       linkMode = type;
       const dialog = app.querySelector('[data-link-dialog]');
@@ -6354,7 +6358,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     const record = videoDiagnosticSelected();
     if (!record || !/^https:\/\/github\.com\/MatlockFT\/Matlock\/releases\/download\//.test(record.url || '')) return;
     if (bodyEditor.value.includes(record.url)) { showToast('This video is already in the editor.'); return; }
-    insertBlock(inlineVideoMarkup(record.url));
+    if(!placeWriterMedia('video',inlineVideoMarkup(record.url)))return;
     updateVideoDiagnostic(record.id, { stage: 'placed', detail: 'Recovered video inserted. Save the article.' });
     showToast('Recovered video placed. Save the article to keep it.');
   }
@@ -6926,7 +6930,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     return url;
   }
 
-  async function insertInlineVideo(file, caption = '') {
+  async function insertInlineVideo(file, caption = '', {place=null} = {}) {
     if (!githubCredential) {
       showToast('Connect GitHub before uploading a video, then try again.', 6000);
       if (!connectDialog.open) connectDialog.showModal();
@@ -6940,8 +6944,8 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       return '';
     }
 
-    const token = `<!-- WRITER_VIDEO_UPLOAD_${Date.now()} -->`;
-    insertBlock(token);
+    const token = place ? '' : `<!-- WRITER_VIDEO_UPLOAD_${Date.now()} -->`;
+    if(token)insertBlock(token);
     videoUploadInFlight = true;
     setPublishingControls(Boolean(githubCredential));
     clearVideoUploadProgress();
@@ -6951,14 +6955,20 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       const url = await uploadVideoAsset(file);
       updateVideoDiagnostic(activeVideoDiagnosticId, { stage: 'complete', detail: 'GitHub confirmed the published asset.', url, transferPercent: 100 });
       setVideoUploadProgress(100, 'Upload complete · placing video…');
-      if (replaceUploadToken(token, inlineVideoMarkup(url, caption))) {
+      const markup=inlineVideoMarkup(url,caption);
+      const placed=place?place(markup):replaceUploadToken(token,markup);
+      if (placed) {
         updateVideoDiagnostic(activeVideoDiagnosticId, { stage: 'placed', detail: 'Video inserted into the editor. Save the article.' });
         showToast('Video uploaded to GitHub Releases and placed.');
+      }
+      if(place&&!placed){
+        showToast('Video uploaded to GitHub but not placed. Use the upload manager to recover it.',8000);
+        return '';
       }
       scheduleAutosave();
       return url;
     } catch (error) {
-      replaceUploadToken(token, '');
+      if(token)replaceUploadToken(token, '');
       updateVideoDiagnostic(activeVideoDiagnosticId, {
         stage: 'error', error: error.message, detail: error.message,
         httpStatus: error.status || null,
@@ -7153,15 +7163,26 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     }
   }
 
-  async function insertInlineImage(file, alt = '', options = {}) {
+  async function insertInlineImage(file, alt = '', options = {}, {place=null} = {}) {
+    if(place&&imageUploadInFlight){showToast('An image upload is already running.');return '';}
+    if(place){imageUploadInFlight=true;setPublishingControls(Boolean(githubCredential));}
     try {
-      const path = await uploadAsset(file);
-      insertBlock(inlineImageMarkup(path, alt || file.name.replace(/\.[^.]+$/, ''), options));
+      const path=await uploadAsset(file);
+      const markup=inlineImageMarkup(path,alt||file.name.replace(/\.[^.]+$/,''),options);
+      if(place){
+        if(!place(markup)){
+          showToast('Image uploaded but not placed. Recover it from the media library or use '+path,9000);
+          return '';
+        }
+      }else insertBlock(markup);
       showToast('Image uploaded and placed.');
       return path;
-    } catch (error) {
-      showToast(`Image insert failed: ${error.message}`, 6000);
-      throw error;
+    } catch(error){
+      showToast('Image insert failed: '+error.message,6000);
+      if(!place)throw error;
+      return '';
+    } finally {
+      if(place){imageUploadInFlight=false;setPublishingControls(Boolean(githubCredential));}
     }
   }
 
@@ -7618,6 +7639,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   bodyEditor.addEventListener('input',keepCurrentMarkdown);
   app.addEventListener('close',()=>window.requestAnimationFrame(maybeEnterDefaultCrepe),true);
   const crepeStructuredTools = new Set(['tale','stats','prediction']);
+  const crepeMediaTools = new Set(['image','video','youtube','x']);
   function prepareCrepeInsertion(type) {
     pendingCrepeInsertion = null;
     if (!crepeSession) return true;
@@ -7666,6 +7688,39 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       console.error('Visual graphic insertion',error);
       return false;
     }
+  }
+  function commitCrepeMedia(type,markup,pending=pendingCrepeInsertion) {
+    const session=crepeSession;
+    if(!pending||pending!==pendingCrepeInsertion||pending.session!==session||pending.type!==type||
+       !session||!equalCrepeState(canonicalCrepeState(),session.state)){
+      showToast('The article changed. Reopen the media tool to choose a new placement.',6500);return false;
+    }
+    const before=bodyEditor.value;
+    try{
+      const next=session.api.insertMedia(pending.anchor,markup,type);
+      if(!equalCrepeState(canonicalCrepeState(),next))throw new Error('Canonical media insertion mismatch.');
+      pendingCrepeInsertion=null;
+      updatePreview();scheduleAutosave();return true;
+    }catch(error){
+      if(bodyEditor.value!==before&&bodyEditor.value.includes(markup)){
+        pendingCrepeInsertion=null;
+        leaveCrepe('Media retained in Markdown. Visual mode closed to protect the article.');
+        return true;
+      }
+      showToast('Media not inserted. '+error.message,6500);
+      console.error('Visual media insertion',error);return false;
+    }
+  }
+  function placeWriterMedia(type,markup){
+    if(crepeSession||pendingCrepeInsertion?.type===type)return commitCrepeMedia(type,markup);
+    insertBlock(markup);return true;
+  }
+  // Capture the specific visual article and insertion point before a network
+  // upload. A delayed upload may not target a different article or dialog.
+  function visualMediaPlacement(type,dialog){
+    if(!crepeSession&&pendingCrepeInsertion?.type!==type)return null;
+    const pending=pendingCrepeInsertion;
+    return markup=>dialog.open&&commitCrepeMedia(type,markup,pending);
   }
   function canonicalCrepeState() {
     return {body: bodyEditor.value, blocks: htmlVisualTokenRefs(bodyEditor.value).map(ref => ({
@@ -7818,12 +7873,12 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete],[data-wordtool],[data-wordtools-outline-offset]');
       const layoutTool=control && ['focus','fullscreen'].includes(control.dataset.wordtool);
       if(!crepeSession && control && !layoutTool) keepCurrentMarkdown();
-      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool)) {
+      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool)) {
         event.stopImmediatePropagation(); event.preventDefault();
         showToast('Switch to Markdown editor to use this insertion tool.');
       }
     },true);
-    for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]']) {
+    for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]','[data-image-dialog]','[data-video-dialog]','[data-youtube-dialog]','[data-x-dialog]']) {
       const dialog=app.querySelector(selector);
       dialog?.addEventListener('close',()=>{if(!dialog.open) pendingCrepeInsertion=null;});
     }
@@ -7982,13 +8037,12 @@ Object.values(fields).forEach(el => {
     try {
       let placed = false;
       if (file) {
-        placed = Boolean(await insertInlineVideo(file, caption));
+        placed = Boolean(await insertInlineVideo(file, caption, {place:visualMediaPlacement('video',dialog)}));
       } else if (url) {
         const markup = inlineVideoMarkup(url, caption);
         if (!markup) { showToast('Enter a valid direct video URL.'); return; }
-        insertBlock(markup);
-        showToast('Video placed.');
-        placed = true;
+        placed=placeWriterMedia('video',markup);
+        if(placed)showToast('Video placed.');
       } else {
         showToast('Choose a video or enter a direct video URL.');
         return;
@@ -8011,7 +8065,7 @@ Object.values(fields).forEach(el => {
     const id = youtubeId(dialog.querySelector('[data-youtube-url]').value.trim());
     if (!id) { showToast('I could not read that YouTube URL.'); return; }
     const title = dialog.querySelector('[data-youtube-title]').value.trim() || 'YouTube video';
-    insertBlock(`<div class="article-video-embed"><iframe src="https://www.youtube.com/embed/${id}" title="${title.replace(/"/g,'&quot;')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`);
+    if(!placeWriterMedia('youtube',`<div class="article-video-embed"><iframe src="https://www.youtube.com/embed/${id}" title="${title.replace(/"/g,'&quot;')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`))return;
     dialog.close();
   });
 
@@ -8019,7 +8073,7 @@ Object.values(fields).forEach(el => {
     const dialog = app.querySelector('[data-x-dialog]');
     const url = xStatusUrl(dialog.querySelector('[data-x-url]').value.trim());
     if (!url) { showToast('Paste a valid X or Twitter status URL.'); return; }
-    insertBlock(`[EMBED X](${url})`);
+    if(!placeWriterMedia('x',`[EMBED X](${url})`))return;
     dialog.querySelector('[data-x-url]').value = '';
     dialog.close();
   });
@@ -8038,8 +8092,11 @@ Object.values(fields).forEach(el => {
     button.disabled = true;
     button.textContent = file ? 'Uploading…' : 'Placing…';
     try {
-      if (file) await insertInlineImage(file, alt, options);
-      else if (url) insertBlock(inlineImageMarkup(url, alt, options));
+      if(file){
+        const place=visualMediaPlacement('image',dialog);
+        const path=await insertInlineImage(file,alt,options,{place});
+        if(!path)return;
+      } else if(url){if(!placeWriterMedia('image',inlineImageMarkup(url,alt,options)))return;}
       else { showToast('Choose an image or enter an image URL.'); return; }
       dialog.querySelector('[data-inline-image-file]').value = '';
       dialog.querySelector('[data-inline-image-url]').value = '';

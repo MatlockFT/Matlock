@@ -1947,3 +1947,13 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
   .writer-shell .writer-editor-mode-controls,.writer-shell .writer-preview-controls{max-width:100%;padding-right:0;border:0}
   .writer-shell .writer-editor-mode-status{padding-left:.15rem}
 }
+
+/* The desktop editor pane is viewport-contained; its formatting strip and
+   outline live above the independently scrolling writing surface. */
+@media(min-width:1101px){
+  .writer-shell .writer-splitflow .writer-toolbar{top:0}
+  .writer-shell .writer-wordtools-outline.writer-ux-outline-rail{
+    position:relative;top:auto;flex:0 0 auto;min-height:0;
+  }
+  .writer-shell .writer-wordtools-outline.writer-ux-outline-rail nav{max-height:min(180px,20vh)}
+}
