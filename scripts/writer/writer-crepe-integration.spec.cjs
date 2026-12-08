@@ -740,7 +740,14 @@ test('default visual media restores and moves rich blocks one position with exac
  const thirdToken=await graphic.nth(2).getAttribute('data-writer-crepe-graphic');
  const reordered=initial.replace('Opening paragraph.\n\n'+token,token+'\n\nOpening paragraph.');
  expect(reordered).not.toBe(initial);
+ const moveErrors=[];
+ page.on('console',msg=>{if(msg.type()==='error'&&msg.text().includes('Writer block move:'))moveErrors.push(msg.text());});
  await graphic.first().locator('[data-writer-crepe-move="up"]').click();
+ await expect.poll(async()=>({
+  correct:(await source.inputValue())===reordered,
+  message:await page.locator('.writer-toast').textContent(),
+  errors:moveErrors
+ }),{message:'Move must commit exact source; diagnostic includes any rejected transaction'}).toMatchObject({correct:true});
  await expect(source).toHaveValue(reordered);
  await expect(root.locator(':scope > [data-writer-crepe-graphic]').first()).toHaveAttribute('data-writer-crepe-graphic',token);
  await expect(graphic.first().locator('section[data-writer-block]')).toHaveAttribute('data-writer-config',cfg);

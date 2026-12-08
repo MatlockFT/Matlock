@@ -93,7 +93,7 @@ function createBlockMoveControls(view,getPos,getNode){
       try{
         if(typeof getPos!=='function')throw new Error('Block position is unavailable.');
         moveRichBlock(view,getPos(),getNode(),direction);
-      }catch(error){hostError?.(error,false);}
+      }catch(error){console.error('Writer block move:',error);hostError?.(error,false);}
     });
     controls.append(button);
   }
@@ -559,10 +559,22 @@ function moveRichBlock(view,position,expected,direction){
     if(!a||!b||a.to>b.from)throw new Error('No adjacent source block to move past.');
     const between=before.slice(a.to,b.from);
     if(/\S/.test(between))throw new Error('This move crosses a source definition; use the Markdown editor for that move.');
-    const intended=before.slice(0,a.from)+before.slice(b.from,b.to)+between+
-      before.slice(a.from,a.to)+before.slice(b.to);
+    // A fence or HTML span can include its final line ending. Split it
+    // from the block content before exchanging slots, keeping the whitespace
+    // at its original boundary. Otherwise a fence moved above a paragraph
+    // can swallow that paragraph or leave the next graphic attached to it.
+    const stripTail=text=>{
+      const match=text.match(/[\t ]*\r?\n(?:[\t ]*\r?\n)*$/);
+      return match?{text:text.slice(0,-match[0].length),tail:match[0]}:{text,tail:''};
+    };
+    const first=stripTail(before.slice(a.from,a.to));
+    const second=stripTail(before.slice(b.from,b.to));
+    const intended=before.slice(0,a.from)+second.text+first.tail+between+
+      first.text+second.tail+before.slice(b.to);
     const tr=view.state.tr.replaceWith(left.offset,right.offset+right.node.nodeSize,[right.node,left.node]);
-    const parsed=verifiedSource(ctx,intended,tr.doc);
+    let parsed;
+    try { parsed=verifiedSource(ctx,intended,tr.doc); }
+    catch(error){throw new Error('Cannot move across this source boundary: '+error.message);}
     const newPos=direction<0?left.offset:left.offset+right.node.nodeSize;
     tr.setSelection(NodeSelection.create(tr.doc,newPos));
     view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
