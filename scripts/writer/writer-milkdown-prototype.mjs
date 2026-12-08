@@ -3,10 +3,11 @@ import * as Core from '@milkdown/kit/core';
 import { Crepe } from '@milkdown/crepe';
 import '@milkdown/crepe/theme/common/style.css';
 import '@milkdown/crepe/theme/frame.css';
-import { $node, $remark } from '@milkdown/kit/utils';
+import { $node, $remark, $view } from '@milkdown/kit/utils';
 import { TextSelection } from '@milkdown/kit/prose/state';
 
 let editor, crepe, graphicSources = new Map();
+let graphicRevision = 0;
 let lastUpdate = null, updateCount = 0;
 const lang = 'matlock-writer-graphic';
 const tokenPattern = /^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]$/;
@@ -26,29 +27,16 @@ const graphicRemark = $remark('matlock-writer-graphic-remark', () => () => tree 
 const graphicNode = $node('matlockWriterGraphic', () => ({
   group: 'block', atom: true, isolating: true, selectable: true, draggable: true,
   attrs: { token: { default: '' }, revision: { default: 0 } },
-  toDOM: node => {
-    // Read-only rendering of actual checked-in Writer graphics in this fixture.
-    // Production integration must use Writer's existing rendering/editing hooks.
-    const match = tokenPattern.exec(node.attrs.token);
-    const preview = document.createElement('div');
-    preview.className = 'post-page-v3 post-body';
-    const code = graphicSources.get(match?.[2]) || '';
-    const template = document.createElement('template');
-    template.innerHTML = code;
-    template.content.querySelectorAll('script,iframe,object,embed').forEach(el => el.remove());
-    for (const el of template.content.querySelectorAll('*')) {
-      for (const attr of [...el.attributes]) {
-        if (/^on/i.test(attr.name) || (/^(href|src)$/i.test(attr.name) && /^javascript:/i.test(attr.value.trim()))) el.removeAttribute(attr.name);
-      }
-    }
-    preview.append(template.content);
-    return ['div', {
-      'data-writer-evaluation-graphic': node.attrs.token,
-      contenteditable: 'false', style: 'border:1px solid #777;padding:10px;margin:8px 0;border-radius:6px'
-    }, ['span', {}, match?.[1] || 'Unresolved graphic'], preview];
-  },
+  // Clipboard/drag serialization is a small identity marker. Actual DOM
+  // rendering is owned by the NodeView, rather than the schema serializer.
+  toDOM: node => ['div', {
+    'data-writer-evaluation-graphic': node.attrs.token,
+    'data-writer-graphic-revision': String(node.attrs.revision),
+    contenteditable: 'false'
+  }, tokenPattern.exec(node.attrs.token)?.[1] || 'Unresolved graphic'],
   parseDOM: [{ tag: 'div[data-writer-evaluation-graphic]', getAttrs: dom => ({
-    token: dom.getAttribute('data-writer-evaluation-graphic')
+    token: dom.getAttribute('data-writer-evaluation-graphic'),
+    revision: Number(dom.getAttribute('data-writer-graphic-revision')) || 0
   }) }],
   parseMarkdown: {
     match: node => node.type === 'matlockWriterGraphic',
@@ -60,12 +48,61 @@ const graphicNode = $node('matlockWriterGraphic', () => ({
   }
 }));
 
+
+function sourceFor(node) {
+  const id = tokenPattern.exec(node.attrs.token)?.[2];
+  return graphicSources.get(id)?.get(node.attrs.revision) || '';
+}
+
+// A graphic is a non-editable atomic NodeView. ProseMirror owns its outer DOM
+// lifecycle, and each update replaces the inner preview exactly once. Earlier
+// graphic revisions are transient and retained for the editor's undo history.
+const graphicView = $view(graphicNode, () => node => {
+  const dom = document.createElement('div');
+  dom.contentEditable = 'false';
+  dom.className = 'writer-evaluation-graphic';
+  const title = document.createElement('span');
+  title.className = 'writer-evaluation-graphic-label';
+  const preview = document.createElement('div');
+  preview.className = 'post-page-v3 post-body';
+  dom.append(title, preview);
+  let current;
+  function render(next) {
+    const match = tokenPattern.exec(next.attrs.token);
+    const code = sourceFor(next);
+    dom.dataset.writerEvaluationGraphic = next.attrs.token;
+    dom.dataset.writerGraphicRevision = String(next.attrs.revision);
+    title.textContent = match?.[1] || 'Unresolved graphic';
+    const template = document.createElement('template');
+    template.innerHTML = code;
+    template.content.querySelectorAll('script,iframe,object,embed').forEach(el => el.remove());
+    for (const el of template.content.querySelectorAll('*')) {
+      for (const attr of [...el.attributes]) {
+        if (/^on/i.test(attr.name) || (/^(href|src)$/i.test(attr.name) && /^javascript:/i.test(attr.value.trim()))) el.removeAttribute(attr.name);
+      }
+    }
+    preview.replaceChildren(template.content);
+    current = next;
+  }
+  render(node);
+  return {
+    dom,
+    update(next) {
+      if (next.type !== current.type) return false;
+      if (!next.eq(current)) render(next);
+      return true;
+    },
+    ignoreMutation(mutation) { return mutation.type !== 'selection'; }
+  };
+});
+
 async function mount(markdown, protectedGraphics, sources = [], preserveSource = true) {
   if (crepe) await crepe.destroy();
   editor = undefined;
   lastUpdate = null;
   updateCount = 0;
-  graphicSources = new Map(sources);
+  graphicSources = new Map(sources.map(([id, code]) => [id, new Map([[0, code]])]));
+  graphicRevision = 0;
   const root = document.getElementById('editor');
   root.replaceChildren();
   const start = performance.now();
@@ -74,7 +111,7 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
     // MMA articles are not mathematical documents; disable formula interpretation.
     features: { [Crepe.Feature.Latex]: false, [Crepe.Feature.AI]: false }
   });
-  if (protectedGraphics) crepe.editor.use(graphicRemark).use(graphicNode);
+  if (protectedGraphics) crepe.editor.use(graphicRemark).use(graphicNode).use(graphicView);
   crepe.on(listener => listener.markdownUpdated((_ctx, markdown) => {
     lastUpdate = markdown;
     updateCount++;
@@ -92,12 +129,15 @@ function normalized() { return editor.action(ctx => ctx.get(Core.serializerCtx)(
 function snapshot() {
   return editor.action(ctx => {
     const doc = ctx.get(Core.editorViewCtx).state.doc;
-    const tokens = [], headings = [];
+    const tokens = [], headings = [], activeSources = [];
     doc.descendants(node => {
-      if (node.type.name === 'matlockWriterGraphic') tokens.push(node.attrs.token);
+      if (node.type.name === 'matlockWriterGraphic') {
+        tokens.push(node.attrs.token);
+        activeSources.push([tokenPattern.exec(node.attrs.token)?.[2], sourceFor(node)]);
+      }
       if (node.type.name === 'heading') headings.push(node.textContent);
     });
-    return { tokens, headings };
+    return { tokens, headings, activeSources };
   });
 }
 function selectFirstParagraphEnd() {
@@ -140,9 +180,31 @@ function updateGraphic(id, token, code) {
       }
     });
     if (position < 0) throw new Error('Graphic is not in the editor');
-    graphicSources.set(id, code);
-    view.dispatch(view.state.tr.setNodeMarkup(position, undefined, { ...node.attrs, token, revision: node.attrs.revision + 1 }));
+    const revision = ++graphicRevision;
+    graphicSources.get(id).set(revision, code);
+    view.dispatch(view.state.tr.setNodeMarkup(position, undefined, { ...node.attrs, token, revision }));
+  });
+}
+function domState() {
+  return editor.action(ctx => {
+    const view = ctx.get(Core.editorViewCtx);
+    const all = [...document.querySelectorAll('[data-writer-evaluation-graphic]')];
+    const direct = [...view.dom.children].filter(el => el.hasAttribute('data-writer-evaluation-graphic'));
+    const model = [];
+    view.state.doc.forEach((node, pos) => {
+      if (node.type.name !== 'matlockWriterGraphic') return;
+      const dom = view.nodeDOM(pos);
+      model.push({ token: node.attrs.token, matchingDom: dom?.dataset.writerEvaluationGraphic === node.attrs.token });
+    });
+    return {
+      allTokens: all.map(el => el.dataset.writerEvaluationGraphic),
+      directTokens: direct.map(el => el.dataset.writerEvaluationGraphic),
+      model,
+      stray: all.filter(el => !direct.includes(el)).map(el => ({
+        token: el.dataset.writerEvaluationGraphic, parent: el.parentElement?.className, inEditor: view.dom.contains(el)
+      }))
+    };
   });
 }
 function listenerState() { return { lastUpdate, updateCount }; }
-window.writerMilkdownEvaluation = { mount, markdown, normalized, snapshot, selectFirstParagraphEnd, rotateGraphics, updateGraphic, listenerState };
+window.writerMilkdownEvaluation = { mount, markdown, normalized, snapshot, selectFirstParagraphEnd, rotateGraphics, updateGraphic, listenerState, domState };

@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 const { build } = require('esbuild');
+const { gzipSync, brotliCompressSync } = require('node:zlib');
 const root = path.resolve(__dirname, '../..');
 const sourcePath = '_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md';
 const article = fs.readFileSync(path.join(root, sourcePath), 'utf8').replace(/\r\n?/g, '\n');
@@ -61,20 +62,21 @@ const graphicSources = () => [...blocks.entries()].map(([id, block]) => [id, blo
 test.beforeAll(async () => {
   const result = await build({
     entryPoints: [path.join(__dirname, 'writer-milkdown-prototype.mjs')],
-    bundle: true, write: false, platform: 'browser', format: 'iife', target: 'es2022',
+    bundle: true, minify: true, write: false, platform: 'browser', format: 'iife', target: 'es2022',
     outdir: path.join(root, 'test-results', 'crepe-bundle'),
     loader: { '.woff': 'dataurl', '.woff2': 'dataurl', '.ttf': 'dataurl', '.eot': 'dataurl', '.svg': 'dataurl', '.png': 'dataurl' },
     logLevel: 'warning'
   });
   bundle = result.outputFiles.find(file => file.path.endsWith('.js')).text;
   themeCss = result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n');
-  console.log('CREPE_BUNDLE ' + JSON.stringify({ javascriptBytes: Buffer.byteLength(bundle), cssBytes: Buffer.byteLength(themeCss) }));
+  console.log('CREPE_BUNDLE ' + JSON.stringify({ javascriptBytes: Buffer.byteLength(bundle), cssBytes: Buffer.byteLength(themeCss), javascriptGzipBytes: gzipSync(bundle).length, cssGzipBytes: gzipSync(themeCss).length, javascriptBrotliBytes: brotliCompressSync(bundle).length, cssBrotliBytes: brotliCompressSync(themeCss).length }));
 });
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => route.abort());
   await page.setContent('<!doctype html><html><body><main style="max-width:900px;margin:0 auto"><div id="editor"></div></main></body></html>');
   await page.addStyleTag({ content: themeCss });
   await page.addStyleTag({ content: fs.readFileSync(path.join(root, 'assets/post-v3.css'), 'utf8') });
+  await page.addStyleTag({ content: '.writer-evaluation-graphic{margin:8px 0;min-width:0}.writer-evaluation-graphic-label{display:block;font:12px Arial;color:#777;padding:4px 0}.writer-evaluation-graphic>.post-body{min-width:0;max-width:100%}' });
   await page.addScriptTag({ content: bundle });
 });
 test('native Crepe source preservation of the existing article', async ({ page }) => {
@@ -129,6 +131,9 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="tale"]')).toHaveCount(13);
   await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="stats"]')).toHaveCount(13);
   await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="pick"]')).toHaveCount(13);
+  await expect(page.locator('[data-writer-evaluation-graphic] .codec-tale')).toHaveCount(13);
+  await expect(page.locator('[data-writer-evaluation-graphic] .codec-stats')).toHaveCount(13);
+  await expect(page.locator('[data-writer-evaluation-graphic] .fight-compare-sleek,[data-writer-evaluation-graphic] .fight-stats-sleek')).toHaveCount(0);
   // Compare two distinct contracts: the saved HTML must be byte-for-byte
   // identical, and the preview must match the browser's interpretation of it.
   // A legacy URI-encoded config may contain an HTML entity such as &#39;
@@ -165,6 +170,13 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   expect(moved.ids).toEqual(rotatedIds);
   expect(exactSections(moved.restored)).toEqual(rotatedIds.map(id => blocks.get(id).code));
   expect(exactSections(moved.restored).map(metadata)).toEqual(rotatedIds.map(id => metadata(blocks.get(id).code)));
+  const rotatedTokens = rotatedIds.map(id => blocks.get(id).token);
+  const dom = await page.evaluate(() => window.writerMilkdownEvaluation.domState());
+  console.log('CREPE_DOM_MOVE ' + JSON.stringify({ globalCount: dom.allTokens.length, directCount: dom.directTokens.length, modelCount: dom.model.length, stray: dom.stray, unmatched: dom.model.filter(n => !n.matchingDom) }));
+  expect(dom.model.map(n => n.token)).toEqual(rotatedTokens);
+  expect(dom.model.every(n => n.matchingDom)).toBe(true);
+  expect(dom.directTokens).toEqual(rotatedTokens);
+  expect(dom.allTokens).toEqual(rotatedTokens);
   expect(await renderedMetadata()).toEqual(browserMetadata.slice(1).concat(browserMetadata[0]));
   const expectedEdited = body.replace(firstParagraph, firstParagraph + editText);
   let i = 0;
@@ -184,6 +196,7 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   expect(report.editedOnlyIntendedText, 'only the intentional text edit may change source').toBe(true);
   expect(report.reorderedOnlyIntendedGraphics, 'only graphic positions and intentional edit may change source').toBe(true);
   expect(report.frontmatterPreserved).toBe(true);
+  expect(report.proseUnchangedAfterMove).toBe(true);
 });
 test('links, emphasis, tables and literal HTML survive export after editing', async ({ page }) => {
   const fixture = 'First paragraph.\n\n## Example\n\n**Bold** and *italic* with [a link](https://example.com/source).\n\n| Stat | A | B |\n| --- | ---: | ---: |\n| Reach | 72 | 70 |\n\n> Quote\n\n<figure class="article-inline-video"><video controls src="/test.mp4"></video></figure>\n';
@@ -213,7 +226,7 @@ test('real Crepe text edits, undo, and listener output retain original source', 
   await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.markdown())).toBe(fixture);
 });
 
-test('existing Writer pick renderer can change exactly one protected graphic', async ({ page }) => {
+test('canonical Codec Tale, Stats and Pick renderers each edit one graphic and support undo', async ({ page }) => {
   const toolsSource = fs.readFileSync(path.join(root, '_writer/04-editor-tools.js'), 'utf8');
   const cut = (source, name, next) => {
     const a = source.indexOf('function ' + name + '(');
@@ -221,28 +234,52 @@ test('existing Writer pick renderer can change exactly one protected graphic', a
     if (a < 0 || b < a) throw new Error('Missing canonical Writer renderer ' + name);
     return source.slice(a, b);
   };
-  const renderer = new Function(
+  const factory = require('../../_writer/comparison-graphics.js');
+  const labelsStart = toolsSource.indexOf('  const taleDefaultRowLabels');
+  const labelsEnd = toolsSource.indexOf('  const taleDefaultRows', labelsStart);
+  if (labelsStart < 0 || labelsEnd < 0) throw new Error('Missing canonical comparison labels');
+  const render = new Function('createWriterComparisonGraphics',
+    toolsSource.slice(labelsStart, labelsEnd) +
     cut(core, 'escapeHtml', 'scalar') +
-    cut(toolsSource, 'encodedStructuredConfig', 'normalizeTalePortrait') +
-    cut(toolsSource, 'structuredSection', 'metaRankMarkup') +
-    cut(toolsSource, 'buildPickVisual', 'saveStructuredBlock') +
-    '\nreturn buildPickVisual;'
-  )();
-  const [id, originalBlock] = [...blocks].find(([,block]) => metadata(block.code).type === 'pick');
-  const config = { ...metadata(originalBlock.code).config, note: 'CREPE EVALUATION ONLY' };
-  const changedCode = renderer(config);
-  const changedToken = htmlBlockToken({ id, label: inferHtmlLabel(changedCode) });
-  await page.evaluate(async ({ markdown, sources }) => window.writerMilkdownEvaluation.mount(markdown, true, sources), { markdown: protectedBody, sources: graphicSources() });
-  await page.evaluate(({id,token,code}) => window.writerMilkdownEvaluation.updateGraphic(id,token,code), {id,token:changedToken,code:changedCode});
-  // Temporarily replace the existing block's source in the in-memory map only.
-  blocks.set(id, { code: changedCode, token: changedToken });
-  try {
-    const updated = restore(await page.evaluate(() => window.writerMilkdownEvaluation.markdown()));
-    expect(updated.ids).toEqual(initialIds);
-    expect(exactSections(updated.restored)).toEqual(sections.map(code => code === originalBlock.code ? changedCode : code));
-    expect(updated.restored).toBe(body.replace(originalBlock.code, changedCode));
-    console.log('CREPE_PICK ' + JSON.stringify({ exact: true, retainedGraphics: updated.ids.length }));
-  } finally {
-    blocks.set(id, originalBlock);
+    cut(toolsSource, 'encodedStructuredConfig', 'updateTalePortraitConfig') +
+    cut(toolsSource, 'pipeRows', 'recentPromotion') +
+    cut(toolsSource, 'recentDisplayDetail', 'comparisonRowElement') +
+    cut(toolsSource, 'structuredSection', 'saveStructuredBlock') +
+    '\nreturn {tale:buildTaleVisual,stats:buildStatsVisual,pick:buildPickVisual};'
+  )(factory);
+  // Run each real renderer independently, so each comparison uses the
+  // original article and an unmodified copy of the existing token map.
+  for (const type of ['tale','stats','pick']) {
+    const [id, originalBlock] = [...blocks].find(([,block]) => metadata(block.code).type === type);
+    const config = metadata(originalBlock.code).config;
+    if (type === 'pick') config.note = 'CREPE EVALUATION ONLY';
+    else {
+      config.rows = config.rows.map((row,index) => index === 0 ? {...row,a:'CREPE EVALUATION ONLY'} : row);
+    }
+    const changedCode = render[type](config);
+    expect(metadata(changedCode).config).toEqual(config);
+    const changedToken = htmlBlockToken({ id, label: inferHtmlLabel(changedCode) });
+    await page.evaluate(async ({ markdown, sources }) => window.writerMilkdownEvaluation.mount(markdown, true, sources), { markdown: protectedBody, sources: graphicSources() });
+    await page.evaluate(({id,token,code}) => window.writerMilkdownEvaluation.updateGraphic(id,token,code), {id,token:changedToken,code:changedCode});
+    blocks.set(id, { code: changedCode, token: changedToken });
+    try {
+      const state = await page.evaluate(() => ({ markdown: window.writerMilkdownEvaluation.markdown(), snapshot: window.writerMilkdownEvaluation.snapshot() }));
+      const updated = restore(state.markdown);
+      expect(updated.ids).toEqual(initialIds);
+      expect(exactSections(updated.restored)).toEqual(sections.map(code => code === originalBlock.code ? changedCode : code));
+      expect(updated.restored).toBe(body.replace(originalBlock.code, changedCode));
+      expect(state.snapshot.activeSources).toEqual(graphicSources());
+      await expect(page.locator('[data-writer-evaluation-graphic]').filter({hasText:'CREPE EVALUATION ONLY'})).toHaveCount(1);
+    } finally {
+      blocks.set(id, originalBlock);
+    }
+    // History must restore both the original token order and graphic payload,
+    // not just the visual node attributes.
+    await page.locator('.ProseMirror').focus();
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.snapshot().activeSources)).toEqual(graphicSources());
+    expect(restore(await page.evaluate(() => window.writerMilkdownEvaluation.markdown())).restored).toBe(body);
+    await expect(page.locator('[data-writer-evaluation-graphic]').filter({hasText:'CREPE EVALUATION ONLY'})).toHaveCount(0);
+    console.log('CREPE_GRAPHIC_EDIT ' + JSON.stringify({type,exact:true,retainedGraphics:39,undo:true}));
   }
 });

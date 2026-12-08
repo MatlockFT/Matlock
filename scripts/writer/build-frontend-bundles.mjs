@@ -38,6 +38,7 @@ const rawBundles = [
             '_writer/01-preview.js',
             '_writer/02-state-library.js',
             '_writer/03-publishing.js',
+            '_writer/comparison-graphics.js',
             '_writer/04-editor-tools.js',
             '_writer/05-media.js',
             '_writer/06-media-library.js',
