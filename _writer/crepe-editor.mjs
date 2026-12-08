@@ -844,6 +844,103 @@ function editHtmlGraphic(plan,token,code){
     return next;
   });
 }
+// Native link marks retain the actual selection, without a source caret.
+function prepareLink(){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx),doc=view.state.doc;
+    // Browser selectionchange can reach ProseMirror after a toolbar pointer
+    // event. Resolve the actual DOM range before the modal takes focus.
+    let selection=view.state.selection;
+    const domSelection=view.dom.ownerDocument.getSelection();
+    if(domSelection?.anchorNode&&domSelection.focusNode&&
+       view.dom.contains(domSelection.anchorNode)&&view.dom.contains(domSelection.focusNode)){
+      const anchor=view.posAtDOM(domSelection.anchorNode,domSelection.anchorOffset);
+      const focus=view.posAtDOM(domSelection.focusNode,domSelection.focusOffset);
+      if(anchor>=0&&focus>=0&&anchor<=doc.content.size&&focus<=doc.content.size&&
+         doc.resolve(anchor).parent.isTextblock&&doc.resolve(focus).parent.isTextblock)
+        selection=TextSelection.create(doc,anchor,focus);
+    }
+    const type=view.state.schema.marks.link;
+    if(view.composing||!(selection instanceof TextSelection)||!selection.$from.sameParent(selection.$to)||
+       !type||!selection.$from.parent.isTextblock||!selection.$from.parent.type.allowsMarkType(type))
+      throw new Error('Select text or place the cursor in a single text block.');
+    let {from,to}=selection;
+    const parent=selection.$from.parent,start=selection.$from.start();
+    if(from===to){
+      const active=selection.$from.marks().find(mark=>mark.type===type);
+      if(active){
+        const runs=[];
+        parent.forEach((node,offset)=>{
+          if(!node.isText||!active.isInSet(node.marks))return;
+          const last=runs[runs.length-1],pos=start+offset;
+          if(last&&last.to===pos)last.to=pos+node.nodeSize;
+          else runs.push({from:pos,to:pos+node.nodeSize});
+        });
+        const run=runs.find(run=>run.from<=from&&from<=run.to);
+        if(run){from=run.from;to=run.to;}
+      }
+    }
+    let nontext=false,uniformLink=null,first=true;
+    doc.nodesBetween(from,to,node=>{
+      if(node.isInline&&!node.isText)nontext=true;
+      if(node.isText){
+        const mark=type.isInSet(node.marks)||null;
+        if(first){uniformLink=mark;first=false;}
+        else if(!uniformLink||!mark||!uniformLink.eq(mark))uniformLink=null;
+      }
+    });
+    if(nontext)throw new Error('Select ordinary text, not an embedded image or line break.');
+    const source=markdown(),parsed=verifiedSource(ctx,source,doc);
+    const index=doc.resolve(from).index(0),span=parsed.source.blocks?.[index];
+    if(!span&&!(index===doc.childCount-1&&parent.type.name==='paragraph'&&!parent.content.size))
+      throw new Error('Cannot locate this text block in the article source.');
+    return {source,from,to,label:doc.textBetween(from,to),url:uniformLink?.attrs.href||'',title:uniformLink?.attrs.title??null,
+      prefix:span?source.slice(0,span.from):source,suffix:span?source.slice(span.to):''};
+  });
+}
+function applyLink(plan,label,url){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx),before=markdown(),type=view.state.schema.marks.link;
+    if(!plan||view.composing||before!==plan.source||!type)throw new Error('The article changed while the link dialog was open.');
+    if(!label||/[\r\n]/.test(label)||(!/^https?:\/\//i.test(url)&&!url.startsWith('/'))||/[\s\\\u0000-\u001f\u007f]/.test(url))
+      throw new Error('Enter valid link text and a URL.');
+    if(!/^https?:$/.test(new URL(url,location.origin).protocol))throw new Error('Enter a valid URL.');
+    const previous=verifiedSource(ctx,before,view.state.doc);
+    if(plan.label===label&&plan.url===url)return readState();
+    const buildEdit=()=>{
+      const doc=view.state.doc,{from,to}=plan;
+      if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to>doc.content.size||
+         !doc.resolve(from).sameParent(doc.resolve(to))||doc.textBetween(from,to)!==plan.label)
+        throw new Error('The selected text has changed.');
+      const tr=view.state.tr;
+      if(label!==plan.label)tr.insertText(label,from,to);
+      const end=from+label.length;
+      tr.removeMark(from,end,type);
+      tr.addMark(from,end,type.create({href:url,title:plan.title}));
+      tr.setSelection(TextSelection.create(tr.doc,end));
+      tr.removeStoredMark(type);
+      const intended=ctx.get(Core.documentSerializerCtx)(tr.doc,previous.source);
+      if(!intended.startsWith(plan.prefix)||!intended.endsWith(plan.suffix))
+        throw new Error('Link would change unrelated Markdown. Use Markdown mode for this selection.');
+      const parsed=verifiedSource(ctx,intended,tr.doc);
+      return {tr:tr.setMeta(Core.markdownSourceKey,{source:parsed.source}),intended};
+    };
+    buildEdit();
+    view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
+    if(markdown()!==before)throw new Error('The article changed before inserting the link.');
+    const {tr,intended}=buildEdit();
+    view.dispatch(closeHistory(tr));
+    const next=readState();
+    if(next.body!==unprotect(intended)){
+      hostError?.(new Error('Link could not synchronize. Last valid source retained.'),true);
+      throw new Error('Link did not preserve the exact source.');
+    }
+    return next;
+  });
+}
+function focus(){
+  editor?.action(ctx=>ctx.get(Core.editorViewCtx).focus());
+}
 function updateGraphic(id, token, code) {
   if (!graphicSources.has(id) || tokenPattern.exec(token)?.[2] !== id) throw new Error('Unknown graphic identity');
   editor.action(ctx => {
@@ -891,6 +988,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, prepareLink, applyLink, focus, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }

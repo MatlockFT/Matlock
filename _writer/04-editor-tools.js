@@ -2130,14 +2130,25 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     return false;
   }
 
+  function validWriterLinkUrl(url) {
+    if(!/^https?:\/\//i.test(url)&&!url.startsWith('/'))return false;
+    if(/[\s\\\u0000-\u001f\u007f]/.test(url))return false;
+    try{return /^https?:$/.test(new URL(url,location.origin).protocol);}
+    catch{return false;}
+  }
   function openTool(type) {
     if ((crepeStructuredTools.has(type) || crepeMediaTools.has(type)) && !prepareCrepeInsertion(type)) return;
     if (type === 'link' || type === 'citation') {
       linkMode = type;
       const dialog = app.querySelector('[data-link-dialog]');
       dialog.querySelector('[data-link-dialog-title]').textContent = type === 'citation' ? 'Add source' : 'Add link';
-      dialog.querySelector('[data-link-label]').value = bodyEditor.value.slice(bodyEditor.selectionStart, bodyEditor.selectionEnd) || (type === 'citation' ? 'Source' : '');
-      dialog.querySelector('[data-link-url]').value = '';
+      let selection;
+      if(crepeSession){
+        selection=prepareCrepeLinkDialog();
+        if(!selection)return;
+      }
+      dialog.querySelector('[data-link-label]').value = (selection?selection.label:bodyEditor.value.slice(bodyEditor.selectionStart,bodyEditor.selectionEnd)) || (type === 'citation' ? 'Source' : '');
+      dialog.querySelector('[data-link-url]').value = selection?.url || '';
       dialog.showModal();
       dialog.querySelector('[data-link-url]').focus();
       return;

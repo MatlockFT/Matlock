@@ -63,3 +63,5 @@ Existing inline image/video cards can edit URL, accessibility text, caption, flo
 Visual file paste and drop use the same durable image/video upload paths as the dialogs. Paste uses the selected visual block; drop uses the actual pointer position. One file per transfer, with no placeholder markup or temporary URLs. An upload whose article or source has changed remains recoverable but cannot be inserted into the wrong document.
 
 Custom HTML visuals use the existing HTML dialog and canonical graphic token/payload records in visual mode, including label edits, removal, undo/redo and recovery. Custom HTML previews are isolated in a script-disabled, network-restricted sandbox; the existing publication Preview shows the full layout. No new saved format is introduced.
+
+Link and Source dialogs now use the actual visual selection or caret within one text block, including existing-link editing. Native link marks and the existing Markdown serializer retain surrounding blocks. Invalid URLs or stale and unsupported selections fail without modifying the article. Undo and recovery use existing editor history and local drafts.

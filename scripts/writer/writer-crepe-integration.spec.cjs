@@ -985,3 +985,76 @@ test('default visual custom HTML inserts, edits, removes and recovers the exact 
  await expect(graphics.first().frameLocator('iframe').locator('p')).toHaveText('Edited HTML visual QA.');
  await page.locator('[data-writer-crepe-toggle]').click();await expect(source).toBeVisible();await expect(source).toHaveValue(edited);
 });
+
+
+test('default visual links and citations use selected text and native Markdown with undo and recovery',async({page})=>{
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const initial=await source.inputValue();
+ const configs=await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig));
+ const paragraph=root.locator(':scope > p').filter({hasText:'Opening paragraph.'}),dialog=page.locator('[data-link-dialog]');
+ // Establish the exact text range in the contenteditable surface. Home and
+ // Shift+Arrow can move into the adjacent noneditable graphic in Chromium.
+ async function selectText(target,text,from,to){
+  await target.scrollIntoViewIfNeeded();
+  await root.focus();
+  await target.evaluate((el,{text,from,to})=>{
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   let node;
+   while(node=walker.nextNode()){
+    const index=node.textContent.indexOf(text);
+    if(index<0)continue;
+    const selection=window.getSelection(),range=document.createRange();
+    range.setStart(node,index+from);range.setEnd(node,index+to);
+    selection.removeAllRanges();selection.addRange(range);
+    return;
+   }
+   throw new Error('Expected editable text node not found: '+text);
+  },{text,from,to});
+ }
+ await selectText(paragraph,'Opening paragraph.',0,7);
+ // Prove the user selected real text before opening the host dialog.
+ await expect.poll(()=>page.evaluate(()=>window.getSelection()?.toString())).toBe('Opening');
+ await page.locator('[data-tool="link"]').click();
+ await expect(dialog).toBeVisible();
+ await expect(dialog.locator('[data-link-label]')).toHaveValue('Opening');
+ await dialog.locator('[data-link-url]').fill('javascript:alert(1)');
+ await dialog.locator('[data-link-insert]').click();
+ await expect(dialog).toBeVisible();await expect(source).toHaveValue(initial);
+ await expect(page.locator('[data-toast]')).toContainText('Enter a valid URL');
+ await dialog.locator('[data-link-url]').fill('https://example.com/report');
+ await dialog.locator('[data-link-insert]').click();
+ await expect(dialog).toBeHidden();
+ const linked=initial.replace('Opening paragraph.','[Opening](https://example.com/report) paragraph.');
+ await expect(source).toHaveValue(linked);
+ await expect(paragraph.locator('a')).toHaveAttribute('href','https://example.com/report');
+ await root.focus();await page.keyboard.press('Control+z');await expect(source).toHaveValue(initial);
+ await page.keyboard.press('Control+Shift+z');await expect(source).toHaveValue(linked);
+ await selectText(paragraph.locator('a'),'Opening',1,1);
+ await page.locator('[data-tool="link"]').click();
+ await expect(dialog.locator('[data-link-label]')).toHaveValue('Opening');
+ await expect(dialog.locator('[data-link-url]')).toHaveValue('https://example.com/report');
+ await dialog.locator('[data-link-url]').fill('https://example.com/updated');
+ await dialog.locator('[data-link-insert]').click();await expect(dialog).toBeHidden();
+ const updated=linked.replace('https://example.com/report','https://example.com/updated');
+ await expect(source).toHaveValue(updated);
+ const closing=root.locator(':scope > p').filter({hasText:'Closing paragraph.'});
+ await selectText(closing,'Closing paragraph.',18,18);
+ await page.locator('[data-tool="citation"]').click();
+ await expect(dialog.locator('[data-link-label]')).toHaveValue('Source');
+ await dialog.locator('[data-link-url]').fill('/news/');
+ await dialog.locator('[data-link-insert]').click();await expect(dialog).toBeHidden();
+ const cited=updated.replace('Closing paragraph.','Closing paragraph.[Source](/news/)');
+ await expect(source).toHaveValue(cited);
+ await expect(closing.locator('a')).toHaveAttribute('href','/news/');
+ await root.focus();await page.keyboard.press('Control+z');await expect(source).toHaveValue(updated);
+ await page.keyboard.press('Control+Shift+z');await expect(source).toHaveValue(cited);
+ await selectText(closing,'Closing paragraph.',0,0);
+ await page.locator('[data-tool="link"]').click();
+ await page.keyboard.press('Escape');await expect(dialog).toBeHidden();
+ await expect(source).toHaveValue(cited);
+ expect(await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig))).toEqual(configs);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(cited);
+ await page.reload();await expect(root).toBeVisible({timeout:30000});await expect(source).toHaveValue(cited);
+});
