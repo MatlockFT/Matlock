@@ -102,6 +102,7 @@ test('Writer word processor tools work in production', async ({ page }) => {
 
   // Outline shows hierarchy and tracks the current section.
   await editor.fill('## Main section\nLead\n\n### Child section\nChild copy\n\n## Final section\nEnd');
+  await openModeMore(page);
   await page.click('[data-wordtool="outline"]');
   await expect(page.locator('[data-wordtools-outline]')).toBeVisible();
   await expect(page.locator('[data-wordtools-outline-list]')).toContainText('Main section');
@@ -199,14 +200,18 @@ test('Writer word processor tools work in production', async ({ page }) => {
   await expect(editor).toHaveValue(/\*Photo caption\*/);
   await expect(editor).not.toHaveValue(/evil\.example/);
 
+  await openModeMore(page);
   await page.click('[data-wordtool="focus"]');
   await expect(page.locator('[data-writer-app]')).toHaveClass(/writer-wordtools-focus/);
   await expect(page.locator('[data-preview-frame]')).not.toBeVisible();
+  await openModeMore(page);
   await page.click('[data-wordtool="focus"]');
   await expect(page.locator('[data-writer-app]')).not.toHaveClass(/writer-wordtools-focus/);
 
+  await openModeMore(page);
   await page.click('[data-wordtool="fullscreen"]');
   await expect(page.locator('body')).toHaveClass(/writer-wordtools-fullscreen/);
+  await openModeMore(page);
   await page.click('[data-wordtool="fullscreen"]');
   await expect(page.locator('body')).not.toHaveClass(/writer-wordtools-fullscreen/);
 
@@ -228,9 +233,11 @@ test('Writer usability layer keeps long-form editing compact and predictable', a
   await expect(page.locator('[data-wordtool="clear"]')).toBeVisible();
 
   // Reading width is explicit and persists as UI state.
+  await openModeMore(page);
   await page.click('[data-writer-ux-width="wide"]');
   await expect(app).toHaveAttribute('data-writer-ux-width', 'wide');
   expect(await page.evaluate(() => localStorage.getItem('mma-writer-reading-width'))).toBe('wide');
+  await openModeMore(page);
   await page.click('[data-writer-ux-width="normal"]');
   await expect(app).toHaveAttribute('data-writer-ux-width', 'normal');
 
@@ -303,7 +310,10 @@ test('Writer usability layer keeps long-form editing compact and predictable', a
   // Outline openness is remembered and the rail remains the same H2/H3 navigator.
   await editor.fill('## One\nText\n\n### Two\nText');
   const outline = page.locator('[data-wordtools-outline]');
-  if (!(await outline.isVisible())) await page.click('[data-wordtool="outline"]');
+  if (!(await outline.isVisible())) {
+    await openModeMore(page);
+    await page.click('[data-wordtool="outline"]');
+  }
   await expect(outline).toBeVisible();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('mma-writer-outline-open'))).toBe('1');
   await expect(outline).toHaveClass(/writer-ux-outline-rail/);

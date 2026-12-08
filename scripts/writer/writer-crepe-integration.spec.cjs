@@ -1223,6 +1223,8 @@ test('default visual find replaces editable text while protecting graphics URLs 
  await dialog.locator('[data-wordtools-replace]').fill('Beta');
  await dialog.locator('[data-wordtools-whole-word]').check();
  await dialog.locator('[data-wordtools-match-case]').check();
+ await expect(dialog.locator('[data-wordtools-find]')).toHaveValue('Alpha');
+ await expect(dialog.locator('[data-wordtools-replace]')).toHaveValue('Beta');
  await dialog.locator('[data-wordtools-find-next]').click();
  await expect(status).toContainText('of 4');
  await expect(source).toHaveValue(initial);

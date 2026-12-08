@@ -507,8 +507,12 @@ body.writer-shell{
   border:0;
 }
 .writer-shell .writer-splitter{
-  width:13px;
-  margin:0 .35rem;
+  /* The separator must fit its grid track. Extra horizontal margins
+     previously placed its center underneath the preview column. */
+  width:100%;
+  margin:0;
+  position:relative;
+  z-index:2;
   background:transparent;
 }
 .writer-shell .writer-splitter::before{
@@ -517,7 +521,10 @@ body.writer-shell{
   height:100%;
   margin:auto;
   background:rgba(255,255,255,.075);
+  pointer-events:none;
 }
+.writer-shell .writer-splitter:hover::before,
+.writer-shell .writer-splitter:focus-visible::before{width:3px;background:#aaa}
 .writer-shell .writer-splitter span{display:none}
 
 /* Word-processing add-ons */
@@ -910,7 +917,14 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
   .writer-shell .writer-top-actions .writer-button{font-size:9.5px}
   .writer-shell [data-github-connect]{width:24px!important;overflow:hidden;color:transparent!important;gap:0}
   .writer-shell [data-github-connect]::before{margin:auto}
-  .writer-shell .writer-mode-more-panel{position:fixed;top:auto;right:.5rem;bottom:.5rem;left:.5rem;width:auto}
+  /* A phone-width menu expands in the controls row instead of covering
+     the Write/Split/Preview buttons or the editor below it. */
+  .writer-shell .writer-mode-more[open]{flex:1 0 100%;max-width:100%}
+  .writer-shell .writer-mode-more-panel{
+    position:static;inset:auto;width:100%;max-width:100%;
+    box-sizing:border-box;margin:.2rem 0 .35rem;
+    background:#0b0b0c;box-shadow:none;
+  }
 }
 
 

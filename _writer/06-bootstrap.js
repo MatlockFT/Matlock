@@ -683,9 +683,9 @@ Object.values(fields).forEach(el => {
     app.dataset.writerView=button.dataset.view;
     if(button.dataset.view!=='preview') window.requestAnimationFrame(maybeEnterDefaultCrepe);
   }));
-  app.querySelectorAll('[data-preview-size]').forEach(button => button.addEventListener('click', () => {
+  app.querySelectorAll('button[data-preview-size]').forEach(button => button.addEventListener('click', () => {
     previewFrame.dataset.previewSize = button.dataset.previewSize;
-    app.querySelectorAll('[data-preview-size]').forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));
+    app.querySelectorAll('button[data-preview-size]').forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));
   }));
 
   setPreviewTheme(readPreviewTheme());
@@ -1250,25 +1250,30 @@ Object.values(fields).forEach(el => {
 
   if (splitter) {
     splitter.addEventListener('pointerdown', event => {
-      if (workspace.dataset.viewMode !== 'split' || window.innerWidth <= 1100) return;
+      if (workspace.dataset.viewMode !== 'split' || window.innerWidth <= 1100 || event.button!==0) return;
+      const width=workspace.getBoundingClientRect().width;
+      if(!width)return;
       event.preventDefault();
       splitter.setPointerCapture?.(event.pointerId);
       document.body.classList.add('writer-is-resizing');
-      const rect = workspace.getBoundingClientRect();
+      const startX=event.clientX,startRatio=splitRatio,pointerId=event.pointerId;
       const move = moveEvent => {
-        const percent = ((moveEvent.clientX - rect.left) / rect.width) * 100;
-        applySplitRatio(percent);
+        if(moveEvent.pointerId!==pointerId)return;
+        applySplitRatio(startRatio+(moveEvent.clientX-startX)/width*100);
       };
-      const finish = () => {
+      const finish = finishEvent => {
+        if(finishEvent.pointerId!==pointerId)return;
         splitter.removeEventListener('pointermove', move);
         splitter.removeEventListener('pointerup', finish);
         splitter.removeEventListener('pointercancel', finish);
+        splitter.removeEventListener('lostpointercapture', finish);
         document.body.classList.remove('writer-is-resizing');
         applySplitRatio(splitRatio, { persist: true });
       };
       splitter.addEventListener('pointermove', move);
       splitter.addEventListener('pointerup', finish);
       splitter.addEventListener('pointercancel', finish);
+      splitter.addEventListener('lostpointercapture', finish);
     });
     splitter.addEventListener('keydown', event => {
       if (!['ArrowLeft','ArrowRight','Home'].includes(event.key)) return;
@@ -1302,7 +1307,7 @@ Object.values(fields).forEach(el => {
 window.addEventListener('keydown', event => {
   if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 's') return;
   event.preventDefault();
-  if (!editorView.hidden) saveArticle('save');
+  if (!editorView.hidden && !app.querySelector('dialog[open]')) saveArticle('save');
 });
 
 window.addEventListener('beforeunload', event => {

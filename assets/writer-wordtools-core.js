@@ -566,7 +566,10 @@
     }else selected=editor.value.slice(editor.selectionStart,editor.selectionEnd).trim();
     if (selected && !selected.includes('\n') && selected.length <= 120) findInput.value = selected;
     if (!findDialog.open) findDialog.showModal();
-    requestAnimationFrame(() => (replace ? replaceInput : findInput).focus());
+    // Set initial focus before returning to the caller. A delayed focus
+    // can steal the first keystrokes from an author already filling Find.
+    (replace && selected && selected.length <= 120 && !selected.includes('\n')
+      ? replaceInput : findInput).focus({preventScroll:true});
   }
 
   function focusWritingSurface() {
@@ -813,7 +816,7 @@
 
     if (modifier && editing && key === 'h') {
       event.preventDefault();
-      openFindDialog(true);
+      if (!app.querySelector('dialog[open]')) openFindDialog(true);
       return;
     }
     if (modifier && document.activeElement === editor && key === 'z') {
@@ -857,7 +860,8 @@
       return;
     }
     if (event.key === 'Escape') {
-      if (findDialog.open) return;
+      // Escape belongs to the active modal before it belongs to layout.
+      if (app.querySelector('dialog[open]')) return;
       if (document.body.classList.contains('writer-wordtools-fullscreen')) toggleFullscreen();
       else if (app.classList.contains('writer-wordtools-focus')) toggleFocusMode();
     }
