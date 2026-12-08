@@ -1068,11 +1068,7 @@
     });
     const button = shell.querySelector('[data-preview-table-edit]');
     if (button) button.textContent = enabled ? 'Done' : 'Edit cells';
-    if (!enabled) {
-      window.clearTimeout(table._writerTableTimer);
-      persistPreviewTable(table);
-      updatePreview();
-    }
+    if (!enabled) updatePreview();
   }
 
   function hydratePreviewTables() {
@@ -1095,10 +1091,9 @@
         setPreviewTableEditing(shell, !shell.classList.contains('is-editing'));
       });
 
-      table.addEventListener('input', () => {
-        window.clearTimeout(table._writerTableTimer);
-        table._writerTableTimer = window.setTimeout(() => persistPreviewTable(table), 120);
-      });
+      // Update the single Markdown source before any navigation or save can
+      // occur. Only the existing local-storage write remains debounced.
+      table.addEventListener('input', () => persistPreviewTable(table));
 
       table.addEventListener('keydown', event => {
         if (event.key === 'Escape' && shell.classList.contains('is-editing')) {
@@ -1139,8 +1134,6 @@
       section.setAttribute('spellcheck', 'true');
       section.focus({ preventScroll: true });
     } else {
-      window.clearTimeout(section._writerHtmlTimer);
-      persistPreviewHtmlVisual(section);
       section.removeAttribute('contenteditable');
       section.removeAttribute('spellcheck');
     }
@@ -1374,10 +1367,8 @@
         openHtmlDialog(id);
       });
 
-      section.addEventListener('input', () => {
-        window.clearTimeout(section._writerHtmlTimer);
-        section._writerHtmlTimer = window.setTimeout(() => persistPreviewHtmlVisual(section), 120);
-      });
+      // Save generic HTML edits to their existing block immediately.
+      section.addEventListener('input', () => persistPreviewHtmlVisual(section));
 
       section.addEventListener('keydown', event => {
         if (event.key !== 'Escape' || !shell.classList.contains('is-editing')) return;
@@ -1399,6 +1390,7 @@
   }
 
   let renderedPreviewBody = null;
+  let renderedPreviewWordCount = 0;
 
   function updatePreview() {
     const membersBanner = app.querySelector('[data-members-preview-banner]');
@@ -1409,7 +1401,8 @@
     const date = (originalPublicationDate() || localInputToIso(fields.publishAt.value) || today()).slice(0, 10);
     const tags = fields.tags.value.split(',').map(v => v.trim()).filter(Boolean);
     const expandedBody = expandHtmlBlocks(bodyEditor.value, { preview: true });
-    const words = countWords(expandedBody);
+    // Metadata-only refreshes reuse the count of the already-expanded body.
+    const words = expandedBody === renderedPreviewBody ? renderedPreviewWordCount : countWords(expandedBody);
     const minutes = Math.max(1, Math.ceil(words / 200));
 
     const setPreviewText = (selector, value) => {
@@ -1480,6 +1473,7 @@
       hydratePreviewXEmbeds();
       }
       renderedPreviewBody = expandedBody;
+      renderedPreviewWordCount = words;
       renderHtmlBlockRail();
     }
 

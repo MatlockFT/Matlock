@@ -530,8 +530,9 @@ Object.values(fields).forEach(el => {
   });
 
   app.querySelector('[data-conflict-reload]').addEventListener('click', () => {
+    if (!window.confirm('Replace your local changes with the newer GitHub copy? Cancel to copy or download your current draft first.')) return;
     conflictDialog.close();
-    loadArticle(currentPath, { force: true });
+    loadArticle(currentPath, { force: true, discardLocal: true });
   });
   app.querySelector('[data-conflict-overwrite]').addEventListener('click', () => {
     conflictDialog.close();
@@ -718,9 +719,9 @@ window.addEventListener('matlock-writer:auth-expired', () => setPublishingContro
     const wantsNew = params.get('new') === '1';
     const wantsMedia = params.get('media') === '1';
 
-    if (fromPopState && dirty) {
-      persistLocalAutosave();
-      dirty = false;
+    if (fromPopState && !preserveDraftBeforeNavigation()) {
+      setWriterRoute(currentPath ? 'article' : 'new', { path: currentPath, replace: true });
+      return;
     }
 
     if (path && /^_posts\/.+\.md$/i.test(path)) {
