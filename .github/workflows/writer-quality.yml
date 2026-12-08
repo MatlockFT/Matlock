@@ -227,6 +227,7 @@ jobs:
           path: assets/writer-crepe
 
       - name: Wait for this Writer release to reach production
+        id: live_writer_assets
         env:
           WRITER_SHA: ${{ github.sha }}
         run: |
@@ -285,37 +286,44 @@ jobs:
           fi
 
       - name: Install browser test runtime
+        id: live_writer_browser
         run: |
           npm install --no-save --no-package-lock @playwright/test@1.55.0
           npx playwright install --with-deps chromium
 
       - name: Exercise fighter autofill workflow
+        if: ${{ !cancelled() && steps.live_writer_assets.outcome == 'success' && steps.live_writer_browser.outcome == 'success' }}
         env:
           WRITER_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-fighter-autofill-smoke.spec.cjs --workers=1 --reporter=line
 
       - name: Exercise fighter autofill in deployed visual mode
+        if: ${{ !cancelled() && steps.live_writer_assets.outcome == 'success' && steps.live_writer_browser.outcome == 'success' }}
         env:
           WRITER_BASE_URL: https://mmamatlock.com/write/
           WRITER_TEST_VISUAL: "1"
         run: npx playwright test scripts/writer/writer-fighter-autofill-smoke.spec.cjs --workers=1 --reporter=line
 
       - name: Exercise visual recovery workflow
+        if: ${{ !cancelled() && steps.live_writer_assets.outcome == 'success' && steps.live_writer_browser.outcome == 'success' }}
         env:
           WRITER_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-visual-recovery-smoke.spec.cjs --workers=1 --reporter=line
 
       - name: Exercise production Writer workflow
+        if: ${{ !cancelled() && steps.live_writer_assets.outcome == 'success' && steps.live_writer_browser.outcome == 'success' }}
         env:
           WRITER_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-smoke.spec.cjs scripts/writer/writer-wordtools-smoke.spec.cjs scripts/writer/writer-layout-smoke.spec.cjs scripts/writer/writer-splitflow-smoke.spec.cjs scripts/writer/writer-preview-scroll-contract.spec.cjs --workers=1 --reporter=line
 
       - name: Exercise deployed visual-first editor (local drafts and mocked writes)
+        if: ${{ !cancelled() && steps.live_writer_assets.outcome == 'success' && steps.live_writer_browser.outcome == 'success' }}
         env:
           WRITER_CREPE_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line
 
       - name: Exercise deployed Writer controls in both editor modes
+        if: ${{ !cancelled() && steps.live_writer_assets.outcome == 'success' && steps.live_writer_browser.outcome == 'success' }}
         env:
           WRITER_INTERACTION_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-interaction-qa.spec.cjs --workers=1 --reporter=line

@@ -498,6 +498,7 @@
       showToast('This article contains unsupported or unresolved graphics. Opened in Markdown to preserve its contents.',6500); return;
     }
     const generation=++crepeGeneration;
+    const positionInteraction=writerPositionInteraction;
     crepeLoading=true; crepeToggle.disabled=true;
     app.dataset.writerEditorMode='loading';
     crepeToggle.textContent='Loading…';
@@ -542,6 +543,8 @@
       crepeRoot.style.visibility=''; crepeToggle.textContent='Markdown editor'; crepeToggle.title='Switch to Markdown editing'; crepeToggle.setAttribute('aria-pressed','true');
       if (crepeThemeToggle) crepeThemeToggle.hidden=false;
       if (workspace.dataset.viewMode==='preview') app.querySelector('[data-view="write"]')?.click();
+      if(positionInteraction===writerPositionInteraction)
+        restoreWriterPosition({preview:false});
     } catch(error) {
       console.error(error);
       if(api) await api.unmount().catch(()=>{});
@@ -557,8 +560,11 @@
     crepeToggle.hidden=false;
     crepeToggle.addEventListener('click',()=>{
       pendingDefaultCrepe=false;
-      if(crepeSession) {chooseEditorMode('markdown'); leaveCrepe();}
-      else {chooseEditorMode('visual'); void enterCrepe();}
+      saveWriterPositionNow();
+      if(crepeSession) {
+        chooseEditorMode('markdown');leaveCrepe();
+        restoreWriterPosition({focus:false,preview:false});
+      }else {chooseEditorMode('visual'); void enterCrepe();}
     });
     crepeRoot.addEventListener('writer-crepe:edit',event=>{
       guardCrepeHost();
@@ -607,6 +613,18 @@
         showToast(error.message,5000);
         publishCrepeNavigation(session.api.readNavigationContext());
       }
+    });
+    app.addEventListener('matlock-writer:visual-preview-heading',event=>{
+      const session=crepeSession;
+      if(!session||!equalCrepeState(canonicalCrepeState(),session.state))return;
+      const headings=session.api.readNavigationContext().headings;
+      const displayed=event.detail?.headings||[];
+      // Match the complete ordered heading list, including duplicate
+      // titles. Never jump into a graphic or a mismatched document.
+      const same=(a,b)=>a.level===b.level&&a.text.trim().replace(/\s+/g,' ')===b.text.trim().replace(/\s+/g,' ');
+      if(headings.length!==displayed.length||!headings.every((h,i)=>same(h,displayed[i])))return;
+      const heading=headings[event.detail.index];
+      if(heading)app.dispatchEvent(new CustomEvent('matlock-writer:visual-outline-jump',{detail:heading}));
     });
     app.addEventListener('matlock-writer:visual-find-open',event=>{
       const session=crepeSession;

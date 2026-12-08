@@ -20,7 +20,7 @@ import '@milkdown/crepe/theme/common/toolbar.css';
 import '@milkdown/crepe/theme/common/table.css';
 import '@milkdown/crepe/theme/frame.css';
 import { $node, $remark, $view, $prose } from '@milkdown/kit/utils';
-import { TextSelection, NodeSelection, Plugin } from '@milkdown/kit/prose/state';
+import { Selection, TextSelection, NodeSelection, Plugin } from '@milkdown/kit/prose/state';
 import { closeHistory } from '@milkdown/kit/prose/history';
 
 let editor, crepe, graphicSources = new Map();
@@ -373,6 +373,20 @@ function navigationContext(view){
 }
 function readNavigationContext(){
   return editor.action(ctx=>navigationContext(ctx.get(Core.editorViewCtx)));
+}
+function readPosition(){
+  return editor.action(ctx=>ctx.get(Core.editorViewCtx).state.selection.toJSON());
+}
+function restorePosition(saved,focus=false){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx);
+    if(!saved||view.composing)return false;
+    const next=Selection.fromJSON(view.state.doc,saved);
+    if(!next.eq(view.state.selection))
+      view.dispatch(view.state.tr.setSelection(next).setMeta('addToHistory',false));
+    if(focus)view.focus();
+    return true;
+  });
 }
 function focusOutlineHeading(heading){
   const current=readNavigationContext().headings.find(h=>h.offset===heading?.offset);
@@ -1247,6 +1261,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, editHtmlGraphics, prepareFightPosition, focusFight, prepareLink, applyLink, focus, readNavigationContext, focusOutlineHeading, visualFind, restoreAutoCorrection, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, editHtmlGraphics, prepareFightPosition, focusFight, prepareLink, applyLink, focus, readNavigationContext, focusOutlineHeading, visualFind, restoreAutoCorrection, readPosition, restorePosition, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }

@@ -439,3 +439,73 @@ for(const visual of [false,true]){
   expect(writes).toEqual([]);
  });
 }
+
+
+test('Markdown reopen never moves the cursor during immediate typing',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ const writes=await mockWriter(page,false);
+ await page.addInitScript(()=>{
+  localStorage.setItem('matlock-writer:position:new',JSON.stringify({
+   version:1,editorScrollTop:200,editorScrollLeft:0,selectionStart:900,selectionEnd:900,
+   selectionDirection:'none',editorFocused:true,previewScrollTop:0,previewAnchorIndex:-1
+  }));
+ });
+ await page.goto(base);
+ await expect(page.locator('[data-library-local-draft]')).toBeVisible();
+ await expect(app(page)).toHaveAttribute('data-writer-layout-ready','true');
+ await page.locator('[data-library-resume-local]').click();
+ const field=await surface(page,false);
+ const original=await field.inputValue();
+ const index=original.indexOf('Opening QA paragraph.')+'Opening QA paragraph.'.length;
+ await field.evaluate((el,index)=>{el.focus();el.setSelectionRange(index,index)},index);
+ const addition=' CURSOR_SENTINEL ';
+ await page.keyboard.type(addition,{delay:5});
+ await expect(field).toHaveValue(original.slice(0,index)+addition+original.slice(index));
+ expect(await field.evaluate(el=>el.selectionStart)).toBe(index+addition.length);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:position:new')).selectionStart)).toBe(index+addition.length);
+ expect(writes).toEqual([]);
+});
+
+test('visual reload and library return preserve native position and independent reading scroll',async({page})=>{
+ test.setTimeout(90000);
+ await page.setViewportSize({width:1440,height:900});
+ const writes=await mockWriter(page,true);
+ await openEditor(page,true);
+ const original=await source(page).inputValue();
+ await page.locator('[data-view="split"]').click();
+ const scroll=page.locator('[data-writer-crepe-root]'),preview=page.locator('.writer-preview-pane');
+ const heading=root(page).locator(':scope > h2').filter({hasText:/^QA Section 17$/});
+ const previewHeading=page.locator('[data-preview-content] > h2').filter({hasText:/^QA Section 17$/});
+ // The same heading navigation available in Markdown now targets the
+ // actual visual heading, not the hidden source textarea.
+ await previewHeading.click();
+ await expect(root(page)).toBeFocused();
+ await expect.poll(()=>page.evaluate(()=>window.getSelection()?.anchorNode?.parentElement?.closest('h2')?.textContent)).toBe('QA Section 17');
+ await page.keyboard.press('End');
+ await page.keyboard.press('Shift+Home');
+ const selected=await page.evaluate(()=>window.getSelection().toString());
+ expect(selected).toBe('QA Section 17');
+ // Scroll preview independently by wheel without changing the selection.
+ await preview.hover();
+ await page.mouse.wheel(0,-600);
+ await expect.poll(()=>scroll.evaluate(el=>el.scrollTop)).toBeGreaterThan(200);
+ await expect.poll(()=>preview.evaluate(el=>el.scrollTop)).toBeGreaterThan(100);
+ await expect.poll(()=>page.evaluate(()=>{
+  const p=JSON.parse(localStorage.getItem('matlock-writer:position:new')||'{}');
+  return Boolean(p.visual?.focused&&p.visual?.selection?.anchor!==p.visual?.selection?.head&&p.visual?.scrollTop>200&&p.previewScrollTop>100);
+ })).toBe(true);
+ const position=await page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:position:new')));
+ await page.reload();
+ await surface(page,true);
+ await expect(root(page)).toBeFocused();
+ await expect.poll(()=>page.evaluate(()=>window.getSelection().toString())).toBe(selected);
+ await expect.poll(()=>scroll.evaluate((el,expected)=>Math.abs(el.scrollTop-expected),position.visual.scrollTop)).toBeLessThan(12);
+ await expect.poll(()=>preview.evaluate((el,expected)=>Math.abs(el.scrollTop-expected),position.previewScrollTop)).toBeLessThan(12);
+ await expect(source(page)).toHaveValue(original);
+ await page.locator('[data-show-library]').click();
+ await page.locator('[data-library-resume-local]').click();
+ await surface(page,true);
+ await expect.poll(()=>scroll.evaluate((el,expected)=>Math.abs(el.scrollTop-expected),position.visual.scrollTop)).toBeLessThan(12);
+ await expect(source(page)).toHaveValue(original);
+ expect(writes).toEqual([]);
+});

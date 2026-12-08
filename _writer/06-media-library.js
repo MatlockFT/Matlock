@@ -340,6 +340,7 @@
     if (writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
     writerNavigationEpoch++;
     dirty = false;
+    saveWriterPositionNow();
     setWriterScreen('media');
     setSaveState('Media');
     setDocumentStatus('Media library');
