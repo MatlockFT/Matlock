@@ -177,9 +177,15 @@ function mediaDescription(kind,value) {
 const mediaRemark=$remark('matlock-writer-media-remark',()=>()=>tree=>{
   if(!Array.isArray(tree.children))return;
   tree.children=tree.children.map(child=>{
-    if(child.type==='html'){
-      const info=mediaDescription('',child.value);
-      if(info)return {...child,type:'matlockWriterMedia',kind:info.kind,value:child.value};
+    // Commonmark's remarkHTMLTransformer wraps block HTML in a one-child
+    // paragraph before this extension runs. Recognize both representations
+    // without touching inline HTML or paragraphs containing other content.
+    const html=child.type==='html'?child:
+      child.type==='paragraph'&&child.children?.length===1&&child.children[0].type==='html'
+        ?child.children[0]:null;
+    if(html){
+      const info=mediaDescription('',html.value);
+      if(info)return {...child,type:'matlockWriterMedia',kind:info.kind,value:html.value,children:undefined};
     }
     if(child.type==='paragraph'&&child.children?.length===1){
       const link=child.children[0];
