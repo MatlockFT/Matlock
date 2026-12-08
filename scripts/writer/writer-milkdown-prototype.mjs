@@ -217,6 +217,25 @@ function rotateGraphics() {
       const { node, pos } = nodes[i];
       tr.replaceWith(pos, pos + node.nodeSize, nodes[(i + 1) % nodes.length].node);
     }
+    // Bulk rotation permutes only the graphic slots. Milkdown's generic
+    // source preservation may normalize separators at changed neighbors.
+    // Associate the exact slot-wise source with this transaction through
+    // Milkdown's own source parser, only if the parsed document matches.
+    // This is the deliberate move operation, not a second serializer.
+    let index = 0;
+    const before = markdown();
+    const intended = before.replace(/^(\x60{3,}|~{3,})matlock-writer-graphic([ \t]*\n)([^\n]+)(\n\1[ \t]*)(?=\n|$)/gm,
+      (whole, opening, gap, token, closing) => {
+        const source = nodes[index];
+        if (!source || token !== source.node.attrs.token) throw new Error('Graphic slot identity mismatch');
+        const next = nodes[(index + 1) % nodes.length].node.attrs.token;
+        index++;
+        return opening + 'matlock-writer-graphic' + gap + next + closing;
+      });
+    if (index !== nodes.length) throw new Error('Graphic slot count mismatch');
+    const parsed = ctx.get(Core.sourceParserCtx)(intended);
+    if (!parsed.source || !parsed.doc.eq(tr.doc)) throw new Error('Exact graphic rotation source does not match the moved document');
+    tr.setMeta(Core.markdownSourceKey, { source: parsed.source });
     view.dispatch(tr);
   });
 }

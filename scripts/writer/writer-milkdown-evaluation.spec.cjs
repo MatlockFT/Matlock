@@ -204,6 +204,13 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
     entityDecodedGraphics: entityDecoded.length,
     frontmatterPreserved: frontmatter[0] + initialExport.restored === article
   };
+  if (!report.reorderedOnlyIntendedGraphics) {
+    const actual = proseOnly(moved.restored);
+    const expected = proseOnly(expectedMoved);
+    let offset = 0;
+    while (offset < Math.min(actual.length,expected.length) && actual[offset] === expected[offset]) offset++;
+    console.log('CREPE_MOVE_DIFF ' + JSON.stringify({offset,actualLength:actual.length,expectedLength:expected.length,actual:actual.slice(Math.max(0,offset-70),offset+100),expected:expected.slice(Math.max(0,offset-70),offset+100)}));
+  }
   console.log('CREPE_PROTECTED ' + JSON.stringify(report));
   expect(report.initialExact, 'unmodified article body must be byte-for-byte identical').toBe(true);
   expect(report.editedOnlyIntendedText, 'only the intentional text edit may change source').toBe(true);

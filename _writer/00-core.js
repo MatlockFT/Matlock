@@ -474,7 +474,7 @@
   }
 
   function expandHtmlBlocks(text, { preview = false } = {}) {
-    return String(text || '').replace(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]\s*$/gm, (token, label, id) => {
+    return String(text || '').replace(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\](?=[ \t]*\r?$)/gm, (token, label, id) => {
       const code = htmlBlocks.get(id)?.code || '';
       if (code) {
         if (!preview) return code;
@@ -539,7 +539,7 @@
   }
 
   function htmlVisualTokenRefs(text) {
-    return [...String(text || '').matchAll(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]\s*$/gm)].map(match => ({
+    return [...String(text || '').matchAll(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\](?=[ \t]*\r?$)/gm)].map(match => ({
       token: match[0],
       label: cleanHtmlLabel(match[1]),
       id: match[2],
@@ -622,8 +622,8 @@
 
   function replaceHtmlToken(id, replacement) {
     const escaped = String(id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(`^\\[HTML VISUAL · .*? · #${escaped}\\]\\s*$`, 'm');
-    bodyEditor.value = bodyEditor.value.replace(re, replacement);
+    const re = new RegExp(`^\\[HTML VISUAL · .*? · #${escaped}\\](?=[ \\t]*\\r?$)`, 'm');
+    bodyEditor.value = bodyEditor.value.replace(re, () => replacement);
   }
 
   function openHtmlDialog(blockId = '') {

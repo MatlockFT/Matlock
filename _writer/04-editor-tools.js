@@ -320,7 +320,12 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     })).filter(row=>row.label||row.a||row.b);
   }
 
-  function recentRowElement(row = {}) {
+  // Preserve metadata attached to untouched rows even when another part of
+  // the Tale is edited. Tie the snapshot to the row DOM, not its list index,
+  // so moving and deleting rows cannot attach data to the wrong opponent.
+  const recentRowSources = new WeakMap();
+
+  function recentRowElement(row = {}, original = row) {
     const item=document.createElement('div');
     item.className='writer-recent-row';
     item.innerHTML='<select data-recent-result aria-label="Result"><option value="">—</option><option value="W">W</option><option value="L">L</option><option value="D">D</option><option value="NC">NC</option></select>'+
@@ -337,12 +342,19 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     item.querySelector('[data-recent-detail]').value=row.detail||'';
     item.querySelector('[data-recent-promotion]').value=row.promotion||'';
     item.querySelector('[data-recent-round]').value=row.round ? 'R'+String(row.round).replace(/^R\s*/i,'') : '';
+    recentRowSources.set(item, { original: {...original}, baseline: readRecentRow(item) });
     return item;
   }
 
   function renderRecentRows(container, value) {
     if(!container) return;
-    container.replaceChildren(...normalizeRecentRows(value).map(recentRowElement));
+    const elements = Array.isArray(value)
+      ? value.flatMap(original => {
+          const row = normalizeRecentRows([original])[0];
+          return row ? [recentRowElement(row, original)] : [];
+        })
+      : normalizeRecentRows(value).map(row => recentRowElement(row));
+    container.replaceChildren(...elements);
   }
 
   function appendRecentRow(container, row = {}) {
@@ -352,15 +364,27 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     item.querySelector('[data-recent-result]')?.focus();
   }
 
-  function collectRecentRows(container) {
-    if(!container) return [];
-    return [...container.querySelectorAll('.writer-recent-row')].map(item=>({
+  function readRecentRow(item) {
+    return {
       result:item.querySelector('[data-recent-result]')?.value||'',
       opponent:item.querySelector('[data-recent-opponent]')?.value.trim()||'',
       detail:item.querySelector('[data-recent-detail]')?.value.trim()||'',
       promotion:item.querySelector('[data-recent-promotion]')?.value.trim()||'',
       round:(item.querySelector('[data-recent-round]')?.value.trim()||'').replace(/^R\s*/i,'')
-    })).filter(row=>row.result||row.opponent||row.detail);
+    };
+  }
+
+  function collectRecentRows(container) {
+    if(!container) return [];
+    return [...container.querySelectorAll('.writer-recent-row')].flatMap(item => {
+      const edited = readRecentRow(item);
+      if (!edited.result && !edited.opponent && !edited.detail) return [];
+      const saved = recentRowSources.get(item);
+      // Do not silently carry old fight time or other hidden metadata onto
+      // a materially edited fight. Untouched rows retain their exact payload.
+      return [saved && Object.keys(edited).every(key => edited[key] === saved.baseline[key])
+        ? {...saved.original} : edited];
+    });
   }
 
   function applyStructuredRowAction(button) {
