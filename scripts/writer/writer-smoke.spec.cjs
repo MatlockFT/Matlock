@@ -425,6 +425,8 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
 
   const outputCanvas = taleSection.locator('.codec-portrait[data-portrait-side="a"] > canvas.matlock-portrait-canvas');
   await expect(outputCanvas).toBeVisible();
+  await expect(outputCanvas).toHaveAttribute('data-portrait-signal','codec');
+  await expect(outputCanvas).toHaveCSS('filter',/grayscale\(1\).*sepia\(1\).*blur\(/);
   await expect.poll(async () => Boolean(await outputCanvas.getAttribute('data-portrait-render'))).toBe(true);
   const outputRender = JSON.parse(await outputCanvas.getAttribute('data-portrait-render'));
   for (const key of ['x','y','zoom','leftRatio','topRatio','widthRatio','heightRatio']) {
@@ -651,7 +653,7 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
     expect(desktopCropAgain[key]).toBeCloseTo(desktopCrop[key], 3);
   }
 
-  // Pick visual uses a neutral blue treatment and a dark native-select scheme.
+  // Pick visual shares the Codec card system and retains the dark native-select scheme.
   await page.click('[data-tool="prediction"]');
   const pickDialog = page.locator('[data-pick-dialog]');
   await expect(pickDialog).toBeVisible();
@@ -666,17 +668,16 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   await pickRound.selectOption({label:'Round 3'});
   await pickDialog.locator('[data-pick-note]').fill('Sharp range management and cleaner late work.');
   await pickDialog.locator('[data-pick-insert]').click();
-  const pickCard = page.locator('[data-preview-content] .article-pick-card').filter({hasText:'Alpha Fighter'}).last();
+  const pickCard = page.locator('[data-preview-content] .codec-pick').filter({hasText:'Alpha Fighter'}).last();
   await expect(pickCard).toBeVisible();
-  await expect(pickCard).toHaveClass(/article-pick-card--slim/);
-  await expect(pickCard.locator('.article-pick-card__rule')).toContainText("Matlock's Pick");
-  await expect(pickCard.locator('.article-pick-card__fighter')).toHaveText('Alpha Fighter');
-  await expect(pickCard.locator('.article-pick-card__method')).toHaveText('Decision');
-  await expect(pickCard.locator('.article-pick-card__round')).toHaveText('Round 3');
-  await expect(pickCard.locator('.article-pick-card__note')).toContainText('Sharp range management');
-  await expect(pickCard.locator('.article-pick-card__accent')).toHaveCount(0);
-  await expect(pickCard.locator('.article-pick-card__centerline')).toHaveCSS('justify-content','center');
-  await expect(pickCard).toHaveCSS('border-top-color','rgba(255, 255, 255, 0.08)');
+  await expect(pickCard.locator('.codec-title')).toHaveText("Matlock's Pick");
+  await expect(pickCard.locator('[data-article-pick-fighter]')).toHaveText('Alpha Fighter');
+  await expect(pickCard.locator('[data-article-pick-fighter]')).toHaveCSS('color','rgb(80, 210, 154)');
+  await expect(pickCard.locator('[data-article-pick-method]')).toHaveText('Decision');
+  await expect(pickCard.locator('[data-article-pick-round]')).toHaveText('Round 3');
+  await expect(pickCard.locator('.codec-pick-note')).toContainText('Sharp range management');
+  await expect(pickCard.locator('.codec-pick-main')).toHaveCSS('justify-content','center');
+  await expect(pickCard.locator('.codec-title')).toHaveCSS('border-top-color','rgb(80, 210, 154)');
   const pickBox = await pickCard.boundingBox();
   expect(pickBox.height).toBeLessThan(150);
 

@@ -491,7 +491,10 @@
     let source=String(code||'');
     // Upgrade saved comparison templates in Writer using their stored config.
     // Previously published articles are not rewritten merely by opening them.
-    if (/class="(?:fight-compare-sleek|fight-stats-sleek)(?:\s|")/.test(source)) {
+    if (/class="(?:fight-compare-sleek|fight-stats-sleek)(?:\s|")/.test(source) ||
+        (/class="codec-comparison codec-(?:tale|stats)"/.test(source) &&
+         (/&amp;(?:amp;)*(?:#0*39|#x0*27|apos|#0*34|#x0*22|quot|#0*38|#x0*26|amp|nbsp|lt|gt);/i.test(source) ||
+          /data-writer-config="[^"]*&[^"]*;/.test(source)))) {
       const meta = structuredMeta(source);
       try {
         if (meta?.type === 'tale' && meta.config?.a && meta.config?.b &&
