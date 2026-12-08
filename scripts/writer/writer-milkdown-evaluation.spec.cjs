@@ -376,6 +376,7 @@ test('Crepe graphic edit routes through the actual Writer dialogs and local draf
   const sample = sections.slice(0,3);
   expect(sample.map(code=>metadata(code).type)).toEqual(['tale','stats','pick']);
   await page.addInitScript(({sample}) => {
+    if (localStorage.getItem('matlock-writer:new')) return;
     localStorage.setItem('matlock-writer:new', JSON.stringify({
       title:'Crepe Writer dialog integration QA', filename:'2026-12-07-crepe-integration-qa.md',
       body:'Intro.\n\n'+sample.join('\n\n')+'\n\nClosing paragraph.\n',
@@ -441,7 +442,23 @@ test('Crepe graphic edit routes through the actual Writer dialogs and local draf
     expect(current.crepe.activeSources.filter(([id,code])=>code!==prior.get(id)).map(([id])=>id)).toEqual([original.id]);
     expect(exactSections(current.body)).toEqual(current.writer.htmlBlocks.map(block=>block.code));
     expect(proseOnly(current.body)).toBe(proseOnly(before));
-    observedChanges.push({type:item.type,configKeysBefore:Object.keys(metadata(prior.get(original.id)).config),configKeysAfter:Object.keys(metadata(edited.code).config)});
+    const originalConfig=metadata(prior.get(original.id)).config;
+    const editedConfig=metadata(edited.code).config;
+    const expectedConfig=JSON.parse(JSON.stringify(originalConfig));
+    if (item.type==='pick') expectedConfig.note=item.value;
+    else expectedConfig.rows[0].a=item.value;
+    const compare=(before,after,path='',out=[])=>{
+      if (before===after) return out;
+      if(before && after && typeof before==='object' && typeof after==='object'){
+        for(const key of new Set([...Object.keys(before),...Object.keys(after)]))compare(before[key],after[key],path?path+'.'+key:key,out);
+      }else out.push({path,before,after});
+      return out;
+    };
+    const differences=compare(expectedConfig,editedConfig);
+    observedChanges.push({type:item.type,unexpectedConfigChanges:differences});
+    // The bridge must not hide changes made by Writer's real dialog.
+    // Report and fail the adoption gate if existing metadata is discarded.
+    expect.soft(differences,item.type+' dialog changed unrelated saved config fields').toEqual([]);
     // Canceling a real dialog must not change the selected graphic.
     await graphic.locator('.writer-evaluation-graphic-edit').click();
     await expect(dialog).toBeVisible();
@@ -469,6 +486,8 @@ test('Crepe graphic edit routes through the actual Writer dialogs and local draf
   });
   await page.addScriptTag({content:bundle});
   await page.evaluate(async ({markdown,sources})=>window.writerMilkdownEvaluation.mount(markdown,true,sources),prepare(restored));
-  expect(exactSections(await page.evaluate(()=>window.writerMilkdownEvaluation.exportBody()))).toEqual(exactSections(saved.exported));
+  const reopened=await page.evaluate(()=>window.writerMilkdownEvaluation.exportBody());
+  expect(exactSections(reopened)).toEqual(exactSections(saved.exported));
+  expect(reopened,'round-trip through existing local recovery must preserve article spacing and prose').toBe(saved.exported);
   console.log('CREPE_WRITER_DIALOGS '+JSON.stringify({edits:observedChanges,cancelPreserved:true,localRecovery:true,retainedIds:restored.htmlBlocks.map(block=>block.id)}));
 });
