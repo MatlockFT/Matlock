@@ -24,7 +24,9 @@ test.beforeEach(async({page},testInfo)=>{
  // Seed the intended draft before Writer boots. Replacing localStorage while
  // a different dirty draft is open is invalid: pagehide correctly saves it.
  const body=testInfo.title.startsWith('full UFC 335')
-   ? fullBody : 'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n'+
+   ? fullBody : testInfo.title.startsWith('default visual fight managers')
+    ? '## QA Fighter A vs. QA Fighter B\n\n'+cards[0]+'\n\nFirst fight prose.\n\n'+cards[2]+'\n\n---\n\n## QA Fighter C vs. QA Fighter D\n\nSecond fight prose.\n\n'+cards[2]+'\n'
+    : 'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n'+
      (testInfo.title.startsWith('default visual media restores')?'\n'+mediaSamples.join('\n\n')+'\n':'');
  await page.addInitScript(({body,defaults})=>{
   if(!defaults){
@@ -1057,4 +1059,69 @@ test('default visual links and citations use selected text and native Markdown w
  expect(await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig))).toEqual(configs);
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(cited);
  await page.reload();await expect(root).toBeVisible({timeout:30000});await expect(source).toHaveValue(cited);
+});
+
+
+test('default visual fight managers target the right matchup and save results as one undoable operation',async({page})=>{
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const initial=await source.inputValue(),graphics=root.locator('[data-writer-crepe-graphic]');
+ await expect(graphics).toHaveCount(3);
+ const taleToken=await graphics.first().getAttribute('data-writer-crepe-graphic');
+ const fights=page.locator('[data-matchups-dialog]');
+ await page.locator('[data-tool="matchups"]').click();
+ const rows=fights.locator('[data-matchup-index]');
+ await expect(rows).toHaveCount(2);
+ await rows.nth(1).locator('[data-matchup-action="jump"]').click();
+ await expect(fights).toBeHidden();
+ await expect.poll(()=>page.evaluate(()=>window.getSelection()?.anchorNode?.parentElement?.closest('h2')?.textContent)).toBe('QA Fighter C vs. QA Fighter D');
+ await page.locator('[data-tool="matchups"]').click();
+ await rows.nth(0).getByRole('button',{name:'Edit Pick',exact:true}).click();
+ await expect(page.locator('[data-pick-dialog]')).toBeVisible();
+ await page.keyboard.press('Escape');
+ await expect(page.locator('[data-pick-dialog]')).toBeHidden();
+ await expect(source).toHaveValue(initial);
+ await page.locator('[data-tool="matchups"]').click();
+ await rows.nth(0).locator('[data-matchup-action="add"][data-matchup-type="stats"]').click();
+ const stats=page.locator('[data-stats-dialog]');
+ await expect(stats).toBeVisible();
+ await expect(stats.locator('[data-stats-fighter="a"]')).toHaveValue('QA Fighter A');
+ await expect(stats.locator('[data-stats-fighter="b"]')).toHaveValue('QA Fighter B');
+ await stats.locator('[data-stats-insert]').click();
+ await expect(stats).toBeHidden();
+ await expect(graphics).toHaveCount(4);
+ const newStats=graphics.filter({has:page.locator('section[data-writer-block="stats"]')});
+ const statsToken=await newStats.getAttribute('data-writer-crepe-graphic');
+ const added=initial.replace(taleToken,taleToken+'\n\n'+statsToken);
+ await expect(source).toHaveValue(added);
+ const configs=()=>root.locator('section[data-writer-block="pick"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(decodeURIComponent(n.dataset.writerConfig))));
+ const original=await configs();
+ const manager=page.locator('[data-picks-manager-dialog]');
+ await page.locator('[data-tool="picks-manager"]').click();
+ const picks=manager.locator('[data-picks-manager-row]');
+ await expect(picks).toHaveCount(2);
+ await expect(picks.nth(0)).toContainText('QA Fighter A vs. QA Fighter B');
+ await expect(picks.nth(1)).toContainText('QA Fighter C vs. QA Fighter D');
+ await picks.nth(0).locator('[data-picks-manager-result]').fill('QA first result');
+ await picks.nth(0).locator('[data-picks-manager-outcome]').selectOption('correct');
+ await picks.nth(1).locator('[data-picks-manager-result]').fill('QA second result');
+ await picks.nth(1).locator('[data-picks-manager-outcome]').selectOption('incorrect');
+ await manager.locator('[data-picks-manager-save]').click();
+ await expect(manager).toBeHidden();
+ await expect(source).toHaveValue(added);
+ const changed=await configs();
+ expect(changed.map(c=>[c.officialResult,c.outcome])).toEqual([['QA first result','correct'],['QA second result','incorrect']]);
+ expect(changed.map(c=>c.fighter)).toEqual(original.map(c=>c.fighter));
+ await root.focus();await page.keyboard.press('Control+z');
+ await expect.poll(configs).toEqual(original);await expect(source).toHaveValue(added);
+ await page.keyboard.press('Control+Shift+z');
+ await expect.poll(configs).toEqual(changed);await expect(source).toHaveValue(added);
+ await page.locator('[data-tool="picks-manager"]').click();
+ await picks.nth(0).locator('[data-picks-manager-result]').fill('Cancelled edit');
+ await page.keyboard.press('Escape');await expect(manager).toBeHidden();
+ await expect.poll(configs).toEqual(changed);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).htmlBlocks.filter(b=>b.code.includes('QA%20first%20result')||b.code.includes('QA%20second%20result')).length)).toBe(2);
+ await page.reload();await expect(root).toBeVisible({timeout:30000});await expect(source).toHaveValue(added);
+ await expect.poll(configs).toEqual(changed);
 });

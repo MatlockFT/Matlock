@@ -5851,13 +5851,14 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   function openWriterMatchups() {
     const dialog = app.querySelector('[data-matchups-dialog]');
     if (!dialog) return;
+    if(!beginCrepeManager('matchups'))return;
     renderWriterMatchups();
     dialog.showModal();
   }
 
   function handleWriterMatchupAction(event) {
     const button = event.target.closest('[data-matchup-action]');
-    if (!button || button.disabled) return;
+    if (!button || button.disabled || !validateCrepeManager('matchups')) return;
     const row = button.closest('[data-matchup-index]');
     const dialog = app.querySelector('[data-matchups-dialog]');
     // Re-read the current draft, not a second saved matchup list.
@@ -5876,7 +5877,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         return;
       }
       dialog.close();
-      openHtmlBlockById(id);
+      if(crepeSession){
+        if(!openStructuredBlockById(id))showToast('Fight graphic could not be opened.');
+      }else openHtmlBlockById(id);
       return;
     }
     if (action !== 'jump' && !(action === 'add' && ['tale','stats','pick'].includes(type))) return;
@@ -5885,6 +5888,17 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       return;
     }
     const cursor = action === 'jump' ? fight.start : writerMatchupInsertionPoint(bodyEditor.value, fight, type);
+    if(crepeSession){
+      try{
+        const session=crepeSession;
+        const plan=session.api.prepareFightPosition(cursor,action==='jump');
+        dialog.close();
+        if(workspace.dataset.viewMode==='preview')app.querySelector('[data-view="split"]')?.click();
+        if(action==='jump')session.api.focusFight(plan);
+        else openTool(type==='pick'?'prediction':type,{...plan,contextOffset:fight.start});
+      }catch(error){showToast(error.message,6500);}
+      return;
+    }
     dialog.close();
     // Return to the existing full article editor, including when preview-only mode was selected.
     if (workspace.dataset.viewMode === 'preview') app.querySelector('[data-view="split"]')?.click();
@@ -5934,15 +5948,16 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   function openPicksManager() {
     const dialog = app.querySelector('[data-picks-manager-dialog]');
     if (!dialog) return;
+    if(!beginCrepeManager('picks-manager'))return;
     renderPicksManager();
     dialog.showModal();
   }
 
   function savePicksManager() {
     const dialog = app.querySelector('[data-picks-manager-dialog]');
-    if (!dialog) return;
+    if (!dialog || !validateCrepeManager('picks-manager')) return;
     const rows = collectManagedPickRows();
-    let changed = 0;
+    const updates = [];
 
     rows.forEach(row => {
       const editorRow = dialog.querySelector('[data-picks-manager-row="' + CSS.escape(row.id) + '"]');
@@ -5956,16 +5971,24 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         officialResult: editorRow.querySelector('[data-picks-manager-result]')?.value.trim() || '',
         outcome: editorRow.querySelector('[data-picks-manager-outcome]')?.value || ''
       };
-      block.code = buildPickVisual(config);
-      block.label = 'Pick · ' + (config.fighter || 'Fighter');
-      htmlBlocks.set(row.id, block);
-      changed++;
+      if((meta.config.officialResult||'')===config.officialResult&&(meta.config.outcome||'')===config.outcome)return;
+      updates.push({id:row.id,code:buildPickVisual(config)});
     });
 
-    renderHtmlBlockRail();
-    bodyEditor.dispatchEvent(new Event('input', { bubbles:true }));
+    if(updates.length){
+      if(crepeSession){
+        if(!commitCrepePickResults(updates))return;
+      }else{
+        for(const update of updates){
+          const block=htmlBlocks.get(update.id);
+          htmlBlocks.set(update.id,{...block,code:update.code});
+        }
+        renderHtmlBlockRail();
+        bodyEditor.dispatchEvent(new Event('input', { bubbles:true }));
+      }
+    }
     dialog.close();
-    showToast(changed ? 'Picks and results updated.' : 'No picks to update.');
+    showToast(updates.length ? 'Picks and results updated.' : 'No picks to update.');
   }
 
   function resetTaleDialog(config = {}) {
@@ -6050,8 +6073,8 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     try{return /^https?:$/.test(new URL(url,location.origin).protocol);}
     catch{return false;}
   }
-  function openTool(type) {
-    if ((crepeStructuredTools.has(type) || crepeMediaTools.has(type)) && !prepareCrepeInsertion(type)) return;
+  function openTool(type,anchor=null) {
+    if ((crepeStructuredTools.has(type) || crepeMediaTools.has(type)) && !prepareCrepeInsertion(type,undefined,anchor)) return;
     if (type === 'link' || type === 'citation') {
       linkMode = type;
       const dialog = app.querySelector('[data-link-dialog]');
@@ -7668,6 +7691,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   let crepeSession = null, crepeLoading = false, crepeGeneration = 0, crepeDialogWrite = false;
   let pendingCrepeInsertion = null;
   let pendingCrepeHtmlEdit = null;
+  let pendingCrepeManager = null;
   let pendingCrepeLink = null;
   let capturedCrepeLink = null;
   let pendingCrepeMediaEdit = null;
@@ -7704,6 +7728,36 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   const crepeStructuredTools = new Set(['tale','stats','prediction','html']);
   const crepeMediaTools = new Set(['image','video','youtube','x']);
   const crepeLinkTools = new Set(['link','citation']);
+  const crepeManagerTools = new Set(['matchups','picks-manager']);
+  function beginCrepeManager(kind){
+    pendingCrepeManager=null;
+    if(!crepeSession)return true;
+    const session=crepeSession;
+    guardCrepeHost();
+    if(crepeSession!==session)return false;
+    pendingCrepeManager={session,kind,state:session.state};
+    return true;
+  }
+  function validateCrepeManager(kind){
+    if(!crepeSession&&!pendingCrepeManager)return true;
+    const pending=pendingCrepeManager,session=crepeSession;
+    if(pending&&session&&pending.session===session&&pending.kind===kind&&
+       equalCrepeState(pending.state,session.state)&&equalCrepeState(canonicalCrepeState(),session.state))return true;
+    showToast('The article changed. Close and reopen this manager.',6500);return false;
+  }
+  function commitCrepePickResults(updates){
+    if(!validateCrepeManager('picks-manager')||!crepeSession)return false;
+    const session=crepeSession;
+    try{
+      const edits=updates.map(update=>{
+        const plan=session.api.prepareHtmlEdit(update.id);
+        return {plan,token:plan.token,code:update.code};
+      });
+      const next=session.api.editHtmlGraphics(edits);
+      if(!equalCrepeState(canonicalCrepeState(),next))throw new Error('Pick results did not synchronize.');
+      updatePreview();scheduleAutosave();return true;
+    }catch(error){console.error('Visual pick results:',error);showToast(error.message,6500);return false;}
+  }
   function prepareCrepeLinkDialog(){
     pendingCrepeLink=null;
     const session=crepeSession;
@@ -7731,14 +7785,14 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       updatePreview();scheduleAutosave();return true;
     }catch(error){console.error('Visual link:',error);showToast(error.message,6500);return false;}
   }
-  function prepareCrepeInsertion(type,coords) {
+  function prepareCrepeInsertion(type,coords,managedAnchor=null) {
     pendingCrepeInsertion = null;
     if (!crepeSession) return true;
     const session=crepeSession;
     guardCrepeHost();
     if (crepeSession!==session) return false;
     try {
-      const anchor=session.api.prepareGraphicInsertion(coords);
+      const anchor=managedAnchor||session.api.prepareGraphicInsertion(coords);
       // Existing matchup autofill still reads the canonical source caret.
       // Map the visual block's source offset rather than guessing a fighter.
       bodyEditor.setSelectionRange(anchor.contextOffset,anchor.contextOffset);
@@ -7945,6 +7999,13 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     pendingCrepeMediaEdit=null;
     if(crepeMediaEditDialog?.open)crepeMediaEditDialog.close();
     capturedCrepeLink=null;
+    if(pendingCrepeManager){
+      pendingCrepeManager=null;
+      for(const selector of ['[data-matchups-dialog]','[data-picks-manager-dialog]']){
+        const dialog=app.querySelector(selector);
+        if(dialog?.open)dialog.close();
+      }
+    }
     if(pendingCrepeLink){
       pendingCrepeLink=null;
       const dialog=app.querySelector('[data-link-dialog]');
@@ -8117,11 +8178,17 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete],[data-wordtool],[data-wordtools-outline-offset]');
       const layoutTool=control && ['focus','fullscreen'].includes(control.dataset.wordtool);
       if(!crepeSession && control && !layoutTool) keepCurrentMarkdown();
-      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool) && !crepeLinkTools.has(control.dataset.tool)) {
+      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool) && !crepeLinkTools.has(control.dataset.tool) && !crepeManagerTools.has(control.dataset.tool)) {
         event.stopImmediatePropagation(); event.preventDefault();
         showToast('Switch to Markdown editor to use this insertion tool.');
       }
     },true);
+    for(const kind of crepeManagerTools){
+      const dialog=app.querySelector(kind==='matchups'?'[data-matchups-dialog]':'[data-picks-manager-dialog]');
+      dialog?.addEventListener('close',()=>{
+        if(!dialog.open&&pendingCrepeManager?.kind===kind)pendingCrepeManager=null;
+      });
+    }
     for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]','[data-image-dialog]','[data-video-dialog]','[data-youtube-dialog]','[data-x-dialog]','[data-html-dialog]','[data-link-dialog]']) {
       const dialog=app.querySelector(selector);
       dialog?.addEventListener('close',()=>{

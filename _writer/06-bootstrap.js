@@ -71,6 +71,7 @@
   let crepeSession = null, crepeLoading = false, crepeGeneration = 0, crepeDialogWrite = false;
   let pendingCrepeInsertion = null;
   let pendingCrepeHtmlEdit = null;
+  let pendingCrepeManager = null;
   let pendingCrepeLink = null;
   let capturedCrepeLink = null;
   let pendingCrepeMediaEdit = null;
@@ -107,6 +108,36 @@
   const crepeStructuredTools = new Set(['tale','stats','prediction','html']);
   const crepeMediaTools = new Set(['image','video','youtube','x']);
   const crepeLinkTools = new Set(['link','citation']);
+  const crepeManagerTools = new Set(['matchups','picks-manager']);
+  function beginCrepeManager(kind){
+    pendingCrepeManager=null;
+    if(!crepeSession)return true;
+    const session=crepeSession;
+    guardCrepeHost();
+    if(crepeSession!==session)return false;
+    pendingCrepeManager={session,kind,state:session.state};
+    return true;
+  }
+  function validateCrepeManager(kind){
+    if(!crepeSession&&!pendingCrepeManager)return true;
+    const pending=pendingCrepeManager,session=crepeSession;
+    if(pending&&session&&pending.session===session&&pending.kind===kind&&
+       equalCrepeState(pending.state,session.state)&&equalCrepeState(canonicalCrepeState(),session.state))return true;
+    showToast('The article changed. Close and reopen this manager.',6500);return false;
+  }
+  function commitCrepePickResults(updates){
+    if(!validateCrepeManager('picks-manager')||!crepeSession)return false;
+    const session=crepeSession;
+    try{
+      const edits=updates.map(update=>{
+        const plan=session.api.prepareHtmlEdit(update.id);
+        return {plan,token:plan.token,code:update.code};
+      });
+      const next=session.api.editHtmlGraphics(edits);
+      if(!equalCrepeState(canonicalCrepeState(),next))throw new Error('Pick results did not synchronize.');
+      updatePreview();scheduleAutosave();return true;
+    }catch(error){console.error('Visual pick results:',error);showToast(error.message,6500);return false;}
+  }
   function prepareCrepeLinkDialog(){
     pendingCrepeLink=null;
     const session=crepeSession;
@@ -134,14 +165,14 @@
       updatePreview();scheduleAutosave();return true;
     }catch(error){console.error('Visual link:',error);showToast(error.message,6500);return false;}
   }
-  function prepareCrepeInsertion(type,coords) {
+  function prepareCrepeInsertion(type,coords,managedAnchor=null) {
     pendingCrepeInsertion = null;
     if (!crepeSession) return true;
     const session=crepeSession;
     guardCrepeHost();
     if (crepeSession!==session) return false;
     try {
-      const anchor=session.api.prepareGraphicInsertion(coords);
+      const anchor=managedAnchor||session.api.prepareGraphicInsertion(coords);
       // Existing matchup autofill still reads the canonical source caret.
       // Map the visual block's source offset rather than guessing a fighter.
       bodyEditor.setSelectionRange(anchor.contextOffset,anchor.contextOffset);
@@ -348,6 +379,13 @@
     pendingCrepeMediaEdit=null;
     if(crepeMediaEditDialog?.open)crepeMediaEditDialog.close();
     capturedCrepeLink=null;
+    if(pendingCrepeManager){
+      pendingCrepeManager=null;
+      for(const selector of ['[data-matchups-dialog]','[data-picks-manager-dialog]']){
+        const dialog=app.querySelector(selector);
+        if(dialog?.open)dialog.close();
+      }
+    }
     if(pendingCrepeLink){
       pendingCrepeLink=null;
       const dialog=app.querySelector('[data-link-dialog]');
@@ -520,11 +558,17 @@
       const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete],[data-wordtool],[data-wordtools-outline-offset]');
       const layoutTool=control && ['focus','fullscreen'].includes(control.dataset.wordtool);
       if(!crepeSession && control && !layoutTool) keepCurrentMarkdown();
-      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool) && !crepeLinkTools.has(control.dataset.tool)) {
+      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool) && !crepeLinkTools.has(control.dataset.tool) && !crepeManagerTools.has(control.dataset.tool)) {
         event.stopImmediatePropagation(); event.preventDefault();
         showToast('Switch to Markdown editor to use this insertion tool.');
       }
     },true);
+    for(const kind of crepeManagerTools){
+      const dialog=app.querySelector(kind==='matchups'?'[data-matchups-dialog]':'[data-picks-manager-dialog]');
+      dialog?.addEventListener('close',()=>{
+        if(!dialog.open&&pendingCrepeManager?.kind===kind)pendingCrepeManager=null;
+      });
+    }
     for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]','[data-image-dialog]','[data-video-dialog]','[data-youtube-dialog]','[data-x-dialog]','[data-html-dialog]','[data-link-dialog]']) {
       const dialog=app.querySelector(selector);
       dialog?.addEventListener('close',()=>{

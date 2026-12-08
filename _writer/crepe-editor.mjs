@@ -679,6 +679,42 @@ function prepareGraphicInsertion(coords) {
     return {source:text,position,offset,contextOffset};
   });
 }
+// Matchup offsets come from the existing canonical heading and block scanner.
+// Convert verified protected spans back to canonical offsets; never search
+// for a matching fighter name or estimate an editor scroll position.
+function prepareFightPosition(offset,jump=false){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx),doc=view.state.doc,source=markdown();
+    if(view.composing)throw new Error('Finish entering text before using Fights.');
+    const body=unprotect(source),parsed=verifiedSource(ctx,source,doc);
+    if(!Number.isInteger(offset)||offset<0||offset>body.length)throw new Error('Invalid fight location.');
+    let target=null;
+    doc.forEach((node,position,index)=>{
+      const span=parsed.source.blocks?.[index];
+      if(!span)return;
+      const from=unprotect(source.slice(0,span.from)).length;
+      const to=unprotect(source.slice(0,span.to)).length;
+      if(jump){
+        if(node.type.name==='heading'&&from===offset)target={source,position:position+1};
+      }else{
+        const end=from+unprotect(source.slice(span.from,span.to)).trimEnd().length;
+        if(end<=offset&&body.slice(end,Math.max(offset,to)).trim()==='')
+          target={source,position:position+node.nodeSize,offset:span.to,contextOffset:from};
+      }
+    });
+    if(!target)throw new Error('Cannot locate a safe visual position for this fight.');
+    return target;
+  });
+}
+function focusFight(plan){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx);
+    if(!plan||plan.source!==markdown()||view.state.doc.resolve(plan.position).parent.type.name!=='heading')
+      throw new Error('The fight heading has changed.');
+    view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc,plan.position)).scrollIntoView());
+    view.focus();
+  });
+}
 // One verified insertion path for both graphics and native media blocks.
 // Preserve source spans and native undo history instead of replacing the
 // whole article or inserting through the hidden textarea caret.
@@ -806,40 +842,56 @@ function prepareHtmlEdit(id){
   });
 }
 function editHtmlGraphic(plan,token,code){
+  return editHtmlGraphics([{plan,token,code}]);
+}
+// A manager save updates existing graphic revisions in one history event.
+// Validate every target before registering a revision or dispatching anything.
+function editHtmlGraphics(edits){
   return editor.action(ctx=>{
     const view=ctx.get(Core.editorViewCtx),before=markdown();
-    if(!plan||view.composing||plan.source!==before)throw new Error('The article changed while the HTML dialog was open.');
-    const node=view.state.doc.nodeAt(plan.position);
-    if(node?.type.name!=='matlockWriterGraphic'||node.attrs.token!==plan.token||
-       node.attrs.revision!==plan.revision||before.slice(plan.from,plan.to)!==protect(plan.token))
-      throw new Error('The selected HTML visual has changed.');
-    const deleting=code===null;
-    if(!deleting&&(!code||tokenPattern.exec(token)?.[2]!==plan.id))throw new Error('Invalid HTML visual.');
-    if(!deleting&&token===plan.token&&code===sourceFor(node))return readState();
+    if(!Array.isArray(edits)||view.composing)throw new Error('Finish editing before changing graphics.');
+    const seen=new Set(),targets=[];
+    for(const {plan,token,code} of edits){
+      if(!plan||plan.source!==before||seen.has(plan.id))throw new Error('The article or graphic selection changed.');
+      seen.add(plan.id);
+      const node=view.state.doc.nodeAt(plan.position);
+      if(node?.type.name!=='matlockWriterGraphic'||node.attrs.token!==plan.token||
+         node.attrs.revision!==plan.revision||before.slice(plan.from,plan.to)!==protect(plan.token))
+        throw new Error('The selected graphic has changed.');
+      const deleting=code===null;
+      if(!deleting&&(!code||tokenPattern.exec(token)?.[2]!==plan.id))throw new Error('Invalid graphic.');
+      if(!deleting&&token===plan.token&&code===sourceFor(node))continue;
+      targets.push({plan,token,code,node,deleting,revision:deleting?0:++graphicRevision});
+    }
+    if(!targets.length)return readState();
+    targets.sort((a,b)=>b.plan.position-a.plan.position);
     const previous=verifiedSource(ctx,before,view.state.doc);
-    const intended=before.slice(0,plan.from)+(deleting?'':protect(token))+before.slice(plan.to);
-    const revision=deleting?0:++graphicRevision;
+    let intended=before;
+    for(const {plan,token,deleting} of targets)
+      intended=intended.slice(0,plan.from)+(deleting?'':protect(token))+intended.slice(plan.to);
     const buildEdit=()=>{
-      if(!view.state.doc.nodeAt(plan.position)?.eq(node))throw new Error('HTML visual changed before editing.');
       const tr=view.state.tr;
-      if(deleting)tr.delete(plan.position,plan.position+node.nodeSize);
-      else{
-        tr.setNodeMarkup(plan.position,undefined,{...node.attrs,token,revision});
-        tr.setSelection(NodeSelection.create(tr.doc,plan.position));
+      for(const {plan,token,node,deleting,revision} of targets){
+        if(!tr.doc.nodeAt(plan.position)?.eq(node))throw new Error('Graphic changed before editing.');
+        if(deleting)tr.delete(plan.position,plan.position+node.nodeSize);
+        else tr.setNodeMarkup(plan.position,undefined,{...node.attrs,token,revision});
       }
+      if(targets.length===1&&!targets[0].deleting)
+        tr.setSelection(NodeSelection.create(tr.doc,targets[0].plan.position));
       const parsed=verifiedSource(ctx,intended,tr.doc);
       return tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
     };
     buildEdit();
     view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
-    if(markdown()!==before)throw new Error('The article changed before editing HTML.');
+    if(markdown()!==before)throw new Error('The article changed before editing graphics.');
     const tr=buildEdit();
-    if(!deleting)graphicSources.get(plan.id).set(revision,code);
+    for(const {plan,code,deleting,revision} of targets)
+      if(!deleting)graphicSources.get(plan.id).set(revision,code);
     view.dispatch(closeHistory(tr));
     const next=readState();
     if(next.body!==unprotect(intended)){
-      hostError?.(new Error('HTML edit could not synchronize. Last valid source retained.'),true);
-      throw new Error('HTML edit did not preserve the exact source.');
+      hostError?.(new Error('Graphic edit could not synchronize. Last valid source retained.'),true);
+      throw new Error('Graphic edit did not preserve the exact source.');
     }
     return next;
   });
@@ -988,6 +1040,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, prepareLink, applyLink, focus, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, editHtmlGraphics, prepareFightPosition, focusFight, prepareLink, applyLink, focus, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }

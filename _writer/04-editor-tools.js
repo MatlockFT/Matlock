@@ -1937,13 +1937,14 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   function openWriterMatchups() {
     const dialog = app.querySelector('[data-matchups-dialog]');
     if (!dialog) return;
+    if(!beginCrepeManager('matchups'))return;
     renderWriterMatchups();
     dialog.showModal();
   }
 
   function handleWriterMatchupAction(event) {
     const button = event.target.closest('[data-matchup-action]');
-    if (!button || button.disabled) return;
+    if (!button || button.disabled || !validateCrepeManager('matchups')) return;
     const row = button.closest('[data-matchup-index]');
     const dialog = app.querySelector('[data-matchups-dialog]');
     // Re-read the current draft, not a second saved matchup list.
@@ -1962,7 +1963,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         return;
       }
       dialog.close();
-      openHtmlBlockById(id);
+      if(crepeSession){
+        if(!openStructuredBlockById(id))showToast('Fight graphic could not be opened.');
+      }else openHtmlBlockById(id);
       return;
     }
     if (action !== 'jump' && !(action === 'add' && ['tale','stats','pick'].includes(type))) return;
@@ -1971,6 +1974,17 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       return;
     }
     const cursor = action === 'jump' ? fight.start : writerMatchupInsertionPoint(bodyEditor.value, fight, type);
+    if(crepeSession){
+      try{
+        const session=crepeSession;
+        const plan=session.api.prepareFightPosition(cursor,action==='jump');
+        dialog.close();
+        if(workspace.dataset.viewMode==='preview')app.querySelector('[data-view="split"]')?.click();
+        if(action==='jump')session.api.focusFight(plan);
+        else openTool(type==='pick'?'prediction':type,{...plan,contextOffset:fight.start});
+      }catch(error){showToast(error.message,6500);}
+      return;
+    }
     dialog.close();
     // Return to the existing full article editor, including when preview-only mode was selected.
     if (workspace.dataset.viewMode === 'preview') app.querySelector('[data-view="split"]')?.click();
@@ -2020,15 +2034,16 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   function openPicksManager() {
     const dialog = app.querySelector('[data-picks-manager-dialog]');
     if (!dialog) return;
+    if(!beginCrepeManager('picks-manager'))return;
     renderPicksManager();
     dialog.showModal();
   }
 
   function savePicksManager() {
     const dialog = app.querySelector('[data-picks-manager-dialog]');
-    if (!dialog) return;
+    if (!dialog || !validateCrepeManager('picks-manager')) return;
     const rows = collectManagedPickRows();
-    let changed = 0;
+    const updates = [];
 
     rows.forEach(row => {
       const editorRow = dialog.querySelector('[data-picks-manager-row="' + CSS.escape(row.id) + '"]');
@@ -2042,16 +2057,24 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         officialResult: editorRow.querySelector('[data-picks-manager-result]')?.value.trim() || '',
         outcome: editorRow.querySelector('[data-picks-manager-outcome]')?.value || ''
       };
-      block.code = buildPickVisual(config);
-      block.label = 'Pick · ' + (config.fighter || 'Fighter');
-      htmlBlocks.set(row.id, block);
-      changed++;
+      if((meta.config.officialResult||'')===config.officialResult&&(meta.config.outcome||'')===config.outcome)return;
+      updates.push({id:row.id,code:buildPickVisual(config)});
     });
 
-    renderHtmlBlockRail();
-    bodyEditor.dispatchEvent(new Event('input', { bubbles:true }));
+    if(updates.length){
+      if(crepeSession){
+        if(!commitCrepePickResults(updates))return;
+      }else{
+        for(const update of updates){
+          const block=htmlBlocks.get(update.id);
+          htmlBlocks.set(update.id,{...block,code:update.code});
+        }
+        renderHtmlBlockRail();
+        bodyEditor.dispatchEvent(new Event('input', { bubbles:true }));
+      }
+    }
     dialog.close();
-    showToast(changed ? 'Picks and results updated.' : 'No picks to update.');
+    showToast(updates.length ? 'Picks and results updated.' : 'No picks to update.');
   }
 
   function resetTaleDialog(config = {}) {
@@ -2136,8 +2159,8 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     try{return /^https?:$/.test(new URL(url,location.origin).protocol);}
     catch{return false;}
   }
-  function openTool(type) {
-    if ((crepeStructuredTools.has(type) || crepeMediaTools.has(type)) && !prepareCrepeInsertion(type)) return;
+  function openTool(type,anchor=null) {
+    if ((crepeStructuredTools.has(type) || crepeMediaTools.has(type)) && !prepareCrepeInsertion(type,undefined,anchor)) return;
     if (type === 'link' || type === 'citation') {
       linkMode = type;
       const dialog = app.querySelector('[data-link-dialog]');
