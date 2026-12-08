@@ -178,15 +178,15 @@ for(const visual of [false,true]){
      else await expect(preview).toBeVisible();
     }
     const frame=page.locator('[data-preview-frame]');
-    if(desktop){
-     await page.locator('[data-preview-size="mobile"]').click();
-     await expect(frame).toHaveAttribute('data-preview-size','mobile');
-     await page.locator('[data-preview-size="desktop"]').click();
-     await expect(frame).toHaveAttribute('data-preview-size','desktop');
-    }else{
-     // On phone-width layouts the publication is already constrained
-     // to a mobile column, so the desktop-only size switch is hidden.
-     await expect(page.locator('[data-preview-size="mobile"]')).toBeHidden();
+    // Both preview-size controls are exposed at desktop and phone widths.
+    // Exercise the actual buttons and ensure the selected state agrees
+    // with the preview frame without changing the article.
+    for(const size of ['mobile','desktop']){
+     const button=page.locator('[data-preview-size="'+size+'"]');
+     await button.click();
+     await expect(frame).toHaveAttribute('data-preview-size',size);
+     await expect(button).toHaveAttribute('aria-pressed','true');
+     await expect(page.locator('[data-preview-size="'+(size==='mobile'?'desktop':'mobile')+'"]')).toHaveAttribute('aria-pressed','false');
     }
     const theme=await frame.getAttribute('data-preview-theme');
     await page.locator('[data-preview-theme-toggle]').click();
