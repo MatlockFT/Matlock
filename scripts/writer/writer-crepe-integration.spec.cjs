@@ -1153,16 +1153,22 @@ test('default visual outline uses actual heading positions and selection counts 
  await expect(items.nth(3)).toHaveAttribute('aria-current','location');
  await expect.poll(()=>root.evaluate(el=>{
   const node=window.getSelection()?.anchorNode;
-  return [...el.querySelectorAll(':scope > h3')].indexOf(node?.parentElement?.closest('h3'));
+  const anchor=node?.nodeType===Node.ELEMENT_NODE?node:node?.parentElement;
+  return [...el.querySelectorAll(':scope > h3')].indexOf(anchor?.closest('h3'));
  })).toBe(1);
  await expect(source).toHaveValue(initial);
  const second=root.locator(':scope > h3').last();
  await second.evaluate(el=>{
   const selection=window.getSelection(),range=document.createRange();
-  range.selectNodeContents(el);range.collapse(false);
+  const node=document.createTreeWalker(el,NodeFilter.SHOW_TEXT).nextNode();
+  if(!node)throw new Error('Heading text node missing');
+  range.setStart(node,node.length);range.collapse(true);
   selection.removeAllRanges();selection.addRange(range);
  });
- await expect.poll(()=>second.evaluate(el=>window.getSelection()?.anchorNode?.parentElement?.closest('h3')===el)).toBe(true);
+ await expect.poll(()=>second.evaluate(el=>{
+  const node=window.getSelection()?.anchorNode;
+  return (node?.nodeType===Node.ELEMENT_NODE?node:node?.parentElement)?.closest('h3')===el;
+ })).toBe(true);
  await page.keyboard.insertText(' updated');
  const edited=initial.replace('## Second fight\n\n### Notes','## Second fight\n\n### Notes updated');
  await expect(source).toHaveValue(edited);
