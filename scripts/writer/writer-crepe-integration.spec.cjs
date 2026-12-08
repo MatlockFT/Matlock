@@ -755,7 +755,12 @@ test('default visual media restores and moves rich blocks one position with exac
  }
  await expect(root.locator(':scope > [data-writer-crepe-graphic]').first()).toHaveAttribute('data-writer-crepe-graphic',token);
  await expect(graphic.first().locator('section[data-writer-block]')).toHaveAttribute('data-writer-config',cfg);
- expect(await root.locator(':scope > *').first().getAttribute('data-writer-crepe-graphic')).toBe(token);
+ // Crepe can insert a block-handle decoration before the first real node.
+ expect(await root.locator(':scope > *').evaluateAll(nodes=>{
+  const graphicIndex=nodes.findIndex(n=>n.hasAttribute('data-writer-crepe-graphic'));
+  const paragraphIndex=nodes.findIndex(n=>n.tagName==='P'&&n.textContent==='Opening paragraph.');
+  return graphicIndex>=0&&paragraphIndex>graphicIndex;
+ })).toBe(true);
  await graphic.first().locator('[data-writer-crepe-move="up"]').click();
  await expect(source).toHaveValue(reordered);
  await root.focus();await page.keyboard.press('Control+z');
