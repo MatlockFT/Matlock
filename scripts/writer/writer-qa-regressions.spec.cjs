@@ -74,18 +74,20 @@ test('all custom stat rows render and existing win-method labels are mapped',()=
 test('Codec templates preserve existing UFC 335 configurations and upgrade in Writer',async({page})=>{
  const fs=require('node:fs'),path=require('node:path');
  const article=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8');
- const cards=[...article.matchAll(/<section class="article-html-visual" data-writer-block="(tale|stats)" data-writer-config="([^"]+)">[\s\S]*?<\/section>/g)];
- expect(cards.length).toBeGreaterThanOrEqual(2);
+ const cards=[...article.matchAll(/<section class="article-html-visual" data-writer-block="(tale|stats|pick)" data-writer-config="([^"]+)">[\s\S]*?<\/section>/g)];
+ expect(cards.length).toBe(39);
  const expected=cards.map(match=>({type:match[1],config:JSON.parse(decodeURIComponent(match[2]))}));
  await page.evaluate(({body})=>{
    localStorage.setItem('matlock-writer:new',JSON.stringify({title:'Codec compatibility QA',body,htmlBlocks:[],currentPath:'',currentSha:'',filename:'2026-12-07-codec-qa.md',currentPublished:false,savedAt:Date.now()}));
  },{body:cards.map(m=>m[0]).join('\n\n')});
  await page.reload();
  const preview=page.locator('[data-preview-content]');
- const sections=preview.locator('section[data-writer-block="tale"],section[data-writer-block="stats"]');
+ const sections=preview.locator('section[data-writer-block="tale"],section[data-writer-block="stats"],section[data-writer-block="pick"]');
  await expect(sections).toHaveCount(cards.length);
  await expect(preview.locator('.codec-comparison')).toHaveCount(cards.length);
- await expect(preview.locator('.fight-compare-sleek,.fight-stats-sleek,.fc-ring,.fc-center-badge')).toHaveCount(0);
+ await expect(preview.locator('.codec-pick')).toHaveCount(13);
+ await expect(preview.locator('.fight-compare-sleek,.fight-stats-sleek,.fc-ring,.fc-center-badge,.article-pick-card')).toHaveCount(0);
+ expect((await preview.locator('.codec-comparison').allTextContents()).join(' ')).not.toMatch(/&(?:amp;)*#(?:0*39|x0*27);/i);
  const actual=await sections.evaluateAll(nodes=>nodes.map(n=>({type:n.dataset.writerBlock,config:JSON.parse(decodeURIComponent(n.dataset.writerConfig))})));
  expect(actual).toEqual(expected);
  const first=preview.locator('.codec-comparison').first();
@@ -101,6 +103,48 @@ test('Codec templates preserve existing UFC 335 configurations and upgrade in Wr
    for(const card of metrics){expect(card.scroll).toBeLessThanOrEqual(card.w+1);for(const row of card.rows)expect(row.scroll).toBeLessThanOrEqual(row.w+1);}
  }
 });
+
+test('Codec decodes legacy display entities safely and renders a static green portrait signal',async({page})=>{
+ const factory=require('../../_writer/comparison-graphics.js');
+ const escape=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+ const codec=factory(escape);
+ const image='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="60" height="120" fill="red"/><rect x="60" width="60" height="120" fill="blue"/><circle cx="60" cy="60" r="36" fill="white"/></svg>');
+ const config={version:6,a:{name:'O&#39;Brien',image,portrait:{x:63,y:37,zoom:132}},b:{name:'Test Fighter',portrait:{x:50,y:50,zoom:100}},rows:[{label:'Height',a:'5&#39; 7&quot;',b:'6&amp;#39; 1&quot;'}]};
+ const pick={fighter:'O&#39;Brien',method:'Decision',round:'Round 3',note:'&lt;script&gt; safe'};
+ const section=(type,cfg,markup)=>'<section class="article-html-visual" data-writer-block="'+type+'" data-writer-config="'+encodeURIComponent(JSON.stringify(cfg))+'">\n'+markup+'\n</section>';
+ const tale=codec.tale(config,config.rows,[],[]);
+ expect(tale).toContain('5&#39; 7&quot;');
+ expect(tale).not.toContain('&amp;#39;');
+ const legacy=tale.replace('5&#39; 7&quot;','5&amp;#39; 7&quot;');
+ const body=section('tale',config,legacy)+'\n\n'+section('pick',pick,'<aside class="article-pick-card">Legacy pick</aside>');
+ await page.evaluate(body=>{
+   localStorage.setItem('matlock-writer:new',JSON.stringify({title:'Codec signal QA',body,htmlBlocks:[],currentPath:'',currentSha:'',filename:'2026-12-07-codec-signal-qa.md',currentPublished:false,savedAt:Date.now()}));
+ },body);
+ await page.reload();
+ await page.locator('[data-view="preview"]').click();
+ const preview=page.locator('[data-preview-content]');
+ const card=preview.locator('.codec-tale');
+ await expect(card).toBeVisible();
+ const row=card.locator('.codec-row').filter({has:page.locator('.codec-metric').filter({hasText:'Height'})});
+ await expect(row.locator('.codec-side-a strong')).toHaveText('5\' 7"');
+ await expect(row.locator('.codec-side-b strong')).toHaveText('6\' 1"');
+ const portrait=card.locator('.codec-portrait[data-portrait-side="a"]');
+ const canvas=portrait.locator('canvas.matlock-portrait-canvas');
+ await expect(canvas).toHaveAttribute('data-portrait-signal','codec');
+ await expect(canvas).toHaveCSS('filter',/grayscale\(1\).*sepia\(1\).*blur\(/);
+ await expect(portrait.locator('img')).toHaveCSS('filter',/grayscale\(1\).*sepia\(1\).*blur\(/);
+ expect(await portrait.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('repeating-linear-gradient');
+ expect(await portrait.evaluate(el=>getComputedStyle(el,'::after').backgroundImage)).toContain('data:image/svg+xml');
+ const crop=JSON.parse(await canvas.getAttribute('data-portrait-render'));
+ expect({x:crop.x,y:crop.y,zoom:crop.zoom}).toEqual(config.a.portrait);
+ const selected=preview.locator('.codec-pick');
+ await expect(selected.locator('[data-article-pick-fighter]')).toHaveText("O'Brien");
+ await expect(selected.locator('.codec-pick-note')).toHaveText('<script> safe');
+ await expect(selected.locator('script')).toHaveCount(0);
+ const actual=await preview.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(node=>JSON.parse(decodeURIComponent(node.dataset.writerConfig))));
+ expect(actual).toEqual([config,pick]);
+});
+
 test('Codec opponent refresh updates only the shared bounded context',()=>{
  const factory=require('../../_writer/comparison-graphics.js');
  const codec=factory(value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'));

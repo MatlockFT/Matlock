@@ -4601,3 +4601,69 @@ html[data-theme="dark"] .post-page-v3 .article-toc-floating a.is-active{
   .codec-comparison .codec-form-column + .codec-form-column { border-left: 0; border-top: 1px solid var(--codec-line); }
   .codec-comparison .codec-group-title { padding-inline: 9px; }
 }
+
+/* The selected fighter uses the same Codec palette as Tale and Stats.
+   Summary/navigation reads stable data attributes, not the visual classes. */
+.codec-comparison.codec-pick { text-align: center; }
+.codec-comparison.codec-pick .codec-title {
+  padding: 8px 12px;
+  border-top: 2px solid var(--codec-a);
+}
+.codec-comparison .codec-pick-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px 16px;
+  padding: 13px 12px;
+}
+.codec-comparison .codec-pick-fighter {
+  color: var(--codec-a);
+  font: 600 clamp(16px,4.5cqw,23px)/1.2 Arial,Helvetica,sans-serif;
+  overflow-wrap: anywhere;
+}
+.codec-comparison .codec-pick-detail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 7px;
+  color: var(--codec-b);
+  font: 500 13px/1.4 Arial,Helvetica,sans-serif;
+}
+.codec-comparison .codec-pick-separator { color: var(--codec-muted); }
+.codec-comparison .codec-pick-note {
+  padding: 9px 12px 11px;
+  border-top: 1px solid var(--codec-line);
+  color: var(--codec-muted);
+  font: 400 12px/1.4 Arial,Helvetica,sans-serif;
+  overflow-wrap: anywhere;
+}
+
+/* Codec portrait signal: identical display treatment on the cropped canvas
+   and its image fallback, on published pages and in Writer. No flicker. */
+.codec-comparison .codec-portrait { isolation: isolate; background: #101d15; }
+.codec-comparison .codec-portrait > img[data-portrait-source],
+.codec-comparison .codec-portrait > canvas.matlock-portrait-canvas {
+  filter: grayscale(1) contrast(1.16) brightness(.88) sepia(1) hue-rotate(78deg) saturate(1.5) blur(.42px);
+}
+.codec-comparison .codec-portrait:has(> img[data-portrait-source])::before,
+.codec-comparison .codec-portrait:has(> img[data-portrait-source])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.codec-comparison .codec-portrait:has(> img[data-portrait-source])::before {
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.27) 0 1px, transparent 1px 3px),
+    linear-gradient(to bottom, transparent 0 28%,rgba(104,214,149,.18) 29%,transparent 31% 60%,rgba(0,0,0,.23) 61% 63%,transparent 64% 80%,rgba(104,214,149,.13) 81%,transparent 83%);
+}
+.codec-comparison .codec-portrait:has(> img[data-portrait-source])::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27128%27%20height%3D%27128%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.84%20.68%27%20numOctaves%3D%272%27%20seed%3D%2723%27%2F%3E%3CfeColorMatrix%20type%3D%27saturate%27%20values%3D%270%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E");
+  background-size: 128px 128px;
+  opacity: .14;
+  mix-blend-mode: screen;
+}
+

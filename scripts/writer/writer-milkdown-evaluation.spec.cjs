@@ -133,6 +133,9 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="pick"]')).toHaveCount(13);
   await expect(page.locator('[data-writer-evaluation-graphic] .codec-tale')).toHaveCount(13);
   await expect(page.locator('[data-writer-evaluation-graphic] .codec-stats')).toHaveCount(13);
+  await expect(page.locator('[data-writer-evaluation-graphic] .codec-pick')).toHaveCount(13);
+  await expect(page.locator('[data-writer-evaluation-graphic] .article-pick-card')).toHaveCount(0);
+  expect((await page.locator('[data-writer-evaluation-graphic] .codec-comparison').allTextContents()).join(' ')).not.toMatch(/&(?:amp;)*#(?:0*39|x0*27);/i);
   await expect(page.locator('[data-writer-evaluation-graphic] .fight-compare-sleek,[data-writer-evaluation-graphic] .fight-stats-sleek')).toHaveCount(0);
   // Compare two distinct contracts: the saved HTML must be byte-for-byte
   // identical, and the preview must match the browser's interpretation of it.
@@ -156,6 +159,7 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   expect(initialExport.ids).toEqual(initialIds);
   expect(exactSections(initialExport.restored)).toEqual(sections);
   expect(initialExport.restored).toBe(body);
+  expect(await page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(body);
   await page.screenshot({ path: path.join(root, 'test-results', 'crepe-ufc335.png') });
   await page.evaluate(() => window.writerMilkdownEvaluation.selectFirstParagraphEnd());
   await page.keyboard.insertText(editText);
@@ -164,8 +168,10 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   expect(exactSections(edited.restored)).toEqual(sections);
   expect(await renderedMetadata()).toEqual(browserMetadata);
   expect(edited.restored).toContain(firstParagraph + editText);
+  expect(await page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(edited.restored);
   await page.evaluate(() => window.writerMilkdownEvaluation.rotateGraphics());
   const moved = restore(await page.evaluate(() => window.writerMilkdownEvaluation.markdown()));
+  expect(await page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(moved.restored);
   const rotatedIds = initialIds.slice(1).concat(initialIds[0]);
   expect(moved.ids).toEqual(rotatedIds);
   expect(exactSections(moved.restored)).toEqual(rotatedIds.map(id => blocks.get(id).code));
@@ -268,6 +274,10 @@ test('canonical Codec Tale, Stats and Pick renderers each edit one graphic and s
       expect(updated.ids).toEqual(initialIds);
       expect(exactSections(updated.restored)).toEqual(sections.map(code => code === originalBlock.code ? changedCode : code));
       expect(updated.restored).toBe(body.replace(originalBlock.code, changedCode));
+      // Export is derived from current document revisions, independently of
+      // the test-side oracle map. Graphic-only edits must trigger recovery.
+      expect(await page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(updated.restored);
+      await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.listenerState().lastExport)).toBe(updated.restored);
       expect(state.snapshot.activeSources).toEqual(graphicSources());
       await expect(page.locator('[data-writer-evaluation-graphic]').filter({hasText:'CREPE EVALUATION ONLY'})).toHaveCount(1);
     } finally {
@@ -279,6 +289,8 @@ test('canonical Codec Tale, Stats and Pick renderers each edit one graphic and s
     await page.keyboard.press('Control+z');
     await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.snapshot().activeSources)).toEqual(graphicSources());
     expect(restore(await page.evaluate(() => window.writerMilkdownEvaluation.markdown())).restored).toBe(body);
+    expect(await page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(body);
+    await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.listenerState().lastExport)).toBe(body);
     await expect(page.locator('[data-writer-evaluation-graphic]').filter({hasText:'CREPE EVALUATION ONLY'})).toHaveCount(0);
     console.log('CREPE_GRAPHIC_EDIT ' + JSON.stringify({type,exact:true,retainedGraphics:39,undo:true}));
   }

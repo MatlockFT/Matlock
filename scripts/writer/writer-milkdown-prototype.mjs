@@ -8,7 +8,7 @@ import { TextSelection } from '@milkdown/kit/prose/state';
 
 let editor, crepe, graphicSources = new Map();
 let graphicRevision = 0;
-let lastUpdate = null, updateCount = 0;
+let lastUpdate = null, lastExport = null, updateCount = 0, protectedMode = false;
 const lang = 'matlock-writer-graphic';
 const tokenPattern = /^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]$/;
 const graphicRemark = $remark('matlock-writer-graphic-remark', () => () => tree => {
@@ -100,7 +100,9 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
   if (crepe) await crepe.destroy();
   editor = undefined;
   lastUpdate = null;
+  lastExport = null;
   updateCount = 0;
+  protectedMode = protectedGraphics;
   graphicSources = new Map(sources.map(([id, code]) => [id, new Map([[0, code]])]));
   graphicRevision = 0;
   const root = document.getElementById('editor');
@@ -112,8 +114,11 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
     features: { [Crepe.Feature.Latex]: false, [Crepe.Feature.AI]: false }
   });
   if (protectedGraphics) crepe.editor.use(graphicRemark).use(graphicNode).use(graphicView);
-  crepe.on(listener => listener.markdownUpdated((_ctx, markdown) => {
+  crepe.on(listener => listener.markdownUpdated((ctx, markdown) => {
     lastUpdate = markdown;
+    // A graphic-only revision can leave the protected Markdown token unchanged.
+    // Export the current graphic payload rather than comparing only token text.
+    lastExport = exportWithDoc(markdown, ctx.get(Core.editorViewCtx).state.doc);
     updateCount++;
   }));
   await crepe.create();
@@ -126,6 +131,36 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
 }
 function markdown() { return crepe.getMarkdown(); }
 function normalized() { return editor.action(ctx => ctx.get(Core.serializerCtx)(ctx.get(Core.editorViewCtx).state.doc)); }
+
+// This is a transient editor adapter, not a second stored article format.
+// Resolve each protected token from the CURRENT document revision (including
+// undo/redo), then export the original Writer HTML. Fail closed on duplicates,
+// unresolved payloads or leaked experimental fences.
+function exportWithDoc(text, doc) {
+  if (!protectedMode) return text;
+  const active = new Map();
+  doc.descendants(node => {
+    if (node.type.name !== 'matlockWriterGraphic') return;
+    const token = node.attrs.token;
+    const id = tokenPattern.exec(token)?.[2];
+    const code = sourceFor(node);
+    if (!id || !code || active.has(id)) throw new Error('Invalid or duplicate protected graphic: ' + (id || token));
+    active.set(id, {token, code});
+  });
+  const seen = new Set();
+  const output = text.replace(/^(\x60{3,}|~{3,})matlock-writer-graphic[ \t]*\n([^\n]+)\n\1[ \t]*(?=\n|$)/gm, (whole, delimiter, token) => {
+    const id = tokenPattern.exec(token)?.[2];
+    const entry = active.get(id);
+    if (!entry || entry.token !== token || seen.has(id)) throw new Error('Unresolved protected token: ' + token);
+    seen.add(id);
+    return entry.code;
+  });
+  if (seen.size !== active.size || output.includes(lang)) throw new Error('Protected graphics did not round-trip');
+  return output;
+}
+function exportBody() {
+  return editor.action(ctx => exportWithDoc(markdown(), ctx.get(Core.editorViewCtx).state.doc));
+}
 function snapshot() {
   return editor.action(ctx => {
     const doc = ctx.get(Core.editorViewCtx).state.doc;
@@ -206,5 +241,5 @@ function domState() {
     };
   });
 }
-function listenerState() { return { lastUpdate, updateCount }; }
-window.writerMilkdownEvaluation = { mount, markdown, normalized, snapshot, selectFirstParagraphEnd, rotateGraphics, updateGraphic, listenerState, domState };
+function listenerState() { return { lastUpdate, lastExport, updateCount }; }
+window.writerMilkdownEvaluation = { mount, markdown, normalized, snapshot, selectFirstParagraphEnd, rotateGraphics, updateGraphic, listenerState, domState, exportBody };

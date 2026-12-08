@@ -1737,24 +1737,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   }
 
   function buildPickVisual(config) {
-    const fighter = String(config.fighter || '').trim();
-    const method = String(config.method || '').trim();
-    const round = String(config.round || '').trim();
-    const note = String(config.note || '').trim();
-    const result =
-      (method ? '<span class="article-pick-card__method">' + escapeHtml(method) + '</span>' : '') +
-      (method && round ? '<span class="article-pick-card__dot" aria-hidden="true"></span>' : '') +
-      (round ? '<span class="article-pick-card__round">' + escapeHtml(round) + '</span>' : '');
-    const inner =
-      '<aside class="article-pick-card article-pick-card--slim">' +
-        '<div class="article-pick-card__rule"><span>Matlock\'s Pick</span></div>' +
-        '<div class="article-pick-card__centerline">' +
-          '<strong class="article-pick-card__fighter">' + escapeHtml(fighter) + '</strong>' +
-          (result ? '<span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result">' + result + '</span>' : '') +
-        '</div>' +
-        (note ? '<p class="article-pick-card__note">' + escapeHtml(note) + '</p>' : '') +
-      '</aside>';
-    return structuredSection('pick', config, inner);
+    return structuredSection('pick', config, writerComparisonGraphics.pick(config));
   }
 
   function saveStructuredBlock(type, label, code) {

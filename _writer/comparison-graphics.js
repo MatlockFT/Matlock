@@ -1,7 +1,18 @@
 /* Canonical Codec comparison markup. Shared by Writer and opponent refresh.
    The existing saved fighter configurations supply every statistic. */
 function createWriterComparisonGraphics(escapeHtml) {
-  const esc = input => escapeHtml(String(input ?? ''));
+  // Existing source snapshots sometimes contain literal HTML entities in
+  // display strings. Decode only the small text-entity vocabulary and escape
+  // again for output. Never modify the canonical config or interpret markup.
+  const attr = input => escapeHtml(String(input ?? ''));
+  const display = input => String(input ?? '').replace(
+    /&(?:amp;)*(#0*39|#x0*27|apos|#0*34|#x0*22|quot|#0*38|#x0*26|amp|#0*160|#x0*a0|nbsp|lt|gt);/gi,
+    (_whole, entity) => {
+      const key = entity.toLowerCase();
+      if (key.startsWith('#')) return String.fromCodePoint(key[1] === 'x' ? parseInt(key.slice(2), 16) : Number(key.slice(1)));
+      return {apos:"'",quot:'"',amp:'&',nbsp:'\u00a0',lt:'<',gt:'>'}[key];
+    });
+  const esc = input => attr(display(input));
   const value = input => String(input ?? '').trim() || '—';
   const name = (input, side) => String(input || '').trim() || (side === 'a' ? 'Fighter A' : 'Fighter B');
   function rank(input) {
@@ -25,9 +36,9 @@ function createWriterComparisonGraphics(escapeHtml) {
     let picture = '';
     if (portrait) {
       const p = fighter.portrait || {x:50,y:50,zoom:100};
-      const initials = fighterName.split(/\s+/).filter(Boolean).slice(0, 2).map(word => [...word][0] || '').join('').toUpperCase();
+      const initials = display(fighterName).split(/\s+/).filter(Boolean).slice(0, 2).map(word => [...word][0] || '').join('').toUpperCase();
       picture = '<div class="codec-portrait" data-portrait-side="' + side + '">' +
-        (image ? '<img data-portrait-source src="' + esc(image) + '" alt="' + esc(fighterName) +
+        (image ? '<img data-portrait-source src="' + attr(image) + '" alt="' + esc(fighterName) +
           '" data-portrait-x="' + esc(p.x) + '" data-portrait-y="' + esc(p.y) + '" data-portrait-zoom="' + esc(p.zoom) + '">'
           : '<span class="codec-initials" aria-hidden="true">' + esc(initials) + '</span>') + '</div>';
     }
@@ -100,6 +111,20 @@ function createWriterComparisonGraphics(escapeHtml) {
         recentColumn('a', a, recentA) + recentColumn('b', b, recentB) + '</div>') : '') +
       opponentContext(config) + '</div>';
   }
-  return { stats, tale, opponentContext, replaceOpponentContext };
+  function pick(config) {
+    const fighter = String(config.fighter || '').trim();
+    const method = String(config.method || '').trim();
+    const round = String(config.round || '').trim();
+    const note = String(config.note || '').trim();
+    const details = (method ? '<span data-article-pick-method>' + esc(method) + '</span>' : '') +
+      (method && round ? '<span class="codec-pick-separator" aria-hidden="true">·</span>' : '') +
+      (round ? '<span data-article-pick-round>' + esc(round) + '</span>' : '');
+    return '<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick">' +
+      title("Matlock's Pick") + '<div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>' +
+      esc(fighter) + '</strong>' +
+      (details ? '<div class="codec-pick-detail" data-article-pick-detail>' + details + '</div>' : '') +
+      '</div>' + (note ? '<div class="codec-pick-note">' + esc(note) + '</div>' : '') + '</aside>';
+  }
+  return { stats, tale, pick, opponentContext, replaceOpponentContext };
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = createWriterComparisonGraphics;

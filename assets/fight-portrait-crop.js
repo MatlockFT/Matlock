@@ -111,6 +111,27 @@
     }
     context.clip();
     context.drawImage(img, left, top, drawWidth, drawHeight);
+    // Static analog signal breakup. Clip a few thin bands and shift only
+    // their horizontal image position; the saved crop remains untouched.
+    // No image readback, animation, or changes to legacy circular portraits.
+    if (frame.matches('.codec-portrait')) {
+      const bands = [[.29,.016,1.35],[.62,.022,-1.7],[.81,.012,.8]];
+      for (const [yRatio, hRatio, displacement] of bands) {
+        const y = frameHeight * yRatio;
+        const h = Math.max(1, frameHeight * hRatio);
+        const shift = Math.max(-2.4, Math.min(2.4, displacement * frameWidth / 132));
+        context.save();
+        context.beginPath();
+        context.rect(0, y, frameWidth, h);
+        context.clip();
+        context.clearRect(0, y, frameWidth, h);
+        context.drawImage(img, left + shift, top, drawWidth, drawHeight);
+        context.restore();
+      }
+      canvas.dataset.portraitSignal = 'codec';
+    } else {
+      delete canvas.dataset.portraitSignal;
+    }
     context.restore();
 
     canvas.dataset.portraitRender = JSON.stringify({

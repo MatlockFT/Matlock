@@ -153,12 +153,23 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test scripts/writer/writer-preview-embeds.spec.cjs scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-qa-regressions.spec.cjs scripts/writer/writer-video-hybrid.spec.cjs scripts/writer/writer-members-stats.spec.cjs --workers=1 --reporter=line
 
-      # Branch-only evaluation; no package changes or production installation.
+  # Isolate the read-only Crepe experiment from baseline Writer checks.
+  crepe-evaluation:
+    if: github.event_name == 'pull_request' && github.head_ref == 'experiment/writer-milkdown-20261207'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+
       - name: Evaluate Crepe 7.24 source preservation on a read-only article copy
-        if: github.event_name == 'pull_request' && github.head_ref == 'experiment/writer-milkdown-20261207'
         run: |
           npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.55.0 @milkdown/kit@7.24.0 @milkdown/crepe@7.24.0 esbuild@0.25.12
           npm ls @milkdown/crepe @milkdown/kit @milkdown/core --depth=2
+          npx playwright install --with-deps chromium
           npx playwright test scripts/writer/writer-milkdown-evaluation.spec.cjs --workers=1 --reporter=line
 
       - name: Audit experimental editor dependencies separately
