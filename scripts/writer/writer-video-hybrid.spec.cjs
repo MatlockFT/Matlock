@@ -1,4 +1,4 @@
-const {test,expect}=require('@playwright/test');
+const {test,expect}=require('./writer-markdown-test.cjs');
 const {startWriterFixture}=require('./writer-preview-fixture.cjs');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const auth='https://mmamatlock-writer-auth.fighttalkmma.workers.dev';

@@ -422,6 +422,7 @@ async function githubFetch(path, options = {}, requireAuth = false) {
       setWriterRoute(mode, { path: path || currentPath, replace: replaceRoute });
     }
     restoreWriterPosition();
+    requestDefaultCrepe();
   }
 
   function localKey() { return `matlock-writer:${currentPath || 'new'}`; }

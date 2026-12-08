@@ -19,10 +19,14 @@ test.beforeEach(async({page},testInfo)=>{
  // a different dirty draft is open is invalid: pagehide correctly saves it.
  const body=testInfo.title.startsWith('full UFC 335')
    ? fullBody : 'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n';
- await page.addInitScript(body=>{
+ await page.addInitScript(({body,defaults})=>{
+  if(!defaults){
+   if(!localStorage.getItem('matlock-writer:editor-mode'))localStorage.setItem('matlock-writer:editor-mode','markdown');
+   if(!localStorage.getItem('mma-writer-view-mode'))localStorage.setItem('mma-writer-view-mode','split');
+  }
   if(localStorage.getItem('matlock-writer:new'))return;
   localStorage.setItem('matlock-writer:new',JSON.stringify({title:'Crepe integration QA',filename:'2026-12-07-crepe-qa.md',body,htmlBlocks:[],currentPath:'',currentSha:'',currentPublished:false,savedAt:Date.now()}));
- },body);
+ },{body,defaults:testInfo.title.startsWith('default visual')});
 });
 async function openVisual(page){
  await page.goto(fixture.origin+'/write/?new=1');
@@ -390,4 +394,124 @@ test('visual editor theme defaults dark and toggles independently of article pre
  await expect(root).toHaveAttribute('data-crepe-theme','light');
  await expect(theme).toHaveText('Editor: Light');
  await expect(page.locator('#writer-body')).toHaveValue(before);
+});
+
+
+test('default visual mode opens the article automatically in Write without loading in the library',async({page})=>{
+ const requests=[];
+ page.on('request',r=>{if(r.url().includes('/assets/writer-crepe/'))requests.push(r.url())});
+ await page.route('https://api.github.com/**',route=>{
+  const url=new URL(route.request().url());
+  const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization,content-type,accept,x-github-api-version','access-control-allow-methods':'GET,OPTIONS'};
+  if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+  return route.fulfill({status:200,headers,body:url.pathname.endsWith('/contents/_posts')?'[]':'{}'});
+ });
+ await page.goto(fixture.origin+'/write/');
+ await expect(page.locator('[data-library-view]')).toBeVisible();
+ await expect(page.locator('[data-library-resume-local]')).toBeVisible();
+ expect(requests).toEqual([]);
+ await page.locator('[data-library-resume-local]').click();
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ await expect(source).toBeHidden();
+ await expect(page.locator('[data-workspace]')).toHaveAttribute('data-view-mode','write');
+ await expect(page.locator('.writer-preview-pane')).toBeHidden();
+ await expect(page.locator('.writer-preview-controls')).toBeHidden();
+ await expect(page.locator('[data-writer-crepe-root]')).toHaveAttribute('data-crepe-theme','dark');
+ await expect(root.locator('[data-writer-crepe-graphic]')).toHaveCount(3);
+ await expect(page.locator('[data-tool="tale"]')).toBeVisible();
+ await expect(page.locator('[data-autocorrect-toggle]')).toBeHidden();
+ const before=await source.inputValue();
+ await page.locator('[data-view="split"]').click();
+ await expect(page.locator('.writer-preview-pane')).toBeVisible();
+ await expect(page.locator('.writer-preview-controls')).toBeVisible();
+ await page.locator('[data-view="write"]').click();
+ await expect(root).toBeVisible();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(source).toBeVisible();
+ await expect(source).toHaveValue(before);
+ await expect(page.locator('[data-autocorrect-toggle]')).toBeVisible();
+ await page.reload();
+ await expect(source).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeEnabled();
+ expect(await page.evaluate(()=>localStorage.getItem('matlock-writer:editor-mode'))).toBe('markdown');
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(root).toBeVisible();
+ await page.reload();
+ await expect(root).toBeVisible({timeout:30000});
+ await expect(source).toHaveValue(before);
+});
+
+test('default visual mode preserves the source if the automatic asset load fails',async({page})=>{
+ await page.route('**/assets/writer-crepe/editor.js',route=>route.abort());
+ await page.goto(fixture.origin+'/write/?new=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ const source=page.locator('#writer-body');
+ const before=await source.inputValue();
+ await expect(page.locator('[data-toast]')).toContainText('Visual editor unavailable');
+ await expect(source).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeEnabled();
+ await expect(source).toHaveValue(before);
+ expect(await page.evaluate(()=>localStorage.getItem('matlock-writer:editor-mode'))).toBeNull();
+});
+
+test('default visual mode does not overwrite Markdown edits made during a slow load',async({page})=>{
+ let release;
+ const hold=new Promise(resolve=>release=resolve);
+ let requested=false;
+ await page.route('**/assets/writer-crepe/editor.js',async route=>{requested=true;await hold;await route.continue();});
+ await page.goto(fixture.origin+'/write/?new=1');
+ await expect.poll(()=>requested).toBe(true);
+ const source=page.locator('#writer-body');
+ const before=await source.inputValue();
+ const changed=before.replace('Opening paragraph.','Opening paragraph. Slow-load edit.');
+ await source.fill(changed);
+ release();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeEnabled({timeout:30000});
+ await expect(source).toBeVisible();
+ await expect(source).toHaveValue(changed);
+ await expect(page.locator('[data-writer-crepe-root]')).toBeHidden();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('[data-writer-crepe-root] .ProseMirror')).toBeVisible({timeout:30000});
+ await expect(source).toHaveValue(changed);
+});
+
+test('default visual mode supports an empty new article',async({page})=>{
+ await page.addInitScript(()=>localStorage.removeItem('matlock-writer:new'));
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror');
+ await expect(root).toBeVisible({timeout:30000});
+ await expect(page.locator('#writer-body')).toHaveValue('');
+ await root.click();
+ await page.keyboard.insertText('New visual article.');
+ await expect(page.locator('#writer-body')).toHaveValue(/New visual article\./);
+});
+
+
+test('default visual mode keeps split panes inside a short desktop viewport with details open',async({page})=>{
+ await page.setViewportSize({width:1920,height:1080});
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror');
+ await expect(root).toBeVisible({timeout:30000});
+ await page.locator('[data-view="split"]').click();
+ const details=page.locator('.writer-article-details');
+ if(!(await details.evaluate(el=>el.open)))await details.locator(':scope > summary').click();
+ const advanced=details.locator('.writer-meta-advanced');
+ if(!(await advanced.evaluate(el=>el.open)))await advanced.locator(':scope > summary').click();
+ for(const height of [1080,820,720]){
+  await page.setViewportSize({width:1920,height});
+  await expect.poll(async()=>page.evaluate(()=>{
+   const w=document.querySelector('[data-workspace]').getBoundingClientRect();
+   const e=document.querySelector('.writer-editor-pane').getBoundingClientRect();
+   const p=document.querySelector('.writer-preview-pane').getBoundingClientRect();
+   return Math.max(w.bottom,e.bottom,p.bottom)-innerHeight;
+  })).toBeLessThanOrEqual(2);
+  const geometry=await page.evaluate(()=>{
+   const e=document.querySelector('.writer-editor-pane').getBoundingClientRect();
+   const p=document.querySelector('.writer-preview-pane').getBoundingClientRect();
+   return {editor:e.height,preview:p.height};
+  });
+  expect(Math.abs(geometry.editor-geometry.preview)).toBeLessThanOrEqual(3);
+  expect(geometry.editor).toBeGreaterThan(120);
+ }
 });

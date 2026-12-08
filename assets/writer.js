@@ -2829,6 +2829,7 @@ async function githubFetch(path, options = {}, requireAuth = false) {
       setWriterRoute(mode, { path: path || currentPath, replace: replaceRoute });
     }
     restoreWriterPosition();
+    requestDefaultCrepe();
   }
 
   function localKey() { return `matlock-writer:${currentPath || 'new'}`; }
@@ -7564,7 +7565,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     });
   }
 
-  // Opt-in visual projection; never a second stored article format.
+  // Visual-first Writer; never a second stored article format.
   const crepeToggle = app.querySelector('[data-writer-crepe-toggle]');
   const crepeRoot = app.querySelector('[data-writer-crepe-root]');
   const crepeThemeToggle = app.querySelector('[data-writer-crepe-theme-toggle]');
@@ -7586,6 +7587,36 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   crepeThemeToggle?.addEventListener('click',()=>setCrepeTheme(crepeRoot.dataset.crepeTheme==='dark'?'light':'dark',{persist:true}));
   let crepeSession = null, crepeLoading = false, crepeGeneration = 0, crepeDialogWrite = false;
   let pendingCrepeInsertion = null;
+  const CREPE_MODE_KEY='matlock-writer:editor-mode';
+  let preferredEditorMode='visual';
+  try {if(localStorage.getItem(CREPE_MODE_KEY)==='markdown')preferredEditorMode='markdown';} catch {}
+  let pendingDefaultCrepe=false;
+  function chooseEditorMode(mode) {
+    preferredEditorMode=mode==='markdown'?'markdown':'visual';
+    try {localStorage.setItem(CREPE_MODE_KEY,preferredEditorMode);} catch {}
+  }
+  function maybeEnterDefaultCrepe() {
+    if (!pendingDefaultCrepe || crepeLoading || crepeSession ||
+        preferredEditorMode!=='visual' || editorView.hidden ||
+        !app.dataset.writerLayoutReady || workspace.dataset.viewMode==='preview' ||
+        app.querySelector('dialog[open]')) return;
+    pendingDefaultCrepe=false;
+    void enterCrepe({automatic:true});
+  }
+  function requestDefaultCrepe() {
+    if (preferredEditorMode!=='visual' || crepeSession) return;
+    pendingDefaultCrepe=true;
+    window.requestAnimationFrame(maybeEnterDefaultCrepe);
+  }
+  function keepCurrentMarkdown() {
+    pendingDefaultCrepe=false;
+    if (!crepeSession && crepeLoading) ++crepeGeneration;
+  }
+  window.addEventListener('matlock-writer:layout-ready',maybeEnterDefaultCrepe);
+  // Do not switch surfaces underneath an author using a slow-loading draft.
+  bodyEditor.addEventListener('pointerdown',keepCurrentMarkdown);
+  bodyEditor.addEventListener('input',keepCurrentMarkdown);
+  app.addEventListener('close',()=>window.requestAnimationFrame(maybeEnterDefaultCrepe),true);
   const crepeStructuredTools = new Set(['tale','stats','prediction']);
   function prepareCrepeInsertion(type) {
     pendingCrepeInsertion = null;
@@ -7643,6 +7674,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   }
   const equalCrepeState = (a,b) => a.body === b.body && JSON.stringify(a.blocks) === JSON.stringify(b.blocks);
   function leaveCrepe(message = '') {
+    pendingDefaultCrepe=false;
     ++crepeGeneration;
     const session = crepeSession;
     crepeSession = null;
@@ -7650,11 +7682,13 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     bodyEditor.hidden = false;
     if (crepeRoot) crepeRoot.hidden = true;
     if (crepeThemeToggle) crepeThemeToggle.hidden = true;
-    if (crepeToggle) { crepeToggle.textContent='Visual editor'; crepeToggle.setAttribute('aria-pressed','false'); }
+    app.dataset.writerEditorMode='markdown';
+    if (crepeToggle) { crepeToggle.textContent='Visual editor'; crepeToggle.setAttribute('aria-pressed','false'); crepeToggle.title='Switch to visual editing'; }
     if (session) {
       crepeLoading = true; crepeToggle.disabled = true;
       void session.api.unmount().catch(console.error).finally(()=>{
         crepeRoot.replaceChildren(); crepeLoading=false; crepeToggle.disabled=false;
+        maybeEnterDefaultCrepe();
       });
     }
     if (message) showToast(message,6500);
@@ -7710,19 +7744,23 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     document.head.append(css);
     return crepeThemePromise;
   }
-  async function enterCrepe() {
+  async function enterCrepe({automatic=false} = {}) {
     if (crepeSession || crepeLoading || !crepeRoot || editorView.hidden) return;
     const initial=canonicalCrepeState();
     if (initial.blocks.some(b=>!b.code || !['tale','stats','pick'].includes(structuredMeta(b.code)?.type)) ||
         new Set(initial.blocks.map(b=>b.id)).size!==initial.blocks.length) {
-      showToast('Visual preview supports Tale, Stats and Pick graphics. Markdown remains available.',6000); return;
+      app.dataset.writerEditorMode='markdown';
+      showToast('This article contains unsupported or unresolved graphics. Opened in Markdown to preserve its contents.',6500); return;
     }
     const generation=++crepeGeneration;
     crepeLoading=true; crepeToggle.disabled=true;
+    app.dataset.writerEditorMode='loading';
+    crepeToggle.textContent='Loading…';
     let api;
     try {
       const [module] = await Promise.all([import('/assets/writer-crepe/editor.js'), loadCrepeTheme()]);
-      if (generation!==crepeGeneration || editorView.hidden || !equalCrepeState(initial,canonicalCrepeState())) return;
+      if (generation!==crepeGeneration || editorView.hidden || !equalCrepeState(initial,canonicalCrepeState()) ||
+          (automatic && (workspace.dataset.viewMode==='preview' || app.querySelector('dialog[open]')))) return;
       crepeRoot.hidden=false; crepeRoot.style.visibility='hidden';
       api=await module.open(crepeRoot,initial.body,initial.blocks.map(b=>[b.id,b.code]),{
         onChange: next=>applyCrepeChange(generation,next),
@@ -7732,11 +7770,13 @@ function insertBlock(text, { preserveScroll = false } = {}) {
           else showToast(error.message,5000);
         }
       });
-      if (generation!==crepeGeneration || editorView.hidden || !equalCrepeState(initial,canonicalCrepeState()) || !equalCrepeState(initial,api.readState())) {
+      if (generation!==crepeGeneration || editorView.hidden || !equalCrepeState(initial,canonicalCrepeState()) || !equalCrepeState(initial,api.readState()) ||
+          (automatic && (workspace.dataset.viewMode==='preview' || app.querySelector('dialog[open]')))) {
         await api.unmount(); return;
       }
       crepeSession={api,state:initial}; bodyEditor.hidden=true; app.dataset.crepeActive='true';
-      crepeRoot.style.visibility=''; crepeToggle.textContent='Markdown editor'; crepeToggle.setAttribute('aria-pressed','true');
+      app.dataset.writerEditorMode='visual';
+      crepeRoot.style.visibility=''; crepeToggle.textContent='Markdown editor'; crepeToggle.title='Switch to Markdown editing'; crepeToggle.setAttribute('aria-pressed','true');
       if (crepeThemeToggle) crepeThemeToggle.hidden=false;
       if (workspace.dataset.viewMode==='preview') app.querySelector('[data-view="write"]')?.click();
     } catch(error) {
@@ -7744,15 +7784,19 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       if(api) await api.unmount().catch(()=>{});
       showToast('Visual editor unavailable. Markdown is unchanged.',6000);
     } finally {
-      if (!crepeSession) {crepeRoot.hidden=true;crepeRoot.style.visibility='';crepeRoot.replaceChildren();bodyEditor.hidden=false;}
-      crepeLoading=false;crepeToggle.disabled=false;
+      if (!crepeSession) {crepeRoot.hidden=true; crepeRoot.style.visibility=''; crepeRoot.replaceChildren(); bodyEditor.hidden=false; app.dataset.writerEditorMode='markdown'; crepeToggle.textContent='Visual editor';}
+      crepeLoading=false; crepeToggle.disabled=false;
+      maybeEnterDefaultCrepe();
     }
   }
-  // Expose the optional editor in every normal Writer route. Loading it
-  // still requires an explicit click, so Markdown remains the default.
+  // Every article offers both modes; explicit mode choices are remembered.
   if (crepeToggle && crepeRoot) {
     crepeToggle.hidden=false;
-    crepeToggle.addEventListener('click',()=>crepeSession?leaveCrepe():void enterCrepe());
+    crepeToggle.addEventListener('click',()=>{
+      pendingDefaultCrepe=false;
+      if(crepeSession) {chooseEditorMode('markdown'); leaveCrepe();}
+      else {chooseEditorMode('visual'); void enterCrepe();}
+    });
     crepeRoot.addEventListener('writer-crepe:edit',event=>{
       guardCrepeHost();
       const id=event.detail?.token?.match(/#([A-Za-z0-9_-]+)\]$/)?.[1];
@@ -7771,8 +7815,10 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     // Only the existing structured tools are integrated at this stage.
     // Other cursor-based tools must not use the hidden source caret.
     app.addEventListener('click',event=>{
-      const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete]');
-      if(crepeSession && control && !crepeStructuredTools.has(control.dataset.tool)) {
+      const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete],[data-wordtool],[data-wordtools-outline-offset]');
+      const layoutTool=control && ['focus','fullscreen'].includes(control.dataset.wordtool);
+      if(!crepeSession && control && !layoutTool) keepCurrentMarkdown();
+      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool)) {
         event.stopImmediatePropagation(); event.preventDefault();
         showToast('Switch to Markdown editor to use this insertion tool.');
       }
@@ -7802,6 +7848,8 @@ Object.values(fields).forEach(el => {
   app.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
     workspace.dataset.viewMode = button.dataset.view;
     app.querySelectorAll('[data-view]').forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));
+    app.dataset.writerView=button.dataset.view;
+    if(button.dataset.view!=='preview') window.requestAnimationFrame(maybeEnterDefaultCrepe);
   }));
   app.querySelectorAll('[data-preview-size]').forEach(button => button.addEventListener('click', () => {
     previewFrame.dataset.previewSize = button.dataset.previewSize;
