@@ -318,3 +318,76 @@ test('visual graphic insertion cancellation leaves article and undo history unch
  await page.keyboard.press('Control+z');
  await expect(page.locator('#writer-body')).toHaveValue(before);
 });
+
+
+test('article details span the entire workspace in every view and keep all fields usable',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto(fixture.origin+'/write/?new=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ const details=page.locator('.writer-article-details'),workspace=page.locator('[data-workspace]');
+ if(!(await details.evaluate(el=>el.open))) await details.locator(':scope > summary').click();
+ await expect(details.locator('[data-field="title"]')).toBeVisible();
+ await expect(details.locator('[data-field="category"]')).toBeVisible();
+ const compare=async()=>{
+  const d=await details.boundingBox(),w=await workspace.boundingBox();
+  expect(Math.abs(d.x-w.x)).toBeLessThanOrEqual(2);
+  expect(Math.abs(d.width-w.width)).toBeLessThanOrEqual(2);
+  expect(w.y).toBeGreaterThanOrEqual(d.y+d.height-1);
+  expect(w.height).toBeGreaterThan(200);
+ };
+ for(const view of ['split','write','preview']){
+  await page.locator('[data-view="'+view+'"]').click();
+  await compare();
+ }
+ await page.locator('[data-field="title"]').fill('Full width article details QA');
+ await page.locator('[data-field="description"]').fill('Readable description.');
+ await page.locator('[data-field="category"]').fill('News');
+ await page.locator('[data-field="tags"]').fill('Writer QA, MMA');
+ await expect(page.locator('#writer-preview-title')).toHaveText('Full width article details QA');
+ const advanced=details.locator('.writer-meta-advanced');
+ if(!(await advanced.evaluate(el=>el.open))) await advanced.locator(':scope > summary').click();
+ await expect(details.locator('[data-field="imagePath"]')).toBeVisible();
+ await expect(details.locator('[data-field="filename"]')).toBeVisible();
+ await details.locator('[data-field="imageAlt"]').fill('Featured image description');
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).imageAlt)).toBe('Featured image description');
+ await compare();
+ await page.locator('[data-view="split"]').click();
+ await page.setViewportSize({width:390,height:844});
+ await expect(details).toBeVisible();
+ const geometry=await details.evaluate(el=>({right:el.getBoundingClientRect().right,left:el.getBoundingClientRect().left,width:innerWidth}));
+ expect(geometry.left).toBeGreaterThanOrEqual(-1);
+ expect(geometry.right).toBeLessThanOrEqual(geometry.width+1);
+ await details.locator(':scope > summary').click();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('[data-field="title"]')).toHaveValue('Full width article details QA');
+});
+
+test('visual editor theme defaults dark and toggles independently of article preview without source changes',async({page})=>{
+ const before=await openVisual(page);
+ const root=page.locator('[data-writer-crepe-root]');
+ const theme=page.locator('[data-writer-crepe-theme-toggle]');
+ const preview=page.locator('[data-preview-frame]');
+ const initialPreview=await preview.getAttribute('data-preview-theme');
+ const configs=await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig));
+ await expect(root).toHaveAttribute('data-crepe-theme','dark');
+ await expect(theme).toHaveText('Editor: Dark');
+ await expect(root).toHaveCSS('background-color','rgb(16, 16, 16)');
+ expect(await root.locator('.milkdown').evaluate(el=>getComputedStyle(el).getPropertyValue('--crepe-color-background').trim())).toBe('#101010');
+ await theme.click();
+ await expect(root).toHaveAttribute('data-crepe-theme','light');
+ await expect(theme).toHaveText('Editor: Light');
+ await expect(root).toHaveCSS('background-color','rgb(255, 255, 255)');
+ await expect(preview).toHaveAttribute('data-preview-theme',initialPreview);
+ await page.locator('[data-preview-theme-toggle]').click();
+ await expect(root).toHaveAttribute('data-crepe-theme','light');
+ expect(await preview.getAttribute('data-preview-theme')).not.toBe(initialPreview);
+ expect(await page.locator('#writer-body').inputValue()).toBe(before);
+ expect(await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig))).toEqual(configs);
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(theme).toBeHidden();
+ await page.reload();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(root).toHaveAttribute('data-crepe-theme','light');
+ await expect(theme).toHaveText('Editor: Light');
+ await expect(page.locator('#writer-body')).toHaveValue(before);
+});

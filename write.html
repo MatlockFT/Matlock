@@ -190,7 +190,8 @@ page_scripts:
           <button type="button" data-preview-size="mobile" aria-pressed="false">Mobile</button>
         </div>
         <button class="writer-preview-theme-toggle" type="button" data-writer-crepe-toggle aria-pressed="false" hidden>Visual editor</button>
-        <button class="writer-preview-theme-toggle" type="button" data-preview-theme-toggle aria-pressed="false" aria-label="Use dark preview" title="Switch preview to dark mode">Dark</button>
+        <button class="writer-preview-theme-toggle" type="button" data-writer-crepe-theme-toggle aria-pressed="true" aria-label="Use light editor" hidden>Editor: Dark</button>
+        <button class="writer-preview-theme-toggle" type="button" data-preview-theme-toggle aria-pressed="false" aria-label="Use dark preview" title="Switch preview to dark mode">Preview: Light</button>
         <button class="writer-preview-theme-toggle writer-autocorrect-toggle" type="button" data-autocorrect-toggle aria-pressed="true" aria-label="Auto-correct is on" title="Fix common live-typing mistakes and recognize fighter names in this article">Auto-correct</button>
         <span class="writer-autocorrect-status" data-autocorrect-status aria-live="polite"></span>
         <details class="writer-mode-more" data-writer-mode-more>
@@ -202,86 +203,103 @@ page_scripts:
       </div>
     </div>
 
-    <div class="writer-workspace" data-workspace data-view-mode="split">
-      <section class="writer-editor-pane" aria-label="Article editor">
-        <details class="writer-meta" open>
-          <summary><span>Article details</span><span class="writer-meta-summary" data-meta-summary>Title, publishing and media</span></summary>
-          <div class="writer-meta-core">
+    <details class="writer-meta writer-article-details" open>
+      <summary><span>Article details</span><span class="writer-meta-summary" data-meta-summary>Title, publishing and media</span></summary>
+      <div class="writer-meta-panel">
+        <div class="writer-meta-core">
+          <section class="writer-meta-section writer-meta-identity" aria-label="Article">
+            <h3>Article</h3>
             <label class="writer-field writer-field-title">
-              <span>Title <em data-title-count>0</em></span>
-              <input type="text" data-field="title" maxlength="140" placeholder="UFC 332: ...">
+            <span>Title <em data-title-count>0</em></span>
+            <input type="text" data-field="title" maxlength="140" placeholder="UFC 332: ...">
             </label>
             <label class="writer-field writer-field-description">
-              <span>Description <em data-description-count>0 / 160</em></span>
-              <textarea data-field="description" rows="2" maxlength="220" placeholder="One clean sentence describing the article."></textarea>
+            <span>Description <em data-description-count>0 / 160</em></span>
+            <textarea data-field="description" rows="2" maxlength="220" placeholder="One clean sentence describing the article."></textarea>
             </label>
+          </section>
+          <section class="writer-meta-section writer-meta-classification" aria-label="Classification">
+            <h3>Classification</h3>
             <label class="writer-field">
-              <span>Created</span>
-              <input type="date" data-field="date" readonly title="The date this draft was started; does not determine publication order.">
-            </label>
-            <label class="writer-field">
-              <span>Published</span>
-              <input type="text" data-publication-date readonly value="Set on first publish" title="Assigned automatically on first publication and preserved on later edits.">
-            </label>
-            <label class="writer-field">
-              <span>Category</span>
-              <input type="text" data-field="category" list="writer-categories" placeholder="Breakdown">
-              <datalist id="writer-categories">
-                <option value="Breakdown"></option><option value="Opinion"></option><option value="News"></option><option value="History"></option><option value="Results"></option>
-              </datalist>
+            <span>Category</span>
+            <input type="text" data-field="category" list="writer-categories" placeholder="Breakdown">
+            <datalist id="writer-categories">
+              <option value="Breakdown"></option><option value="Opinion"></option><option value="News"></option><option value="History"></option><option value="Results"></option>
+            </datalist>
             </label>
             <label class="writer-field writer-field-tags">
-              <span>Tags <small>comma separated</small></span>
-              <input type="text" data-field="tags" placeholder="UFC 332, Fighter Name, Lightweight">
+            <span>Tags <small>comma separated</small></span>
+            <input type="text" data-field="tags" placeholder="UFC 332, Fighter Name, Lightweight">
+            </label>
+          </section>
+          <section class="writer-meta-section writer-meta-publication" aria-label="Publication">
+            <h3>Publication</h3>
+            <label class="writer-field">
+            <span>Created</span>
+            <input type="date" data-field="date" readonly title="The date this draft was started; does not determine publication order.">
+            </label>
+            <label class="writer-field">
+            <span>Published</span>
+            <input type="text" data-publication-date readonly value="Set on first publish" title="Assigned automatically on first publication and preserved on later edits.">
             </label>
             <label class="writer-members-toggle" title="Select before the first save. The full article is stored privately; the public site shows a locked listing.">
-              <input type="checkbox" data-field="membersOnly">
-              <span>Members only</span>
+            <input type="checkbox" data-field="membersOnly">
+            <span>Members only</span>
             </label>
-          </div>
-
-          <details class="writer-meta-advanced">
-            <summary><span>Publishing &amp; media</span><span class="writer-meta-advanced-hint">Image, filename, schedule, options</span></summary>
-            <div class="writer-meta-advanced-grid">
-              <label class="writer-field writer-field-featured">
-                <span>Featured image</span>
-                <div class="writer-image-row">
-                  <input type="text" data-field="imagePath" placeholder="/assets/uploads/articles/YYYY/MM/article-slug/cover.jpg">
-                  <label class="writer-file-button">Choose image<input type="file" data-image-file accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>
-                  <button class="writer-button writer-button-subtle" type="button" data-upload-image disabled>Upload</button>
-                </div>
-              </label>
-              <label class="writer-field writer-field-alt">
-                <span>Image alt text</span>
-                <input type="text" data-field="imageAlt" placeholder="Describe the featured image">
-              </label>
-              <label class="writer-field">
-                <span>Image crop focus</span>
-                <select data-field="imagePosition">
-                  <option value="center center">Center</option><option value="center top">Top</option><option value="center bottom">Bottom</option><option value="left center">Left</option><option value="right center">Right</option>
-                </select>
-              </label>
-              <label class="writer-field">
-                <span>Filename <small>permanent</small></span>
-                <input type="text" data-field="filename" spellcheck="false" placeholder="2026-09-16-my-article.md">
-              </label>
-              <label class="writer-field writer-schedule-field">
-                <span>Schedule publication <small>checked every ~15 minutes</small></span>
-                <input type="datetime-local" data-field="publishAt">
-              </label>
-              <label class="writer-field writer-news-feature-field">
-                <span>News lead until <small>your local time</small></span>
-                <input type="datetime-local" data-field="newsFeatureUntil">
-              </label>
-            </div>
+          </section>
+        </div>
+        <details class="writer-meta-advanced">
+          <summary><span>Publishing &amp; media</span><span class="writer-meta-advanced-hint">Featured image, scheduling and options</span></summary>
+          <div class="writer-meta-advanced-grid">
+          <section class="writer-meta-section writer-meta-media" aria-label="Featured image">
+            <h3>Featured image</h3>
+            <label class="writer-field writer-field-featured">
+              <span>Featured image</span>
+              <div class="writer-image-row">
+                <input type="text" data-field="imagePath" placeholder="/assets/uploads/articles/YYYY/MM/article-slug/cover.jpg">
+                <label class="writer-file-button">Choose image<input type="file" data-image-file accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>
+                <button class="writer-button writer-button-subtle" type="button" data-upload-image disabled>Upload</button>
+              </div>
+            </label>
+            <label class="writer-field writer-field-alt">
+              <span>Image alt text</span>
+              <input type="text" data-field="imageAlt" placeholder="Describe the featured image">
+            </label>
+            <label class="writer-field">
+              <span>Image crop focus</span>
+              <select data-field="imagePosition">
+                <option value="center center">Center</option><option value="center top">Top</option><option value="center bottom">Bottom</option><option value="left center">Left</option><option value="right center">Right</option>
+              </select>
+            </label>
+          </section>
+          <section class="writer-meta-section writer-meta-settings" aria-label="Publishing settings">
+            <h3>Publishing settings</h3>
+            <label class="writer-field">
+              <span>Filename <small>permanent</small></span>
+              <input type="text" data-field="filename" spellcheck="false" placeholder="2026-09-16-my-article.md">
+            </label>
+            <label class="writer-field writer-schedule-field">
+              <span>Schedule publication <small>checked every ~15 minutes</small></span>
+              <input type="datetime-local" data-field="publishAt">
+            </label>
+            <label class="writer-field writer-news-feature-field">
+              <span>News lead until <small>your local time</small></span>
+              <input type="datetime-local" data-field="newsFeatureUntil">
+            </label>
             <div class="writer-flags">
-              <label><input type="checkbox" data-field="showToc"> Table of contents</label>
-              <label><input type="checkbox" data-field="spoilerWarning"> Spoiler warning</label>
-              <label><input type="checkbox" data-field="pinned"> Pin article</label>
-              <label><input type="checkbox" data-field="newsFeature"> Feature as News lead</label>
+            <label><input type="checkbox" data-field="showToc"> Table of contents</label>
+            <label><input type="checkbox" data-field="spoilerWarning"> Spoiler warning</label>
+            <label><input type="checkbox" data-field="pinned"> Pin article</label>
+            <label><input type="checkbox" data-field="newsFeature"> Feature as News lead</label>
             </div>
-          </details>
+          </section>
+          </div>
         </details>
+      </div>
+    </details>
+
+    <div class="writer-workspace" data-workspace data-view-mode="split">
+      <section class="writer-editor-pane" aria-label="Article editor">
 
         <div class="writer-toolbar" role="toolbar" aria-label="Formatting and article blocks">
           <div class="writer-toolbar-group">
@@ -314,7 +332,7 @@ page_scripts:
         <p class="writer-crepe-note">Graphics insert below the selected block. Use Markdown editor for media and other tools.</p>
         <div class="writer-editor-dropzone" data-editor-dropzone>
           <textarea id="writer-body" class="writer-body-editor" data-field="body" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Start writing…  Try /stats, /tale, /pick, /video, /youtube, /tweet, /image, /html or /source"></textarea>
-          <div class="writer-crepe-root" data-writer-crepe-root hidden aria-label="Visual article editor"></div>
+          <div class="writer-crepe-root" data-writer-crepe-root data-crepe-theme="dark" hidden aria-label="Visual article editor"></div>
           <div class="writer-drop-hint" data-drop-hint hidden>Drop image or video to upload and insert at the cursor</div>
         </div>
 

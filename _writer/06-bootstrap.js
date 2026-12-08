@@ -51,6 +51,23 @@
   // Opt-in visual projection; never a second stored article format.
   const crepeToggle = app.querySelector('[data-writer-crepe-toggle]');
   const crepeRoot = app.querySelector('[data-writer-crepe-root]');
+  const crepeThemeToggle = app.querySelector('[data-writer-crepe-theme-toggle]');
+  function setCrepeTheme(theme, {persist=false} = {}) {
+    const next=theme==='light'?'light':'dark';
+    if(crepeRoot) crepeRoot.dataset.crepeTheme=next;
+    if(crepeThemeToggle) {
+      const dark=next==='dark';
+      crepeThemeToggle.textContent=dark?'Editor: Dark':'Editor: Light';
+      crepeThemeToggle.setAttribute('aria-pressed',String(dark));
+      crepeThemeToggle.setAttribute('aria-label',dark?'Use light editor':'Use dark editor');
+      crepeThemeToggle.title=dark?'Switch visual editor to light mode':'Switch visual editor to dark mode';
+    }
+    if(persist) {try {localStorage.setItem('matlock-writer:crepe-theme',next);} catch {}}
+  }
+  let savedCrepeTheme;
+  try {savedCrepeTheme=localStorage.getItem('matlock-writer:crepe-theme');} catch {}
+  setCrepeTheme(savedCrepeTheme);
+  crepeThemeToggle?.addEventListener('click',()=>setCrepeTheme(crepeRoot.dataset.crepeTheme==='dark'?'light':'dark',{persist:true}));
   let crepeSession = null, crepeLoading = false, crepeGeneration = 0, crepeDialogWrite = false;
   let pendingCrepeInsertion = null;
   const crepeStructuredTools = new Set(['tale','stats','prediction']);
@@ -116,6 +133,7 @@
     delete app.dataset.crepeActive;
     bodyEditor.hidden = false;
     if (crepeRoot) crepeRoot.hidden = true;
+    if (crepeThemeToggle) crepeThemeToggle.hidden = true;
     if (crepeToggle) { crepeToggle.textContent='Visual editor'; crepeToggle.setAttribute('aria-pressed','false'); }
     if (session) {
       crepeLoading = true; crepeToggle.disabled = true;
@@ -203,6 +221,8 @@
       }
       crepeSession={api,state:initial}; bodyEditor.hidden=true; app.dataset.crepeActive='true';
       crepeRoot.style.visibility=''; crepeToggle.textContent='Markdown editor'; crepeToggle.setAttribute('aria-pressed','true');
+      if (crepeThemeToggle) crepeThemeToggle.hidden=false;
+      if (workspace.dataset.viewMode==='preview') app.querySelector('[data-view="write"]')?.click();
     } catch(error) {
       console.error(error);
       if(api) await api.unmount().catch(()=>{});

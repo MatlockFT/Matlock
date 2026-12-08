@@ -12,3 +12,46 @@
 .writer-crepe-root .writer-crepe-graphic-label{display:block;font:12px Arial,sans-serif;padding:5px;color:#555}
 .writer-crepe-root .writer-crepe-graphic-edit{font:12px Arial,sans-serif;padding:5px 9px;color:#222;background:#eee;border:1px solid #aaa;border-radius:4px;cursor:pointer}
 .writer-crepe-root .writer-crepe-graphic>.post-body{max-width:100%;min-width:0}
+
+/* The author's color theme is independent of the published article preview.
+   Scope the same Crepe palette variables so switching does not remount it. */
+[data-writer-crepe-theme-toggle][hidden]{display:none!important}
+.writer-crepe-root .milkdown{
+  --crepe-font-title:Arial,Helvetica,sans-serif;
+  --crepe-font-default:Arial,Helvetica,sans-serif;
+  color:var(--crepe-color-on-background);
+  background:var(--crepe-color-background);
+}
+.writer-crepe-root .milkdown .editor{color:var(--crepe-color-on-background)}
+.writer-crepe-root[data-crepe-theme="dark"]{
+  background:#101010;color:#e8e8e8;color-scheme:dark;
+}
+.writer-crepe-root[data-crepe-theme="dark"] .milkdown{
+  --crepe-color-background:#101010;
+  --crepe-color-on-background:#e8e8e8;
+  --crepe-color-surface:#151515;
+  --crepe-color-surface-low:#1b1b1b;
+  --crepe-color-on-surface:#e0e0e0;
+  --crepe-color-on-surface-variant:#b5b5b5;
+  --crepe-color-outline:#777;
+  --crepe-color-primary:#d1c49b;
+  --crepe-color-secondary:#444;
+  --crepe-color-on-secondary:#eee;
+  --crepe-color-inverse:#e8e8e8;
+  --crepe-color-on-inverse:#252525;
+  --crepe-color-inline-code:#e5c88a;
+  --crepe-color-error:#ff9999;
+  --crepe-color-hover:#252525;
+  --crepe-color-selected:#393939;
+  --crepe-color-inline-area:#292929;
+  --crepe-shadow-1:0 2px 8px #0009;
+  --crepe-shadow-2:0 4px 16px #000b;
+}
+.writer-crepe-root[data-crepe-theme="dark"] .writer-crepe-graphic{border-color:#3a3a3a}
+.writer-crepe-root[data-crepe-theme="dark"] .writer-crepe-graphic-label{color:#c2c2c2}
+.writer-crepe-root[data-crepe-theme="dark"] .writer-crepe-graphic-edit{background:#222;color:#eee;border-color:#555}
+.writer-crepe-root[data-crepe-theme="dark"] .writer-crepe-graphic-edit:hover{background:#303030}
+.writer-crepe-root[data-crepe-theme="light"]{color-scheme:light}
+@media(min-width:1101px){
+  .writer-crepe-root{height:100%;min-height:0;max-height:none;overscroll-behavior:contain}
+}
