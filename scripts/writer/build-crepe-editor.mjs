@@ -1,4 +1,6 @@
-import {build} from 'esbuild';
+import {createRequire} from 'node:module';
+const require = createRequire(new URL('../../_writer/package.json', import.meta.url));
+const {build} = require('esbuild');
 import {mkdir,readFile} from 'node:fs/promises';
 import {gzipSync,brotliCompressSync} from 'node:zlib';
 const outdir=process.argv[2]||'assets/writer-crepe';

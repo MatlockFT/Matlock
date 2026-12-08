@@ -1,0 +1,12 @@
+{
+  "name": "matlock-writer-visual-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pinned build dependencies for Writer's optional Crepe projection.",
+  "devDependencies": {
+    "@milkdown/kit": "7.24.0",
+    "@milkdown/crepe": "7.24.0",
+    "esbuild": "0.25.12"
+  }
+}

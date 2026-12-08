@@ -43,3 +43,7 @@ Responsibilities:
 Do not edit `assets/writer.js` directly. CI runs `npm run check:frontend` and fails if the public bundle does not match these source fragments.
 
 A source change should normally be committed together with the regenerated `assets/writer.js`.
+
+## Optional visual editor (integration draft)
+
+The Crepe projection is built from `_writer/crepe-editor.mjs` using the isolated `_writer/package.json` dependency manifest. It does not change stored article Markdown, the visual config map, or Writer's save API. `npm ci --prefix _writer` installs locked build dependencies once the lockfile is captured. `node scripts/writer/build-crepe-editor.mjs` generates the lazy-loaded local assets. Until the deployment job includes the reproducible build and all integration checks pass, do not merge the integration draft.

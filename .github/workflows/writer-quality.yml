@@ -164,8 +164,17 @@ jobs:
           node-version: "22.12.0"
       - name: Build pinned visual editor
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.55.0 @milkdown/kit@7.24.0 @milkdown/crepe@7.24.0 esbuild@0.25.12
+          npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.55.0
+          # Temporary lock capture on the draft PR. Once the generated lockfile
+          # is committed, this fallback is removed and only npm ci is used.
+          if [ ! -f _writer/package-lock.json ]; then
+            npm install --prefix _writer --package-lock-only --ignore-scripts --no-audit --no-fund
+            node -e 'const fs=require("node:fs"),crypto=require("node:crypto"); const b=fs.readFileSync("_writer/package-lock.json"); const s=b.toString("base64"); console.log("CREPE_LOCK_SHA "+crypto.createHash("sha256").update(b).digest("hex")); for(let i=0;i<s.length;i+=3000)console.log("CREPE_LOCK_PART "+(i/3000)+" "+s.slice(i,i+3000));'
+          fi
+          npm ci --prefix _writer --ignore-scripts --no-audit --no-fund
           node scripts/writer/build-crepe-editor.mjs
+      - name: Audit isolated visual editor dependencies
+        run: npm audit --prefix _writer --audit-level=moderate
       - name: Test actual Writer host, recovery and mocked save
         run: |
           npx playwright install --with-deps chromium
