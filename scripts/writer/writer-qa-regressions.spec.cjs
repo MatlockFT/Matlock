@@ -302,14 +302,26 @@ test('editing a graphic then inserting another never replaces the selected visua
  const dialog=page.locator('[data-tale-dialog]');
  await expect(dialog).toBeVisible();
  await dialog.locator('[data-tale-division="a"]').fill('Regression division');
- await dialog.locator('[data-tale-insert]').click();
+ // Model the exact stale source selection at dialog commit. The browser
+ // may restore an unrelated saved caret after a reload, so test the
+ // precondition and synchronous mutation rather than assuming focus state.
+ const commitSelection=await editor.evaluate((el,token)=>{
+  const at=el.value.indexOf(token);
+  el.setSelectionRange(at,at+token.length);
+  const before=[el.selectionStart,el.selectionEnd];
+  document.querySelector('[data-tale-insert]').click();
+  return {before,after:[el.selectionStart,el.selectionEnd],at};
+ },token);
+ expect(commitSelection.before).toEqual([commitSelection.at,commitSelection.at+token.length]);
+ expect(commitSelection.after[0]).toBe(commitSelection.after[1]);
+ expect(commitSelection.after[0]).toBeGreaterThan(commitSelection.at+token.length);
  await expect(dialog).toBeHidden();
  const edited=await original.getAttribute('data-writer-config');
  expect(decodeURIComponent(edited)).toContain('Regression division');
  expect(await editor.inputValue()).toBe(before);
  const selection=await editor.evaluate(el=>({start:el.selectionStart,end:el.selectionEnd}));
  expect(selection.start).toBe(selection.end);
- expect(selection.start).toBeGreaterThan(before.indexOf(token)+token.length);
+ expect(selection.start < before.indexOf(token) || selection.start > before.indexOf(token)+token.length).toBe(true);
  // Explicitly select the token again to verify that toolbar insertion is
  // safe even when the user has intentionally selected an existing graphic.
  await editor.evaluate((el,token)=>{el.focus();const at=el.value.indexOf(token);el.setSelectionRange(at,at+token.length)},token);
@@ -317,7 +329,11 @@ test('editing a graphic then inserting another never replaces the selected visua
  await expect(page.locator('[data-html-dialog-title]')).toHaveText('Insert HTML visual');
  await page.locator('[data-html-label]').fill('New independent graphic');
  await page.locator('[data-html-code]').fill('<div>Independent graphic content.</div>');
- await page.locator('[data-html-insert]').click();
+ await editor.evaluate((el,token)=>{
+  const at=el.value.indexOf(token);
+  el.setSelectionRange(at,at+token.length);
+  document.querySelector('[data-html-insert]').click();
+ },token);
  await expect(original).toHaveAttribute('data-writer-config',edited);
  await expect(page.locator('[data-preview-content]')).toContainText('Independent graphic content.');
  const after=await editor.inputValue();
