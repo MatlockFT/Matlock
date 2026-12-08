@@ -92,7 +92,8 @@ function createBlockMoveControls(view,getPos,getNode){
       event.preventDefault();event.stopPropagation();
       try{
         if(typeof getPos!=='function')throw new Error('Block position is unavailable.');
-        moveRichBlock(view,getPos(),getNode(),direction);
+        const position=getPos();
+        moveRichBlock(view,position,getNode(),direction);
       }catch(error){console.error('Writer block move:',error);hostError?.(error,false);}
     });
     controls.append(button);

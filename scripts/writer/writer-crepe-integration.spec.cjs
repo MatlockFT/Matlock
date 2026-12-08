@@ -743,12 +743,16 @@ test('default visual media restores and moves rich blocks one position with exac
  const moveErrors=[];
  page.on('console',msg=>{if(msg.type()==='error'&&msg.text().includes('Writer block move:'))moveErrors.push(msg.text());});
  await graphic.first().locator('[data-writer-crepe-move="up"]').click();
- await expect.poll(async()=>({
-  correct:(await source.inputValue())===reordered,
-  message:await page.locator('.writer-toast').textContent(),
-  errors:moveErrors
- }),{message:'Move must commit exact source; diagnostic includes any rejected transaction'}).toMatchObject({correct:true});
- await expect(source).toHaveValue(reordered);
+ try {
+  await expect(source).toHaveValue(reordered);
+ } catch(error) {
+  console.log('MOVE_DIAGNOSTIC '+JSON.stringify({
+   toast:await page.locator('.writer-toast').textContent(),
+   errors:moveErrors,
+   blockOrder:await root.locator(':scope > *').evaluateAll(nodes=>nodes.map(n=>({tag:n.tagName,graphic:n.dataset.writerCrepeGraphic||null,media:n.dataset.writerCrepeMedia||null})))
+  }));
+  throw error;
+ }
  await expect(root.locator(':scope > [data-writer-crepe-graphic]').first()).toHaveAttribute('data-writer-crepe-graphic',token);
  await expect(graphic.first().locator('section[data-writer-block]')).toHaveAttribute('data-writer-config',cfg);
  expect(await root.locator(':scope > *').first().getAttribute('data-writer-crepe-graphic')).toBe(token);
