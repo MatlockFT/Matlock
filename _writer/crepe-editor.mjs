@@ -20,7 +20,8 @@ import '@milkdown/crepe/theme/common/toolbar.css';
 import '@milkdown/crepe/theme/common/table.css';
 import '@milkdown/crepe/theme/frame.css';
 import { $node, $remark, $view, $prose } from '@milkdown/kit/utils';
-import { TextSelection, Plugin } from '@milkdown/kit/prose/state';
+import { TextSelection, NodeSelection, Plugin } from '@milkdown/kit/prose/state';
+import { closeHistory } from '@milkdown/kit/prose/history';
 
 let editor, crepe, graphicSources = new Map();
 let graphicRevision = 0;
@@ -134,6 +135,10 @@ const fence = String.fromCharCode(96).repeat(3);
 function protect(body) {
   return body.replace(writerTokenLine, token => fence + lang + '\n' + token + '\n' + fence);
 }
+function unprotect(text) {
+  return text.replace(/^(\x60{3,}|~{3,})matlock-writer-graphic[ \t]*\n([^\n]+)\n\1(?=[ \t]*\n|[ \t]*$)/gm,
+    (_, delimiter, token) => token);
+}
 function projection(text, doc) {
   exportWithDoc(text, doc);
   const blocks = [];
@@ -142,8 +147,7 @@ function projection(text, doc) {
       id: tokenPattern.exec(node.attrs.token)[2], token: node.attrs.token, code: sourceFor(node)
     });
   });
-  const body = text.replace(/^(\x60{3,}|~{3,})matlock-writer-graphic[ \t]*\n([^\n]+)\n\1(?=[ \t]*\n|[ \t]*$)/gm,
-    (_, delimiter, token) => token);
+  const body = unprotect(text);
   if (JSON.stringify([...body.matchAll(writerTokenLine)].map(m => m[0])) !== JSON.stringify(blocks.map(b => b.token))) {
     throw new Error('Writer graphic identities do not match the visual document.');
   }
@@ -359,6 +363,89 @@ function rotateGraphics() {
     view.dispatch(tr);
   });
 }
+// Insert at the boundary after the selected top-level block. Use the
+// pinned Milkdown source parser's verified spans; never search for prose by
+// text or reconstruct the article with a second Markdown serializer.
+function graphicIdentities(doc) {
+  const tokens = [];
+  doc.descendants(node => { if (node.type.name === 'matlockWriterGraphic') tokens.push(node.attrs.token); });
+  return JSON.stringify(tokens);
+}
+function verifiedSource(ctx, text, doc) {
+  const parsed = ctx.get(Core.sourceParserCtx)(text);
+  const serialize = ctx.get(Core.serializerCtx);
+  if (!parsed.source || serialize(parsed.doc) !== serialize(doc) ||
+      graphicIdentities(parsed.doc) !== graphicIdentities(doc)) {
+    throw new Error('The exact source does not match the visual document.');
+  }
+  return parsed;
+}
+function prepareGraphicInsertion() {
+  return editor.action(ctx => {
+    const view = ctx.get(Core.editorViewCtx);
+    if (view.composing) throw new Error('Finish entering text before adding a graphic.');
+    const doc = view.state.doc, text = markdown();
+    const parsed = verifiedSource(ctx,text,doc);
+    const selected = Math.max(0,view.state.selection.to - (view.state.selection.empty ? 0 : 1));
+    let slot;
+    doc.forEach((node,offset,index) => {
+      if (!slot && selected < offset+node.nodeSize) slot={node,offset,index};
+      if (index===doc.childCount-1 && !slot) slot={node,offset,index};
+    });
+    if (!slot) throw new Error('No insertion block is available.');
+    const span=parsed.source.blocks?.[slot.index];
+    let position, offset, contextOffset;
+    if (span) {
+      position=slot.offset+slot.node.nodeSize;
+      offset=span.to;
+      contextOffset=unprotect(text.slice(0,span.from)).length;
+    } else if (slot.index===doc.childCount-1 && slot.node.type.name==='paragraph' && !slot.node.content.size) {
+      // Milkdown keeps an empty trailing cursor paragraph that writes no
+      // Markdown. Insert before that node, at the end of the exact source.
+      position=slot.offset;
+      offset=text.length;
+      contextOffset=unprotect(text).length;
+    } else {
+      throw new Error('Cannot locate a safe insertion point in this block.');
+    }
+    return {source:text,position,offset,contextOffset};
+  });
+}
+function insertGraphic(plan, id, token, code) {
+  if (!plan || graphicSources.has(id) || tokenPattern.exec(token)?.[2]!==id || !code) {
+    throw new Error('Invalid new graphic identity.');
+  }
+  return editor.action(ctx => {
+    const view=ctx.get(Core.editorViewCtx);
+    const before=markdown();
+    if (view.composing || before!==plan.source) throw new Error('The article changed while the graphic dialog was open.');
+    const previous=verifiedSource(ctx,before,view.state.doc);
+    if (!Number.isInteger(plan.offset) || plan.offset<0 || plan.offset>before.length ||
+        !Number.isInteger(plan.position) || plan.position<0 || plan.position>view.state.doc.content.size) {
+      throw new Error('Invalid graphic insertion point.');
+    }
+    const left=before.slice(0,plan.offset),right=before.slice(plan.offset);
+    const prefix=!left?'':left.endsWith('\n\n')?'':left.endsWith('\n')?'\n':'\n\n';
+    const suffix=!right?'\n':right.startsWith('\n\n')?'':right.startsWith('\n')?'\n':'\n\n';
+    const intended=left+prefix+protect(token)+suffix+right;
+    const node=view.state.schema.nodes.matlockWriterGraphic.create({token,revision:0});
+    const tr=view.state.tr.insert(plan.position,node);
+    const parsed=verifiedSource(ctx,intended,tr.doc);
+    // The source metadata must name the current pre-insert document, not
+    // an older version. One native history event owns the insertion.
+    graphicSources.set(id,new Map([[0,code]]));
+    view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
+    tr.setSelection(NodeSelection.create(tr.doc,plan.position));
+    tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
+    view.dispatch(closeHistory(tr));
+    const state=readState();
+    if (state.body!==unprotect(intended) || !state.blocks.some(block=>block.id===id && block.token===token && block.code===code)) {
+      throw new Error('Graphic insertion did not preserve the verified source.');
+    }
+    return state;
+  });
+}
+
 function updateGraphic(id, token, code) {
   if (!graphicSources.has(id) || tokenPattern.exec(token)?.[2] !== id) throw new Error('Unknown graphic identity');
   editor.action(ctx => {
@@ -406,6 +493,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }

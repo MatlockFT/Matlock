@@ -1783,6 +1783,8 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       htmlBlocks.set(editingStructuredBlockId, block);
       replaceHtmlToken(editingStructuredBlockId, htmlBlockToken(block));
       syncCrepeGraphic(editingStructuredBlockId);
+    } else if (crepeSession || pendingCrepeInsertion) {
+      if (!commitCrepeInsertion(type,label,code)) return false;
     } else {
       const id = htmlBlockId();
       const block = { id, label, code };
@@ -1794,6 +1796,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     renderHtmlBlockRail();
     scheduleAutosave();
     updatePreview();
+    return true;
   }
 
   function taleImagePreview(side, localUrl = '') {
@@ -2103,6 +2106,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     const block = htmlBlocks.get(id);
     const meta = structuredMeta(block?.code);
     if (!meta) return false;
+    pendingCrepeInsertion = null;
     editingStructuredBlockId = id;
     if (meta.type === 'stats') {
       resetStatsDialog(meta.config);
@@ -2127,6 +2131,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   }
 
   function openTool(type) {
+    if (crepeStructuredTools.has(type) && !prepareCrepeInsertion(type)) return;
     if (type === 'link' || type === 'citation') {
       linkMode = type;
       const dialog = app.querySelector('[data-link-dialog]');
