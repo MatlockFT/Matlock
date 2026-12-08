@@ -588,7 +588,7 @@ Object.values(fields).forEach(el => {
     const active = htmlBlockAtCursor();
     if (!active) return;
     if (openStructuredBlockById(active.block.id)) return;
-    openHtmlDialog();
+    openHtmlDialog(active.block.id);
   });
 
   htmlBlockPanelToggle?.addEventListener('click', () => {

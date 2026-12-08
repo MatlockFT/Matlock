@@ -625,12 +625,35 @@
   function replaceHtmlToken(id, replacement) {
     const escaped = String(id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const re = new RegExp(`^\\[HTML VISUAL · .*? · #${escaped}\\](?=[ \\t]*\\r?$)`, 'm');
-    bodyEditor.value = bodyEditor.value.replace(re, () => replacement);
+    const value = bodyEditor.value;
+    const match = re.exec(value);
+    if (!match) return;
+    const start = match.index, end = start + match[0].length;
+    const selectionStart = bodyEditor.selectionStart, selectionEnd = bodyEditor.selectionEnd;
+    const direction = bodyEditor.selectionDirection;
+    const scrollTop = bodyEditor.scrollTop, scrollLeft = bodyEditor.scrollLeft;
+    // A metadata-only edit often leaves the token text identical. Assigning the
+    // same textarea value does not clear its selection, so the next insertion
+    // could replace the very graphic we just edited.
+    if (match[0] !== replacement) bodyEditor.setRangeText(replacement, start, end, 'preserve');
+    if (selectionStart <= end && selectionEnd >= start) {
+      const after = start + replacement.length;
+      const nextLine = bodyEditor.value.indexOf('\n', after);
+      const cursor = nextLine === -1 ? after : nextLine + 1;
+      bodyEditor.setSelectionRange(cursor, cursor);
+    } else {
+      const delta = replacement.length - match[0].length;
+      const shift = position => position > end ? position + delta : position;
+      bodyEditor.setSelectionRange(shift(selectionStart), shift(selectionEnd), direction);
+    }
+    bodyEditor.scrollTop = scrollTop;
+    bodyEditor.scrollLeft = scrollLeft;
   }
 
   function openHtmlDialog(blockId = '') {
     const dialog = app.querySelector('[data-html-dialog]');
-    const current = blockId && htmlBlocks.has(blockId) ? { block: htmlBlocks.get(blockId) } : htmlBlockAtCursor();
+    // Toolbar HTML means insert. Editing an existing block requires its ID.
+    const current = blockId && htmlBlocks.has(blockId) ? { block: htmlBlocks.get(blockId) } : null;
     editingHtmlBlockId = current?.block?.id || '';
     dialog.querySelector('[data-html-dialog-title]').textContent = current ? 'Edit HTML visual' : 'Insert HTML visual';
     dialog.querySelector('[data-html-label]').value = current?.block?.label || '';
