@@ -48,7 +48,6 @@
     });
   }
 
-
   // Opt-in visual projection; never a second stored article format.
   const crepeToggle = app.querySelector('[data-writer-crepe-toggle]');
   const crepeRoot = app.querySelector('[data-writer-crepe-root]');
@@ -114,6 +113,18 @@
       leaveCrepe('Graphic saved in Markdown. Visual mode was closed to preserve your source.');
     } finally { crepeDialogWrite=false; }
   }
+  let crepeThemePromise;
+  function loadCrepeTheme() {
+    if (crepeThemePromise) return crepeThemePromise;
+    const css=document.createElement('link');
+    css.rel='stylesheet'; css.href='/assets/writer-crepe/editor.css'; css.dataset.writerCrepeTheme='';
+    crepeThemePromise=new Promise((resolve,reject)=>{
+      css.addEventListener('load',resolve,{once:true});
+      css.addEventListener('error',()=>{css.remove();crepeThemePromise=null;reject(new Error('Visual editor stylesheet unavailable'));},{once:true});
+    });
+    document.head.append(css);
+    return crepeThemePromise;
+  }
   async function enterCrepe() {
     if (crepeSession || crepeLoading || !crepeRoot || editorView.hidden) return;
     const initial=canonicalCrepeState();
@@ -125,12 +136,7 @@
     crepeLoading=true; crepeToggle.disabled=true;
     let api;
     try {
-      if (!document.querySelector('link[data-writer-crepe-theme]')) {
-        const css=document.createElement('link');
-        css.rel='stylesheet'; css.href='/assets/writer-crepe/editor.css'; css.dataset.writerCrepeTheme='';
-        document.head.append(css);
-      }
-      const module=await import('/assets/writer-crepe/editor.js');
+      const [module] = await Promise.all([import('/assets/writer-crepe/editor.js'), loadCrepeTheme()]);
       if (generation!==crepeGeneration || editorView.hidden || !equalCrepeState(initial,canonicalCrepeState())) return;
       crepeRoot.hidden=false; crepeRoot.style.visibility='hidden';
       api=await module.open(crepeRoot,initial.body,initial.blocks.map(b=>[b.id,b.code]),{
@@ -712,7 +718,7 @@ Object.values(fields).forEach(el => {
     const active = htmlBlockAtCursor();
     if (!active) return;
     if (openStructuredBlockById(active.block.id)) return;
-    openHtmlDialog();
+    openHtmlDialog(active.block.id);
   });
 
   htmlBlockPanelToggle?.addEventListener('click', () => {

@@ -147,3 +147,24 @@ test('full UFC 335 article retains all 39 graphic identities and mobile layout',
  await expect(source).toBeVisible();
  expect(await source.inputValue()).toBe(before);
 });
+
+
+test('ordinary Writer does not load the optional editor assets',async({page})=>{
+ const loaded=[];
+ page.on('request',r=>{if(r.url().includes('/assets/writer-crepe/'))loaded.push(r.url())});
+ await page.goto(fixture.origin+'/write/?new=1');
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeHidden();
+ await page.locator('#writer-body').fill('Normal Writer remains available.');
+ expect(loaded).toEqual([]);
+});
+test('missing editor stylesheet keeps the exact Markdown accessible',async({page})=>{
+ await page.route('**/assets/writer-crepe/editor.css',route=>route.abort());
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ const before=await page.locator('#writer-body').inputValue();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeEnabled();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('#writer-body')).toHaveValue(before);
+});
