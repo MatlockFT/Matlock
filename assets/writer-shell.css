@@ -1838,3 +1838,87 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
   .writer-shell .writer-topbar [data-github-connect]::before{margin:0}
   .writer-shell .writer-app[data-writer-screen="editor"] .writer-save-state{flex-basis:100%;max-width:none;padding:.2rem .4rem}
 }
+
+/* Article-level metadata belongs above the whole workspace, not inside
+   either editor pane. Keep a bounded scroll area for expanded settings. */
+.writer-shell .writer-app .writer-article-details{
+  width:100%;min-width:0;flex:0 0 auto;margin:0 0 .65rem;
+  border-bottom:1px solid var(--writer-line);background:transparent;
+}
+.writer-shell .writer-app .writer-article-details>summary{
+  min-height:38px;padding:.45rem .1rem;font-size:14px;
+  line-height:1.35;gap:.6rem;
+}
+.writer-shell .writer-app .writer-article-details .writer-meta-summary{
+  font-size:12px;color:#aaa;max-width:66%;opacity:1;
+}
+.writer-shell .writer-article-details .writer-meta-panel{min-width:0}
+.writer-shell .writer-app .writer-article-details .writer-meta-core{
+  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1.05fr) minmax(0,1fr);
+  gap:1.25rem;padding:.85rem .15rem 1rem;align-items:start;
+}
+.writer-shell .writer-article-details .writer-meta-section{
+  display:grid;align-content:start;gap:.65rem;min-width:0;
+}
+.writer-shell .writer-article-details .writer-meta-section h3{
+  margin:0 0 .05rem;color:#e5e5e5;font-size:12px;font-weight:650;
+  line-height:1.4;letter-spacing:.035em;
+}
+.writer-shell .writer-article-details .writer-meta-section>.writer-field{
+  grid-column:auto;gap:.3rem;min-width:0;
+}
+.writer-shell .writer-article-details .writer-field>span{
+  color:#bbb;font-size:12px;line-height:1.35;text-transform:none;
+  letter-spacing:0;font-weight:550;
+}
+.writer-shell .writer-article-details .writer-field em,
+.writer-shell .writer-article-details .writer-field small{
+  color:#999;font-size:11px;
+}
+.writer-shell .writer-article-details .writer-field :is(input:not([type="file"]):not([type="checkbox"]),textarea,select){
+  min-width:0;min-height:38px;padding:.55rem .65rem;border:1px solid #333;
+  border-radius:5px;background:#141414;color:#f0f0f0;font-size:14px;
+  line-height:1.4;color-scheme:dark;box-shadow:none;
+}
+.writer-shell .writer-article-details .writer-field :is(input,textarea,select):focus-visible{
+  border-color:#c3b487;outline:1px solid #c3b487;
+}
+.writer-shell .writer-article-details .writer-field :is(input,textarea)::placeholder{color:#929292}
+.writer-shell .writer-article-details .writer-field input[readonly]{color:#b0b0b0;background:#0d0d0d}
+.writer-shell .writer-article-details .writer-field-title input{font-size:17px;font-weight:650}
+.writer-shell .writer-article-details .writer-field-description textarea{min-height:76px;max-height:160px;resize:vertical}
+.writer-shell .writer-article-details .writer-members-toggle{display:flex;align-items:center;gap:.45rem;font-size:13px;color:#ddd}
+.writer-shell .writer-article-details .writer-meta-advanced>summary{min-height:36px;font-size:13px;color:#ccc;padding:.45rem .1rem}
+.writer-shell .writer-article-details .writer-meta-advanced-hint{font-size:11px;color:#aaa;max-width:65%;text-align:right}
+.writer-shell .writer-app .writer-article-details .writer-meta-advanced-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;padding:.8rem .15rem;
+}
+.writer-shell .writer-article-details .writer-image-row{align-items:stretch}
+.writer-shell .writer-article-details .writer-image-row .writer-file-button,
+.writer-shell .writer-article-details .writer-image-row .writer-button{font-size:12px;min-height:38px}
+.writer-shell .writer-article-details .writer-flags{
+  gap:.6rem 1rem;padding:.3rem 0 0;font-size:13px;color:#c8c8c8;
+}
+.writer-shell .writer-app .writer-modebar{gap:.35rem;flex-wrap:wrap}
+.writer-shell .writer-app .writer-modebar-actions{flex-wrap:wrap;gap:.15rem}
+.writer-shell .writer-app .writer-mode-options button{font-size:12px!important;color:#aaa!important;padding:0 .5rem}
+.writer-shell .writer-app .writer-mode-options button[aria-pressed="true"]{color:#f0f0ed!important}
+.writer-shell .writer-app .writer-preview-theme-toggle{font-size:12px;color:#bbb;padding:0 .45rem}
+.writer-shell .writer-app .writer-preview-theme-toggle[aria-pressed="true"]{color:#f0f0ed}
+@media(min-width:1101px){
+  .writer-shell .writer-article-details .writer-meta-panel{
+    max-height:min(44vh,420px);overflow:auto;overscroll-behavior:contain;
+  }
+}
+@media(max-width:1100px){
+  .writer-shell .writer-app .writer-article-details .writer-meta-core{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .writer-shell .writer-article-details .writer-meta-identity{grid-column:1/-1}
+}
+@media(max-width:700px){
+  .writer-shell .writer-app .writer-article-details .writer-meta-core,
+  .writer-shell .writer-app .writer-article-details .writer-meta-advanced-grid{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .writer-shell .writer-app .writer-modebar-actions{width:100%;justify-content:flex-start;margin-left:0}
+  .writer-shell .writer-article-details .writer-meta-summary{max-width:55%}
+  .writer-shell .writer-article-details .writer-meta-advanced-hint{max-width:50%}
+  .writer-shell .writer-article-details .writer-field :is(input,textarea,select){font-size:16px}
+}

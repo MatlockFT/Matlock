@@ -169,6 +169,7 @@
 
     if (previewThemeToggle) {
       const dark = next === 'dark';
+      previewThemeToggle.textContent = dark ? 'Preview: Dark' : 'Preview: Light';
       previewThemeToggle.setAttribute('aria-pressed', String(dark));
       previewThemeToggle.setAttribute('aria-label', dark ? 'Use light preview' : 'Use dark preview');
       previewThemeToggle.title = dark ? 'Switch preview to light mode' : 'Switch preview to dark mode';
