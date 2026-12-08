@@ -25,6 +25,27 @@
     let dismissTimer;
     let current;
 
+    const scopeControls = page.querySelector('.division-rankings__scope');
+    const scopeButtons = [...page.querySelectorAll('[data-ranking-scope-button]')];
+    const scopePanels = [...page.querySelectorAll('[data-ranking-scope]')];
+    function selectScope(scope) {
+        close();
+        scopeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.rankingScopeButton === scope)));
+        scopePanels.forEach(panel => { panel.hidden = panel.dataset.rankingScope !== scope; });
+    }
+    if (scopeControls) {
+        scopeControls.hidden = false;
+        scopeButtons.forEach(button => button.addEventListener('click', () => selectScope(button.dataset.rankingScopeButton)));
+        const target = document.getElementById(location.hash.slice(1));
+        if (target?.closest('[data-ranking-scope="global"]')) selectScope('global');
+        else if (!target && location.hash && document.getElementById('global-' + location.hash.slice(1))) selectScope('global');
+    }
+    // A cached page must never keep a stale movement visible indefinitely.
+    page.querySelectorAll('[data-movement-date]').forEach(marker => {
+        const changed = Date.parse(marker.dataset.movementDate);
+        if (Number.isFinite(changed) && Date.now() >= changed + 7 * 86400000) marker.hidden = true;
+    });
+
     function loadHistory() {
         if (!historyRequest) {
             historyRequest = fetch(page.dataset.fightHistoryUrl).then((response) => {
@@ -160,6 +181,7 @@
 
     page.addEventListener('pointerover', (event) => {
         if (event.pointerType !== 'mouse' || current?.pinned) return;
+        if (event.target.closest('.division-rankings__movement')) { close(); return; }
         const trigger = event.target.closest('[data-fight-preview-trigger]');
         if (!trigger || trigger.contains(event.relatedTarget)) return;
         clearTimeout(dismissTimer);

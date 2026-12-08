@@ -1,8 +1,10 @@
 ---
 layout: default
 title: "Matlock’s Divisional Rankings"
-description: "MMA Matlock’s independent divisional MMA rankings across UFC, RIZIN, and PFL/MVP, with fighter records and recent results."
-permalink: /ufc-rankings/
+description: "MMA Matlock’s independent divisional MMA rankings for UFC and other covered MMA promotions, with fighter records and recent results."
+permalink: /rankings/
+redirect_from:
+  - /ufc-rankings/
 v3_text_masthead: true
 hide_site_banner: true
 page_styles:
@@ -14,6 +16,8 @@ page_scripts:
 
 {% assign rankings = site.data.ufc_division_rankings %}
 {% assign changes = site.data.ufc_division_rank_changes %}
+{% assign rolling_changes = site.data.matlock_rank_movement %}
+{% assign scopes = "ufc,global" | split: "," %}
 {% assign record_results_through = rankings.recordResultsThrough | default: rankings.latestResultDate %}
 {% assign order = "heavyweight,light-heavyweight,middleweight,welterweight,lightweight,featherweight,bantamweight,flyweight,womens-featherweight,womens-bantamweight,womens-flyweight,womens-strawweight,womens-super-atomweight" | split: "," %}
 <article class="division-rankings" data-division-rankings data-editorial-v3
@@ -23,22 +27,42 @@ page_scripts:
     <header class="division-rankings__hero">
         <div>
             <h1>Matlock’s <span>Divisional Rankings</span></h1>
-            {% if rankings.version >= 3 %}<p class="division-rankings__coverage">UFC · RIZIN · PFL/MVP</p>{% endif %}
+
         </div>
         <p>Rankings through <time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time>{% if record_results_through != rankings.latestResultDate %} · UFC records through <time datetime="{{ record_results_through }}">{{ record_results_through | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time>{% endif %}</p>
     </header>
 
-    <div class="division-rankings__grid">
+    <div class="division-rankings__scope" role="group" aria-label="Ranking scope" hidden>
+        <button type="button" data-ranking-scope-button="ufc" aria-pressed="true" aria-controls="rankings-ufc">UFC</button>
+        <button type="button" data-ranking-scope-button="global" aria-pressed="false" aria-controls="rankings-global">Global</button>
+    </div>
+    {% for scope in scopes %}
+    <div class="division-rankings__grid" id="rankings-{{ scope }}" data-ranking-scope="{{ scope }}"{% if scope == "global" %} hidden{% endif %}>
         {% for slug in order %}
         {% assign division = rankings.divisions | where: "slug", slug | first %}
         {% unless division %}{% continue %}{% endunless %}
         {% assign titleholders = site.data.ufc_titleholders.divisions[slug] %}
-        {% assign division_changes = changes.divisions[slug] %}
-        {% assign leader = division.ranked | first %}
+        {% assign scope_ranked = division.ranked %}
+        {% assign scope_unranked = division.unranked %}
+        {% assign board_id = slug %}
+        {% if scope == "ufc" %}
+            {% assign scope_ranked = scope_ranked | where: "promotion", "UFC" %}
+            {% assign scope_unranked = scope_unranked | where: "promotion", "UFC" %}
+        {% else %}
+            {% assign board_id = "global-" | append: slug %}
+        {% endif %}
+        {% if scope_ranked.size == 0 and scope_unranked.size == 0 %}{% continue %}{% endif %}
+        {% assign division_changes = nil %}
+        {% if rolling_changes and rolling_changes.revision == changes.revision and rolling_changes.asOf == rankings.asOf %}
+            {% assign division_changes = rolling_changes.scopes[scope][slug] %}
+        {% elsif scope == "global" and changes.asOf == rankings.asOf %}
+            {% assign division_changes = changes.divisions[slug] %}
+        {% endif %}
+        {% assign leader = scope_ranked | first %}
 
-        <section class="division-rankings__board" id="{{ slug }}" data-ranking-board aria-labelledby="{{ slug }}-title" tabindex="-1">
+        <section class="division-rankings__board" id="{{ board_id }}" data-ranking-board aria-labelledby="{{ board_id }}-title" tabindex="-1">
             <header class="division-rankings__board-heading">
-                <h2 id="{{ slug }}-title">{{ division.name }}</h2>
+                <h2 id="{{ board_id }}-title">{{ division.name }}</h2>
                 <span>{{ division.limit }} lb</span>
             </header>
 
@@ -52,22 +76,22 @@ page_scripts:
             </div>
             {% endif %}
 
-            {% if division.ranked.size > 1 %}
-                {% assign top_rows = division.ranked | slice: 1, 9 %}
-                {% include matlock-ranking-table.html rows=top_rows division=division titleholders=titleholders movement=division_changes caption="contenders" %}
+            {% if scope_ranked.size > 1 %}
+                {% assign top_rows = scope_ranked | slice: 1, 9 %}
+                {% include matlock-ranking-table.html rows=top_rows division=division titleholders=titleholders movement=division_changes caption="contenders" rank_offset=1 %}
             {% endif %}
 
-            {% if division.ranked.size > 10 or division.unranked.size > 0 %}
+            {% if scope_ranked.size > 10 or scope_unranked.size > 0 %}
             <details class="division-rankings__more" data-ranking-more>
-                <summary>Full division standings <span>{{ division.ranked.size }} ranked</span></summary>
-                {% if division.ranked.size > 10 %}
-                    {% assign remaining = division.ranked | slice: 10, division.ranked.size %}
-                    {% include matlock-ranking-table.html rows=remaining division=division titleholders=titleholders movement=division_changes caption="ranks 11 and lower" %}
+                <summary>Full division standings <span>{{ scope_ranked.size }} ranked</span></summary>
+                {% if scope_ranked.size > 10 %}
+                    {% assign remaining = scope_ranked | slice: 10, scope_ranked.size %}
+                    {% include matlock-ranking-table.html rows=remaining division=division titleholders=titleholders movement=division_changes caption="ranks 11 and lower" rank_offset=10 %}
                 {% endif %}
-                {% if division.unranked.size > 0 %}
+                {% if scope_unranked.size > 0 %}
                 <details class="division-rankings__unranked" data-ranking-unranked>
-                    <summary>Unranked fighters <span>{{ division.unranked.size }}</span></summary>
-                    {% include matlock-ranking-table.html rows=division.unranked division=division titleholders=titleholders caption="unranked fighters" unranked=true %}
+                    <summary>Unranked fighters <span>{{ scope_unranked.size }}</span></summary>
+                    {% include matlock-ranking-table.html rows=scope_unranked division=division titleholders=titleholders caption="unranked fighters" unranked=true %}
                 </details>
                 {% endif %}
             </details>
@@ -75,6 +99,7 @@ page_scripts:
         </section>
         {% endfor %}
     </div>
+    {% endfor %}
     <aside id="division-fight-preview" class="division-rankings__preview"
         data-fight-preview aria-hidden="true" aria-labelledby="division-fight-preview-name">
         <header>

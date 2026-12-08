@@ -49,14 +49,25 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Build Jekyll website
-        uses: actions/jekyll-build-pages@v1
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
+      - name: Build verified rolling ranking movement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --check assets/division-fight-previews.js
+          node scripts/site-data/ufc/build-ranking-movement.mjs --self-test
+          node scripts/site-data/ufc/build-ranking-movement.mjs
+
+      - name: Build Jekyll website
+        uses: actions/jekyll-build-pages@v1
+
+      - name: Check built rankings page
+        run: node scripts/qa/check-rankings-page.mjs _site
 
       - name: Build and check the public search index
         run: |

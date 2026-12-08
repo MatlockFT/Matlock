@@ -1,6 +1,9 @@
 {% assign listed_fighter = include.fighter %}
 {% assign title_status = include.titleholders[listed_fighter.id] %}
-{% assign rank_move = include.movement[listed_fighter.id] %}
+{% assign movement_entry = include.movement[listed_fighter.id] %}
+{% assign rank_move = movement_entry.delta | default: movement_entry %}
+{% assign movement_date = movement_entry.changedOn | default: changes.asOf %}
+{% assign movement_reason = movement_entry.reason %}
 {% if listed_fighter.memberId %}
     {% capture member_url %}https://members.mmamatlock.com/referee-report?view=fighter&amp;id={{ listed_fighter.memberId | url_encode }}{% endcapture %}
 {% else %}
@@ -26,14 +29,14 @@
     {% endif %}
     {% if listed_fighter.rank and rank_move %}
         {% if rank_move == 'new' %}
-        <span class="division-rankings__movement division-rankings__movement--new" title="New to this division’s rankings">New</span>
+        <span class="division-rankings__movement division-rankings__movement--new" tabindex="0" data-movement-date="{{ movement_date | escape }}" title="{{ movement_reason | default: "New to this division’s rankings" | escape }}" aria-label="{{ movement_reason | default: "New to this division’s rankings" | escape }}">New</span>
         {% elsif rank_move > 0 %}
         <span class="division-rankings__movement division-rankings__movement--up" role="img"
-            title="Up {{ rank_move }} since the previous rankings" aria-label="Up {{ rank_move }} places">▲{{ rank_move }}</span>
+            tabindex="0" data-movement-date="{{ movement_date | escape }}" title="{% if movement_reason %}{{ movement_reason | escape }}{% else %}Up {{ rank_move }} places since the previous rankings{% endif %}" aria-label="{% if movement_reason %}{{ movement_reason | escape }}{% else %}Up {{ rank_move }} places{% endif %}">▲{{ rank_move }}</span>
         {% elsif rank_move < 0 %}
         {% assign drop = rank_move | abs %}
         <span class="division-rankings__movement division-rankings__movement--down" role="img"
-            title="Down {{ drop }} since the previous rankings" aria-label="Down {{ drop }} places">▼{{ drop }}</span>
+            tabindex="0" data-movement-date="{{ movement_date | escape }}" title="{% if movement_reason %}{{ movement_reason | escape }}{% else %}Down {{ drop }} places since the previous rankings{% endif %}" aria-label="{% if movement_reason %}{{ movement_reason | escape }}{% else %}Down {{ drop }} places{% endif %}">▼{{ drop }}</span>
         {% endif %}
     {% endif %}
     <button type="button" class="division-rankings__history-button" data-fight-preview-button
