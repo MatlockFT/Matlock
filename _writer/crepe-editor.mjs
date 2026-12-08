@@ -1,7 +1,24 @@
 // Shared Crepe adapter. Writer remains the authoritative article state.
 import * as Core from '@milkdown/kit/core';
-import { Crepe } from '@milkdown/crepe';
-import '@milkdown/crepe/theme/common/style.css';
+import { CrepeBuilder } from '@milkdown/crepe/builder';
+import { cursor } from '@milkdown/crepe/feature/cursor';
+import { listItem } from '@milkdown/crepe/feature/list-item';
+import { linkTooltip } from '@milkdown/crepe/feature/link-tooltip';
+import { blockEdit } from '@milkdown/crepe/feature/block-edit';
+import { placeholder } from '@milkdown/crepe/feature/placeholder';
+import { toolbar } from '@milkdown/crepe/feature/toolbar';
+import { table } from '@milkdown/crepe/feature/table';
+import { imageBlock } from '@milkdown/crepe/feature/image-block';
+import '@milkdown/crepe/theme/common/prosemirror.css';
+import '@milkdown/crepe/theme/common/reset.css';
+import '@milkdown/crepe/theme/common/cursor.css';
+import '@milkdown/crepe/theme/common/list-item.css';
+import '@milkdown/crepe/theme/common/link-tooltip.css';
+import '@milkdown/crepe/theme/common/block-edit.css';
+import '@milkdown/crepe/theme/common/placeholder.css';
+import '@milkdown/crepe/theme/common/toolbar.css';
+import '@milkdown/crepe/theme/common/table.css';
+import '@milkdown/crepe/theme/common/image-block.css';
 import '@milkdown/crepe/theme/frame.css';
 import { $node, $remark, $view, $prose } from '@milkdown/kit/utils';
 import { TextSelection, Plugin } from '@milkdown/kit/prose/state';
@@ -175,11 +192,17 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
   if (!root) throw new Error('Visual editor root missing');
   root.replaceChildren();
   const start = performance.now();
-  crepe = new Crepe({
-    root, defaultValue: markdown, preserveSource,
-    // MMA articles are not mathematical documents; disable formula interpretation.
-    features: { [Crepe.Feature.Latex]: false, [Crepe.Feature.AI]: false }
-  });
+  // Explicit feature imports avoid bundling all of Crepe's language modes,
+  // math renderer and disabled AI features. Plain code fences remain supported.
+  crepe = new CrepeBuilder({root, defaultValue: markdown, preserveSource})
+    .addFeature(cursor)
+    .addFeature(listItem)
+    .addFeature(linkTooltip)
+    .addFeature(blockEdit)
+    .addFeature(placeholder)
+    .addFeature(toolbar)
+    .addFeature(table)
+    .addFeature(imageBlock);
   if (protectedGraphics) crepe.editor.use(graphicRemark).use(graphicNode).use(graphicView).use(hostSync);
   crepe.on(listener => listener.markdownUpdated((ctx, markdown) => {
     lastUpdate = markdown;

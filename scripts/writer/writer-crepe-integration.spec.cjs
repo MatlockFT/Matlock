@@ -100,3 +100,50 @@ test('immediate visual edit uses existing Writer save',async({page})=>{
  expect(saved).not.toContain('matlock-writer-graphic');
  expect(saved).not.toContain('[HTML VISUAL ·');
 });
+
+
+test('full UFC 335 article retains all 39 graphic identities and mobile layout',async({page})=>{
+ test.setTimeout(90000);
+ const body=article.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'').replace(/\r\n?/g,'\n');
+ expect(sections).toHaveLength(39);
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ await page.evaluate(body=>localStorage.setItem('matlock-writer:new',JSON.stringify({
+  title:'Full card integration QA',filename:'2026-12-07-full-card-crepe-qa.md',body,htmlBlocks:[],currentPath:'',currentSha:'',currentPublished:false,savedAt:Date.now()
+ })),body);
+ await page.reload();
+ const source=page.locator('#writer-body');
+ const before=await source.inputValue();
+ expect(before.match(/^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\]$/gm)).toHaveLength(39);
+ const preview=page.locator('[data-preview-content] section[data-writer-html-block-id]');
+ await expect(preview).toHaveCount(39);
+ const original=await preview.evaluateAll(nodes=>nodes.map(n=>[n.dataset.writerHtmlBlockId,n.dataset.writerBlock,n.dataset.writerConfig]));
+ const start=Date.now();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ const visual=page.locator('[data-writer-crepe-root]');
+ await expect(visual.locator('.ProseMirror')).toBeVisible({timeout:30000});
+ await expect(source).toBeHidden();
+ const graphics=visual.locator('[data-writer-crepe-graphic]');
+ await expect(graphics).toHaveCount(39);
+ expect(await source.inputValue()).toBe(before);
+ expect(await graphics.evaluateAll(nodes=>nodes.map(n=>{
+  const card=n.querySelector('section[data-writer-block]');
+  return [n.dataset.writerCrepeGraphic.match(/#([A-Za-z0-9_-]+)\]$/)[1],card.dataset.writerBlock,card.dataset.writerConfig];
+ }))).toEqual(original);
+ console.log('CREPE_FULL_CARD_MOUNT_MS',Date.now()-start);
+ const first=visual.locator('.ProseMirror > p').first();
+ await first.click();await page.keyboard.press('End');await page.keyboard.insertText(' QA edit.');
+ expect(await source.inputValue()).not.toBe(before);
+ await page.keyboard.press('Control+z');
+ expect(await source.inputValue()).toBe(before);
+ await page.setViewportSize({width:390,height:844});
+ await expect(visual).toBeVisible();
+ await expect(graphics).toHaveCount(39);
+ const geometry=await visual.evaluate(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,width:innerWidth}));
+ expect(geometry.left).toBeGreaterThanOrEqual(-1);
+ expect(geometry.right).toBeLessThanOrEqual(geometry.width+1);
+ expect(await source.inputValue()).toBe(before);
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(source).toBeVisible();
+ expect(await source.inputValue()).toBe(before);
+});
