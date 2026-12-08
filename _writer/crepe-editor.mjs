@@ -625,13 +625,18 @@ function moveRichBlock(view,position,expected,direction){
   });
 }
 
-function prepareGraphicInsertion() {
+function prepareGraphicInsertion(coords) {
   return editor.action(ctx => {
     const view = ctx.get(Core.editorViewCtx);
     if (view.composing) throw new Error('Finish entering text before adding a graphic.');
     const doc = view.state.doc, text = markdown();
     const parsed = verifiedSource(ctx,text,doc);
-    const selected = Math.max(0,view.state.selection.to - (view.state.selection.empty ? 0 : 1));
+    let selected = Math.max(0,view.state.selection.to - (view.state.selection.empty ? 0 : 1));
+    if(coords){
+      const hit=view.posAtCoords(coords);
+      if(!hit)throw new Error('Drop the file inside an article block.');
+      selected=hit.inside>=0?hit.inside:hit.pos;
+    }
     let slot;
     doc.forEach((node,offset,index) => {
       if (!slot && selected < offset+node.nodeSize) slot={node,offset,index};
@@ -669,12 +674,17 @@ function insertVerifiedNode(ctx,view,plan,node,source,register=()=>{}){
   const prefix=!left?'':left.endsWith('\n\n')?'':left.endsWith('\n')?'\n':'\n\n';
   const suffix=!right?'\n':right.startsWith('\n\n')?'':right.startsWith('\n')?'\n':'\n\n';
   const intended=left+prefix+source+suffix+right;
-  const tr=view.state.tr.insert(plan.position,node);
-  const parsed=verifiedSource(ctx,intended,tr.doc);
-  register();
+  const buildInsert=()=>{
+    const tr=view.state.tr.insert(plan.position,node);
+    const parsed=verifiedSource(ctx,intended,tr.doc);
+    tr.setSelection(NodeSelection.create(tr.doc,plan.position));
+    return tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
+  };
+  buildInsert();
   view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
-  tr.setSelection(NodeSelection.create(tr.doc,plan.position));
-  tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
+  if(markdown()!==before)throw new Error('The article changed before insertion.');
+  const tr=buildInsert();
+  register();
   view.dispatch(closeHistory(tr));
   const state=readState();
   if(state.body!==unprotect(intended))throw new Error('Insertion did not preserve the verified source.');

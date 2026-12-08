@@ -7076,12 +7076,13 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     };
   }
 
-  function articleUploadPath(filename) {
-    const scope = articleAssetScope();
+  function articleUploadPath(filename, scope = articleAssetScope()) {
     return 'assets/uploads/articles/' + scope.year + '/' + scope.month + '/' + scope.slug + '/' + filename;
   }
   async function uploadAsset(file, preferredName = '') {
     if (!githubCredential) throw new Error('Sign in with GitHub before uploading images.');
+    // Capture the owning article before asynchronous image optimization.
+    const scope = articleAssetScope();
     const optimized = await optimizeImage(file);
     let uploadName = preferredName || optimized.name;
     const optimizedExtension = optimized.name.match(/\.[^.]+$/)?.[0] || '';
@@ -7090,7 +7091,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       uploadName = `${preferredName.replace(/\.[^.]+$/, '')}${optimizedExtension}`;
     }
     const safeName = uploadName.replace(/[^A-Za-z0-9._-]+/g,'-');
-    const path = articleUploadPath(safeName);
+    const path = articleUploadPath(safeName,scope);
     const bytes = new Uint8Array(await optimized.blob.arrayBuffer());
     let binary = '';
     for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
@@ -7687,14 +7688,14 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   app.addEventListener('close',()=>window.requestAnimationFrame(maybeEnterDefaultCrepe),true);
   const crepeStructuredTools = new Set(['tale','stats','prediction']);
   const crepeMediaTools = new Set(['image','video','youtube','x']);
-  function prepareCrepeInsertion(type) {
+  function prepareCrepeInsertion(type,coords) {
     pendingCrepeInsertion = null;
     if (!crepeSession) return true;
     const session=crepeSession;
     guardCrepeHost();
     if (crepeSession!==session) return false;
     try {
-      const anchor=session.api.prepareGraphicInsertion();
+      const anchor=session.api.prepareGraphicInsertion(coords);
       // Existing matchup autofill still reads the canonical source caret.
       // Map the visual block's source offset rather than guessing a fighter.
       bodyEditor.setSelectionRange(anchor.contextOffset,anchor.contextOffset);
@@ -7768,6 +7769,40 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     if(!crepeSession&&pendingCrepeInsertion?.type!==type)return null;
     const pending=pendingCrepeInsertion;
     return markup=>dialog.open&&commitCrepeMedia(type,markup,pending);
+  }
+  // A file transfer is a single durable upload, anchored at the actual
+  // visual selection (paste) or drop position. Never use a hidden textarea
+  // caret, temporary blob URL, or a source placeholder in visual mode.
+  function visualTransferFiles(transfer){
+    if(!transfer)return [];
+    const files=[...(transfer.files||[])];
+    if(files.length)return files;
+    return [...(transfer.items||[])].filter(item=>item.kind==='file')
+      .map(item=>item.getAsFile?.()).filter(Boolean);
+  }
+  async function insertVisualTransfer(files,kind,coords){
+    if(files.length!==1){showToast('Paste or drop one image or video at a time.');return;}
+    const file=files[0],type=file.type.startsWith('image/')?'image':file.type.startsWith('video/')?'video':'';
+    if(!type){showToast('Choose an image or video file.');return;}
+    if(imageUploadInFlight||videoUploadInFlight){showToast('A media upload is already running.');return;}
+    if(!githubCredential){
+      showToast('Connect GitHub before uploading images or videos, then try again.',6000);
+      if(!connectDialog.open)connectDialog.showModal();
+      return;
+    }
+    if(!prepareCrepeInsertion(type,coords))return;
+    const pending=pendingCrepeInsertion;
+    const place=markup=>commitCrepeMedia(type,markup,pending);
+    try{
+      if(type==='video')await insertInlineVideo(file,'',{place});
+      else{
+        const image=kind==='paste'?namedClipboardImage(file):file;
+        const alt=kind==='paste'?(fields.title.value.trim()||'Image'):'';
+        await insertInlineImage(image,alt,{}, {place});
+      }
+    }finally{
+      if(pendingCrepeInsertion===pending)pendingCrepeInsertion=null;
+    }
   }
   const crepeMediaEditDialog=app.querySelector('[data-crepe-media-edit-dialog]');
   function updateCrepeMediaEditControls(){
@@ -7966,14 +8001,17 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       if(crepeSession && id && !openStructuredBlockById(id))showToast('Graphic could not be opened.');
     });
     crepeRoot.addEventListener('writer-crepe:media-edit',event=>openCrepeMediaEdit(event.detail?.plan));
-    // All uploads belong to Writer's existing durable media workflow.
-    // Block file pastes/drops before Milkdown or the outer dropzone consumes them.
+    // Route file transfers before Milkdown or the outer dropzone consumes
+    // them. Ordinary text paste and internal block dragging stay native.
     for (const type of ['paste','drop']) {
       crepeRoot.addEventListener(type,event=>{
         const transfer=event.clipboardData || event.dataTransfer;
         if (!crepeSession || !transfer || (!transfer.files?.length && ![...(transfer.items || [])].some(item=>item.kind==='file'))) return;
         event.preventDefault(); event.stopImmediatePropagation();
-        showToast('Switch to Markdown editor to upload images or videos.');
+        if(type==='drop')dropHint.hidden=true;
+        const files=visualTransferFiles(transfer);
+        const coords=type==='drop'?{left:event.clientX,top:event.clientY}:undefined;
+        void insertVisualTransfer(files,type,coords).catch(error=>showToast(error.message,6500));
       },true);
     }
     // Only the existing structured tools are integrated at this stage.
@@ -8503,6 +8541,8 @@ Object.values(fields).forEach(el => {
     const file = files.find(item => item.type.startsWith('video/')) || files.find(item => item.type.startsWith('image/'));
     if (!file) return;
     event.preventDefault();
+    // A drop outside the visual surface must not edit its hidden source.
+    if(crepeSession){showToast('Drop directly inside the visual editor.');return;}
     bodyEditor.focus();
     if (file.type.startsWith('video/')) await insertInlineVideo(file);
     else await insertInlineImage(file);
