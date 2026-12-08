@@ -81,3 +81,7 @@ The existing save-race, save-failure, publication-date, fighter-autofill and arc
 ## Reading-position QA
 
 The existing per-article position key now retains the active visual document's native selection and scroll coordinates alongside the legacy Markdown and preview fields. Native coordinates are restored only for matching text/structure. Position restoration is invalidated by user input, article changes, or newer restoration requests; view switches restore geometry without moving the current caret. Visual preview headings navigate through the existing verified outline mapping. Regression coverage includes immediate typing after library return, visual reload, independent preview scrolling and visual library return. No article source or saved graphic schema changes.
+
+## Library image QA
+
+Article covers and image cards in the Media Library first use the canonical site path, then the existing Writer repository preview resolver for committed uploads that are not deployed yet. A single cache-busted retry is bounded; missing images get a stable placeholder rather than a broken image. Local drafts with an assigned cover use the same display path. Browser QA mocks deployed, pending-deployment and missing images and checks actual image decoding in both Library screens. No article metadata or upload storage is changed.

@@ -16,18 +16,21 @@ test.afterAll(async()=>fixture.close());
 const card=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8')
  .match(/<section\b(?=[^>]*data-writer-block="pick")[\s\S]*?<\/section>/i)?.[0];
 const imagePath='assets/uploads/articles/2026/12/qa/used-image.png';
+const missingImagePath='assets/uploads/articles/2026/12/qa/missing-image.png';
+const publishedImagePath='assets/uploads/articles/2026/12/qa/published-image.png';
 const articleBody='Opening QA paragraph.\n\n## Charles Oliveira vs. Diego Lopes\n\n'+
  (card||'')+'\n\n'+Array.from({length:24},(_,i)=>
  '## QA Section '+(i+1)+'\n\n'+('This is paragraph '+(i+1)+' for independent scrolling and interaction checks. ').repeat(5).trim()
  ).join('\n\n')+'\n\nFinal QA paragraph.\n';
 const records=[
- {name:'2026-12-01-qa-draft.md',title:'QA Draft Alpha',status:'draft',body:'Draft article body.\n\n![Cover](/'+imagePath+')'},
- {name:'2026-12-02-qa-scheduled.md',title:'QA Scheduled Beta',status:'scheduled',body:'Scheduled article body.'},
- {name:'2026-12-03-qa-published.md',title:'QA Published Gamma',status:'published',body:'Published article body.'}
+ {name:'2026-12-01-qa-draft.md',title:'QA Draft Alpha',status:'draft',image:'/'+imagePath,body:'Draft article body.\n\n![Cover](/'+imagePath+')'},
+ {name:'2026-12-02-qa-scheduled.md',title:'QA Scheduled Beta',status:'scheduled',image:'/'+missingImagePath,body:'Scheduled article body.'},
+ {name:'2026-12-03-qa-published.md',title:'QA Published Gamma',status:'published',image:'/'+publishedImagePath,body:'Published article body.'}
 ].map((record,i)=>({...record,path:'_posts/'+record.name,sha:'qa-sha-'+i}));
 function markdown(record){
  return '---\nlayout: post\ntitle: '+record.title+'\ndescription: QA library fixture\ncategory: Breakdown\ndate: '+record.name.slice(0,10)+'\npublished: '+(record.status==='published')+
- (record.status==='scheduled'?'\npublish_at: "2099-12-31T12:00:00Z"':'')+'\n---\n\n'+record.body;
+ (record.status==='scheduled'?'\npublish_at: "2099-12-31T12:00:00Z"':'')+
+ (record.image?'\nimage:\n  path: '+record.image:'')+'\n---\n\n'+record.body;
 }
 async function mockWriter(page,visual){
  expect(card).toBeTruthy();
@@ -507,5 +510,47 @@ test('visual reload and library return preserve native position and independent 
  await surface(page,true);
  await expect.poll(()=>scroll.evaluate((el,expected)=>Math.abs(el.scrollTop-expected),position.visual.scrollTop)).toBeLessThan(12);
  await expect(source(page)).toHaveValue(original);
+ expect(writes).toEqual([]);
+});
+
+test('Library thumbnails resolve committed covers before deployment and handle missing files',async({page})=>{
+ test.setTimeout(60000);
+ await page.setViewportSize({width:1440,height:900});
+ const writes=await mockWriter(page,false);
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l1sAAAAASUVORK5CYII=','base64');
+ const raw='https://raw.githubusercontent.com/MatlockFT/Matlock/main/';
+ // Simulate a committed cover that has not reached Pages, a missing file,
+ // and a deployed image. Serve a real PNG so naturalWidth verifies decoding.
+ await page.route(fixture.origin+'/'+imagePath,route=>route.fulfill({status:404,body:'not deployed'}));
+ await page.route(fixture.origin+'/'+missingImagePath,route=>route.fulfill({status:404,body:'missing'}));
+ await page.route(fixture.origin+'/'+publishedImagePath,route=>route.fulfill({contentType:'image/png',body:png}));
+ await page.route(raw+imagePath,route=>route.fulfill({contentType:'image/png',body:png}));
+ await page.route(url=>url.href.startsWith(raw+missingImagePath),route=>route.fulfill({status:404,body:'missing'}));
+ await page.goto(base);
+ await expect(app(page)).toHaveAttribute('data-writer-layout-ready','true');
+ await page.locator('[data-github-connect]').click();
+ const connect=page.locator('[data-connect-dialog]');
+ await openDetails(connect.locator('.writer-token-fallback'));
+ await connect.locator('[data-github-token]').fill('github_pat_qa_fake');
+ await connect.locator('[data-github-authorize]').click();
+ await expect(page.locator('[data-github-status]')).toContainText('Connected to MatlockFT/Matlock');
+ const cardFor=record=>page.locator('[data-library-path="'+record.path+'"]');
+ const draftImage=cardFor(records[0]).locator('.writer-library-thumb img');
+ await draftImage.scrollIntoViewIfNeeded();
+ await expect.poll(()=>draftImage.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ await expect(draftImage).toHaveAttribute('src',raw+imagePath);
+ const deployed=cardFor(records[2]).locator('.writer-library-thumb img');
+ await deployed.scrollIntoViewIfNeeded();
+ await expect.poll(()=>deployed.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ await expect(deployed).toHaveAttribute('src','/'+publishedImagePath);
+ const missing=cardFor(records[1]).locator('.writer-library-thumb');
+ await missing.scrollIntoViewIfNeeded();
+ await expect(missing).toHaveText('Image unavailable',{timeout:15000});
+ await expect(missing.locator('img')).toHaveCount(0);
+ await page.locator('[data-show-media-library]').click();
+ const mediaImage=page.locator('[data-media-key]').filter({hasText:'used-image.png'}).locator('.writer-media-preview img');
+ await mediaImage.scrollIntoViewIfNeeded();
+ await expect.poll(()=>mediaImage.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ await expect(mediaImage).toHaveAttribute('src',raw+imagePath);
  expect(writes).toEqual([]);
 });

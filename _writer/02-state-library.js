@@ -956,6 +956,51 @@ function scheduleAutosave() {
     }
   }
 
+  // Article and Media Library use the canonical Writer asset resolver when
+  // a committed upload is not yet available on the deployed site.
+  function libraryThumbnailMarkup(path, placeholder = 'MATLOCK') {
+    const source = normalizeImagePath(path);
+    return source
+      ? `<img data-writer-library-image="${escapeHtml(source)}" alt="" loading="lazy" decoding="async">`
+      : `<span>${escapeHtml(placeholder)}</span>`;
+  }
+
+  function hydrateLibraryThumbnails(container) {
+    container.querySelectorAll('img[data-writer-library-image]').forEach(img => {
+      const source = img.dataset.writerLibraryImage;
+      let repositoryPath = '';
+      try {
+        const url = new URL(source, location.origin);
+        if (url.origin === location.origin && /^\/assets\/uploads\//i.test(url.pathname)) {
+          repositoryPath = url.pathname;
+        }
+      } catch {}
+      let attempt = 0;
+      img.onerror = () => {
+        if (!img.isConnected) return;
+        if (repositoryPath && attempt === 0) {
+          attempt = 1;
+          img.src = writerPreviewAssetUrl(repositoryPath);
+          return;
+        }
+        if (repositoryPath && attempt === 1) {
+          attempt = 2;
+          window.setTimeout(() => {
+            if (img.isConnected) img.src = writerPreviewAssetUrl(repositoryPath, 1);
+          }, 900);
+          return;
+        }
+        img.onerror = null;
+        const placeholder = document.createElement('span');
+        placeholder.textContent = 'Image unavailable';
+        img.replaceWith(placeholder);
+      };
+      img.onload = () => { img.onerror = null; };
+      // Register handlers before assigning src, including for cached errors.
+      img.src = source;
+    });
+  }
+
   function renderLibrary() {
     const localDraft = readLocalNewDraft();
     const counts = {
@@ -978,7 +1023,7 @@ function scheduleAutosave() {
       const savedAt = localDraft.savedAt ? new Date(localDraft.savedAt) : null;
       const edited = savedAt && !Number.isNaN(savedAt.getTime()) ? `Saved locally ${savedAt.toLocaleString([], { dateStyle:'medium', timeStyle:'short' })}` : 'Saved locally in this browser';
       return `<article class="writer-library-card writer-library-card-local" data-library-local-draft>
-        <div class="writer-library-thumb"><span>LOCAL</span></div>
+        <div class="writer-library-thumb">${libraryThumbnailMarkup(localDraft.imagePath, 'LOCAL')}</div>
         <div class="writer-library-card-body">
           <div class="writer-library-card-meta"><span class="writer-status-badge is-draft">Local draft</span><span>Not yet saved to GitHub</span></div>
           <h3>${escapeHtml(title)}</h3>
@@ -995,7 +1040,6 @@ function scheduleAutosave() {
 
     const remoteCards = entries.map(remoteEntry => {
       const entry = libraryDisplayEntry(remoteEntry);
-      const image = normalizeImagePath(entry.imagePath);
       const status = entry.status || 'unknown';
       const statusText = status === 'scheduled' ? `Scheduled ${formatDateTime(entry.publishAt)}` : status === 'published' ? 'Published' : status === 'draft' ? 'Draft' : 'Loading';
       const remoteEdited = entry.editedAt ? `Edited ${formatDateTime(entry.editedAt)}` : entry.date ? `Dated ${formatDate(entry.date)}` : '';
@@ -1005,7 +1049,7 @@ function scheduleAutosave() {
       const edited = localEdited || remoteEdited;
       const live = libraryLiveUrl(remoteEntry);
       return `<article class="writer-library-card${entry.hasLocalChanges ? ' writer-library-card-has-local' : ''}" data-library-path="${escapeHtml(entry.path)}">
-        <div class="writer-library-thumb">${image ? `<img src="${escapeHtml(image)}" alt="" loading="lazy">` : '<span>MATLOCK</span>'}</div>
+        <div class="writer-library-thumb">${libraryThumbnailMarkup(entry.imagePath)}</div>
         <div class="writer-library-card-body">
           <div class="writer-library-card-meta"><span class="writer-status-badge is-${status}">${escapeHtml(statusText)}</span>${entry.hasLocalChanges ? '<span class="writer-library-local-changes">Local changes</span>' : ''}${entry.category ? `<span>${escapeHtml(entry.category)}</span>` : ''}</div>
           <h3>${escapeHtml(entry.title || entry.name)}</h3>
@@ -1016,6 +1060,7 @@ function scheduleAutosave() {
     }).join('');
 
     libraryList.innerHTML = localDraftCard + remoteCards;
+    hydrateLibraryThumbnails(libraryList);
   }
 
   async function loadArticle(path, { force = false, discardLocal = false } = {}) {
