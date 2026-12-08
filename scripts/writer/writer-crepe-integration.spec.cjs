@@ -24,7 +24,9 @@ test.beforeEach(async({page},testInfo)=>{
  // Seed the intended draft before Writer boots. Replacing localStorage while
  // a different dirty draft is open is invalid: pagehide correctly saves it.
  const body=testInfo.title.startsWith('full UFC 335')
-   ? fullBody : testInfo.title.startsWith('default visual outline')
+   ? fullBody : testInfo.title.startsWith('default visual find')
+    ? '## Alpha fight\n\nAlpha fighter opens. **Alpha** closes. [Alpha](https://example.com/Alpha) and Alphabet.\n\n'+cards[0]+'\n\n'+mediaSamples[0]+'\n\nalpha fighter ends.\n\n`Alpha` is code.\n'
+    : testInfo.title.startsWith('default visual outline')
     ? '## First fight\n\nOpening paragraph.\n\n'+cards[0]+'\n\n### Notes\n\nFirst detail.\n\n## Second fight\n\n### Notes\n\nClosing paragraph.\n'
     : testInfo.title.startsWith('default visual fight managers')
     ? '## QA Fighter A vs. QA Fighter B\n\n'+cards[0]+'\n\nFirst fight prose.\n\n'+cards[2]+'\n\n---\n\n## QA Fighter C vs. QA Fighter D\n\nSecond fight prose.\n\n'+cards[2]+'\n'
@@ -1198,4 +1200,60 @@ test('default visual outline uses actual heading positions and selection counts 
  await expect(source).toHaveValue(initial);
  await expect(page.locator('[data-writer-ux-more]')).toBeVisible();
  await expect(page.locator('[data-autocorrect-toggle]')).toBeVisible();
+});
+
+
+test('default visual find replaces editable text while protecting graphics URLs and formatting',async({page})=>{
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const initial=await source.inputValue();
+ const graphic=root.locator('[data-writer-crepe-graphic]'),image=root.locator('[data-writer-crepe-media="image"]');
+ const token=await graphic.getAttribute('data-writer-crepe-graphic');
+ const config=await graphic.locator('section[data-writer-block]').getAttribute('data-writer-config');
+ const rawMedia=await image.getAttribute('data-writer-crepe-media-value');
+ await expect(page.locator('[data-writer-ux-more]')).toBeHidden();
+ await expect(page.locator('[data-wordtool="find"]')).toBeVisible();
+ await page.locator('[data-wordtool="find"]').click();
+ const dialog=page.locator('[data-wordtools-find-dialog]'),status=dialog.locator('[data-wordtools-find-status]');
+ await expect(dialog).toBeVisible();
+ await dialog.locator('[data-wordtools-find]').fill('Alpha');
+ await dialog.locator('[data-wordtools-replace]').fill('Beta');
+ await dialog.locator('[data-wordtools-whole-word]').check();
+ await dialog.locator('[data-wordtools-match-case]').check();
+ await dialog.locator('[data-wordtools-find-next]').click();
+ await expect(status).toContainText('of 4');
+ await expect(source).toHaveValue(initial);
+ await dialog.locator('[data-wordtools-replace-all]').click();
+ await expect(status).toHaveText('Replaced 4 matches.');
+ const replaced=initial.replace('## Alpha fight','## Beta fight')
+  .replace('Alpha fighter opens. **Alpha** closes. [Alpha](https://example.com/Alpha)','Beta fighter opens. **Beta** closes. [Beta](https://example.com/Alpha)');
+ await expect(source).toHaveValue(replaced);
+ await expect(root.locator(':scope > h2')).toHaveText('Beta fight');
+ await expect(root.locator(':scope > p strong').first()).toHaveText('Beta');
+ await expect(root.locator(':scope > p a').first()).toHaveAttribute('href','https://example.com/Alpha');
+ await expect(root.locator(':scope > p code')).toHaveText('Alpha');
+ expect(await image.getAttribute('data-writer-crepe-media-value')).toBe(rawMedia);
+ expect(await graphic.getAttribute('data-writer-crepe-graphic')).toBe(token);
+ expect(await graphic.locator('section[data-writer-block]').getAttribute('data-writer-config')).toBe(config);
+ await dialog.locator('.writer-dialog-actions button[value="cancel"]').click();
+ await expect(dialog).toBeHidden();
+ await expect(root).toBeFocused();
+ await page.keyboard.press('Control+z');await expect(source).toHaveValue(initial);
+ await page.keyboard.press('Control+Shift+z');await expect(source).toHaveValue(replaced);
+ await page.keyboard.press('Control+h');
+ await expect(dialog).toBeVisible();
+ await dialog.locator('[data-wordtools-match-case]').uncheck();
+ await dialog.locator('[data-wordtools-find]').fill('Alpha');
+ await dialog.locator('[data-wordtools-replace]').fill('Gamma');
+ await dialog.locator('[data-wordtools-replace-one]').click();
+ await expect(status).toHaveText('Replaced 1 match.');
+ const final=replaced.replace('alpha fighter ends.','Gamma fighter ends.');
+ await expect(source).toHaveValue(final);
+ await dialog.locator('.writer-dialog-actions button[value="cancel"]').click();
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(final);
+ await page.reload();await expect(root).toBeVisible({timeout:30000});
+ await expect(source).toHaveValue(final);
+ await page.locator('[data-writer-crepe-toggle]').click();await expect(source).toBeVisible();
+ await expect(page.locator('[data-writer-ux-more]')).toBeVisible();
 });

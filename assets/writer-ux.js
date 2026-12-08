@@ -104,6 +104,14 @@
     const panel = more.querySelector('.writer-ux-more-panel');
     actions.forEach(button => panel.appendChild(button));
     primaryGroup.appendChild(more);
+    const replace=panel.querySelector('[data-wordtool="find"]');
+    app.addEventListener('matlock-writer:visual-context',event=>{
+      if(!replace)return;
+      if(event.detail){
+        more.open=false;
+        if(replace.parentElement!==primaryGroup)primaryGroup.insertBefore(replace,more);
+      }else if(replace.parentElement!==panel)panel.appendChild(replace);
+    });
 
     document.addEventListener('pointerdown', event => {
       if (!more.open || more.contains(event.target)) return;

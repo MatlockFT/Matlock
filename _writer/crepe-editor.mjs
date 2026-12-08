@@ -1022,6 +1022,106 @@ function applyLink(plan,label,url){
     return next;
   });
 }
+// Search only editable text. Graphic/media nodes and code are intentionally
+// opaque. Search a contiguous text run for word boundaries, but never
+// replace across different marks (which would silently discard formatting).
+function visualTextMatches(doc,pattern){
+  const matches=[];
+  doc.descendants((node,pos)=>{
+    if(node.isAtom&&!node.isText||node.type.spec.code)return false;
+    if(!node.isTextblock)return;
+    let run='',runs=[],base=0;
+    const flush=()=>{
+      if(!run)return;
+      const regex=new RegExp(pattern.source,pattern.flags);
+      for(const match of run.matchAll(regex)){
+        if(!match[0])continue;
+        const start=match.index,end=start+match[0].length;
+        const segment=runs.find(item=>item.start<=start&&item.end>=end);
+        if(segment&&!segment.code)matches.push({
+          from:base+start,to:base+end,text:match[0],marks:segment.marks
+        });
+      }
+      run='';runs=[];
+    };
+    node.forEach((child,offset)=>{
+      if(!child.isText){flush();return;}
+      if(!run)base=pos+1+offset;
+      const start=run.length,last=runs[runs.length-1];
+      run+=child.text;
+      if(last&&last.marks.length===child.marks.length&&last.marks.every((mark,i)=>mark.eq(child.marks[i])))last.end=run.length;
+      else runs.push({start,end:run.length,marks:child.marks,code:child.marks.some(mark=>mark.type.spec.code||mark.type.name==='inlineCode')});
+    });
+    flush();
+    return false;
+  });
+  return matches;
+}
+function visualFind(operation,pattern,replacement='',fromStart=false){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx),doc=view.state.doc;
+    if(view.composing||!(pattern instanceof RegExp)||!pattern.global)
+      throw new Error('Finish entering text before searching.');
+    if(/[\r\n]/.test(replacement))throw new Error('Enter a single-line replacement.');
+    const matches=visualTextMatches(doc,pattern);
+    if(!matches.length)return {count:0};
+    const selection=view.state.selection;
+    let index=matches.findIndex(match=>match.from>=(fromStart?0:selection.to));
+    const wrapped=index<0;
+    if(wrapped)index=0;
+    const current=matches.findIndex(match=>match.from===selection.from&&match.to===selection.to);
+    if(operation==='find'){
+      const match=matches[index];
+      view.dispatch(view.state.tr.setSelection(TextSelection.create(doc,match.from,match.to)).setMeta('addToHistory',false).scrollIntoView());
+      return {count:matches.length,index:index+1,wrapped,text:match.text};
+    }
+    if(!['replace','replace-all'].includes(operation))throw new Error('Unknown search action.');
+    const targets=operation==='replace-all'?matches:[matches[current>=0?current:index]];
+    const changed=targets.filter(match=>match.text!==replacement);
+    if(!changed.length)return {count:0,unchanged:true};
+    const before=markdown(),prior=verifiedSource(ctx,before,doc);
+    const affected=new Set(changed.map(match=>doc.resolve(match.from).index(0)));
+    const build=()=>{
+      if(markdown()!==before||changed.some(match=>view.state.doc.textBetween(match.from,match.to)!==match.text))throw new Error('The article changed during replacement.');
+      const tr=view.state.tr;
+      for(const match of [...changed].reverse()){
+        if(replacement)tr.replaceWith(match.from,match.to,doc.type.schema.text(replacement,match.marks));
+        else tr.delete(match.from,match.to);
+      }
+      // Preserve exact whitespace and every untouched source block. Only
+      // changed text blocks use the existing pinned Markdown serializer.
+      const candidate=ctx.get(Core.documentSerializerCtx)(tr.doc,prior.source);
+      const parsed=verifiedSource(ctx,candidate,tr.doc);
+      const originalSpans=prior.source.blocks,updatedSpans=parsed.source.blocks;
+      if(!originalSpans||!updatedSpans||originalSpans.length!==updatedSpans.length)
+        throw new Error('Replacement changes the article structure. Use Markdown mode for this edit.');
+      let intended='',cursor=0;
+      originalSpans.forEach((span,i)=>{
+        intended+=before.slice(cursor,span.from);
+        const next=updatedSpans[i];
+        intended+=affected.has(i)?candidate.slice(next.from,next.to):before.slice(span.from,span.to);
+        cursor=span.to;
+      });
+      intended+=before.slice(cursor);
+      const exact=verifiedSource(ctx,intended,tr.doc);
+      const last=operation==='replace'?changed[0]:changed[changed.length-1];
+      const end=tr.mapping.map(last.to,1);
+      tr.setSelection(TextSelection.near(tr.doc.resolve(end)));
+      return {tr:tr.setMeta(Core.markdownSourceKey,{source:exact.source}).scrollIntoView(),intended};
+    };
+    build();
+    view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:prior.source}).setMeta('addToHistory',false));
+    if(markdown()!==before)throw new Error('The article changed before replacement.');
+    const {tr,intended}=build();
+    view.dispatch(closeHistory(tr));
+    const next=readState();
+    if(next.body!==unprotect(intended)){
+      hostError?.(new Error('Replacement could not synchronize. Last valid source retained.'),true);
+      throw new Error('Replacement did not preserve the exact article source.');
+    }
+    return {count:changed.length,state:next};
+  });
+}
 function focus(){
   editor?.action(ctx=>ctx.get(Core.editorViewCtx).focus());
 }
@@ -1072,6 +1172,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, editHtmlGraphics, prepareFightPosition, focusFight, prepareLink, applyLink, focus, readNavigationContext, focusOutlineHeading, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, editHtmlGraphics, prepareFightPosition, focusFight, prepareLink, applyLink, focus, readNavigationContext, focusOutlineHeading, visualFind, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }
