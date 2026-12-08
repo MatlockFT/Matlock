@@ -395,6 +395,16 @@ Object.values(fields).forEach(el => {
     });
     const cfg={version:6,a:collect('a'),b:collect('b'),rows:collectComparisonRows(taleDialog.querySelector('[data-tale-row-list]'))};
     cfg.eventDate=cfg.a.source?.bookingDate||cfg.b.source?.bookingDate||'';
+    const previousTale = structuredMeta(htmlBlocks.get(editingStructuredBlockId)?.code);
+    if (previousTale?.type === 'tale') {
+      for (const side of ['a','b']) {
+        const original = previousTale.config[side] || {};
+        const edited = cfg[side];
+        if (edited.opponentQuality === null && !Object.hasOwn(original,'opponentQuality')) {
+          delete edited.opponentQuality;
+        }
+      }
+    }
     if(!cfg.a.name||!cfg.b.name){showToast('Add both fighter names.');return;}
     if(!cfg.rows.length) cfg.rows=normalizeComparisonRows([],taleDefaultRowLabels);
     saveStructuredBlock('tale',cfg.a.name+' vs. '+cfg.b.name,buildTaleVisual(cfg));
