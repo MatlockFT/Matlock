@@ -14,7 +14,7 @@
         {% assign standings_movement = include.movement %}
         {% for athlete in include.rows %}
         <tr>
-            {% if athlete.rank %}<td class="division-rankings__rank">{{ athlete.rank }}</td>{% endif %}
+            {% unless include.unranked %}<td class="division-rankings__rank">{{ forloop.index | plus: include.rank_offset }}</td>{% endunless %}
             <th scope="row">{% include matlock-ranking-fighter.html fighter=athlete titleholders=standings_titleholders movement=standings_movement %}</th>
             {% if include.unranked %}<td>{{ athlete.status }}</td>{% endif %}
             <td>{{ athlete.record }}</td>
