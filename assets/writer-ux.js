@@ -78,6 +78,7 @@
   }
 
   function updateActiveFormatting() {
+    if(app.dataset.crepeActive==='true')return;
     const line = currentLine();
     setPressed(primaryGroup.querySelector('[data-insert="h2"]'), /^[ \t]{0,3}##[ \t]+/.test(line.text) && !/^[ \t]{0,3}###[ \t]+/.test(line.text));
     setPressed(primaryGroup.querySelector('[data-wordtool="h3"]'), /^[ \t]{0,3}###[ \t]+/.test(line.text));
@@ -333,6 +334,10 @@
     }
   });
 
+  app.addEventListener('matlock-writer:visual-context',event=>{
+    if(event.detail)setPressed(primaryGroup.querySelector('[data-tool="link"]'),event.detail.linkActive);
+    else updateActiveFormatting();
+  });
   buildMoreMenu();
   addWidthControl();
   restoreOutlinePreference();

@@ -18,6 +18,7 @@
   let lastTypingCheckpoint = 0;
   let lastInputType = '';
   let outlineTimer = 0;
+  let visualContext = null;
 
   const snapshot = () => ({
     value: editor.value,
@@ -278,6 +279,7 @@
   }
 
   function parseOutline() {
+    if(app.dataset.crepeActive==='true')return visualContext?.headings||[];
     const headings = [];
     let offset = 0;
     let fenced = false;
@@ -335,7 +337,7 @@
     if (!outlineList) return;
     const buttons = [...outlineList.querySelectorAll('[data-wordtools-outline-offset]')];
     if (!buttons.length) return;
-    const caret = editor.selectionStart;
+    const caret = app.dataset.crepeActive==='true'?(visualContext?.caret??-1):editor.selectionStart;
     let active = buttons[0];
     for (const button of buttons) {
       if ((Number(button.dataset.wordtoolsOutlineOffset) || 0) <= caret) active = button;
@@ -565,6 +567,12 @@
 
   function toggleOutline() {
     const open = outlinePanel.hidden;
+    // The floating controls menu sits above the outline header. Dismiss it
+    // when using the visual outline so its Close button remains clickable.
+    if(app.dataset.crepeActive==='true'){
+      const menu=outlineButton.closest('[data-writer-mode-more]');
+      if(menu)menu.open=false;
+    }
     outlinePanel.hidden = !open;
     outlineButton.setAttribute('aria-pressed', String(open));
     if (open) {
@@ -576,7 +584,7 @@
   function updateSelectionStat() {
     const start = editor.selectionStart;
     const end = editor.selectionEnd;
-    const selected = end > start ? editor.value.slice(start, end) : '';
+    const selected = app.dataset.crepeActive==='true'?(visualContext?.selectedText||''):(end > start ? editor.value.slice(start, end) : '');
     selectionStat.hidden = !selected;
     if (!selected) return;
     const words = countWords(selected);
@@ -660,6 +668,11 @@
   document.head.appendChild(style);
 
   renderOutline();
+  app.addEventListener('matlock-writer:visual-context',event=>{
+    visualContext=event.detail||null;
+    renderOutline();
+    updateSelectionStat();
+  });
 
   app.addEventListener('click', event => {
     const button = event.target.closest('[data-wordtool]');
@@ -684,6 +697,11 @@
     const button = event.target.closest('[data-wordtools-outline-offset]');
     if (!button) return;
     const offset = Number(button.dataset.wordtoolsOutlineOffset) || 0;
+    if(app.dataset.crepeActive==='true'){
+      const heading=visualContext?.headings.find(h=>h.offset===offset);
+      if(heading)app.dispatchEvent(new CustomEvent('matlock-writer:visual-outline-jump',{detail:heading}));
+      return;
+    }
     editor.focus({ preventScroll: true });
     editor.setSelectionRange(offset, offset);
     scrollEditorToOffset(offset);
@@ -720,7 +738,8 @@
   }));
 
   app.addEventListener('pointerdown', event => {
-    if (!event.target.closest('button')) return;
+    // Native visual history owns these operations, never the hidden source.
+    if (app.dataset.crepeActive==='true'||!event.target.closest('button')) return;
     if (event.target.closest('[data-wordtool]')) return;
     if (event.target.closest('[data-insert],[data-link-insert],[data-video-insert],[data-youtube-insert],[data-x-insert],[data-image-insert],[data-html-insert],[data-html-delete],[data-stats-insert],[data-tale-insert],[data-pick-insert]')) {
       pushUndo(snapshot());
