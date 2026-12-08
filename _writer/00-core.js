@@ -489,6 +489,17 @@
 
   function normalizeWriterHtmlBlockCode(code) {
     let source=String(code||'');
+    // Upgrade saved comparison templates in Writer using their stored config.
+    // Previously published articles are not rewritten merely by opening them.
+    if (/class="(?:fight-compare-sleek|fight-stats-sleek)(?:\s|")/.test(source)) {
+      const meta = structuredMeta(source);
+      try {
+        if (meta?.type === 'tale' && meta.config?.a && meta.config?.b &&
+          (Array.isArray(meta.config.rows) || typeof meta.config.rows === 'string')) return buildTaleVisual(meta.config);
+        if (meta?.type === 'stats' && meta.config &&
+          (Array.isArray(meta.config.rows) || typeof meta.config.rows === 'string')) return buildStatsVisual(meta.config);
+      } catch {} // Keep original markup if a legacy config cannot be read.
+    }
     if (/data-writer-block="pick"/.test(source)) {
       const match=source.match(/data-writer-config="([^"]+)"/);
       if (match) {
@@ -503,11 +514,12 @@
 
   function rawHtmlVisualSections(text) {
     return [...String(text || '').matchAll(/<section\b[\s\S]*?<\/section>/gi)].map(match => {
-      const code = normalizeWriterHtmlBlockCode(match[0].trim());
+      const original = match[0].trim();
+      const code = normalizeWriterHtmlBlockCode(original);
       return {
         code,
         label: inferHtmlLabel(code),
-        legacyLabel: legacyHtmlLabel(code),
+        legacyLabel: legacyHtmlLabel(original),
         type: code.match(/data-writer-block=["']([^"']+)["']/i)?.[1] || ''
       };
     });

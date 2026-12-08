@@ -19,6 +19,7 @@ fighter-records.js
 01-preview.js
 02-state-library.js
 03-publishing.js
+comparison-graphics.js
 04-editor-tools.js
 05-media.js
 06-media-library.js
@@ -33,6 +34,7 @@ Responsibilities:
 - **preview** — Markdown rendering, preview patching, image/video hydration, direct media layout controls.
 - **state-library** — article state, GitHub transport, autosave, article library loading/rendering.
 - **publishing** — publish validation, conflict detection, save/publish/schedule lifecycle, live URLs.
+- **comparison graphics** — canonical Codec Tale of the Tape and Stats rendering shared with the opponent-strength refresh; stored graphic configurations remain authoritative.
 - **editor-tools** — cursor insertion, link/embed helpers, toolbar/tool routing.
 - **media** — inline image/video markup, GitHub Release video upload, image optimization/upload.
 - **media library** — visual upload inventory, article reference matching, orphan detection, preview and deletion.
