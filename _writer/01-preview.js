@@ -1401,6 +1401,7 @@
   let renderedPreviewBody = null;
 
   function updatePreview() {
+    guardCrepeHost();
     const membersBanner = app.querySelector('[data-members-preview-banner]');
     if (membersBanner) membersBanner.hidden = !Boolean(fields.membersOnly?.checked);
     const title = fields.title.value.trim() || 'Untitled article';

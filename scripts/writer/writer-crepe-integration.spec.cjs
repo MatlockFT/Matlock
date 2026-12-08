@@ -1,0 +1,102 @@
+const {test,expect}=require('@playwright/test');
+const fs=require('node:fs'),path=require('node:path');
+const {startWriterFixture}=require('./writer-preview-fixture.cjs');
+let fixture;
+const article=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8');
+const sections=[...article.matchAll(/<section\b[\s\S]*?<\/section>/gi)].map(m=>m[0]);
+const cards=['tale','stats','pick'].map(type=>sections.find(code=>code.includes('data-writer-block="'+type+'"')));
+test.beforeAll(async()=>{fixture=await startWriterFixture()});
+test.afterAll(async()=>{await fixture.close()});
+test.beforeEach(async({page})=>{
+ expect(cards.every(Boolean)).toBe(true);
+ await page.route('**/*',route=>new URL(route.request().url()).origin===fixture.origin?route.continue():route.abort());
+ await page.addInitScript(cards=>{
+  if(localStorage.getItem('matlock-writer:new'))return;
+  localStorage.setItem('matlock-writer:new',JSON.stringify({title:'Crepe integration QA',filename:'2026-12-07-crepe-qa.md',body:'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n',htmlBlocks:[],currentPath:'',currentSha:'',currentPublished:false,savedAt:Date.now()}));
+ },cards);
+});
+async function openVisual(page){
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ const before=await page.locator('#writer-body').inputValue();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('[data-writer-crepe-root] .ProseMirror')).toBeVisible({timeout:30000});
+ await expect(page.locator('#writer-body')).toBeHidden();
+ expect(await page.locator('#writer-body').inputValue()).toBe(before);
+ await expect(page.locator('[data-writer-crepe-graphic]')).toHaveCount(3);
+ return before;
+}
+test('actual Writer visual mode updates canonical prose immediately and recovers the draft',async({page})=>{
+ const before=await openVisual(page);
+ const p=page.locator('[data-writer-crepe-root] .ProseMirror p').first();
+ await p.click();await page.keyboard.press('End');await page.keyboard.insertText(' Immediate edit.');
+ const after=before.replace('Opening paragraph.','Opening paragraph. Immediate edit.');
+ expect(await page.locator('#writer-body').inputValue()).toBe(after);
+ await page.keyboard.press('Control+z');
+ expect(await page.locator('#writer-body').inputValue()).toBe(before);
+ await page.keyboard.press('Control+Shift+z');
+ expect(await page.locator('#writer-body').inputValue()).toBe(after);
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(after);
+ await page.reload();
+ await expect(page.locator('#writer-body')).toHaveValue(after);
+});
+test('existing Tale dialog updates visual state and undo restores the canonical graphic',async({page})=>{
+ const before=await openVisual(page);
+ const card=page.locator('[data-writer-crepe-graphic]').filter({has:page.locator('section[data-writer-block="tale"]')});
+ const code=()=>card.locator('section[data-writer-block="tale"]').getAttribute('data-writer-config');
+ const original=await code();
+ await card.locator('.writer-crepe-graphic-edit').click();
+ const dialog=page.locator('[data-tale-dialog]');
+ await expect(dialog).toBeVisible();
+ await dialog.locator('[data-tale-row-list] .writer-comparison-row:first-child [data-structured-a]').fill('CREPE HOST QA');
+ await dialog.locator('[data-tale-insert]').click();
+ await expect(dialog).toBeHidden();
+ expect(decodeURIComponent(await code())).toContain('CREPE HOST QA');
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).htmlBlocks.some(b=>b.code.includes('CREPE%20HOST%20QA')))).toBe(true);
+ await page.locator('[data-writer-crepe-root] .ProseMirror').focus();await page.keyboard.press('Control+z');
+ expect(await code()).toBe(original);
+ expect(await page.locator('#writer-body').inputValue()).toBe(before);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).htmlBlocks.some(b=>b.code.includes('CREPE%20HOST%20QA')))).toBe(false);
+});
+test('failed asset load retains exact source',async({page})=>{
+ await page.route('**/assets/writer-crepe/editor.js',route=>route.abort());
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ const before=await page.locator('#writer-body').inputValue();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeEnabled();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('#writer-body')).toHaveValue(before);
+});
+test('immediate visual edit uses existing Writer save',async({page})=>{
+ let payload;
+ const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization,content-type,accept,x-github-api-version','access-control-allow-methods':'GET,PUT,OPTIONS'};
+ await page.route('https://mmamatlock-writer-auth.fighttalkmma.workers.dev/**',route=>route.fulfill({status:401,headers,body:'{}'}));
+ await page.route('https://api.github.com/**',route=>{
+  const req=route.request(),url=new URL(req.url());
+  if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+  if(req.method()==='PUT'){payload=req.postDataJSON();return route.fulfill({status:200,headers,body:JSON.stringify({content:{sha:'crepe-qa-sha'}})})}
+  if(url.pathname.endsWith('/Matlock'))return route.fulfill({status:200,headers,body:'{"owner":{"login":"MatlockFT"},"name":"Matlock"}'});
+  if(url.pathname.endsWith('/_posts'))return route.fulfill({status:200,headers,body:'[]'});
+  return route.fulfill({status:404,headers,body:'{"message":"Not Found"}'});
+ });
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await page.click('[data-github-connect]');
+ await page.locator('.writer-token-fallback').evaluate(el=>el.open=true);
+ await page.fill('[data-github-token]','github_pat_qa_fake');
+ await page.click('[data-github-authorize]');
+ await expect(page.locator('[data-github-status]')).toContainText('Connected to MatlockFT/Matlock');
+ await page.locator('[data-writer-crepe-toggle]').click();
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror');
+ await expect(root).toBeVisible({timeout:30000});
+ await root.locator('p').first().click();await page.keyboard.press('End');await page.keyboard.insertText(' Saved immediately.');
+ await page.click('[data-save-draft]');
+ await expect.poll(()=>Boolean(payload)).toBe(true);
+ const saved=Buffer.from(payload.content,'base64').toString();
+ expect(saved).toContain('Opening paragraph. Saved immediately.');
+ expect(saved.match(/data-writer-block=/g)).toHaveLength(3);
+ expect(saved).not.toContain('matlock-writer-graphic');
+ expect(saved).not.toContain('[HTML VISUAL ·');
+});

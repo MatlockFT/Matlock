@@ -153,6 +153,24 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test scripts/writer/writer-preview-embeds.spec.cjs scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-qa-regressions.spec.cjs scripts/writer/writer-video-hybrid.spec.cjs scripts/writer/writer-members-stats.spec.cjs --workers=1 --reporter=line
 
+  crepe-integration:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/writer-crepe-integration-20261207'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+      - name: Build pinned visual editor
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.55.0 @milkdown/kit@7.24.0 @milkdown/crepe@7.24.0 esbuild@0.25.12
+          node scripts/writer/build-crepe-editor.mjs
+      - name: Test actual Writer host, recovery and mocked save
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line
+
   production-smoke:
     if: github.event_name != 'pull_request'
     needs: quality

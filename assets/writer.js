@@ -2295,6 +2295,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
   let renderedPreviewBody = null;
 
   function updatePreview() {
+    guardCrepeHost();
     const membersBanner = app.querySelector('[data-members-preview-banner]');
     if (membersBanner) membersBanner.hidden = !Boolean(fields.membersOnly?.checked);
     const title = fields.title.value.trim() || 'Untitled article';
@@ -2415,6 +2416,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
   }
 
   function applyState(state, { remote = false } = {}) {
+    leaveCrepe();
     fields.title.value = state.title || '';
     fields.description.value = state.description || '';
     fields.date.value = (state.date || today()).slice(0,10);
@@ -2604,6 +2606,7 @@ async function githubFetch(path, options = {}, requireAuth = false) {
   }
 
   function setWriterScreen(screen) {
+    if (screen !== 'editor' && (crepeSession || crepeLoading)) leaveCrepe();
     app.dataset.writerScreen = screen;
     const editing = screen === 'editor';
     libraryView.hidden = screen !== 'library';
@@ -5624,6 +5627,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       block.code = code;
       htmlBlocks.set(editingStructuredBlockId, block);
       replaceHtmlToken(editingStructuredBlockId, htmlBlockToken(block));
+      syncCrepeGraphic(editingStructuredBlockId);
     } else {
       const id = htmlBlockId();
       const block = { id, label, code };
@@ -7496,6 +7500,130 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       previewTimer = 0;
       updatePreview();
     });
+  }
+
+
+  // Opt-in visual projection; never a second stored article format.
+  const crepeToggle = app.querySelector('[data-writer-crepe-toggle]');
+  const crepeRoot = app.querySelector('[data-writer-crepe-root]');
+  let crepeSession = null, crepeLoading = false, crepeGeneration = 0, crepeDialogWrite = false;
+  function canonicalCrepeState() {
+    return {body: bodyEditor.value, blocks: htmlVisualTokenRefs(bodyEditor.value).map(ref => ({
+      id:ref.id, token:ref.token, code:htmlBlocks.get(ref.id)?.code || ''
+    }))};
+  }
+  const equalCrepeState = (a,b) => a.body === b.body && JSON.stringify(a.blocks) === JSON.stringify(b.blocks);
+  function leaveCrepe(message = '') {
+    ++crepeGeneration;
+    const session = crepeSession;
+    crepeSession = null;
+    delete app.dataset.crepeActive;
+    bodyEditor.hidden = false;
+    if (crepeRoot) crepeRoot.hidden = true;
+    if (crepeToggle) { crepeToggle.textContent='Visual editor'; crepeToggle.setAttribute('aria-pressed','false'); }
+    if (session) {
+      crepeLoading = true; crepeToggle.disabled = true;
+      void session.api.unmount().catch(console.error).finally(()=>{
+        crepeRoot.replaceChildren(); crepeLoading=false; crepeToggle.disabled=false;
+      });
+    }
+    if (message) showToast(message,6500);
+  }
+  function guardCrepeHost() {
+    if (crepeSession && !crepeDialogWrite && !equalCrepeState(canonicalCrepeState(),crepeSession.state)) {
+      leaveCrepe('Markdown changed outside visual mode. Your changes were retained.');
+    }
+  }
+  function applyCrepeChange(generation,next) {
+    const session=crepeSession;
+    if (!session || generation!==crepeGeneration) return;
+    const before=canonicalCrepeState();
+    if (crepeDialogWrite) {
+      if (!equalCrepeState(before,next)) throw new Error('Graphic dialog projection changed unrelated source');
+      session.state=next; return;
+    }
+    if (!equalCrepeState(before,session.state)) throw new Error('Writer source changed externally');
+    for (const block of next.blocks) if (!htmlBlocks.has(block.id)) throw new Error('Unknown graphic');
+    const changed=JSON.stringify(before.blocks)!==JSON.stringify(next.blocks);
+    if (before.body===next.body && !changed) return;
+    for (const block of next.blocks) {
+      const old=htmlBlocks.get(block.id);
+      htmlBlocks.set(block.id,{...old, label:cleanHtmlLabel(block.token.match(/^\[HTML VISUAL · (.*?) · #/)?.[1] || old.label),code:block.code});
+    }
+    bodyEditor.value=next.body; session.state=next;
+    if (changed) renderHtmlBlockRail();
+    schedulePreview(); updateDocumentStatus(); scheduleAutosave();
+  }
+  function syncCrepeGraphic(id) {
+    if (!crepeSession) return;
+    try {
+      crepeDialogWrite=true;
+      const block=htmlBlocks.get(id);
+      crepeSession.api.updateGraphic(id,htmlBlockToken(block),block.code);
+      const next=crepeSession.api.readState();
+      if (!equalCrepeState(canonicalCrepeState(),next)) throw new Error('Graphic edit source mismatch');
+      crepeSession.state=next;
+    } catch(error) {
+      console.error(error);
+      leaveCrepe('Graphic saved in Markdown. Visual mode was closed to preserve your source.');
+    } finally { crepeDialogWrite=false; }
+  }
+  async function enterCrepe() {
+    if (crepeSession || crepeLoading || !crepeRoot || editorView.hidden) return;
+    const initial=canonicalCrepeState();
+    if (initial.blocks.some(b=>!b.code || !['tale','stats','pick'].includes(structuredMeta(b.code)?.type)) ||
+        new Set(initial.blocks.map(b=>b.id)).size!==initial.blocks.length) {
+      showToast('Visual preview supports Tale, Stats and Pick graphics. Markdown remains available.',6000); return;
+    }
+    const generation=++crepeGeneration;
+    crepeLoading=true; crepeToggle.disabled=true;
+    let api;
+    try {
+      if (!document.querySelector('link[data-writer-crepe-theme]')) {
+        const css=document.createElement('link');
+        css.rel='stylesheet'; css.href='/assets/writer-crepe/editor.css'; css.dataset.writerCrepeTheme='';
+        document.head.append(css);
+      }
+      const module=await import('/assets/writer-crepe/editor.js');
+      if (generation!==crepeGeneration || editorView.hidden || !equalCrepeState(initial,canonicalCrepeState())) return;
+      crepeRoot.hidden=false; crepeRoot.style.visibility='hidden';
+      api=await module.open(crepeRoot,initial.body,initial.blocks.map(b=>[b.id,b.code]),{
+        onChange: next=>applyCrepeChange(generation,next),
+        onError:(error,fatal)=>{
+          console.error(error);
+          if (fatal) queueMicrotask(()=>{if(generation===crepeGeneration) leaveCrepe('Visual edit could not synchronize. Last valid Markdown retained.');});
+          else showToast(error.message,5000);
+        }
+      });
+      if (generation!==crepeGeneration || editorView.hidden || !equalCrepeState(initial,canonicalCrepeState()) || !equalCrepeState(initial,api.readState())) {
+        await api.unmount(); return;
+      }
+      crepeSession={api,state:initial}; bodyEditor.hidden=true; app.dataset.crepeActive='true';
+      crepeRoot.style.visibility=''; crepeToggle.textContent='Markdown editor'; crepeToggle.setAttribute('aria-pressed','true');
+    } catch(error) {
+      console.error(error);
+      if(api) await api.unmount().catch(()=>{});
+      showToast('Visual editor unavailable. Markdown is unchanged.',6000);
+    } finally {
+      if (!crepeSession) {crepeRoot.hidden=true;crepeRoot.style.visibility='';crepeRoot.replaceChildren();bodyEditor.hidden=false;}
+      crepeLoading=false;crepeToggle.disabled=false;
+    }
+  }
+  if (crepeToggle && crepeRoot && new URLSearchParams(location.search).get('crepe')==='1') {
+    crepeToggle.hidden=false;
+    crepeToggle.addEventListener('click',()=>crepeSession?leaveCrepe():void enterCrepe());
+    crepeRoot.addEventListener('writer-crepe:edit',event=>{
+      guardCrepeHost();
+      const id=event.detail?.token?.match(/#([A-Za-z0-9_-]+)\]$/)?.[1];
+      if(crepeSession && id && !openStructuredBlockById(id))showToast('Graphic could not be opened.');
+    });
+    // Existing cursor-based insertion tools must not use the hidden source caret.
+    app.addEventListener('click',event=>{
+      if(crepeSession && event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete]')) {
+        event.stopImmediatePropagation(); event.preventDefault();
+        showToast('Switch to Markdown editor to use this insertion tool.');
+      }
+    },true);
   }
 
 initializeWriterAutoCorrect();

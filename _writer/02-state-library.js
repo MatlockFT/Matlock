@@ -27,6 +27,7 @@
   }
 
   function applyState(state, { remote = false } = {}) {
+    leaveCrepe();
     fields.title.value = state.title || '';
     fields.description.value = state.description || '';
     fields.date.value = (state.date || today()).slice(0,10);
@@ -216,6 +217,7 @@ async function githubFetch(path, options = {}, requireAuth = false) {
   }
 
   function setWriterScreen(screen) {
+    if (screen !== 'editor' && (crepeSession || crepeLoading)) leaveCrepe();
     app.dataset.writerScreen = screen;
     const editing = screen === 'editor';
     libraryView.hidden = screen !== 'library';

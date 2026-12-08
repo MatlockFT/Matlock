@@ -1772,6 +1772,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       block.code = code;
       htmlBlocks.set(editingStructuredBlockId, block);
       replaceHtmlToken(editingStructuredBlockId, htmlBlockToken(block));
+      syncCrepeGraphic(editingStructuredBlockId);
     } else {
       const id = htmlBlockId();
       const block = { id, label, code };
