@@ -70,6 +70,7 @@
   crepeThemeToggle?.addEventListener('click',()=>setCrepeTheme(crepeRoot.dataset.crepeTheme==='dark'?'light':'dark',{persist:true}));
   let crepeSession = null, crepeLoading = false, crepeGeneration = 0, crepeDialogWrite = false;
   let pendingCrepeInsertion = null;
+  let pendingCrepeMediaEdit = null;
   const CREPE_MODE_KEY='matlock-writer:editor-mode';
   let preferredEditorMode='visual';
   try {if(localStorage.getItem(CREPE_MODE_KEY)==='markdown')preferredEditorMode='markdown';} catch {}
@@ -184,6 +185,64 @@
     const pending=pendingCrepeInsertion;
     return markup=>dialog.open&&commitCrepeMedia(type,markup,pending);
   }
+  const crepeMediaEditDialog=app.querySelector('[data-crepe-media-edit-dialog]');
+  function updateCrepeMediaEditControls(){
+    if(!crepeMediaEditDialog)return;
+    const flow=crepeMediaEditDialog.querySelector('[data-crepe-media-flow]').value;
+    const align=crepeMediaEditDialog.querySelector('[data-crepe-media-align]');
+    const width=crepeMediaEditDialog.querySelector('[data-crepe-media-width]');
+    align.querySelector('option[value="center"]').disabled=flow==='wrap';
+    if(flow==='wrap'&&align.value==='center')align.value='left';
+    width.max=String(mediaWidthValue(100,flow));
+    width.value=String(mediaWidthValue(width.value,flow));
+  }
+  function openCrepeMediaEdit(plan){
+    guardCrepeHost();
+    if(!crepeSession||!plan||!crepeMediaEditDialog)return;
+    try{
+      const old=existingMediaProperties(plan.value,plan.kind);
+      pendingCrepeMediaEdit={session:crepeSession,plan};
+      const d=crepeMediaEditDialog;
+      d.querySelector('[data-crepe-media-title]').textContent='Edit '+plan.kind;
+      d.querySelector('[data-crepe-media-url]').value=old.url;
+      d.querySelector('[data-crepe-media-accessible-label]').textContent=plan.kind==='image'?'Alt text':'Accessible label';
+      d.querySelector('[data-crepe-media-accessible]').value=old.title;
+      d.querySelector('[data-crepe-media-caption]').value=old.caption;
+      d.querySelector('[data-crepe-media-flow]').value=old.layout.flow;
+      d.querySelector('[data-crepe-media-align]').value=old.layout.align;
+      d.querySelector('[data-crepe-media-width]').value=String(old.layout.width);
+      updateCrepeMediaEditControls();
+      d.showModal();
+    }catch(error){pendingCrepeMediaEdit=null;showToast(error.message,6500);}
+  }
+  function saveCrepeMediaEdit(){
+    const pending=pendingCrepeMediaEdit,session=crepeSession,d=crepeMediaEditDialog;
+    if(!pending||!session||pending.session!==session||!d?.open||
+       !equalCrepeState(canonicalCrepeState(),session.state)){
+      showToast('The article changed. Reopen the media properties.',6500);return;
+    }
+    try{
+      const raw=editExistingMediaMarkup(pending.plan.value,pending.plan.kind,{
+        url:d.querySelector('[data-crepe-media-url]').value,
+        title:d.querySelector('[data-crepe-media-accessible]').value,
+        caption:d.querySelector('[data-crepe-media-caption]').value,
+        flow:d.querySelector('[data-crepe-media-flow]').value,
+        align:d.querySelector('[data-crepe-media-align]').value,
+        width:d.querySelector('[data-crepe-media-width]').value
+      });
+      if(raw!==pending.plan.value){
+        const next=session.api.updateMedia(pending.plan,raw);
+        if(!equalCrepeState(canonicalCrepeState(),next))throw new Error('Media source did not synchronize.');
+        updatePreview();scheduleAutosave();
+      }
+      pendingCrepeMediaEdit=null;d.close();
+    }catch(error){console.error('Media properties:',error);showToast(error.message,6500);}
+  }
+  if(crepeMediaEditDialog){
+    crepeMediaEditDialog.querySelector('[data-crepe-media-flow]').addEventListener('change',updateCrepeMediaEditControls);
+    crepeMediaEditDialog.querySelector('[data-crepe-media-save]').addEventListener('click',saveCrepeMediaEdit);
+    crepeMediaEditDialog.addEventListener('close',()=>{if(!crepeMediaEditDialog.open)pendingCrepeMediaEdit=null;});
+  }
   function canonicalCrepeState() {
     return {body: bodyEditor.value, blocks: htmlVisualTokenRefs(bodyEditor.value).map(ref => ({
       id:ref.id, token:ref.token, code:htmlBlocks.get(ref.id)?.code || ''
@@ -192,6 +251,8 @@
   const equalCrepeState = (a,b) => a.body === b.body && JSON.stringify(a.blocks) === JSON.stringify(b.blocks);
   function leaveCrepe(message = '') {
     pendingDefaultCrepe=false;
+    pendingCrepeMediaEdit=null;
+    if(crepeMediaEditDialog?.open)crepeMediaEditDialog.close();
     ++crepeGeneration;
     const session = crepeSession;
     crepeSession = null;
@@ -280,6 +341,7 @@
           (automatic && (workspace.dataset.viewMode==='preview' || app.querySelector('dialog[open]')))) return;
       crepeRoot.hidden=false; crepeRoot.style.visibility='hidden';
       api=await module.open(crepeRoot,initial.body,initial.blocks.map(b=>[b.id,b.code]),{
+        readMediaLayout: readPreviewMediaLayout,
         onChange: next=>applyCrepeChange(generation,next),
         onError:(error,fatal)=>{
           console.error(error);
@@ -319,6 +381,7 @@
       const id=event.detail?.token?.match(/#([A-Za-z0-9_-]+)\]$/)?.[1];
       if(crepeSession && id && !openStructuredBlockById(id))showToast('Graphic could not be opened.');
     });
+    crepeRoot.addEventListener('writer-crepe:media-edit',event=>openCrepeMediaEdit(event.detail?.plan));
     // All uploads belong to Writer's existing durable media workflow.
     // Block file pastes/drops before Milkdown or the outer dropzone consumes them.
     for (const type of ['paste','drop']) {
