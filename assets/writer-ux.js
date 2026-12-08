@@ -138,7 +138,14 @@
     const modeMenu=app.querySelector('[data-writer-mode-more]');
     modeMenu?.addEventListener('click',event=>{
       if(!event.target.closest('button'))return;
-      const returnFocus=modeMenu.contains(document.activeElement)&&!app.querySelector('dialog[open]');
+      const dialog=app.querySelector('dialog[open]');
+      const returnFocus=modeMenu.contains(document.activeElement)&&!dialog;
+      // History opens a modal before its menu collapses. Native focus
+      // restoration would otherwise target the now-hidden History button.
+      if(dialog)dialog.addEventListener('close',()=>{
+        if(!app.querySelector('dialog[open]')&&!modeMenu.open&&modeMenu.getClientRects().length)
+          modeMenu.querySelector(':scope > summary')?.focus({preventScroll:true});
+      },{once:true});
       close(modeMenu,{restoreFocus:returnFocus});
     });
   }

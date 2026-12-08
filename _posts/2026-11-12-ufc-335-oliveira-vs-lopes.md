@@ -31,7 +31,7 @@ members_only: false
 created_at: "2026-11-12T23:07:52Z"
 published_at: "2026-12-07T21:17:01Z"
 permalink: /2026/11/12/ufc-335-oliveira-vs-lopes.html
-last_modified_at: "2026-12-08T00:03:11.106Z"
+last_modified_at: "2026-12-08T18:55:35.304Z"
 ---
 
 UFC 335: Oliveira vs. Lopes takes place Saturday, December 12, 2026, at T-Mobile Arena in Las Vegas. The main card begins at 9 p.m. ET on Paramount+.
@@ -83,6 +83,7 @@ If Lopes doesn't dust him early, I think this will be a very competitive fight. 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Diego%20Lopes%22%2C%22method%22%3A%22Split%20Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Diego Lopes</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Split Decision</span></div></div></aside>
 </section>
+
 ---
 
 ## Sergei Pavlovich vs. Alex Pereira
@@ -124,6 +125,7 @@ I'll side with Pavlovich to catch Pereira early and win by first-round knockout.
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Sergei%20Pavlovich%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Sergei Pavlovich</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 1</span></div></div></aside>
 </section>
+
 ---
 
 ## Brandon Moreno vs. Charles Johnson
@@ -137,7 +139,6 @@ I'll side with Pavlovich to catch Pereira early and win by first-round knockout.
 <section class="article-html-visual" data-writer-block="stats" data-writer-config="%7B%22version%22%3A3%2C%22fighterA%22%3A%22Brandon%20Moreno%22%2C%22fighterB%22%3A%22Charles%20Johnson%22%2C%22rankA%22%3A%228%22%2C%22rankB%22%3A%2214%22%2C%22rows%22%3A%5B%7B%22label%22%3A%22Significant%20Strikes%20%2F%20Minute%22%2C%22a%22%3A%223.86%22%2C%22b%22%3A%224.60%22%7D%2C%7B%22label%22%3A%22Sig.%20Strikes%20Absorbed%20%2F%20Minute%22%2C%22a%22%3A%223.69%22%2C%22b%22%3A%223.93%22%7D%2C%7B%22label%22%3A%22Striking%20Accuracy%22%2C%22a%22%3A%2244%25%22%2C%22b%22%3A%2250%25%22%7D%2C%7B%22label%22%3A%22Striking%20Defense%22%2C%22a%22%3A%2260%25%22%2C%22b%22%3A%2256%25%22%7D%2C%7B%22label%22%3A%22Takedowns%20%2F%2015%20Minutes%22%2C%22a%22%3A%221.39%22%2C%22b%22%3A%220.44%22%7D%2C%7B%22label%22%3A%22Takedown%20Accuracy%22%2C%22a%22%3A%2241%25%22%2C%22b%22%3A%2215%25%22%7D%2C%7B%22label%22%3A%22Takedown%20Defense%22%2C%22a%22%3A%2267%25%22%2C%22b%22%3A%2267%25%22%7D%2C%7B%22label%22%3A%22Submission%20Attempts%20%2F%2015%22%2C%22a%22%3A%220.38%22%2C%22b%22%3A%220.44%22%7D%5D%2C%22sourceA%22%3A%7B%22fighterId%22%3A%22brandon-moreno%22%2C%22ufcStatsId%22%3A%22792be9a24df82ed6%22%2C%22mode%22%3A%22site-ufcstats-mirror%22%2C%22fetchedAt%22%3A%222026-11-12%22%2C%22latestBoutDate%22%3A%222026-09-12%22%2C%22bookingDate%22%3A%222026-12-12%22%2C%22sourceUrl%22%3A%22https%3A%2F%2Fufcstats.com%2Ffighter-details%2F792be9a24df82ed6%22%7D%2C%22sourceB%22%3A%7B%22fighterId%22%3A%22charles-johnson%22%2C%22ufcStatsId%22%3A%22814e5233e2acf2ee%22%2C%22mode%22%3A%22site-ufcstats-mirror%22%2C%22fetchedAt%22%3A%222026-11-12%22%2C%22latestBoutDate%22%3A%222026-08-15%22%2C%22bookingDate%22%3A%222026-12-12%22%2C%22sourceUrl%22%3A%22https%3A%2F%2Fufcstats.com%2Ffighter-details%2F814e5233e2acf2ee%22%7D%7D">
 <div class="codec-comparison codec-stats" role="group" aria-label="Fight Stats"><div class="codec-title">Fight Stats</div><div class="codec-identities"><div class="codec-identity codec-side-a"><div class="codec-identity-text"><strong class="codec-name">Brandon Moreno</strong><small class="codec-rank" title="UFC Meta ranking">#8</small></div></div><div class="codec-identity codec-side-b"><div class="codec-identity-text"><strong class="codec-name">Charles Johnson</strong><small class="codec-rank" title="UFC Meta ranking">#14</small></div></div></div><div class="codec-group"><div class="codec-group-title">Striking</div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>3.86</strong></div><span class="codec-metric">Significant Strikes / Minute</span><div class="codec-reading codec-side-b"><strong>4.60</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>3.69</strong></div><span class="codec-metric">Sig. Strikes Absorbed / Minute</span><div class="codec-reading codec-side-b"><strong>3.93</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>44%</strong></div><span class="codec-metric">Striking Accuracy</span><div class="codec-reading codec-side-b"><strong>50%</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>60%</strong></div><span class="codec-metric">Striking Defense</span><div class="codec-reading codec-side-b"><strong>56%</strong></div></div></div><div class="codec-group"><div class="codec-group-title">Grappling</div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>1.39</strong></div><span class="codec-metric">Takedowns / 15 Minutes</span><div class="codec-reading codec-side-b"><strong>0.44</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>41%</strong></div><span class="codec-metric">Takedown Accuracy</span><div class="codec-reading codec-side-b"><strong>15%</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>67%</strong></div><span class="codec-metric">Takedown Defense</span><div class="codec-reading codec-side-b"><strong>67%</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>0.38</strong></div><span class="codec-metric">Submission Attempts / 15</span><div class="codec-reading codec-side-b"><strong>0.44</strong></div></div></div></div>
 </section>
-### Fight breakdown
 
 Brandon Moreno is coming off a split decision victory over Joseph Morales after consecutive losses to Tatsuro Taira and Lone'er Kavanagh. He's 3–4 in his last seven fights and hasn't finished an opponent since his fourth fight with Deiveson Figueiredo in January 2023.
 
@@ -164,6 +165,7 @@ Moreno may be two years younger than Johnson, but I wouldn't necessarily conside
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Brandon%20Moreno%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Brandon Moreno</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
+
 ---
 
 ## King Green vs. Jared Gordon
@@ -191,6 +193,7 @@ Despite being 40 years old, I think Green has looked considerably better than Go
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22King%20Green%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>King Green</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
+
 ---
 
 ## Damian Pinas vs. Christopher Ewert
@@ -218,6 +221,7 @@ I don't have much confidence in Ewert's ability to deal with Pinas' punching pow
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Damian%20Pinas%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Damian Pinas</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 1</span></div></div></aside>
 </section>
+
 ---
 
 ## Kyler Phillips vs. Ethyn Ewing
@@ -247,6 +251,7 @@ Phillips has never been finished in his professional career, so give me Ewing to
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Ethyn%20Ewing%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Ethyn Ewing</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
+
 ---
 
 ## Chase Hooper vs. Chris Padilla
@@ -276,6 +281,7 @@ I think there's a decent chance Hooper gets Padilla down at some point, but if h
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Chris%20Padilla%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%202%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Chris Padilla</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 2</span></div></div></aside>
 </section>
+
 ---
 
 ## Chris Gutierrez vs. Cody Haddon
@@ -304,6 +310,7 @@ Gutierrez is a difficult guy to look good against, and I'm not entirely sold on 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Cody%20Haddon%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Cody Haddon</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
+
 ---
 
 ## Quentin Pasley vs. Junior Tafa
@@ -331,6 +338,7 @@ That being said, I like Pasley's options here. He doesn't need to get into a fir
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Quentin%20Palsey%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Quentin Palsey</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 1</span></div></div></aside>
 </section>
+
 ---
 
 ## Jacqueline Cavalcanti vs. Michelle Montague
@@ -358,6 +366,7 @@ I think Cavalcanti will stuff her fair share of takedowns, but Montague is persi
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Michelle%20Montague%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Michelle Montague</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
+
 ---
 
 ## Malcolm Wellmaker vs. John Yannis
@@ -385,6 +394,7 @@ I'd like to see Wellmaker put together a good performance over 15 minutes. Yanni
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Malcolm%20Wellmaker%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Malcolm Wellmaker</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
+
 ---
 
 ## Angela Hill vs. Shanelle Dyer
@@ -410,6 +420,7 @@ As well as Hill performed against Xiong, I think she'll have a harder time deali
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Shanelle%20Dyer%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Shanelle Dyer</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
+
 ---
 
 ## Roque Conceição vs. Nilson Rojas

@@ -2,6 +2,7 @@
 // All clicks use Playwright's normal actionability checks, never force.
 // External services and GitHub are mocked; real publishing is impossible.
 const {test,expect}=require('@playwright/test');
+test.use({actionTimeout:10000});
 const fs=require('node:fs'),path=require('node:path');
 const {startWriterFixture}=require('./writer-preview-fixture.cjs');
 let fixture,base;
@@ -119,7 +120,7 @@ async function closeDialog(page,dialog,method='escape'){
  else await dialog.locator('footer button[value="cancel"]').click();
  await expect(dialog).toBeHidden();
  await expect(page.locator('dialog[open]')).toHaveCount(0);
- expect(await dialog.evaluate(el=>el.contains(document.activeElement))).toBe(false);
+ await expect.poll(()=>dialog.evaluate(el=>el.contains(document.activeElement))).toBe(false);
 }
 
 for(const visual of [false,true]){
@@ -177,10 +178,16 @@ for(const visual of [false,true]){
      else await expect(preview).toBeVisible();
     }
     const frame=page.locator('[data-preview-frame]');
-    await page.locator('[data-preview-size="mobile"]').click();
-    await expect(frame).toHaveAttribute('data-preview-size','mobile');
-    await page.locator('[data-preview-size="desktop"]').click();
-    await expect(frame).toHaveAttribute('data-preview-size','desktop');
+    if(desktop){
+     await page.locator('[data-preview-size="mobile"]').click();
+     await expect(frame).toHaveAttribute('data-preview-size','mobile');
+     await page.locator('[data-preview-size="desktop"]').click();
+     await expect(frame).toHaveAttribute('data-preview-size','desktop');
+    }else{
+     // On phone-width layouts the publication is already constrained
+     // to a mobile column, so the desktop-only size switch is hidden.
+     await expect(page.locator('[data-preview-size="mobile"]')).toBeHidden();
+    }
     const theme=await frame.getAttribute('data-preview-theme');
     await page.locator('[data-preview-theme-toggle]').click();
     await expect(frame).not.toHaveAttribute('data-preview-theme',theme);
@@ -200,10 +207,16 @@ for(const visual of [false,true]){
      const splitter=page.locator('[data-writer-splitter]'),before=Number(await splitter.getAttribute('aria-valuenow'));
      await splitter.focus();await page.keyboard.press('ArrowRight');
      expect(Number(await splitter.getAttribute('aria-valuenow'))).toBeGreaterThan(before);
+     await splitter.hover();
      const box=await splitter.boundingBox();
+     expect(await splitter.evaluate(el=>{
+      const b=el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+     })).toBe(true);
      await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
      await page.mouse.down();await page.mouse.move(box.x+box.width/2-75,box.y+box.height/2,{steps:8});await page.mouse.up();
-     expect(Number(await splitter.getAttribute('aria-valuenow'))).toBeLessThan(before+2);
+     await expect.poll(async()=>Number(await splitter.getAttribute('aria-valuenow'))).toBeLessThan(before+2);
+     await expect(page.locator('body')).not.toHaveClass(/writer-is-resizing/);
      await splitter.focus();await page.keyboard.press('Home');
      await expect(splitter).toHaveAttribute('aria-valuenow','50');
      // Real wheel input in each scrollable surface. Reading either column
@@ -282,8 +295,10 @@ for(const visual of [false,true]){
       if(tool==='image'){
        const flow=dialog.locator('[data-inline-image-flow]'),align=dialog.locator('[data-inline-image-align]'),width=dialog.locator('[data-inline-image-width]');
        await selectVisible(flow,'wrap');await expect(align).toHaveValue('left');await expect(width).toHaveValue('medium');
-       await expect(align.locator('option[value="center"]')).toBeDisabled();
-       await expect(width.locator('option[value="full"]')).toBeDisabled();
+       // Playwright's disabled-state matcher misreports native option
+       // elements in this browser. Assert their actual HTML disabled state.
+       await expect(align.locator('option[value="center"]')).toHaveAttribute('disabled','');
+       await expect(width.locator('option[value="full"]')).toHaveAttribute('disabled','');
        await selectVisible(align,'right');await selectVisible(width,'small');
        await selectVisible(flow,'break');await selectVisible(align,'center');await selectVisible(width,'full');
        // A modal must not open another dialog or save a partial edit via
@@ -391,6 +406,7 @@ for(const visual of [false,true]){
   const history=page.locator('[data-history-dialog]');
   await expect(history.locator('[data-history-list]')).toContainText('QA history entry');
   await closeDialog(page,history,'footer');
+  await expect(modeMenu(page).locator('summary')).toBeFocused();
   await page.locator('[data-show-media-library]').click();
   await expect(page.locator('[data-media-library-view]')).toBeVisible();
   const media=page.locator('[data-media-key]');
