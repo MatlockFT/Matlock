@@ -30,7 +30,8 @@ image:
 members_only: false
 created_at: "2026-11-12T23:07:52Z"
 published_at: "2026-12-07T21:17:01Z"
-permalink: "/2026/11/12/ufc-335-oliveira-vs-lopes.html"
+permalink: /2026/11/12/ufc-335-oliveira-vs-lopes.html
+last_modified_at: "2026-12-08T00:03:11.106Z"
 ---
 
 UFC 335: Oliveira vs. Lopes takes place Saturday, December 12, 2026, at T-Mobile Arena in Las Vegas. The main card begins at 9 p.m. ET on Paramount+.
@@ -77,7 +78,7 @@ So if Oliveira makes it out of the first seven and a half minutes, he may be abl
 
 Despite all of that, I'm siding with Lopes in this matchup. All three of his UFC losses have come by unanimous decision, including the two five-rounders against Volkanovski, but I still like his chances of winning by decision. Lopes may gas out, become hittable and get sloppy, but Oliveira takes a lot of shots later in fights, too. If we have to gauge durability over the course of a five-round fight, I'm siding with Lopes all the way. He could defend Oliveira's takedowns, survive the submission attempts, maintain striking distance and win rounds through effective damage. I don't particularly think Lopes has a deep striking arsenal, but the guy can thump and do damage. The optics might be in his favor.
 
-If Lopes doesn't dust him early, I think this will be a very competitive fight. I could see him winning rounds one and two and maybe taking the last round when they're both tired. Another X-factor in this matchup is Lopes' move to lightweight. Will not having to cut as much weight benefit him? I'd think so. I guess we'll find out. Perhaps a less popular pick, but give me Lopes to edge out a decision in a highly competitive and entertaining fight for the BMF title. I just hope, not matter the outcome, this will be the last time we see the BMF title... but we probably wont... 
+If Lopes doesn't dust him early, I think this will be a very competitive fight. I could see him winning rounds one and two and maybe taking the last round when they're both tired. Another X-factor in this matchup is Lopes' move to lightweight. Will not having to cut as much weight benefit him? I'd think so. I guess we'll find out. Perhaps a less popular pick, but give me Lopes to edge out a decision in a highly competitive and entertaining fight for the BMF title. I just hope, no matter the outcome, this will be the last time we see the BMF title... but we probably wont... 
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Diego%20Lopes%22%2C%22method%22%3A%22Split%20Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
 <aside class="article-pick-card article-pick-card--slim"><div class="article-pick-card__rule"><span>Matlock's Pick</span></div><div class="article-pick-card__centerline"><strong class="article-pick-card__fighter">Diego Lopes</strong><span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result"><span class="article-pick-card__method">Split Decision</span></span></div></aside>
