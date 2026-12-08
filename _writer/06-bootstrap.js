@@ -683,9 +683,9 @@ Object.values(fields).forEach(el => {
     app.dataset.writerView=button.dataset.view;
     if(button.dataset.view!=='preview') window.requestAnimationFrame(maybeEnterDefaultCrepe);
   }));
-  app.querySelectorAll('[data-preview-size]').forEach(button => button.addEventListener('click', () => {
+  app.querySelectorAll('button[data-preview-size]').forEach(button => button.addEventListener('click', () => {
     previewFrame.dataset.previewSize = button.dataset.previewSize;
-    app.querySelectorAll('[data-preview-size]').forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));
+    app.querySelectorAll('button[data-preview-size]').forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));
   }));
 
   setPreviewTheme(readPreviewTheme());

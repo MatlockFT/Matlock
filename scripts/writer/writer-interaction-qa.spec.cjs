@@ -182,12 +182,19 @@ for(const visual of [false,true]){
     // Exercise the actual buttons and ensure the selected state agrees
     // with the preview frame without changing the article.
     for(const size of ['mobile','desktop']){
-     const button=page.locator('[data-preview-size="'+size+'"]');
+     const button=page.locator('button[data-preview-size="'+size+'"]');
      await button.click();
      await expect(frame).toHaveAttribute('data-preview-size',size);
      await expect(button).toHaveAttribute('aria-pressed','true');
-     await expect(page.locator('[data-preview-size="'+(size==='mobile'?'desktop':'mobile')+'"]')).toHaveAttribute('aria-pressed','false');
+     await expect(page.locator('button[data-preview-size="'+(size==='mobile'?'desktop':'mobile')+'"]')).toHaveAttribute('aria-pressed','false');
     }
+    // The preview itself is not a size toggle. Clicking its content
+    // must leave the selected button and saved preference unchanged.
+    await frame.locator('[data-preview-content] > p').first().click();
+    await expect(frame).toHaveAttribute('data-preview-size','desktop');
+    await expect(frame).not.toHaveAttribute('aria-pressed',/true|false/);
+    await expect(page.locator('button[data-preview-size="desktop"]')).toHaveAttribute('aria-pressed','true');
+    expect(await page.evaluate(()=>localStorage.getItem('mma-writer-preview-size'))).toBe('desktop');
     const theme=await frame.getAttribute('data-preview-theme');
     await page.locator('[data-preview-theme-toggle]').click();
     await expect(frame).not.toHaveAttribute('data-preview-theme',theme);

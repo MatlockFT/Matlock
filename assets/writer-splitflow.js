@@ -32,7 +32,7 @@
 
     const storedSize = safeGet(PREVIEW_SIZE_KEY);
     if (['desktop', 'mobile'].includes(storedSize)) {
-      const button = app.querySelector(`[data-preview-size="${storedSize}"]`);
+      const button = app.querySelector(`button[data-preview-size="${storedSize}"]`);
       if (button && previewFrame.dataset.previewSize !== storedSize) button.click();
     }
   }
@@ -41,7 +41,7 @@
     const view = event.target.closest('[data-view]');
     if (view) safeSet(VIEW_KEY, view.dataset.view);
 
-    const size = event.target.closest('[data-preview-size]');
+    const size = event.target.closest('button[data-preview-size]');
     if (size) safeSet(PREVIEW_SIZE_KEY, size.dataset.previewSize);
   });
 
