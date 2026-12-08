@@ -378,7 +378,18 @@
   function publishCrepeNavigation(context){
     app.dispatchEvent(new CustomEvent('matlock-writer:visual-context',{detail:context}));
   }
+  function restoreVisualWriterAutoCorrect(change){
+    const session=crepeSession;
+    if(!session||change.session!==session||!equalCrepeState(change.state,session.state)||
+       !equalCrepeState(canonicalCrepeState(),session.state))return false;
+    try{
+      const next=session.api.restoreAutoCorrection(change.plan);
+      if(!equalCrepeState(canonicalCrepeState(),next))throw new Error('Correction undo did not synchronize.');
+      session.api.focus();return true;
+    }catch(error){console.warn('Visual autocorrect undo:',error);return false;}
+  }
   function leaveCrepe(message = '') {
+    if(crepeSession)clearWriterAutoCorrectChange();
     pendingDefaultCrepe=false;
     pendingCrepeMediaEdit=null;
     if(crepeMediaEditDialog?.open)crepeMediaEditDialog.close();
@@ -446,6 +457,9 @@
       htmlBlocks.set(block.id,{...old, label:cleanHtmlLabel(block.token.match(/^\[HTML VISUAL · (.*?) · #/)?.[1] || old.label),code:block.code});
     }
     bodyEditor.value=next.body; session.state=next;
+    if(writerAutoCorrectLastChange?.visual&&!equalCrepeState(writerAutoCorrectLastChange.state,next))
+      clearWriterAutoCorrectChange();
+    if(writerAutoCorrectEnabled)scheduleWriterAutoCorrectFighterRefresh();
     if (changed) renderHtmlBlockRail();
     schedulePreview(); updateDocumentStatus(); scheduleAutosave();
   }
@@ -500,6 +514,16 @@
         onNavigation: context=>{
           if(crepeSession&&generation===crepeGeneration)publishCrepeNavigation(context);
         },
+        suggestCorrection: before=>{
+          const session=crepeSession;
+          if(!session||generation!==crepeGeneration||!equalCrepeState(canonicalCrepeState(),session.state))return null;
+          return writerAutoCorrectCandidate(before);
+        },
+        onCorrection: plan=>{
+          const session=crepeSession;
+          if(!session||generation!==crepeGeneration||!equalCrepeState(canonicalCrepeState(),session.state))return;
+          writerAutoCorrectRecordChange({original:plan.original,replacement:plan.replacement,visual:true,session,state:session.state,plan});
+        },
         onError:(error,fatal)=>{
           console.error(error);
           if (fatal) queueMicrotask(()=>{if(generation===crepeGeneration) leaveCrepe('Visual edit could not synchronize. Last valid Markdown retained.');});
@@ -510,7 +534,9 @@
           (automatic && (workspace.dataset.viewMode==='preview' || app.querySelector('dialog[open]')))) {
         await api.unmount(); return;
       }
+      clearWriterAutoCorrectChange();
       crepeSession={api,state:initial}; bodyEditor.hidden=true; app.dataset.crepeActive='true';
+      if(writerAutoCorrectEnabled)scheduleWriterAutoCorrectFighterRefresh(0);
       publishCrepeNavigation(api.readNavigationContext());
       app.dataset.writerEditorMode='visual';
       crepeRoot.style.visibility=''; crepeToggle.textContent='Markdown editor'; crepeToggle.title='Switch to Markdown editing'; crepeToggle.setAttribute('aria-pressed','true');

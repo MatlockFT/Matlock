@@ -24,7 +24,9 @@ test.beforeEach(async({page},testInfo)=>{
  // Seed the intended draft before Writer boots. Replacing localStorage while
  // a different dirty draft is open is invalid: pagehide correctly saves it.
  const body=testInfo.title.startsWith('full UFC 335')
-   ? fullBody : testInfo.title.startsWith('default visual find')
+   ? fullBody : testInfo.title.startsWith('default visual autocorrect')
+    ? '## Charles Oliveira vs. Diego Lopes\n\nOpening paragraph.\n\n'+cards[0]+'\n\nClosing paragraph.\n\n`teh` is code.\n'
+    : testInfo.title.startsWith('default visual find')
     ? '## Alpha fight\n\nAlpha fighter opens. **Alpha** closes. [Alpha](https://example.com/Alpha) and Alphabet.\n\n'+cards[0]+'\n\n'+mediaSamples[0]+'\n\nalpha fighter ends.\n\n`Alpha` is code.\n'
     : testInfo.title.startsWith('default visual outline')
     ? '## First fight\n\nOpening paragraph.\n\n'+cards[0]+'\n\n### Notes\n\nFirst detail.\n\n## Second fight\n\n### Notes\n\nClosing paragraph.\n'
@@ -433,7 +435,7 @@ test('default visual mode opens the article automatically in Write without loadi
  await expect(page.locator('[data-writer-crepe-root]')).toHaveAttribute('data-crepe-theme','dark');
  await expect(root.locator('[data-writer-crepe-graphic]')).toHaveCount(3);
  await expect(page.locator('[data-tool="tale"]')).toBeVisible();
- await expect(page.locator('[data-autocorrect-toggle]')).toBeHidden();
+ await expect(page.locator('[data-autocorrect-toggle]')).toBeVisible();
  const before=await source.inputValue();
  await page.locator('[data-view="split"]').click();
  await expect(page.locator('.writer-preview-pane')).toBeVisible();
@@ -1142,7 +1144,7 @@ test('default visual outline uses actual heading positions and selection counts 
  const config=await graphic.locator('section[data-writer-block]').getAttribute('data-writer-config');
  await expect(page.locator('[data-writer-ux-more]')).toBeHidden();
  await expect(page.locator('[data-insert="h2"]')).toBeHidden();
- await expect(page.locator('[data-autocorrect-toggle]')).toBeHidden();
+ await expect(page.locator('[data-autocorrect-toggle]')).toBeVisible();
  await expect(page.locator('[data-tool="citation"]')).toBeVisible();
  const modeMore=page.locator('[data-writer-mode-more]');
  if(!(await modeMore.evaluate(el=>el.open)))await modeMore.locator(':scope > summary').click();
@@ -1256,4 +1258,58 @@ test('default visual find replaces editable text while protecting graphics URLs 
  await expect(source).toHaveValue(final);
  await page.locator('[data-writer-crepe-toggle]').click();await expect(source).toBeVisible();
  await expect(page.locator('[data-writer-ux-more]')).toBeVisible();
+});
+
+
+test('default visual autocorrect reuses fighter names and learned exceptions without rewriting other content',async({page})=>{
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const initial=await source.inputValue(),toggle=page.locator('[data-autocorrect-toggle]'),feedback=page.locator('[data-autocorrect-status]');
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ const graphic=root.locator('[data-writer-crepe-graphic]'),token=await graphic.getAttribute('data-writer-crepe-graphic');
+ const config=await graphic.locator('section[data-writer-block]').getAttribute('data-writer-config');
+ await expect(toggle).toHaveAttribute('title',/Fighter-aware for 2 article names/i,{timeout:20000});
+ const prose=root.locator(':scope > p').filter({hasText:'Closing paragraph.'});
+ async function endOfProse(){
+  await prose.click();
+  await page.keyboard.press('End');
+ }
+ await endOfProse();
+ await page.keyboard.type(' teh.');
+ await expect(source).toHaveValue(initial.replace('Closing paragraph.','Closing paragraph. the.'));
+ await expect(feedback).toContainText('Fixed teh');
+ await expect(feedback).toHaveAttribute('data-autocorrect-undo','true');
+ await feedback.click();
+ const restored=initial.replace('Closing paragraph.','Closing paragraph. teh.');
+ await expect(source).toHaveValue(restored);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:autocorrect-ignore')||'[]'))).toContain('teh');
+ await endOfProse();
+ await page.keyboard.type(' teh.');
+ await expect(source).toHaveValue(restored.replace('Closing paragraph. teh.','Closing paragraph. teh. teh.'));
+ await endOfProse();
+ await page.keyboard.type(' Oliviera.');
+ const corrected=restored.replace('Closing paragraph. teh.','Closing paragraph. teh. teh. Oliveira.');
+ await expect(source).toHaveValue(corrected);
+ await expect(feedback).toContainText('Fixed Oliviera');
+ await page.keyboard.press('Control+z');
+ const uncorrected=corrected.replace('Oliveira.','Oliviera');
+ await expect(source).toHaveValue(uncorrected);
+ await page.keyboard.press('Control+Shift+z');
+ await expect(source).toHaveValue(corrected);
+ await toggle.click();
+ await expect(toggle).toHaveAttribute('aria-pressed','false');
+ await endOfProse();await page.keyboard.type(' figher.');
+ const final=corrected.replace('Closing paragraph. teh. teh. Oliveira.','Closing paragraph. teh. teh. Oliveira. figher.');
+ await expect(source).toHaveValue(final);
+ await expect(root.locator(':scope > p code')).toHaveText('teh');
+ expect(await graphic.getAttribute('data-writer-crepe-graphic')).toBe(token);
+ expect(await graphic.locator('section[data-writer-block]').getAttribute('data-writer-config')).toBe(config);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(final);
+ await page.reload();await expect(root).toBeVisible({timeout:30000});
+ await expect(toggle).toHaveAttribute('aria-pressed','false');
+ await expect(source).toHaveValue(final);
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(source).toBeVisible();
+ await expect(toggle).toHaveAttribute('aria-pressed','false');
 });
