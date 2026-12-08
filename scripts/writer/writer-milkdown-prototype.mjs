@@ -263,6 +263,21 @@ function rotateGraphics() {
       throw new Error('Exact graphic rotation source does not match the moved document at ' + offset +
         ': ' + JSON.stringify({parsed:parsedMarkdown.slice(Math.max(0,offset-50),offset+80),moved:movedMarkdown.slice(Math.max(0,offset-50),offset+80)}));
     }
+    // The previous source must represent the document immediately before
+    // rotation, not the originally loaded article (which can predate prose
+    // edits). Milkdown's source plugin otherwise has no exact undo candidate
+    // for this intermediate state, and normalizes the old block separators.
+    // Reattach the verified pre-move source without adding a history event.
+    const previous = ctx.get(Core.sourceParserCtx)(before);
+    if (!previous.source || serialize(previous.doc) !== serialize(view.state.doc) ||
+        JSON.stringify(identities(previous.doc)) !== JSON.stringify(identities(view.state.doc))) {
+      throw new Error('Exact pre-rotation source does not match the current document');
+    }
+    view.dispatch(view.state.tr
+      .setMeta(Core.markdownSourceKey, { source: previous.source })
+      .setMeta('addToHistory', false));
+    // Source-only dispatch leaves the document unchanged. The rotation remains
+    // a single native ProseMirror history event, retaining graphic revisions.
     tr.setMeta(Core.markdownSourceKey, { source: parsed.source });
     view.dispatch(tr);
   });
