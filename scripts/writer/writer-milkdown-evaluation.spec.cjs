@@ -129,15 +129,35 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="tale"]')).toHaveCount(13);
   await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="stats"]')).toHaveCount(13);
   await expect(page.locator('[data-writer-evaluation-graphic] section[data-writer-block="pick"]')).toHaveCount(13);
-  expect(await page.locator('[data-writer-evaluation-graphic] section[data-writer-block]').evaluateAll(nodes => nodes.map(node => [node.dataset.writerBlock, JSON.parse(decodeURIComponent(node.dataset.writerConfig))]))).toEqual(sections.map(code => { const m = metadata(code); return [m.type, m.config]; }));
-  await page.screenshot({ path: path.join(root, 'test-results', 'crepe-ufc335.png') });
+  // Compare two distinct contracts: the saved HTML must be byte-for-byte
+  // identical, and the preview must match the browser's interpretation of it.
+  // A legacy URI-encoded config may contain an HTML entity such as &#39;
+  // literally in its attribute. Parsing the HTML decodes that entity before
+  // decodeURIComponent; the raw-source regex intentionally does not.
+  const browserMetadata = await page.evaluate(codes => codes.map(code => {
+    const template = document.createElement('template');
+    template.innerHTML = code;
+    const section = template.content.querySelector('section[data-writer-block]');
+    if (!section?.dataset.writerConfig) throw new Error('Original source has no readable config');
+    return [section.dataset.writerBlock, JSON.parse(decodeURIComponent(section.dataset.writerConfig))];
+  }), sections);
+  const rawMetadata = sections.map(code => { const m = metadata(code); return [m.type, m.config]; });
+  const entityDecoded = browserMetadata.flatMap((item, index) =>
+    JSON.stringify(item) === JSON.stringify(rawMetadata[index]) ? [] : [initialIds[index]]);
+  console.log('CREPE_HTML_ATTRIBUTE ' + JSON.stringify({ graphics: sections.length, entityDecoded }));
+  const renderedMetadata = () => page.locator('[data-writer-evaluation-graphic] section[data-writer-block]').evaluateAll(nodes =>
+    nodes.map(node => [node.dataset.writerBlock, JSON.parse(decodeURIComponent(node.dataset.writerConfig))]));
+  expect(await renderedMetadata()).toEqual(browserMetadata);
   expect(initialExport.ids).toEqual(initialIds);
   expect(exactSections(initialExport.restored)).toEqual(sections);
+  expect(initialExport.restored).toBe(body);
+  await page.screenshot({ path: path.join(root, 'test-results', 'crepe-ufc335.png') });
   await page.evaluate(() => window.writerMilkdownEvaluation.selectFirstParagraphEnd());
   await page.keyboard.insertText(editText);
   const edited = restore(await page.evaluate(() => window.writerMilkdownEvaluation.markdown()));
   expect(edited.ids).toEqual(initialIds);
   expect(exactSections(edited.restored)).toEqual(sections);
+  expect(await renderedMetadata()).toEqual(browserMetadata);
   expect(edited.restored).toContain(firstParagraph + editText);
   await page.evaluate(() => window.writerMilkdownEvaluation.rotateGraphics());
   const moved = restore(await page.evaluate(() => window.writerMilkdownEvaluation.markdown()));
@@ -145,6 +165,7 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   expect(moved.ids).toEqual(rotatedIds);
   expect(exactSections(moved.restored)).toEqual(rotatedIds.map(id => blocks.get(id).code));
   expect(exactSections(moved.restored).map(metadata)).toEqual(rotatedIds.map(id => metadata(blocks.get(id).code)));
+  expect(await renderedMetadata()).toEqual(browserMetadata.slice(1).concat(browserMetadata[0]));
   const expectedEdited = body.replace(firstParagraph, firstParagraph + editText);
   let i = 0;
   const expectedMoved = expectedEdited.replace(sectionPattern, () => blocks.get(rotatedIds[i++]).code);
@@ -154,6 +175,8 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
     reorderedOnlyIntendedGraphics: moved.restored === expectedMoved,
     proseUnchangedAfterMove: proseOnly(moved.restored) === proseOnly(expectedEdited),
     configurationsPreserved: true,
+    browserAttributeCompatibility: true,
+    entityDecodedGraphics: entityDecoded.length,
     frontmatterPreserved: frontmatter[0] + initialExport.restored === article
   };
   console.log('CREPE_PROTECTED ' + JSON.stringify(report));
