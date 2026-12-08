@@ -75,7 +75,32 @@ function sourceFor(node) {
 // A graphic is a non-editable atomic NodeView. ProseMirror owns its outer DOM
 // lifecycle, and each update replaces the inner preview exactly once. Earlier
 // graphic revisions are transient and retained for the editor's undo history.
-const graphicView = $view(graphicNode, () => node => {
+// A rich block's live NodeView position is authoritative. It remains
+// unambiguous even when two media blocks contain the same URL or markup.
+function createBlockMoveControls(view,getPos,getNode){
+  const controls=document.createElement('span');
+  controls.className='writer-crepe-block-moves';
+  for(const [direction,label,symbol] of [[-1,'Move block up','↑'],[1,'Move block down','↓']]){
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.writerCrepeMove=direction<0?'up':'down';
+    button.setAttribute('aria-label',label);
+    button.title=label;
+    button.textContent=symbol;
+    button.addEventListener('mousedown',event=>{event.preventDefault();event.stopPropagation();});
+    button.addEventListener('click',event=>{
+      event.preventDefault();event.stopPropagation();
+      try{
+        if(typeof getPos!=='function')throw new Error('Block position is unavailable.');
+        const position=getPos();
+        moveRichBlock(view,position,getNode(),direction);
+      }catch(error){console.error('Writer block move:',error);hostError?.(error,false);}
+    });
+    controls.append(button);
+  }
+  return controls;
+}
+const graphicView = $view(graphicNode, () => (node,view,getPos) => {
   const dom = document.createElement('div');
   dom.contentEditable = 'false';
   dom.className = 'writer-crepe-graphic';
@@ -98,8 +123,12 @@ const graphicView = $view(graphicNode, () => node => {
       bubbles: true, detail: {token: current.attrs.token}
     }));
   });
-  dom.append(title, edit, preview);
   let current;
+  const actions=createBlockMoveControls(view,getPos,()=>current);
+  const header=document.createElement('div');
+  header.className='writer-crepe-block-header';
+  header.append(title,edit,actions);
+  dom.append(header,preview);
   function render(next) {
     const match = tokenPattern.exec(next.attrs.token);
     const code = sourceFor(next);
@@ -125,7 +154,7 @@ const graphicView = $view(graphicNode, () => node => {
       if (!next.eq(current)) render(next);
       return true;
     },
-    stopEvent(event) { return edit.contains(event.target); },
+    stopEvent(event) { return header.contains(event.target); },
     ignoreMutation(mutation) { return mutation.type !== 'selection'; }
   };
 });
@@ -219,7 +248,7 @@ const mediaNode=$node('matlockWriterMedia',()=>({
     }
   }
 }));
-const mediaView=$view(mediaNode,()=>node=>{
+const mediaView=$view(mediaNode,()=>(node,view,getPos)=>{
   const dom=document.createElement('div');
   dom.contentEditable='false';dom.className='writer-crepe-media';
   let current;
@@ -230,7 +259,10 @@ const mediaView=$view(mediaNode,()=>node=>{
     const label=document.createElement('span');
     label.className='writer-crepe-media-label';
     label.textContent={image:'Image',video:'Video',youtube:'YouTube',x:'X post'}[kind]||'Media';
-    dom.replaceChildren(label);
+    const header=document.createElement('div');
+    header.className='writer-crepe-block-header';
+    header.append(label,createBlockMoveControls(view,getPos,()=>current));
+    dom.replaceChildren(header);
     if(!info){dom.append(document.createTextNode('Media unavailable'));current=next;return;}
     if(kind==='image'){
       const img=document.createElement('img');
@@ -251,7 +283,7 @@ const mediaView=$view(mediaNode,()=>node=>{
   }
   render(node);
   return {dom,update(next){if(next.type!==current.type)return false;if(!next.eq(current))render(next);return true;},
-    stopEvent(event){return Boolean(event.target.closest?.('video,a'));},
+    stopEvent(event){return Boolean(event.target.closest?.('video,a,.writer-crepe-block-header'));},
     ignoreMutation(mutation){return mutation.type!=='selection';}};
 });
 
@@ -506,6 +538,67 @@ function verifiedSource(ctx, text, doc) {
   }
   return parsed;
 }
+// Adjacent moves are exact source-span swaps, not a serialization of
+// the entire article. Verify both source layouts before one history event.
+// Existing graphic revisions and original raw media markup stay attached
+// to their nodes, including when the neighboring block is ordinary prose.
+function moveRichBlock(view,position,expected,direction){
+  if(view.composing||!Number.isInteger(position)||![-1,1].includes(direction))
+    throw new Error('Finish editing before moving this block.');
+  editor.action(ctx=>{
+    if(ctx.get(Core.editorViewCtx)!==view)throw new Error('The editor has changed.');
+    const doc=view.state.doc, before=markdown(), previous=verifiedSource(ctx,before,doc);
+    const nodes=[];
+    doc.forEach((node,offset,index)=>nodes.push({node,offset,index}));
+    const index=nodes.findIndex(item=>item.offset===position&&item.node.eq(expected));
+    if(index<0||!['matlockWriterGraphic','matlockWriterMedia'].includes(nodes[index].node.type.name))
+      throw new Error('The block changed before it could be moved.');
+    const adjacent=index+direction;
+    if(adjacent<0||adjacent>=nodes.length)throw new Error('Already at the edge of the article.');
+    const left=nodes[Math.min(index,adjacent)],right=nodes[Math.max(index,adjacent)];
+    const a=previous.source.blocks?.[left.index],b=previous.source.blocks?.[right.index];
+    if(!a||!b||a.to>b.from)throw new Error('No adjacent source block to move past.');
+    const between=before.slice(a.to,b.from);
+    if(/\S/.test(between))throw new Error('This move crosses a source definition; use the Markdown editor for that move.');
+    // A fence or HTML span can include its final line ending. Split it
+    // from the block content before exchanging slots, keeping the whitespace
+    // at its original boundary. Otherwise a fence moved above a paragraph
+    // can swallow that paragraph or leave the next graphic attached to it.
+    const stripTail=text=>{
+      const match=text.match(/[\t ]*\r?\n(?:[\t ]*\r?\n)*$/);
+      return match?{text:text.slice(0,-match[0].length),tail:match[0]}:{text,tail:''};
+    };
+    const first=stripTail(before.slice(a.from,a.to));
+    const second=stripTail(before.slice(b.from,b.to));
+    const intended=before.slice(0,a.from)+second.text+first.tail+between+
+      first.text+second.tail+before.slice(b.to);
+    const buildMove=()=>{
+      const current=view.state.doc;
+      if(!current.nodeAt(left.offset)?.eq(left.node)||!current.nodeAt(right.offset)?.eq(right.node))
+        throw new Error('The adjacent blocks changed before the move.');
+      const tr=view.state.tr.replaceWith(left.offset,right.offset+right.node.nodeSize,[right.node,left.node]);
+      let parsed;
+      try { parsed=verifiedSource(ctx,intended,tr.doc); }
+      catch(error){throw new Error('Cannot move across this source boundary: '+error.message);}
+      const newPos=direction<0?left.offset:left.offset+right.node.nodeSize;
+      tr.setSelection(NodeSelection.create(tr.doc,newPos));
+      return tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
+    };
+    // Preflight before touching source history. A metadata-only dispatch can
+    // run Crepe appendTransaction hooks (e.g. the trailing cursor paragraph).
+    // Build the actual move against the resulting live state, never the old one.
+    buildMove();
+    view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
+    if(markdown()!==before)throw new Error('The source changed before the move.');
+    view.dispatch(closeHistory(buildMove()));
+    if(readState().body!==unprotect(intended)){
+      hostError?.(new Error('Block move could not synchronize. Last valid source retained.'),true);
+      return;
+    }
+    view.focus();
+  });
+}
+
 function prepareGraphicInsertion() {
   return editor.action(ctx => {
     const view = ctx.get(Core.editorViewCtx);

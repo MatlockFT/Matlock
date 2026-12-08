@@ -723,3 +723,68 @@ test('Markdown outline headings stay clickable below the toolbar with full-width
  const box=await child.boundingBox(),toolbar=await page.locator('.writer-toolbar').boundingBox();
  expect(box.y).toBeGreaterThanOrEqual(toolbar.y+toolbar.height-1);
 });
+
+
+test('default visual media restores and moves rich blocks one position with exact source and undo',async({page})=>{
+ test.setTimeout(60000);
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const initial=await source.inputValue();
+ const graphic=root.locator('[data-writer-crepe-graphic]'),media=root.locator('[data-writer-crepe-media]');
+ await expect(graphic).toHaveCount(3);
+ await expect(media).toHaveCount(4);
+ const token=await graphic.first().getAttribute('data-writer-crepe-graphic');
+ const cfg=await graphic.first().locator('section[data-writer-block]').getAttribute('data-writer-config');
+ const secondToken=await graphic.nth(1).getAttribute('data-writer-crepe-graphic');
+ const thirdToken=await graphic.nth(2).getAttribute('data-writer-crepe-graphic');
+ const reordered=initial.replace('Opening paragraph.\n\n'+token,token+'\n\nOpening paragraph.');
+ expect(reordered).not.toBe(initial);
+ const moveErrors=[];
+ page.on('console',msg=>{if(msg.type()==='error'&&msg.text().includes('Writer block move:'))moveErrors.push(msg.text());});
+ await graphic.first().locator('[data-writer-crepe-move="up"]').click();
+ try {
+  await expect(source).toHaveValue(reordered);
+ } catch(error) {
+  console.log('MOVE_DIAGNOSTIC '+JSON.stringify({
+   toast:await page.locator('.writer-toast').textContent(),
+   errors:moveErrors,
+   blockOrder:await root.locator(':scope > *').evaluateAll(nodes=>nodes.map(n=>({tag:n.tagName,graphic:n.dataset.writerCrepeGraphic||null,media:n.dataset.writerCrepeMedia||null})))
+  }));
+  throw error;
+ }
+ await expect(root.locator(':scope > [data-writer-crepe-graphic]').first()).toHaveAttribute('data-writer-crepe-graphic',token);
+ await expect(graphic.first().locator('section[data-writer-block]')).toHaveAttribute('data-writer-config',cfg);
+ // Crepe can insert a block-handle decoration before the first real node.
+ expect(await root.locator(':scope > *').evaluateAll(nodes=>{
+  const graphicIndex=nodes.findIndex(n=>n.hasAttribute('data-writer-crepe-graphic'));
+  const paragraphIndex=nodes.findIndex(n=>n.tagName==='P'&&n.textContent==='Opening paragraph.');
+  return graphicIndex>=0&&paragraphIndex>graphicIndex;
+ })).toBe(true);
+ await graphic.first().locator('[data-writer-crepe-move="up"]').click();
+ await expect(source).toHaveValue(reordered);
+ await root.focus();await page.keyboard.press('Control+z');
+ await expect(source).toHaveValue(initial);
+ await page.keyboard.press('Control+Shift+z');await expect(source).toHaveValue(reordered);
+ // Move two adjacent graphic cards without changing their configurations.
+ const afterGraphics=reordered.replace(secondToken+'\n\n'+thirdToken,thirdToken+'\n\n'+secondToken);
+ expect(afterGraphics).not.toBe(reordered);
+ await graphic.nth(1).locator('[data-writer-crepe-move="down"]').click();
+ await expect(source).toHaveValue(afterGraphics);
+ await expect(graphic.nth(1)).toHaveAttribute('data-writer-crepe-graphic',thirdToken);
+ // Swap existing media with their exact raw HTML retained.
+ const afterMedia=afterGraphics.replace(mediaSamples[0]+'\n\n'+mediaSamples[1],mediaSamples[1]+'\n\n'+mediaSamples[0]);
+ expect(afterMedia).not.toBe(afterGraphics);
+ await media.first().locator('[data-writer-crepe-move="down"]').click();
+ await expect(source).toHaveValue(afterMedia);
+ await expect(media.first()).toHaveAttribute('data-writer-crepe-media','video');
+ await root.focus();await page.keyboard.press('Control+z');
+ await expect(source).toHaveValue(afterGraphics);
+ await page.keyboard.press('Control+Shift+z');await expect(source).toHaveValue(afterMedia);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(afterMedia);
+ await page.reload();
+ await expect(root).toBeVisible({timeout:30000});
+ await expect(source).toHaveValue(afterMedia);
+ await expect(media.first()).toHaveAttribute('data-writer-crepe-media','video');
+ await expect(graphic.nth(1)).toHaveAttribute('data-writer-crepe-graphic',thirdToken);
+});
