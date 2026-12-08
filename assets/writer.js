@@ -4792,8 +4792,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     return candidates[0].token.canonical;
   }
 
-  function writerAutoCorrectSafeContext(wordStart) {
-    const before = bodyEditor.value.slice(0, wordStart);
+  function writerAutoCorrectSafeContext(before) {
     const fenceCount = (before.match(/\x60\x60\x60/g) || []).length;
     if (fenceCount % 2) return false;
 
@@ -4807,8 +4806,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     return true;
   }
 
-  function writerAutoCorrectSentenceStart(wordStart) {
-    const before = bodyEditor.value.slice(0, wordStart);
+  function writerAutoCorrectSentenceStart(before) {
     const trimmed = before.replace(/\s+$/, '');
     if (!trimmed) return true;
     return /(?:^|[.!?]\s*)$/u.test(trimmed) || /\n\s*(?:#{1,6}\s+|[-*+]\s+|\d+[.)]\s+)?$/u.test(before);
@@ -4820,12 +4818,12 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     const nextCursor = cursor + replacement.length - word.length;
     bodyEditor.setSelectionRange(nextCursor, nextCursor);
 
-    writerAutoCorrectLastChange = {
-      original:word,
-      replacement,
-      start:wordStart,
-      at:Date.now()
-    };
+    writerAutoCorrectRecordChange({original:word,replacement,start:wordStart});
+  }
+
+  function writerAutoCorrectRecordChange(change) {
+    writerAutoCorrectLastChange={...change,at:Date.now()};
+    const {original:word,replacement}=change;
     writerAutoCorrectSmart?.learnCorrection(word, replacement);
 
     const feedback = app.querySelector('[data-autocorrect-status]');
@@ -4842,17 +4840,10 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     }
   }
 
-  function applyWriterAutoCorrect(event) {
-    if (writerAutoCorrectSuppressOnce) {
-      writerAutoCorrectSuppressOnce = false;
-      return false;
-    }
-    if (!writerAutoCorrectEnabled || event?.isComposing) return false;
-    if (event && !['insertText','insertLineBreak','insertParagraph'].includes(event.inputType || '')) return false;
-    if (bodyEditor.selectionStart !== bodyEditor.selectionEnd) return false;
-
-    const cursor = bodyEditor.selectionStart;
-    const before = bodyEditor.value.slice(0, cursor);
+  // One resolver for Markdown and visual typing. Only the surface-specific
+  // position mapping and native edit transaction differ.
+  function writerAutoCorrectCandidate(before) {
+    if(!writerAutoCorrectEnabled)return null;
     const token = window.MatlockAutocorrectEngine?.extractTrailingToken?.(before) ||
       (() => {
         const match = before.match(/([\p{L}\p{M}](?:[\p{L}\p{M}'’-]*[\p{L}\p{M}])?)([\s.,!?;:)\]}'’"”]+)$/u);
@@ -4866,8 +4857,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       })();
     if (!token) return false;
 
-    const { word, boundary, wordStart, wordEnd } = token;
-    if (!writerAutoCorrectSafeContext(wordStart)) return false;
+    const { word, wordStart, wordEnd } = token;
+    const prefix=before.slice(0,wordStart);
+    if (!writerAutoCorrectSafeContext(prefix)) return null;
 
     const ignored = writerAutoCorrectIgnoredWords();
     if (ignored.some(item => item.toLowerCase() === word.toLowerCase())) return false;
@@ -4879,7 +4871,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     if (!replacement) replacement = writerAutoCorrectFighterReplacement(word);
 
     if (!replacement && writerAutoCorrectSmart) {
-      const sentenceStart = writerAutoCorrectSentenceStart(wordStart);
+      const sentenceStart = writerAutoCorrectSentenceStart(prefix);
       const capitalized = /^[A-ZÀ-ÖØ-Þ]/u.test(word);
       const suggestion = writerAutoCorrectSmart.suggest(word, { sentenceStart, capitalized });
       if (suggestion?.replacement) {
@@ -4890,29 +4882,61 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       }
     }
 
-    if (!replacement || replacement === word) return false;
-    writerAutoCorrectApplyChange(word, replacement, wordStart, wordEnd, cursor);
+    if (!replacement || replacement === word) return null;
+    return {word,replacement,wordStart,wordEnd};
+  }
+
+  function applyWriterAutoCorrect(event) {
+    if (writerAutoCorrectSuppressOnce) {
+      writerAutoCorrectSuppressOnce = false;
+      return false;
+    }
+    if (app.dataset.crepeActive==='true'||!writerAutoCorrectEnabled||event?.isComposing)return false;
+    if (event && !['insertText','insertLineBreak','insertParagraph'].includes(event.inputType || '')) return false;
+    if (bodyEditor.selectionStart !== bodyEditor.selectionEnd) return false;
+    const cursor=bodyEditor.selectionStart;
+    const candidate=writerAutoCorrectCandidate(bodyEditor.value.slice(0,cursor));
+    if(!candidate)return false;
+    writerAutoCorrectApplyChange(candidate.word,candidate.replacement,candidate.wordStart,candidate.wordEnd,cursor);
     return true;
+  }
+
+  function clearWriterAutoCorrectChange(){
+    writerAutoCorrectLastChange=null;
+    const feedback=app.querySelector('[data-autocorrect-status]');
+    if(feedback?.dataset.autocorrectUndo){
+      feedback.textContent='';
+      feedback.title='';
+      delete feedback.dataset.autocorrectUndo;
+    }
   }
 
   function undoWriterAutoCorrect() {
     const change = writerAutoCorrectLastChange;
     if (!change || Date.now() - change.at > 12000) return false;
-    const current = bodyEditor.value.slice(change.start, change.start + change.replacement.length);
-    if (current !== change.replacement) return false;
-
-    const cursor = bodyEditor.selectionStart;
-    bodyEditor.value =
-      bodyEditor.value.slice(0, change.start) +
-      change.original +
-      bodyEditor.value.slice(change.start + change.replacement.length);
-
-    const delta = change.original.length - change.replacement.length;
-    const nextCursor = cursor > change.start ? Math.max(change.start + change.original.length, cursor + delta) : cursor;
-    bodyEditor.setSelectionRange(nextCursor, nextCursor);
-    writerAutoCorrectRememberIgnored(change.original);
-    writerAutoCorrectSuppressOnce = true;
-    bodyEditor.dispatchEvent(new Event('input', { bubbles:true }));
+    if(change.visual){
+      if(!restoreVisualWriterAutoCorrect(change)){
+        clearWriterAutoCorrectChange();
+        showToast('That correction is no longer current. Use normal undo if needed.');
+        return false;
+      }
+      writerAutoCorrectRememberIgnored(change.original);
+    }else{
+      if(app.dataset.crepeActive==='true')return false;
+      const current = bodyEditor.value.slice(change.start, change.start + change.replacement.length);
+      if (current !== change.replacement) return false;
+      const cursor = bodyEditor.selectionStart;
+      bodyEditor.value =
+        bodyEditor.value.slice(0, change.start) +
+        change.original +
+        bodyEditor.value.slice(change.start + change.replacement.length);
+      const delta = change.original.length - change.replacement.length;
+      const nextCursor = cursor > change.start ? Math.max(change.start + change.original.length, cursor + delta) : cursor;
+      bodyEditor.setSelectionRange(nextCursor, nextCursor);
+      writerAutoCorrectRememberIgnored(change.original);
+      writerAutoCorrectSuppressOnce = true;
+      bodyEditor.dispatchEvent(new Event('input', { bubbles:true }));
+    }
 
     const feedback = app.querySelector('[data-autocorrect-status]');
     if (feedback) {
@@ -7998,7 +8022,18 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   function publishCrepeNavigation(context){
     app.dispatchEvent(new CustomEvent('matlock-writer:visual-context',{detail:context}));
   }
+  function restoreVisualWriterAutoCorrect(change){
+    const session=crepeSession;
+    if(!session||change.session!==session||!equalCrepeState(change.state,session.state)||
+       !equalCrepeState(canonicalCrepeState(),session.state))return false;
+    try{
+      const next=session.api.restoreAutoCorrection(change.plan);
+      if(!equalCrepeState(canonicalCrepeState(),next))throw new Error('Correction undo did not synchronize.');
+      session.api.focus();return true;
+    }catch(error){console.warn('Visual autocorrect undo:',error);return false;}
+  }
   function leaveCrepe(message = '') {
+    if(crepeSession)clearWriterAutoCorrectChange();
     pendingDefaultCrepe=false;
     pendingCrepeMediaEdit=null;
     if(crepeMediaEditDialog?.open)crepeMediaEditDialog.close();
@@ -8066,6 +8101,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       htmlBlocks.set(block.id,{...old, label:cleanHtmlLabel(block.token.match(/^\[HTML VISUAL · (.*?) · #/)?.[1] || old.label),code:block.code});
     }
     bodyEditor.value=next.body; session.state=next;
+    if(writerAutoCorrectLastChange?.visual&&!equalCrepeState(writerAutoCorrectLastChange.state,next))
+      clearWriterAutoCorrectChange();
+    if(writerAutoCorrectEnabled)scheduleWriterAutoCorrectFighterRefresh();
     if (changed) renderHtmlBlockRail();
     schedulePreview(); updateDocumentStatus(); scheduleAutosave();
   }
@@ -8120,6 +8158,16 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         onNavigation: context=>{
           if(crepeSession&&generation===crepeGeneration)publishCrepeNavigation(context);
         },
+        suggestCorrection: before=>{
+          const session=crepeSession;
+          if(!session||generation!==crepeGeneration||!equalCrepeState(canonicalCrepeState(),session.state))return null;
+          return writerAutoCorrectCandidate(before);
+        },
+        onCorrection: plan=>{
+          const session=crepeSession;
+          if(!session||generation!==crepeGeneration||!equalCrepeState(canonicalCrepeState(),session.state))return;
+          writerAutoCorrectRecordChange({original:plan.original,replacement:plan.replacement,visual:true,session,state:session.state,plan});
+        },
         onError:(error,fatal)=>{
           console.error(error);
           if (fatal) queueMicrotask(()=>{if(generation===crepeGeneration) leaveCrepe('Visual edit could not synchronize. Last valid Markdown retained.');});
@@ -8130,7 +8178,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
           (automatic && (workspace.dataset.viewMode==='preview' || app.querySelector('dialog[open]')))) {
         await api.unmount(); return;
       }
+      clearWriterAutoCorrectChange();
       crepeSession={api,state:initial}; bodyEditor.hidden=true; app.dataset.crepeActive='true';
+      if(writerAutoCorrectEnabled)scheduleWriterAutoCorrectFighterRefresh(0);
       publishCrepeNavigation(api.readNavigationContext());
       app.dataset.writerEditorMode='visual';
       crepeRoot.style.visibility=''; crepeToggle.textContent='Markdown editor'; crepeToggle.title='Switch to Markdown editing'; crepeToggle.setAttribute('aria-pressed','true');

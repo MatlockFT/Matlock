@@ -26,6 +26,7 @@ import { closeHistory } from '@milkdown/kit/prose/history';
 let editor, crepe, graphicSources = new Map();
 let graphicRevision = 0;
 let hostChanged = null, hostError = null, hostMediaLayout = null, hostStructuredGraphic = null, hostNavigation = null;
+let hostSuggestCorrection=null, hostCorrection=null;
 let lastUpdate = null, lastExport = null, updateCount = 0, protectedMode = false;
 const lang = 'matlock-writer-graphic';
 const tokenPattern = /^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]$/;
@@ -379,7 +380,79 @@ function focusOutlineHeading(heading){
     throw new Error('This heading changed. Choose it again from the outline.');
   return focusFight({source:markdown(),position:current.offset});
 }
+// Correct live single-character boundaries only. Paste, bulk replacements,
+// composition, code, links and atom content never pass through this path.
+// The original Writer resolver owns all dictionaries and confidence rules.
+function autoCorrectTextInput(ctx,view,from,to,text){
+  if(!hostSuggestCorrection||view.composing||from!==to||!view.state.selection.empty||
+     typeof text!=='string'||! /^[ .,!?:;]$/.test(text))return false;
+  const doc=view.state.doc,$pos=doc.resolve(from),parent=$pos.parent;
+  if(!parent.isTextblock||parent.type.spec.code)return false;
+  const before=parent.textBetween(0,$pos.parentOffset,'\n','\uFFFC');
+  const after=parent.textBetween($pos.parentOffset,parent.content.size,'\n','\uFFFC');
+  if(/^[\p{L}\p{M}\p{N}'’-]/u.test(after))return false;
+  if(before.includes('\uFFFC')||/(?:https?:\/\/|www\.|mailto:)\S*$/i.test(before))return false;
+  const candidate=hostSuggestCorrection(before+text);
+  if(!candidate)return false;
+  const {word,replacement,wordStart,wordEnd}=candidate;
+  if(!replacement||/[\r\n]/.test(replacement)||wordEnd!==before.length)return false;
+  const start=$pos.start()+wordStart;
+  if(start<1||doc.textBetween(start,from)!==word||!doc.resolve(start).sameParent($pos))return false;
+  let marks=null,valid=true;
+  doc.nodesBetween(start,from,node=>{
+    if(!node.isInline)return;
+    if(!node.isText||node.marks.some(mark=>mark.type.spec.code||['inlineCode','link'].includes(mark.type.name)))valid=false;
+    else if(marks===null)marks=node.marks;
+    else if(marks.length!==node.marks.length||!marks.every((mark,i)=>mark.eq(node.marks[i])))valid=false;
+  });
+  if(!valid||!marks)return false;
+  const active=view.state.storedMarks||$pos.marks();
+  if(active.length!==marks.length||!active.every((mark,i)=>mark.eq(marks[i])))return false;
+  let dispatched=false;
+  try{
+    const source=markdown(),previous=verifiedSource(ctx,source,doc);
+    const span=previous.source.blocks?.[$pos.index(0)];
+    if(!span)return false;
+    const serializer=ctx.get(Core.documentSerializerCtx);
+    // Preflight the corrected word before adding the typed separator:
+    // transient trailing spaces in normal typing need not round-trip yet.
+    const wordOnly=view.state.tr.replaceWith(start,from,doc.type.schema.text(replacement,marks));
+    const check=serializer(wordOnly.doc,previous.source);
+    const prefix=source.slice(0,span.from),suffix=source.slice(span.to);
+    if(!check.startsWith(prefix)||!check.endsWith(suffix))return false;
+    verifiedSource(ctx,check,wordOnly.doc);
+    const tr=view.state.tr.replaceWith(start,from,doc.type.schema.text(replacement+text,marks));
+    tr.setSelection(TextSelection.create(tr.doc,start+replacement.length+text.length));
+    const intended=serializer(tr.doc,previous.source);
+    if(!intended.startsWith(prefix)||!intended.endsWith(suffix))return false;
+    dispatched=true;
+    view.dispatch(closeHistory(tr.scrollIntoView()));
+    if(view.state.doc.textBetween(start,start+replacement.length)!==replacement)return true;
+    hostCorrection?.({from:start,to:start+replacement.length,original:word,replacement,source:markdown()});
+    return true;
+  }catch(error){
+    // No fallback edit through the hidden Markdown field. If preflight
+    // rejects the correction, the editor handles the original input normally.
+    console.debug('Visual autocorrect:',error.message);
+    return dispatched;
+  }
+}
+function restoreAutoCorrection(plan){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx),doc=view.state.doc;
+    if(!plan||view.composing||markdown()!==plan.source||doc.textBetween(plan.from,plan.to)!==plan.replacement)
+      throw new Error('The corrected word has changed.');
+    const $from=doc.resolve(plan.from),$to=doc.resolve(plan.to);
+    if(!$from.sameParent($to)||!$from.parent.isTextblock)throw new Error('The corrected text is no longer available.');
+    const tr=view.state.tr.insertText(plan.original,plan.from,plan.to);
+    view.dispatch(closeHistory(tr.scrollIntoView()));
+    if(view.state.doc.textBetween(plan.from,plan.from+plan.original.length)!==plan.original)
+      throw new Error('Could not restore the original word.');
+    return readState();
+  });
+}
 const hostSync = $prose(ctx => new Plugin({
+  props:{handleTextInput(view,from,to,text){return autoCorrectTextInput(ctx,view,from,to,text);}},
   filterTransaction(tr) {
     if (!tr.docChanged || !protectedMode) return true;
     const seen = new Set();
@@ -427,6 +500,8 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
   hostMediaLayout = options.readMediaLayout || null;
   hostStructuredGraphic = options.isStructuredGraphic || null;
   hostNavigation = options.onNavigation || null;
+  hostSuggestCorrection=options.suggestCorrection||null;
+  hostCorrection=options.onCorrection||null;
   const root = options.root;
   if (!root) throw new Error('Visual editor root missing');
   root.replaceChildren();
@@ -1164,7 +1239,7 @@ function domState() {
 }
 function listenerState() { return { lastUpdate, lastExport, updateCount }; }
 async function unmount() {
-  hostChanged = null; hostError = null; hostMediaLayout = null; hostStructuredGraphic = null; hostNavigation = null; editor = undefined;
+  hostChanged = null; hostError = null; hostMediaLayout = null; hostStructuredGraphic = null; hostNavigation = null; hostSuggestCorrection=null; hostCorrection=null; editor = undefined;
   if (crepe) await crepe.destroy();
   crepe = undefined; graphicSources.clear();
 }
@@ -1172,6 +1247,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, editHtmlGraphics, prepareFightPosition, focusFight, prepareLink, applyLink, focus, readNavigationContext, focusOutlineHeading, visualFind, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, editHtmlGraphics, prepareFightPosition, focusFight, prepareLink, applyLink, focus, readNavigationContext, focusOutlineHeading, visualFind, restoreAutoCorrection, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }
