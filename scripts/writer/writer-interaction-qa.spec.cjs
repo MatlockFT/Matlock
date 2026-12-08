@@ -517,7 +517,7 @@ test('Library thumbnails resolve committed covers before deployment and handle m
  test.setTimeout(60000);
  await page.setViewportSize({width:1440,height:900});
  const writes=await mockWriter(page,false);
- const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l1sAAAAASUVORK5CYII=','base64');
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGPcUqHBwMDAxMDAwMDAAAAQpgFY8s+DnAAAAABJRU5ErkJggg==','base64');
  const raw='https://raw.githubusercontent.com/MatlockFT/Matlock/main/';
  // Simulate a committed cover that has not reached Pages, a missing file,
  // and a deployed image. Serve a real PNG so naturalWidth verifies decoding.
