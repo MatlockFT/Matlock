@@ -244,3 +244,39 @@ test('matchup section parser ignores fenced headings and nonfight sections',()=>
  expect(source.slice(parse.writerMatchupInsertionPoint(source,fights[0],'pick')).trimStart()).toMatch(/^---/);
  expect(parse.writerMatchupInsertionPoint(source,fights[0],'stats')).toBe(fights[0].blocks[0].end);
 });
+
+
+test('structured graphic edits preserve blank lines and untouched historical fight metadata',async({page})=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const article=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8');
+ const sample=article.match(/<section class="article-html-visual" data-writer-block="tale" data-writer-config="[^"]+">[\s\S]*?<\/section>/)?.[0];
+ expect(sample).toBeTruthy();
+ const original=JSON.parse(decodeURIComponent(sample.match(/data-writer-config="([^"]+)"/)[1]));
+ expect(original.a.recent[0].time).toBeTruthy();
+ await page.evaluate(body=>{
+   localStorage.setItem('matlock-writer:new',JSON.stringify({title:'Tale metadata QA',body,htmlBlocks:[],currentPath:'',currentSha:'',filename:'2026-12-07-tale-metadata-qa.md',currentPublished:false,savedAt:Date.now()}));
+ },'Opening paragraph.\n\n'+sample+'\n\nClosing paragraph.\n');
+ await page.reload();
+ const body=page.locator('#writer-body');
+ const before=await body.inputValue();
+ await page.locator('[data-html-block-panel-toggle]').click();
+ await page.locator('[data-html-block-edit]').click();
+ const dialog=page.locator('[data-tale-dialog]');
+ await expect(dialog).toBeVisible();
+ await dialog.locator('[data-tale-row-list] .writer-comparison-row:first-child [data-structured-a]').fill('38-11-0 (1 NC)');
+ await dialog.locator('[data-tale-insert]').click();
+ await expect(dialog).toBeHidden();
+ const expected=JSON.parse(JSON.stringify(original));
+ expected.rows[0].a='38-11-0 (1 NC)';
+ const actual=await page.locator('[data-preview-content] section[data-writer-block="tale"]').evaluate(el=>JSON.parse(decodeURIComponent(el.dataset.writerConfig)));
+ expect(actual).toEqual(expected);
+ const expectedBody=before.replace(/^\[HTML VISUAL · .*? · #([A-Za-z0-9_-]+)\](?=[ \t]*\r?$)/m,
+   (_token,id)=>'[HTML VISUAL · '+original.a.name+' vs. '+original.b.name+' · #'+id+']');
+ expect(before).toBe(expectedBody);
+ expect(await body.inputValue()).toBe(expectedBody);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')||'null')?.htmlBlocks?.[0]?.code||'')).toContain(encodeURIComponent('38-11-0 (1 NC)'));
+ await page.reload();
+ expect(await body.inputValue()).toBe(expectedBody);
+ const recovered=await page.locator('[data-preview-content] section[data-writer-block="tale"]').evaluate(el=>JSON.parse(decodeURIComponent(el.dataset.writerConfig)));
+ expect(recovered).toEqual(expected);
+});
