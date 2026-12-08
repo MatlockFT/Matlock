@@ -474,7 +474,7 @@
   }
 
   function expandHtmlBlocks(text, { preview = false } = {}) {
-    return String(text || '').replace(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]\s*$/gm, (token, label, id) => {
+    return String(text || '').replace(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\](?=[ \t]*\r?$)/gm, (token, label, id) => {
       const code = htmlBlocks.get(id)?.code || '';
       if (code) {
         if (!preview) return code;
@@ -539,7 +539,7 @@
   }
 
   function htmlVisualTokenRefs(text) {
-    return [...String(text || '').matchAll(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]\s*$/gm)].map(match => ({
+    return [...String(text || '').matchAll(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\](?=[ \t]*\r?$)/gm)].map(match => ({
       token: match[0],
       label: cleanHtmlLabel(match[1]),
       id: match[2],
@@ -622,8 +622,8 @@
 
   function replaceHtmlToken(id, replacement) {
     const escaped = String(id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(`^\\[HTML VISUAL · .*? · #${escaped}\\]\\s*$`, 'm');
-    bodyEditor.value = bodyEditor.value.replace(re, replacement);
+    const re = new RegExp(`^\\[HTML VISUAL · .*? · #${escaped}\\](?=[ \\t]*\\r?$)`, 'm');
+    bodyEditor.value = bodyEditor.value.replace(re, () => replacement);
   }
 
   function openHtmlDialog(blockId = '') {
@@ -4170,7 +4170,12 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     })).filter(row=>row.label||row.a||row.b);
   }
 
-  function recentRowElement(row = {}) {
+  // Preserve metadata attached to untouched rows even when another part of
+  // the Tale is edited. Tie the snapshot to the row DOM, not its list index,
+  // so moving and deleting rows cannot attach data to the wrong opponent.
+  const recentRowSources = new WeakMap();
+
+  function recentRowElement(row = {}, original = row) {
     const item=document.createElement('div');
     item.className='writer-recent-row';
     item.innerHTML='<select data-recent-result aria-label="Result"><option value="">—</option><option value="W">W</option><option value="L">L</option><option value="D">D</option><option value="NC">NC</option></select>'+
@@ -4187,12 +4192,19 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     item.querySelector('[data-recent-detail]').value=row.detail||'';
     item.querySelector('[data-recent-promotion]').value=row.promotion||'';
     item.querySelector('[data-recent-round]').value=row.round ? 'R'+String(row.round).replace(/^R\s*/i,'') : '';
+    recentRowSources.set(item, { original: {...original}, baseline: readRecentRow(item) });
     return item;
   }
 
   function renderRecentRows(container, value) {
     if(!container) return;
-    container.replaceChildren(...normalizeRecentRows(value).map(recentRowElement));
+    const elements = Array.isArray(value)
+      ? value.flatMap(original => {
+          const row = normalizeRecentRows([original])[0];
+          return row ? [recentRowElement(row, original)] : [];
+        })
+      : normalizeRecentRows(value).map(row => recentRowElement(row));
+    container.replaceChildren(...elements);
   }
 
   function appendRecentRow(container, row = {}) {
@@ -4202,15 +4214,27 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     item.querySelector('[data-recent-result]')?.focus();
   }
 
-  function collectRecentRows(container) {
-    if(!container) return [];
-    return [...container.querySelectorAll('.writer-recent-row')].map(item=>({
+  function readRecentRow(item) {
+    return {
       result:item.querySelector('[data-recent-result]')?.value||'',
       opponent:item.querySelector('[data-recent-opponent]')?.value.trim()||'',
       detail:item.querySelector('[data-recent-detail]')?.value.trim()||'',
       promotion:item.querySelector('[data-recent-promotion]')?.value.trim()||'',
       round:(item.querySelector('[data-recent-round]')?.value.trim()||'').replace(/^R\s*/i,'')
-    })).filter(row=>row.result||row.opponent||row.detail);
+    };
+  }
+
+  function collectRecentRows(container) {
+    if(!container) return [];
+    return [...container.querySelectorAll('.writer-recent-row')].flatMap(item => {
+      const edited = readRecentRow(item);
+      if (!edited.result && !edited.opponent && !edited.detail) return [];
+      const saved = recentRowSources.get(item);
+      // Do not silently carry old fight time or other hidden metadata onto
+      // a materially edited fight. Untouched rows retain their exact payload.
+      return [saved && Object.keys(edited).every(key => edited[key] === saved.baseline[key])
+        ? {...saved.original} : edited];
+    });
   }
 
   function applyStructuredRowAction(button) {
@@ -7819,6 +7843,16 @@ Object.values(fields).forEach(el => {
     });
     const cfg={version:6,a:collect('a'),b:collect('b'),rows:collectComparisonRows(taleDialog.querySelector('[data-tale-row-list]'))};
     cfg.eventDate=cfg.a.source?.bookingDate||cfg.b.source?.bookingDate||'';
+    const previousTale = structuredMeta(htmlBlocks.get(editingStructuredBlockId)?.code);
+    if (previousTale?.type === 'tale') {
+      for (const side of ['a','b']) {
+        const original = previousTale.config[side] || {};
+        const edited = cfg[side];
+        if (edited.opponentQuality === null && !Object.hasOwn(original,'opponentQuality')) {
+          delete edited.opponentQuality;
+        }
+      }
+    }
     if(!cfg.a.name||!cfg.b.name){showToast('Add both fighter names.');return;}
     if(!cfg.rows.length) cfg.rows=normalizeComparisonRows([],taleDefaultRowLabels);
     saveStructuredBlock('tale',cfg.a.name+' vs. '+cfg.b.name,buildTaleVisual(cfg));
