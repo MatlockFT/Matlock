@@ -421,7 +421,9 @@
   function structuredHtmlLabel(code) {
     const source = String(code || '');
     const type = source.match(/data-writer-block=["']([^"']+)["']/i)?.[1] || '';
-    const encoded = source.match(/data-writer-config=["']([^"']+)["']/i)?.[1] || '';
+    // encodeURIComponent leaves apostrophes unescaped. Match the actual
+    // enclosing attribute quote instead of stopping at either quote type.
+    const encoded = source.match(/data-writer-config=(["'])([\s\S]*?)\1/i)?.[2] || '';
     if (!type || !encoded) return '';
     try {
       const config = JSON.parse(decodeURIComponent(encoded));
