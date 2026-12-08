@@ -10,6 +10,7 @@ on:
       - "assets/writer-crepe-host.css"
       - "scripts/writer/build-crepe-editor.mjs"
       - "scripts/writer/writer-crepe-integration.spec.cjs"
+      - "scripts/writer/writer-interaction-qa.spec.cjs"
       - "assets/writer-autocorrect-engine.js"
       - "assets/data/autocorrect/**"
       - "scripts/writer/writer-autocorrect-smoke.cjs"
@@ -61,6 +62,7 @@ on:
       - "assets/writer-crepe-host.css"
       - "scripts/writer/build-crepe-editor.mjs"
       - "scripts/writer/writer-crepe-integration.spec.cjs"
+      - "scripts/writer/writer-interaction-qa.spec.cjs"
       - "assets/writer-autocorrect-engine.js"
       - "assets/data/autocorrect/**"
       - "scripts/writer/writer-autocorrect-smoke.cjs"
@@ -193,6 +195,8 @@ jobs:
           WRITER_TEST_VISUAL: "1"
         run: |
           npx playwright test scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-fighter-autofill-smoke.spec.cjs scripts/writer/writer-members-stats.spec.cjs --workers=1 --reporter=line
+      - name: Test ordinary Writer controls on desktop and phone-width layouts
+        run: npx playwright test scripts/writer/writer-interaction-qa.spec.cjs --workers=1 --reporter=line
       - name: Upload verified visual editor assets
         uses: actions/upload-artifact@v4
         with:
@@ -307,3 +311,8 @@ jobs:
         env:
           WRITER_CREPE_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line
+
+      - name: Exercise deployed Writer controls in both editor modes
+        env:
+          WRITER_INTERACTION_BASE_URL: https://mmamatlock.com/write/
+        run: npx playwright test scripts/writer/writer-interaction-qa.spec.cjs --workers=1 --reporter=line

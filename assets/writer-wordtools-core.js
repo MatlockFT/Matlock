@@ -811,7 +811,7 @@
     const key = event.key.toLowerCase();
     const editing = !editorView?.hidden && (document.activeElement === editor || app.contains(document.activeElement));
 
-    if (modifier && editing && key === 'h') {
+    if (modifier && editing && key === 'h' && !app.querySelector('dialog[open]')) {
       event.preventDefault();
       openFindDialog(true);
       return;
@@ -857,7 +857,8 @@
       return;
     }
     if (event.key === 'Escape') {
-      if (findDialog.open) return;
+      // Escape belongs to the active modal before it belongs to layout.
+      if (app.querySelector('dialog[open]')) return;
       if (document.body.classList.contains('writer-wordtools-fullscreen')) toggleFullscreen();
       else if (app.classList.contains('writer-wordtools-focus')) toggleFocusMode();
     }

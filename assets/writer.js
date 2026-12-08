@@ -8946,7 +8946,7 @@ Object.values(fields).forEach(el => {
 window.addEventListener('keydown', event => {
   if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 's') return;
   event.preventDefault();
-  if (!editorView.hidden) saveArticle('save');
+  if (!editorView.hidden && !app.querySelector('dialog[open]')) saveArticle('save');
 });
 
 window.addEventListener('beforeunload', event => {

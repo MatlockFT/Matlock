@@ -1,5 +1,5 @@
 (() => {
-  const version = '20261208-visual-find2';
+  const version = '20261208-interaction-qa';
   const head = document.head;
 
   function loadStyle(href) {

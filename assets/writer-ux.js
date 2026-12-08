@@ -113,9 +113,33 @@
       }else if(replace.parentElement!==panel)panel.appendChild(replace);
     });
 
-    document.addEventListener('pointerdown', event => {
-      if (!more.open || more.contains(event.target)) return;
-      more.open = false;
+  }
+
+  // Both floating More menus follow the same dismissal contract. Native
+  // details remain accessible from their summary; outside clicks never
+  // steal focus from the control the author actually clicked.
+  function installMenuDismissal(){
+    const menus=[...app.querySelectorAll('[data-writer-mode-more],[data-writer-ux-more]')];
+    const close=(menu,{restoreFocus=false}={})=>{
+      if(!menu.open)return;
+      menu.open=false;
+      if(restoreFocus)menu.querySelector(':scope > summary')?.focus({preventScroll:true});
+    };
+    document.addEventListener('pointerdown',event=>{
+      for(const menu of menus)if(!menu.contains(event.target))close(menu);
+    },true);
+    document.addEventListener('keydown',event=>{
+      if(event.key!=='Escape'||app.querySelector('dialog[open]'))return;
+      const open=menus.find(menu=>menu.open);
+      if(!open)return;
+      event.preventDefault();event.stopPropagation();
+      close(open,{restoreFocus:true});
+    },true);
+    const modeMenu=app.querySelector('[data-writer-mode-more]');
+    modeMenu?.addEventListener('click',event=>{
+      if(!event.target.closest('button'))return;
+      const returnFocus=modeMenu.contains(document.activeElement)&&!app.querySelector('dialog[open]');
+      close(modeMenu,{restoreFocus:returnFocus});
     });
   }
 
@@ -348,6 +372,7 @@
   });
   buildMoreMenu();
   addWidthControl();
+  installMenuDismissal();
   restoreOutlinePreference();
   toolbar.classList.add('writer-ux-toolbar');
   richGroup.setAttribute('aria-label', 'Insert blocks');
