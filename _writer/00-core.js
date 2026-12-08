@@ -652,6 +652,7 @@
   }
 
   function openHtmlDialog(blockId = '') {
+    if(crepeSession&&!prepareCrepeHtmlDialog(blockId))return;
     const dialog = app.querySelector('[data-html-dialog]');
     // Toolbar HTML means insert. Editing an existing block requires its ID.
     const current = blockId && htmlBlocks.has(blockId) ? { block: htmlBlocks.get(blockId) } : null;

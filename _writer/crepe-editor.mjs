@@ -25,7 +25,7 @@ import { closeHistory } from '@milkdown/kit/prose/history';
 
 let editor, crepe, graphicSources = new Map();
 let graphicRevision = 0;
-let hostChanged = null, hostError = null, hostMediaLayout = null;
+let hostChanged = null, hostError = null, hostMediaLayout = null, hostStructuredGraphic = null;
 let lastUpdate = null, lastExport = null, updateCount = 0, protectedMode = false;
 const lang = 'matlock-writer-graphic';
 const tokenPattern = /^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]$/;
@@ -136,6 +136,23 @@ const graphicView = $view(graphicNode, () => (node,view,getPos) => {
     title.textContent = match?.[1] || 'Unresolved graphic';
     const template = document.createElement('template');
     template.innerHTML = code;
+    const structured=Boolean(hostStructuredGraphic?.(code));
+    edit.textContent=structured?'Edit graphic':'Edit HTML';
+    edit.setAttribute('aria-label',edit.textContent);
+    if(!structured){
+      // Custom CSS and HTML must not style the editor chrome, run scripts,
+      // initiate requests or navigate. The real article Preview is unchanged.
+      template.content.querySelectorAll('script,iframe,object,embed,meta,base,link').forEach(el=>el.remove());
+      const frame=document.createElement('iframe');
+      frame.className='writer-crepe-html-preview';
+      frame.title='Isolated HTML preview';frame.setAttribute('sandbox','');
+      frame.setAttribute('tabindex','-1');
+      frame.srcdoc='<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; img-src data:; font-src data:; base-uri &apos;none&apos;; form-action &apos;none&apos;"><style>html{color-scheme:light dark}body{margin:8px;font:14px Arial,sans-serif}img{max-width:100%;height:auto}</style></head><body>'+template.innerHTML+'</body></html>';
+      preview.replaceChildren(frame);
+      const note=document.createElement('small');
+      note.className='writer-crepe-html-note';note.textContent='Full layout and external media in Preview';
+      preview.append(note);current=next;return;
+    }
     template.content.querySelectorAll('script,iframe,object,embed').forEach(el => el.remove());
     for (const el of template.content.querySelectorAll('*')) {
       for (const attr of [...el.attributes]) {
@@ -377,6 +394,7 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
   hostChanged = options.onChange || null;
   hostError = options.onError || null;
   hostMediaLayout = options.readMediaLayout || null;
+  hostStructuredGraphic = options.isStructuredGraphic || null;
   const root = options.root;
   if (!root) throw new Error('Visual editor root missing');
   root.replaceChildren();
@@ -765,6 +783,67 @@ function updateMedia(plan,markup){
     return next;
   });
 }
+// Custom HTML dialogs use the exact existing protected source span. Retain
+// graphic revisions and the Writer's canonical map so deletion and editing
+// remain ordinary ProseMirror history events, without a second article format.
+function prepareHtmlEdit(id){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx),before=markdown(),doc=view.state.doc;
+    const parsed=verifiedSource(ctx,before,doc);
+    let target;
+    doc.forEach((node,position,index)=>{
+      if(node.type.name==='matlockWriterGraphic'&&tokenPattern.exec(node.attrs.token)?.[2]===id)
+        target={node,position,index};
+    });
+    if(!target)throw new Error('HTML visual is no longer available.');
+    const span=parsed.source.blocks?.[target.index],fenced=protect(target.node.attrs.token);
+    if(!span)throw new Error('HTML visual source is unavailable.');
+    const raw=before.slice(span.from,span.to),start=raw.indexOf(fenced);
+    if(start<0||raw.indexOf(fenced,start+fenced.length)>=0||raw.slice(0,start).trim()||raw.slice(start+fenced.length).trim())
+      throw new Error('HTML visual source boundary cannot be edited safely.');
+    return {id,source:before,position:target.position,token:target.node.attrs.token,
+      revision:target.node.attrs.revision,from:span.from+start,to:span.from+start+fenced.length};
+  });
+}
+function editHtmlGraphic(plan,token,code){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx),before=markdown();
+    if(!plan||view.composing||plan.source!==before)throw new Error('The article changed while the HTML dialog was open.');
+    const node=view.state.doc.nodeAt(plan.position);
+    if(node?.type.name!=='matlockWriterGraphic'||node.attrs.token!==plan.token||
+       node.attrs.revision!==plan.revision||before.slice(plan.from,plan.to)!==protect(plan.token))
+      throw new Error('The selected HTML visual has changed.');
+    const deleting=code===null;
+    if(!deleting&&(!code||tokenPattern.exec(token)?.[2]!==plan.id))throw new Error('Invalid HTML visual.');
+    if(!deleting&&token===plan.token&&code===sourceFor(node))return readState();
+    const previous=verifiedSource(ctx,before,view.state.doc);
+    const intended=before.slice(0,plan.from)+(deleting?'':protect(token))+before.slice(plan.to);
+    const revision=deleting?0:++graphicRevision;
+    const buildEdit=()=>{
+      if(!view.state.doc.nodeAt(plan.position)?.eq(node))throw new Error('HTML visual changed before editing.');
+      const tr=view.state.tr;
+      if(deleting)tr.delete(plan.position,plan.position+node.nodeSize);
+      else{
+        tr.setNodeMarkup(plan.position,undefined,{...node.attrs,token,revision});
+        tr.setSelection(NodeSelection.create(tr.doc,plan.position));
+      }
+      const parsed=verifiedSource(ctx,intended,tr.doc);
+      return tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
+    };
+    buildEdit();
+    view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
+    if(markdown()!==before)throw new Error('The article changed before editing HTML.');
+    const tr=buildEdit();
+    if(!deleting)graphicSources.get(plan.id).set(revision,code);
+    view.dispatch(closeHistory(tr));
+    const next=readState();
+    if(next.body!==unprotect(intended)){
+      hostError?.(new Error('HTML edit could not synchronize. Last valid source retained.'),true);
+      throw new Error('HTML edit did not preserve the exact source.');
+    }
+    return next;
+  });
+}
 function updateGraphic(id, token, code) {
   if (!graphicSources.has(id) || tokenPattern.exec(token)?.[2] !== id) throw new Error('Unknown graphic identity');
   editor.action(ctx => {
@@ -804,7 +883,7 @@ function domState() {
 }
 function listenerState() { return { lastUpdate, lastExport, updateCount }; }
 async function unmount() {
-  hostChanged = null; hostError = null; hostMediaLayout = null; editor = undefined;
+  hostChanged = null; hostError = null; hostMediaLayout = null; hostStructuredGraphic = null; editor = undefined;
   if (crepe) await crepe.destroy();
   crepe = undefined; graphicSources.clear();
 }
@@ -812,6 +891,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }
