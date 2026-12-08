@@ -2,6 +2,12 @@ const {test,expect}=require('@playwright/test');
 const fs=require('node:fs'),path=require('node:path');
 const {startWriterFixture}=require('./writer-preview-fixture.cjs');
 let fixture;
+const mediaSamples=[
+ '<figure class="article-inline-image article-inline-image--break article-inline-image--center article-inline-image--full" data-writer-media-id="qa-image" data-media-flow="break" data-media-align="center" data-media-width="100" style="--media-width:100%;">\n  <img src="/assets/uploads/qa-existing.png" alt="Original &amp; exact" loading="lazy">\n  <figcaption>Original image credit.</figcaption>\n</figure>',
+ '<figure class="article-inline-video article-inline-video--break article-inline-video--center" data-writer-media-id="qa-video" data-media-flow="break" data-media-align="center" data-media-width="100" style="--media-width:100%;">\n  <div class="article-inline-video-stage">\n    <video loop muted playsinline preload="none" src="https://example.com/original.mp4" aria-label="Original video"></video>\n  </div>\n  <figcaption>Original video credit.</figcaption>\n</figure>',
+ '<div class="article-video-embed"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Original video" allowfullscreen loading="lazy"></iframe></div>',
+ '[EMBED X](https://x.com/MMAMatlock/status/2100109052697051428)'
+];
 const article=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8');
 const sections=[...article.matchAll(/<section\b[\s\S]*?<\/section>/gi)].map(m=>m[0]);
 const cards=['tale','stats','pick'].map(type=>sections.find(code=>code.includes('data-writer-block="'+type+'"')));
@@ -18,7 +24,8 @@ test.beforeEach(async({page},testInfo)=>{
  // Seed the intended draft before Writer boots. Replacing localStorage while
  // a different dirty draft is open is invalid: pagehide correctly saves it.
  const body=testInfo.title.startsWith('full UFC 335')
-   ? fullBody : 'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n';
+   ? fullBody : 'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n'+
+     (testInfo.title.startsWith('default visual media restores')?'\n'+mediaSamples.join('\n\n')+'\n':'');
  await page.addInitScript(({body,defaults})=>{
   if(!defaults){
    if(!localStorage.getItem('matlock-writer:editor-mode'))localStorage.setItem('matlock-writer:editor-mode','markdown');
@@ -514,4 +521,180 @@ test('default visual mode keeps split panes inside a short desktop viewport with
   expect(Math.abs(geometry.editor-geometry.preview)).toBeLessThanOrEqual(3);
   expect(geometry.editor).toBeGreaterThan(120);
  }
+});
+
+
+test('default visual media restores existing images, videos and embeds without rewriting source',async({page})=>{
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const before=await source.inputValue();
+ for(const markup of mediaSamples)expect(before).toContain(markup);
+ const media=root.locator('[data-writer-crepe-media]');
+ await expect(media).toHaveCount(4);
+ await expect(media.nth(0).locator('img')).toHaveAttribute('alt','Original & exact');
+ await expect(media.nth(0)).toContainText('Original image credit.');
+ await expect(media.nth(1).locator('video')).toHaveAttribute('src','https://example.com/original.mp4');
+ await expect(media.nth(2).locator('a')).toHaveAttribute('href','https://www.youtube.com/embed/dQw4w9WgXcQ');
+ await expect(media.nth(3).locator('a')).toHaveAttribute('href','https://x.com/MMAMatlock/status/2100109052697051428');
+ await expect(root.locator('iframe')).toHaveCount(0);
+ await root.locator(':scope > p').first().click();
+ await page.keyboard.press('End');await page.keyboard.insertText(' Media-safe edit.');
+ await expect(source).toHaveValue(before.replace('Opening paragraph.','Opening paragraph. Media-safe edit.'));
+ await page.keyboard.press('Control+z');await expect(source).toHaveValue(before);
+ await page.reload();
+ await expect(root).toBeVisible({timeout:30000});
+ await expect(source).toHaveValue(before);
+ await expect(media).toHaveCount(4);
+});
+
+test('default visual media inserts image, video, YouTube and X with exact undo and redo',async({page})=>{
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ let before=await source.inputValue();
+ const configs=await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig));
+ const cases=[
+  {type:'image',field:'[data-inline-image-url]',url:'/assets/uploads/qa-new.png',extra:'[data-inline-image-caption]',value:'QA photo credit'},
+  {type:'video',field:'[data-inline-video-url]',url:'https://example.com/qa-new.mp4',extra:'[data-inline-video-caption]',value:'QA video credit'},
+  {type:'youtube',field:'[data-youtube-url]',url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',extra:'[data-youtube-title]',value:'QA YouTube'},
+  {type:'x',field:'[data-x-url]',url:'https://x.com/MMAMatlock/status/2100109052697051428'}
+ ];
+ for(let index=0;index<cases.length;index++){
+  const item=cases[index];
+  await root.locator(':scope > p').first().click();await page.keyboard.press('End');
+  await page.locator('[data-tool="'+item.type+'"]').click();
+  const dialog=page.locator('[data-'+item.type+'-dialog]');
+  await expect(dialog).toBeVisible();
+  await dialog.locator(item.field).fill(item.url);
+  if(item.extra)await dialog.locator(item.extra).fill(item.value);
+  await dialog.locator('[data-'+item.type+'-insert]').click();
+  await expect(dialog).toBeHidden();
+  const media=root.locator('[data-writer-crepe-media]');
+  await expect(media).toHaveCount(index+1);
+  await expect(media.first()).toHaveAttribute('data-writer-crepe-media',item.type);
+  const raw=await media.first().getAttribute('data-writer-crepe-media-value');
+  const markup=item.type==='x'?'[EMBED X]('+raw+')':raw;
+  const after=before.replace('Opening paragraph.','Opening paragraph.\n\n'+markup);
+  await expect(source).toHaveValue(after);
+  await root.focus();await page.keyboard.press('Control+z');
+  await expect(source).toHaveValue(before);
+  await expect(media).toHaveCount(index);
+  await page.keyboard.press('Control+Shift+z');
+  await expect(source).toHaveValue(after);
+  await expect(media).toHaveCount(index+1);
+  before=after;
+ }
+ expect(await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig))).toEqual(configs);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(before);
+ await page.reload();
+ await expect(root).toBeVisible({timeout:30000});
+ await expect(source).toHaveValue(before);
+ await expect(root.locator('[data-writer-crepe-media]')).toHaveCount(4);
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(source).toBeVisible();await expect(source).toHaveValue(before);
+});
+
+// Exercise the existing Cloudflare GitHub bridge and delegated Netlify
+// upload endpoints without creating a real remote image, video or article.
+async function mockVisualMediaServices(page,{holdImage=false}={}){
+ const auth='https://mmamatlock-writer-auth.fighttalkmma.workers.dev';
+ const media='https://mmamatlock-writer-auth.netlify.app';
+ const writerId='mws_visual_media_qa_session',mediaId='mwm_'+'M'.repeat(48);
+ const state={images:[],parts:[],finalized:null,saved:null,release:null};
+ const imageHold=holdImage?new Promise(resolve=>state.release=resolve):null;
+ const headers={'access-control-allow-origin':fixture.origin,'access-control-allow-headers':'accept,content-type,x-writer-session,x-upload-id,x-chunk-index,x-chunk-count,x-file-size,x-file-type,x-asset-name','access-control-allow-methods':'GET,POST,PUT,OPTIONS'};
+ await page.addInitScript(id=>localStorage.setItem('matlock-writer:server-session',id),writerId);
+ await page.route(auth+'/**',async route=>{
+  const req=route.request(),url=new URL(req.url());
+  const respond=(status,body)=>route.fulfill({status,headers,body:JSON.stringify(body)});
+  if(req.method()==='OPTIONS')return respond(204,null);
+  if(url.pathname==='/auth/github/health')return respond(200,{ok:true,configured:true});
+  if(url.pathname==='/api/writer/session')return respond(200,{ok:true,login:'MatlockFT'});
+  if(url.pathname==='/api/writer/media-session')return respond(200,{ok:true,mediaBase:media,sessionId:mediaId,expiresAt:Date.now()+3600000});
+  if(url.pathname==='/api/writer/github'){
+   const p=url.searchParams.get('path')||'';
+   if(req.method()==='PUT'){
+    if(p.includes('/assets/uploads/')){
+     state.images.push(p);
+     if(imageHold)await imageHold;
+    }else if(p.includes('/_posts/'))state.saved=req.postDataJSON();
+    return respond(200,{content:{sha:'visual-media-qa-sha'}});
+   }
+   if(p==='')return respond(200,{owner:{login:'MatlockFT'},name:'Matlock'});
+   if(p.includes('/contents/_posts/')||p.includes('/contents/assets/')||p.includes('/commits'))return respond(404,{message:'Not Found'});
+   return respond(200,[]);
+  }
+  return respond(404,{message:'Unexpected QA route'});
+ });
+ await page.route(media+'/**',route=>{
+  const req=route.request(),url=new URL(req.url());
+  const respond=(status,body)=>route.fulfill({status,headers,body:JSON.stringify(body)});
+  if(req.method()==='OPTIONS')return respond(204,null);
+  if(url.pathname==='/api/writer/media-chunk'){
+   if(req.method()==='GET')return respond(200,{found:false,chunkSize:0});
+   const bytes=req.postDataBuffer();state.parts.push(bytes);
+   return respond(200,{ok:true,chunkIndex:Number(req.headers()['x-chunk-index']),chunkSize:bytes.length});
+  }
+  if(url.pathname==='/api/writer/media-finalize'){state.finalized=req.postDataJSON();return respond(202,{state:'queued'});}
+  if(url.pathname==='/api/writer/media-status')return respond(200,{state:'complete',url:'https://github.com/MatlockFT/Matlock/releases/download/writer-media-qa/clip.mp4'});
+  return respond(404,{message:'Unexpected QA media route'});
+ });
+ return state;
+}
+
+test('default visual media uses the existing image and video upload pipelines and saves raw media',async({page})=>{
+ test.setTimeout(90000);
+ const state=await mockVisualMediaServices(page);
+ await page.goto(fixture.origin+'/write/?new=1');
+ await expect(page.locator('[data-github-status]')).toContainText('Connected to');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ await root.locator(':scope > p').first().click();
+ await page.locator('[data-tool="image"]').click();
+ await page.locator('[data-inline-image-file]').setInputFiles({name:'qa-upload.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLttAAAAABJRU5ErkJggg==','base64')});
+ await page.locator('[data-inline-image-caption]').fill('Uploaded image credit.');
+ await page.locator('[data-image-insert]').click();
+ await expect(page.locator('[data-image-dialog]')).toBeHidden();
+ await expect(root.locator('[data-writer-crepe-media="image"]')).toHaveCount(1);
+ expect(state.images).toHaveLength(1);
+ await root.locator(':scope > p').first().click();
+ await page.locator('[data-tool="video"]').click();
+ await page.locator('[data-inline-video-file]').setInputFiles({name:'qa-upload.mp4',mimeType:'video/mp4',buffer:Buffer.from('visual video QA bytes')});
+ await page.locator('[data-inline-video-caption]').fill('Uploaded video credit.');
+ await page.locator('[data-video-insert]').click();
+ await expect(page.locator('[data-video-dialog]')).toBeHidden({timeout:45000});
+ await expect(root.locator('[data-writer-crepe-media="video"]')).toHaveCount(1);
+ expect(state.parts).toHaveLength(1);expect(state.parts[0].toString()).toBe('visual video QA bytes');
+ expect(state.finalized).not.toBeNull();
+ const body=await source.inputValue();
+ expect(body).toContain('qa-upload.png');expect(body).toContain('writer-media-qa/clip.mp4');
+ expect(body).not.toContain('WRITER_VIDEO_UPLOAD');
+ await page.locator('[data-save-draft]').click();
+ await expect.poll(()=>Boolean(state.saved)).toBe(true);
+ const saved=Buffer.from(state.saved.content,'base64').toString();
+ expect(saved).toContain('Uploaded image credit.');expect(saved).toContain('Uploaded video credit.');
+ expect(saved).toContain('qa-upload.png');expect(saved).toContain('writer-media-qa/clip.mp4');
+ expect(saved).not.toContain('matlockWriterMedia');expect(saved).not.toContain('WRITER_VIDEO_UPLOAD');
+ await expect(root).toBeVisible();
+ await expect(source).toHaveValue(body);
+});
+
+test('default visual media does not place an image after its upload dialog is canceled',async({page})=>{
+ const state=await mockVisualMediaServices(page,{holdImage:true});
+ await page.goto(fixture.origin+'/write/?new=1');
+ await expect(page.locator('[data-github-status]')).toContainText('Connected to');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const before=await source.inputValue();
+ await root.locator(':scope > p').first().click();await page.locator('[data-tool="image"]').click();
+ await page.locator('[data-inline-image-file]').setInputFiles({name:'qa-canceled.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLttAAAAABJRU5ErkJggg==','base64')});
+ await page.locator('[data-image-insert]').click();
+ try {
+  await expect.poll(()=>state.images.length).toBe(1);
+  await page.keyboard.press('Escape');await expect(page.locator('[data-image-dialog]')).toBeHidden();
+ } finally {state.release();}
+ await expect(page.locator('.writer-toast')).toContainText('Image uploaded but not placed');
+ await expect(source).toHaveValue(before);
+ await expect(root.locator('[data-writer-crepe-media]')).toHaveCount(0);
 });
