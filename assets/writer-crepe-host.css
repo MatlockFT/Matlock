@@ -94,3 +94,10 @@
 }
 .writer-crepe-root .writer-crepe-block-moves button:hover,
 .writer-crepe-root .writer-crepe-block-moves button:focus-visible{background:var(--crepe-color-hover);outline-offset:2px}
+
+.writer-crepe-root .writer-crepe-media-display{width:100%;max-width:100%;min-width:0;display:grid;gap:.35rem}
+.writer-crepe-root .writer-crepe-media-display[data-media-align="left"]{margin-right:auto}
+.writer-crepe-root .writer-crepe-media-display[data-media-align="center"]{margin-inline:auto}
+.writer-crepe-root .writer-crepe-media-display[data-media-align="right"]{margin-left:auto}
+.writer-crepe-root .writer-crepe-media-display img,
+.writer-crepe-root .writer-crepe-media-display video{width:100%;max-width:100%}

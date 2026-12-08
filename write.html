@@ -338,7 +338,7 @@ page_scripts:
         <aside class="writer-html-block-rail" data-html-block-rail hidden aria-label="Embedded HTML visuals" tabindex="-1"></aside>
 
         <label class="writer-body-label" for="writer-body">Article</label>
-        <p class="writer-crepe-note">Graphics and media insert below the selected block. Use Markdown for media layout adjustments, file paste/drop and other source tools.</p>
+        <p class="writer-crepe-note">Graphics and media insert below the selected block. Use the card controls to edit media. Markdown remains available for file paste/drop and other source tools.</p>
         <div class="writer-editor-dropzone" data-editor-dropzone>
           <textarea id="writer-body" class="writer-body-editor" data-field="body" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Start writing…  Try /stats, /tale, /pick, /video, /youtube, /tweet, /image, /html or /source"></textarea>
           <div class="writer-crepe-root" data-writer-crepe-root data-crepe-theme="dark" hidden aria-label="Visual article editor"></div>
@@ -447,6 +447,24 @@ page_scripts:
         <label class="writer-field writer-field-wide"><span>URL</span><input type="url" data-link-url placeholder="https://…"></label>
       </div>
       <footer class="writer-dialog-actions"><button class="writer-button writer-button-subtle" value="cancel">Cancel</button><button class="writer-button writer-button-primary" type="button" data-link-insert>Insert</button></footer>
+    </form>
+  </dialog>
+
+  <dialog class="writer-dialog writer-image-dialog" data-crepe-media-edit-dialog>
+    <form method="dialog">
+      <header><div><p class="eyebrow">Media</p><h2 data-crepe-media-title>Edit media</h2></div><button class="writer-dialog-close" value="cancel" aria-label="Close">×</button></header>
+      <div class="writer-dialog-body writer-dialog-grid">
+        <label class="writer-field writer-field-wide"><span>Media URL</span><input type="text" data-crepe-media-url></label>
+        <label class="writer-field writer-field-wide"><span data-crepe-media-accessible-label>Alt text</span><input type="text" data-crepe-media-accessible></label>
+        <label class="writer-field writer-field-wide"><span>Caption</span><input type="text" data-crepe-media-caption></label>
+        <div class="writer-image-placement writer-field-wide">
+          <label class="writer-field"><span>Text flow</span><select data-crepe-media-flow><option value="break">Break text</option><option value="wrap">Wrap text</option></select></label>
+          <label class="writer-field"><span>Alignment</span><select data-crepe-media-align><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+          <label class="writer-field"><span>Width (%)</span><input type="number" min="25" max="100" step="0.1" data-crepe-media-width></label>
+        </div>
+        <p class="writer-dialog-note writer-field-wide">The visual card reflects the width and alignment. Use Preview to check text wrapping on desktop and mobile.</p>
+      </div>
+      <footer class="writer-dialog-actions"><button class="writer-button writer-button-subtle" value="cancel">Cancel</button><button class="writer-button writer-button-primary" type="button" data-crepe-media-save>Save changes</button></footer>
     </form>
   </dialog>
 

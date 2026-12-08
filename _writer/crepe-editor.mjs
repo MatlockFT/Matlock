@@ -25,7 +25,7 @@ import { closeHistory } from '@milkdown/kit/prose/history';
 
 let editor, crepe, graphicSources = new Map();
 let graphicRevision = 0;
-let hostChanged = null, hostError = null;
+let hostChanged = null, hostError = null, hostMediaLayout = null;
 let lastUpdate = null, lastExport = null, updateCount = 0, protectedMode = false;
 const lang = 'matlock-writer-graphic';
 const tokenPattern = /^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]$/;
@@ -200,7 +200,8 @@ function mediaDescription(kind,value) {
   if(type==='youtube'&&!/^https:\/\/www\.youtube\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(src))return null;
   const caption=element.querySelector(':scope > figcaption')?.textContent||'';
   const title=target.getAttribute('alt')||target.getAttribute('aria-label')||target.getAttribute('title')||'';
-  return {kind:type,src,caption,title};
+  const layout=['image','video'].includes(type)&&hostMediaLayout?hostMediaLayout(element):null;
+  return {kind:type,src,caption,title,layout};
 }
 const mediaRemark=$remark('matlock-writer-media-remark',()=>()=>tree=>{
   if(!Array.isArray(tree.children))return;
@@ -260,24 +261,49 @@ const mediaView=$view(mediaNode,()=>(node,view,getPos)=>{
     label.textContent={image:'Image',video:'Video',youtube:'YouTube',x:'X post'}[kind]||'Media';
     const header=document.createElement('div');
     header.className='writer-crepe-block-header';
-    header.append(label,createBlockMoveControls(view,getPos,()=>current));
+    header.append(label);
+    if(info&&['image','video'].includes(kind)){
+      const edit=document.createElement('button');
+      edit.type='button';edit.className='writer-crepe-graphic-edit';
+      edit.dataset.writerCrepeMediaEdit='';
+      edit.textContent='Edit '+kind;
+      edit.addEventListener('mousedown',event=>{event.preventDefault();event.stopPropagation();});
+      edit.addEventListener('click',event=>{
+        event.preventDefault();event.stopPropagation();
+        try{
+          const plan=prepareMediaEdit(view,getPos(),current);
+          dom.dispatchEvent(new CustomEvent('writer-crepe:media-edit',{bubbles:true,detail:{plan}}));
+        }catch(error){hostError?.(error,false);}
+      });
+      header.append(edit);
+    }
+    header.append(createBlockMoveControls(view,getPos,()=>current));
     dom.replaceChildren(header);
     if(!info){dom.append(document.createTextNode('Media unavailable'));current=next;return;}
+    const display=document.createElement('div');
+    display.className='writer-crepe-media-display';
+    if(info.layout){
+      display.dataset.mediaAlign=info.layout.align;
+      display.style.width=info.layout.width+'%';
+      const placement=info.layout.flow==='wrap'?'Wrap '+info.layout.align:info.layout.align;
+      label.textContent+=' · '+info.layout.width+'% · '+placement;
+    }
+    dom.append(display);
     if(kind==='image'){
       const img=document.createElement('img');
       img.src=info.src;img.alt=info.title;img.loading='lazy';img.draggable=false;
-      dom.append(img);
+      display.append(img);
     }else if(kind==='video'){
       const video=document.createElement('video');
       video.src=info.src;video.controls=true;video.preload='none';video.playsInline=true;
-      video.setAttribute('aria-label',info.title||'Article video');dom.append(video);
+      video.setAttribute('aria-label',info.title||'Article video');display.append(video);
     }else{
       const link=document.createElement('a');
       link.href=info.src;link.target='_blank';link.rel='noopener noreferrer';
-      link.textContent=info.title||info.src;dom.append(link);
-      const detail=document.createElement('small');detail.textContent='Full embed in Preview';dom.append(detail);
+      link.textContent=info.title||info.src;display.append(link);
+      const detail=document.createElement('small');detail.textContent='Full embed in Preview';display.append(detail);
     }
-    if(info.caption){const caption=document.createElement('span');caption.className='writer-crepe-media-caption';caption.textContent=info.caption;dom.append(caption);}
+    if(info.caption){const caption=document.createElement('span');caption.className='writer-crepe-media-caption';caption.textContent=info.caption;display.append(caption);}
     current=next;
   }
   render(node);
@@ -350,6 +376,7 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
   graphicRevision = 0;
   hostChanged = options.onChange || null;
   hostError = options.onError || null;
+  hostMediaLayout = options.readMediaLayout || null;
   const root = options.root;
   if (!root) throw new Error('Visual editor root missing');
   root.replaceChildren();
@@ -664,6 +691,55 @@ function insertMedia(plan,markup,kind){
   });
 }
 
+// The edit target is the live NodeView's position plus its exact source
+// span. Duplicate URLs or even identical figures cannot edit the wrong card.
+function prepareMediaEdit(view,position,expected){
+  if(!Number.isInteger(position)||view.composing)throw new Error('Finish editing before opening media properties.');
+  return editor.action(ctx=>{
+    if(ctx.get(Core.editorViewCtx)!==view)throw new Error('The article has changed.');
+    const before=markdown(),doc=view.state.doc,parsed=verifiedSource(ctx,before,doc);
+    let target;
+    doc.forEach((node,offset,index)=>{
+      if(offset===position&&node.eq(expected)&&node.type.name==='matlockWriterMedia')target={node,index};
+    });
+    if(!target||!['image','video'].includes(target.node.attrs.kind))throw new Error('Media is no longer available.');
+    const span=parsed.source.blocks?.[target.index];
+    if(!span)throw new Error('Media source span is unavailable.');
+    const raw=before.slice(span.from,span.to),value=target.node.attrs.value;
+    const start=raw.indexOf(value);
+    if(start<0||raw.indexOf(value,start+value.length)>=0||
+       raw.slice(0,start).trim()||raw.slice(start+value.length).trim())
+      throw new Error('Media source boundary cannot be edited safely.');
+    return {source:before,position,kind:target.node.attrs.kind,value,from:span.from+start,to:span.from+start+value.length};
+  });
+}
+function updateMedia(plan,markup){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx),before=markdown();
+    if(!plan||view.composing||plan.source!==before)throw new Error('The article changed while the media dialog was open.');
+    const node=view.state.doc.nodeAt(plan.position);
+    if(node?.type.name!=='matlockWriterMedia'||node.attrs.kind!==plan.kind||node.attrs.value!==plan.value||
+       before.slice(plan.from,plan.to)!==plan.value)throw new Error('The selected media has changed.');
+    if(markup===plan.value)return readState();
+    const prior=verifiedSource(ctx,before,view.state.doc);
+    const fragment=ctx.get(Core.parserCtx)(markup),replacement=fragment.firstChild;
+    if(fragment.childCount!==1||replacement?.type.name!=='matlockWriterMedia'||replacement.attrs.kind!==plan.kind||
+       !mediaDescription(plan.kind,replacement.attrs.value))throw new Error('Enter a valid image or video URL.');
+    const intended=before.slice(0,plan.from)+markup+before.slice(plan.to);
+    const tr=view.state.tr.replaceWith(plan.position,plan.position+node.nodeSize,replacement);
+    const parsed=verifiedSource(ctx,intended,tr.doc);
+    tr.setSelection(NodeSelection.create(tr.doc,plan.position));
+    view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:prior.source}).setMeta('addToHistory',false));
+    tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
+    view.dispatch(closeHistory(tr));
+    const next=readState();
+    if(next.body!==unprotect(intended)){
+      hostError?.(new Error('Media edit could not synchronize. Last valid source retained.'),true);
+      throw new Error('Media edit did not preserve the exact source.');
+    }
+    return next;
+  });
+}
 function updateGraphic(id, token, code) {
   if (!graphicSources.has(id) || tokenPattern.exec(token)?.[2] !== id) throw new Error('Unknown graphic identity');
   editor.action(ctx => {
@@ -703,7 +779,7 @@ function domState() {
 }
 function listenerState() { return { lastUpdate, lastExport, updateCount }; }
 async function unmount() {
-  hostChanged = null; hostError = null; editor = undefined;
+  hostChanged = null; hostError = null; hostMediaLayout = null; editor = undefined;
   if (crepe) await crepe.destroy();
   crepe = undefined; graphicSources.clear();
 }
@@ -711,6 +787,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }

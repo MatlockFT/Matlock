@@ -62,6 +62,52 @@
     ].filter(Boolean).join('\n');
   }
 
+  // Existing figures already carry canonical layout and media identity.
+  // Read and edit them in an inert template, preserving unchanged properties,
+  // including linked credit markup, media IDs and unknown attributes.
+  function existingMediaProperties(raw,kind) {
+    const template=document.createElement('template');
+    template.innerHTML=String(raw||'');
+    const figure=template.content.firstElementChild;
+    if(!['image','video'].includes(kind)||!figure?.matches('figure.article-inline-'+kind)||
+       template.content.children.length!==1)throw new Error('Unsupported media properties.');
+    const target=kind==='image'?figure.querySelector(':scope > img'):figure.querySelector(':scope > .article-inline-video-stage > video');
+    if(!target)throw new Error('Media source is missing.');
+    const titleAttr=kind==='image'?'alt':'aria-label';
+    return {figure,target,titleAttr,captionNode:figure.querySelector(':scope > figcaption'),
+      url:target.getAttribute('src')||'',title:target.getAttribute(titleAttr)||'',
+      caption:figure.querySelector(':scope > figcaption')?.textContent||'',layout:readPreviewMediaLayout(figure)};
+  }
+  function editExistingMediaMarkup(raw,kind,changes) {
+    const old=existingMediaProperties(raw,kind);
+    const next={url:String(changes.url||'').trim(),title:String(changes.title||''),
+      caption:String(changes.caption||''),layout:{
+        flow:changes.flow==='wrap'?'wrap':'break',
+        align:['left','center','right'].includes(changes.align)?changes.align:'center',
+        width:mediaWidthValue(changes.width,changes.flow)
+      }};
+    if(next.layout.flow==='wrap'&&next.layout.align==='center')next.layout.align='left';
+    // Reuse canonical media layout calculations; never invent a separate
+    // visual-editor width, wrap rule or identity.
+    const layoutChanged=JSON.stringify(old.layout)!==JSON.stringify(next.layout);
+    if(!layoutChanged&&old.url===next.url&&old.title===next.title&&old.caption===next.caption)return raw;
+    if(!next.url)throw new Error('Enter an image or video URL.');
+    if(layoutChanged){
+      applyPreviewMediaLayout(old.figure,next.layout);
+      if(!old.figure.dataset.writerMediaId)old.figure.dataset.writerMediaId=mediaBlockId();
+    }
+    if(old.url!==next.url)old.target.setAttribute('src',next.url);
+    if(old.title!==next.title)old.target.setAttribute(old.titleAttr,next.title);
+    if(old.caption!==next.caption){
+      if(!next.caption)old.captionNode?.remove();
+      else{
+        const caption=old.captionNode||old.figure.appendChild(document.createElement('figcaption'));
+        caption.textContent=next.caption;
+      }
+    }
+    return old.figure.outerHTML;
+  }
+
   const videoMediaBase = String(app.dataset.mediaBase || authBase).replace(/\/$/, '');
   let videoMediaSession = null;
   let videoMediaSessionRequest = null;
