@@ -1680,6 +1680,7 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
     flex:1 1 auto;
     min-height:0;
     height:auto;
+    grid-template-rows:minmax(0,1fr);
     align-items:stretch;
     overflow:hidden;
   }
@@ -1727,6 +1728,7 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
 
   .writer-shell .writer-splitter{
     align-self:stretch;
+    min-height:0;
   }
 }
 

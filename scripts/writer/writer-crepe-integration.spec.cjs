@@ -486,3 +486,32 @@ test('default visual mode supports an empty new article',async({page})=>{
  await page.keyboard.insertText('New visual article.');
  await expect(page.locator('#writer-body')).toHaveValue(/New visual article\./);
 });
+
+
+test('default visual mode keeps split panes inside a short desktop viewport with details open',async({page})=>{
+ await page.setViewportSize({width:1920,height:1080});
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror');
+ await expect(root).toBeVisible({timeout:30000});
+ await page.locator('[data-view="split"]').click();
+ const details=page.locator('.writer-article-details');
+ if(!(await details.evaluate(el=>el.open)))await details.locator(':scope > summary').click();
+ const advanced=details.locator('.writer-meta-advanced');
+ if(!(await advanced.evaluate(el=>el.open)))await advanced.locator(':scope > summary').click();
+ for(const height of [1080,820,720]){
+  await page.setViewportSize({width:1920,height});
+  await expect.poll(async()=>page.evaluate(()=>{
+   const w=document.querySelector('[data-workspace]').getBoundingClientRect();
+   const e=document.querySelector('.writer-editor-pane').getBoundingClientRect();
+   const p=document.querySelector('.writer-preview-pane').getBoundingClientRect();
+   return Math.max(w.bottom,e.bottom,p.bottom)-innerHeight;
+  })).toBeLessThanOrEqual(2);
+  const geometry=await page.evaluate(()=>{
+   const e=document.querySelector('.writer-editor-pane').getBoundingClientRect();
+   const p=document.querySelector('.writer-preview-pane').getBoundingClientRect();
+   return {editor:e.height,preview:p.height};
+  });
+  expect(Math.abs(geometry.editor-geometry.preview)).toBeLessThanOrEqual(3);
+  expect(geometry.editor).toBeGreaterThan(120);
+ }
+});
