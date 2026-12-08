@@ -1922,3 +1922,26 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
   .writer-shell .writer-article-details .writer-meta-advanced-hint{max-width:50%}
   .writer-shell .writer-article-details .writer-field :is(input,textarea,select){font-size:16px}
 }
+
+/* Distinct writing and publication preview controls. */
+.writer-shell .writer-editor-mode-controls,
+.writer-shell .writer-preview-controls{display:flex;align-items:center;gap:.15rem;min-width:0;flex-wrap:wrap}
+.writer-shell .writer-editor-mode-controls{padding-right:.5rem;border-right:1px solid #292929}
+.writer-shell .writer-editor-mode-status{font:600 11px/1.2 Arial,sans-serif;color:#b9b9b9;padding:0 .5rem;white-space:nowrap}
+.writer-shell .writer-editor-mode-status>span{display:none}
+.writer-shell [data-writer-editor-mode="markdown"] .writer-mode-status-markdown,
+.writer-shell [data-writer-editor-mode="visual"] .writer-mode-status-visual,
+.writer-shell [data-writer-editor-mode="loading"] .writer-mode-status-loading{display:inline}
+.writer-shell [data-writer-editor-mode="visual"] .writer-mode-status-visual{color:#d7cba6}
+.writer-shell [data-writer-view="write"] .writer-preview-controls{display:none}
+.writer-shell [data-crepe-active="true"] [data-autocorrect-toggle],
+.writer-shell [data-crepe-active="true"] [data-autocorrect-status],
+.writer-shell [data-crepe-active="true"] [data-wordtool="outline"],
+.writer-shell [data-crepe-active="true"] [data-wordtools-outline],
+.writer-shell [data-crepe-active="true"] [data-wordtools-selection-stat]{display:none!important}
+.writer-shell [data-crepe-active="true"] .writer-toolbar .writer-toolbar-rich{gap:.25rem}
+.writer-shell [data-crepe-active="true"] .writer-toolbar .writer-toolbar-rich>button{min-height:34px;padding:.35rem .65rem;color:#ddd;font-size:12px}
+@media(max-width:700px){
+  .writer-shell .writer-editor-mode-controls,.writer-shell .writer-preview-controls{max-width:100%;padding-right:0;border:0}
+  .writer-shell .writer-editor-mode-status{padding-left:.15rem}
+}

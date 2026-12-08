@@ -532,11 +532,16 @@
     requestAnimationFrame(() => (replace ? replaceInput : findInput).focus());
   }
 
+  function focusWritingSurface() {
+    const visual=app.dataset.crepeActive==='true' ? app.querySelector('[data-writer-crepe-root] .ProseMirror') : null;
+    (visual || editor).focus({preventScroll:true});
+  }
+
   function toggleFocusMode() {
     const active = app.classList.toggle('writer-wordtools-focus');
     focusButton.setAttribute('aria-pressed', String(active));
     focusButton.textContent = active ? 'Exit focus' : 'Focus';
-    if (active) editor.focus();
+    if (active) focusWritingSurface();
   }
 
   function toggleFullscreen() {
@@ -544,7 +549,7 @@
     app.classList.toggle('writer-wordtools-fullscreen-app', active);
     fullscreenButton.setAttribute('aria-pressed', String(active));
     fullscreenButton.textContent = active ? 'Exit full screen' : 'Full screen';
-    if (active) editor.focus();
+    if (active) focusWritingSurface();
   }
 
   function toggleOutline() {
@@ -731,7 +736,7 @@
     const key = event.key.toLowerCase();
     const editing = !editorView?.hidden && (document.activeElement === editor || app.contains(document.activeElement));
 
-    if (modifier && editing && key === 'h') {
+    if (modifier && editing && key === 'h' && app.dataset.crepeActive!=='true') {
       event.preventDefault();
       openFindDialog(true);
       return;

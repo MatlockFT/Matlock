@@ -70,7 +70,8 @@
   previewContent.addEventListener('click', event => {
     const heading = event.target.closest('h2, h3');
     // Only rendered document headings map to Markdown; ignore names in graphics.
-    if (!heading || heading.parentElement !== previewContent) return;
+    if (!heading || heading.parentElement !== previewContent || workspace.dataset.viewMode==='preview') return;
+    if(app.dataset.crepeActive==='true')return;
 
     const previewHeadings = Array.from(previewContent.children).filter(node=>node.matches('h2,h3'));
     const headingIndex = previewHeadings.indexOf(heading);
