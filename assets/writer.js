@@ -652,6 +652,7 @@
   }
 
   function openHtmlDialog(blockId = '') {
+    if(crepeSession&&!prepareCrepeHtmlDialog(blockId))return;
     const dialog = app.querySelector('[data-html-dialog]');
     // Toolbar HTML means insert. Editing an existing block requires its ID.
     const current = blockId && htmlBlocks.has(blockId) ? { block: htmlBlocks.get(blockId) } : null;
@@ -7655,6 +7656,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   crepeThemeToggle?.addEventListener('click',()=>setCrepeTheme(crepeRoot.dataset.crepeTheme==='dark'?'light':'dark',{persist:true}));
   let crepeSession = null, crepeLoading = false, crepeGeneration = 0, crepeDialogWrite = false;
   let pendingCrepeInsertion = null;
+  let pendingCrepeHtmlEdit = null;
   let pendingCrepeMediaEdit = null;
   const CREPE_MODE_KEY='matlock-writer:editor-mode';
   let preferredEditorMode='visual';
@@ -7686,7 +7688,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   bodyEditor.addEventListener('pointerdown',keepCurrentMarkdown);
   bodyEditor.addEventListener('input',keepCurrentMarkdown);
   app.addEventListener('close',()=>window.requestAnimationFrame(maybeEnterDefaultCrepe),true);
-  const crepeStructuredTools = new Set(['tale','stats','prediction']);
+  const crepeStructuredTools = new Set(['tale','stats','prediction','html']);
   const crepeMediaTools = new Set(['image','video','youtube','x']);
   function prepareCrepeInsertion(type,coords) {
     pendingCrepeInsertion = null;
@@ -7736,6 +7738,35 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       console.error('Visual graphic insertion',error);
       return false;
     }
+  }
+  function prepareCrepeHtmlDialog(id){
+    pendingCrepeHtmlEdit=null;
+    const session=crepeSession;
+    guardCrepeHost();
+    if(!session||crepeSession!==session)return false;
+    if(!id){
+      if(pendingCrepeInsertion?.session===session&&pendingCrepeInsertion.type==='html')return true;
+      return prepareCrepeInsertion('html');
+    }
+    pendingCrepeInsertion=null;
+    try{
+      pendingCrepeHtmlEdit={session,id,plan:session.api.prepareHtmlEdit(id)};
+      return true;
+    }catch(error){showToast(error.message,6500);return false;}
+  }
+  function commitCrepeHtmlEdit(id,label,code){
+    const pending=pendingCrepeHtmlEdit,session=crepeSession;
+    if(!pending||!session||pending.session!==session||pending.id!==id||
+       !equalCrepeState(canonicalCrepeState(),session.state)){
+      showToast('The article changed. Reopen the HTML visual.',6500);return false;
+    }
+    try{
+      const token=code===null?null:htmlBlockToken({id,label});
+      const next=session.api.editHtmlGraphic(pending.plan,token,code);
+      if(!equalCrepeState(canonicalCrepeState(),next))throw new Error('HTML visual did not synchronize.');
+      pendingCrepeHtmlEdit=null;
+      return true;
+    }catch(error){console.error('Visual HTML edit:',error);showToast(error.message,6500);return false;}
   }
   function commitCrepeMedia(type,markup,pending=pendingCrepeInsertion) {
     const session=crepeSession;
@@ -7872,6 +7903,11 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     pendingDefaultCrepe=false;
     pendingCrepeMediaEdit=null;
     if(crepeMediaEditDialog?.open)crepeMediaEditDialog.close();
+    if(pendingCrepeHtmlEdit||pendingCrepeInsertion?.type==='html'){
+      pendingCrepeHtmlEdit=null;pendingCrepeInsertion=null;editingHtmlBlockId='';
+      const dialog=app.querySelector('[data-html-dialog]');
+      if(dialog?.open)dialog.close();
+    }
     ++crepeGeneration;
     const session = crepeSession;
     crepeSession = null;
@@ -7944,7 +7980,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   async function enterCrepe({automatic=false} = {}) {
     if (crepeSession || crepeLoading || !crepeRoot || editorView.hidden) return;
     const initial=canonicalCrepeState();
-    if (initial.blocks.some(b=>!b.code || !['tale','stats','pick'].includes(structuredMeta(b.code)?.type)) ||
+    if (initial.blocks.some(b=>!b.code || !/^\s*<section\b[\s\S]*<\/section>\s*$/i.test(b.code)) ||
         new Set(initial.blocks.map(b=>b.id)).size!==initial.blocks.length) {
       app.dataset.writerEditorMode='markdown';
       showToast('This article contains unsupported or unresolved graphics. Opened in Markdown to preserve its contents.',6500); return;
@@ -7961,6 +7997,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       crepeRoot.hidden=false; crepeRoot.style.visibility='hidden';
       api=await module.open(crepeRoot,initial.body,initial.blocks.map(b=>[b.id,b.code]),{
         readMediaLayout: readPreviewMediaLayout,
+        isStructuredGraphic: code=>Boolean(structuredMeta(code)),
         onChange: next=>applyCrepeChange(generation,next),
         onError:(error,fatal)=>{
           console.error(error);
@@ -7998,7 +8035,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     crepeRoot.addEventListener('writer-crepe:edit',event=>{
       guardCrepeHost();
       const id=event.detail?.token?.match(/#([A-Za-z0-9_-]+)\]$/)?.[1];
-      if(crepeSession && id && !openStructuredBlockById(id))showToast('Graphic could not be opened.');
+      if(crepeSession&&id){
+        if(!openStructuredBlockById(id))openHtmlDialog(id);
+      }
     });
     crepeRoot.addEventListener('writer-crepe:media-edit',event=>openCrepeMediaEdit(event.detail?.plan));
     // Route file transfers before Milkdown or the outer dropzone consumes
@@ -8025,9 +8064,14 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         showToast('Switch to Markdown editor to use this insertion tool.');
       }
     },true);
-    for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]','[data-image-dialog]','[data-video-dialog]','[data-youtube-dialog]','[data-x-dialog]']) {
+    for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]','[data-image-dialog]','[data-video-dialog]','[data-youtube-dialog]','[data-x-dialog]','[data-html-dialog]']) {
       const dialog=app.querySelector(selector);
-      dialog?.addEventListener('close',()=>{if(!dialog.open) pendingCrepeInsertion=null;});
+      dialog?.addEventListener('close',()=>{
+        if(!dialog.open){
+          pendingCrepeInsertion=null;
+          if(selector==='[data-html-dialog]')pendingCrepeHtmlEdit=null;
+        }
+      });
     }
   }
 
@@ -8278,7 +8322,17 @@ Object.values(fields).forEach(el => {
     const normalizedCode = normalizeHtmlVisual(code);
     const label = cleanHtmlLabel(dialog.querySelector('[data-html-label]').value || inferHtmlLabel(normalizedCode));
 
-    if (editingHtmlBlockId && htmlBlocks.has(editingHtmlBlockId)) {
+    if(crepeSession||pendingCrepeHtmlEdit||pendingCrepeInsertion?.type==='html'){
+      if(editingHtmlBlockId){
+        if(!commitCrepeHtmlEdit(editingHtmlBlockId,label,normalizedCode))return;
+        showToast('HTML visual updated.');
+      }else{
+        if(!commitCrepeInsertion('html',label,normalizedCode))return;
+        showToast('HTML visual inserted.');
+      }
+      setHtmlBlockPanel(false);
+      renderHtmlBlockRail();
+    } else if (editingHtmlBlockId && htmlBlocks.has(editingHtmlBlockId)) {
       const block = htmlBlocks.get(editingHtmlBlockId);
       block.label = label;
       block.code = normalizedCode;
@@ -8303,8 +8357,13 @@ Object.values(fields).forEach(el => {
 
   app.querySelector('[data-html-delete]').addEventListener('click', () => {
     if (!editingHtmlBlockId || !htmlBlocks.has(editingHtmlBlockId)) return;
-    replaceHtmlToken(editingHtmlBlockId, '');
-    htmlBlocks.delete(editingHtmlBlockId);
+    if(crepeSession||pendingCrepeHtmlEdit){
+      // Retain the payload in the canonical recovery map for native undo.
+      if(!commitCrepeHtmlEdit(editingHtmlBlockId,'',null))return;
+    }else{
+      replaceHtmlToken(editingHtmlBlockId, '');
+      htmlBlocks.delete(editingHtmlBlockId);
+    }
     renderHtmlBlockRail();
     editingHtmlBlockId = '';
     app.querySelector('[data-html-dialog]').close();
