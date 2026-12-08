@@ -270,11 +270,13 @@ test('structured graphic edits preserve blank lines and untouched historical fig
  expected.rows[0].a='38-11-0 (1 NC)';
  const actual=await page.locator('[data-preview-content] section[data-writer-block="tale"]').evaluate(el=>JSON.parse(decodeURIComponent(el.dataset.writerConfig)));
  expect(actual).toEqual(expected);
- expect(await body.inputValue()).toBe(before);
- const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')||'null'));
+ const expectedBody=before.replace(/^\[HTML VISUAL · .*? · #([A-Za-z0-9_-]+)\](?=[ \t]*\r?$)/m,
+   (_token,id)=>'[HTML VISUAL · '+original.a.name+' vs. '+original.b.name+' · #'+id+']');
+ expect(before).toBe(expectedBody);
+ expect(await body.inputValue()).toBe(expectedBody);
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')||'null')?.htmlBlocks?.[0]?.code||'')).toContain(encodeURIComponent('38-11-0 (1 NC)'));
  await page.reload();
- expect(await body.inputValue()).toBe(before);
+ expect(await body.inputValue()).toBe(expectedBody);
  const recovered=await page.locator('[data-preview-content] section[data-writer-block="tale"]').evaluate(el=>JSON.parse(decodeURIComponent(el.dataset.writerConfig)));
  expect(recovered).toEqual(expected);
 });

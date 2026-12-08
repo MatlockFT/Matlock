@@ -234,7 +234,35 @@ function rotateGraphics() {
       });
     if (index !== nodes.length) throw new Error('Graphic slot count mismatch');
     const parsed = ctx.get(Core.sourceParserCtx)(intended);
-    if (!parsed.source || !parsed.doc.eq(tr.doc)) throw new Error('Exact graphic rotation source does not match the moved document');
+    // Use the same equality contract as Milkdown's document serializer:
+    // editor plugins may add heading IDs and an empty trailing cursor block,
+    // neither of which is represented in Markdown. The full normalized
+    // document, not just its graphics, must still match. Revisions stay on
+    // the original moved nodes; the source parser cannot reconstruct them.
+    const serialize = ctx.get(Core.serializerCtx);
+    const parsedMarkdown = serialize(parsed.doc);
+    const movedMarkdown = serialize(tr.doc);
+    const identities = doc => {
+      const tokens = [];
+      doc.descendants(node => {
+        if (node.type.name === 'matlockWriterGraphic') tokens.push(node.attrs.token);
+      });
+      return tokens;
+    };
+    const sameTokens = JSON.stringify(identities(parsed.doc)) === JSON.stringify(identities(tr.doc));
+    console.log('CREPE_SOURCE_CHECK ' + JSON.stringify({
+      nodeEquality: parsed.doc.eq(tr.doc),
+      parsedBlocks: parsed.doc.childCount,
+      movedBlocks: tr.doc.childCount,
+      normalizedEquality: parsedMarkdown === movedMarkdown,
+      sameTokens
+    }));
+    if (!parsed.source || parsedMarkdown !== movedMarkdown || !sameTokens) {
+      let offset = 0;
+      while (offset < Math.min(parsedMarkdown.length, movedMarkdown.length) && parsedMarkdown[offset] === movedMarkdown[offset]) offset++;
+      throw new Error('Exact graphic rotation source does not match the moved document at ' + offset +
+        ': ' + JSON.stringify({parsed:parsedMarkdown.slice(Math.max(0,offset-50),offset+80),moved:movedMarkdown.slice(Math.max(0,offset-50),offset+80)}));
+    }
     tr.setMeta(Core.markdownSourceKey, { source: parsed.source });
     view.dispatch(tr);
   });

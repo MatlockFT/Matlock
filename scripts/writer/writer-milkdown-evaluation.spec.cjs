@@ -217,6 +217,14 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   expect(report.reorderedOnlyIntendedGraphics, 'only graphic positions and intentional edit may change source').toBe(true);
   expect(report.frontmatterPreserved).toBe(true);
   expect(report.proseUnchangedAfterMove).toBe(true);
+  // Undo the rotation, not the preceding prose edit. Check its full source,
+  // not merely the 39 IDs. A redo must use the exact moved source again.
+  await page.locator('.ProseMirror').focus();
+  await page.keyboard.press('Control+z');
+  await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(expectedEdited);
+  await page.keyboard.press('Control+Shift+z');
+  await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(expectedMoved);
+  console.log('CREPE_BULK_HISTORY ' + JSON.stringify({ undoExact:true, redoExact:true }));
 });
 test('links, emphasis, tables and literal HTML survive export after editing', async ({ page }) => {
   const fixture = 'First paragraph.\n\n## Example\n\n**Bold** and *italic* with [a link](https://example.com/source).\n\n| Stat | A | B |\n| --- | ---: | ---: |\n| Reach | 72 | 70 |\n\n> Quote\n\n<figure class="article-inline-video"><video controls src="/test.mp4"></video></figure>\n';
