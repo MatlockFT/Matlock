@@ -186,7 +186,7 @@ test('missing editor stylesheet keeps the exact Markdown accessible',async({page
 });
 
 
-test('file paste and drop use no temporary URLs and retain the existing source',async({page})=>{
+test('unauthenticated file paste and drop use no temporary URLs and retain the existing source',async({page})=>{
  const before=await openVisual(page);
  const root=page.locator('[data-writer-crepe-root] .ProseMirror');
  const blocked=await root.evaluate(el=>{
@@ -197,7 +197,7 @@ test('file paste and drop use no temporary URLs and retain the existing source',
   return [!el.dispatchEvent(pasted),!el.dispatchEvent(dropped)];
  });
  expect(blocked).toEqual([true,true]);
- await expect(page.locator('[data-toast]')).toContainText('Switch to Markdown editor to upload');
+ await expect(page.locator('[data-toast]')).toContainText('Connect GitHub before uploading');
  await expect(page.locator('#writer-body')).toHaveValue(before);
  await expect(root.locator('img[src^="blob:"]')).toHaveCount(0);
 });
@@ -852,4 +852,79 @@ test('default visual media restores and edits image and video properties without
  await expect(root).toBeVisible({timeout:30000});await expect(source).toHaveValue(afterVideo);
  await expect(video.locator('.writer-crepe-media-display')).toHaveAttribute('data-media-align','left');
  expect(await video.locator('.writer-crepe-media-display').evaluate(el=>el.style.width)).toBe('70%');
+});
+
+
+// Exercise native browser file transfer events, not the media dialogs.
+async function dispatchVisualFile(target,kind,filename,mime,content){
+ return target.evaluate((el,{kind,filename,mime,content})=>{
+  const transfer=new DataTransfer();
+  transfer.items.add(new File([Uint8Array.from(atob(content),c=>c.charCodeAt(0))],filename,{type:mime}));
+  const rect=el.getBoundingClientRect();
+  const event=kind==='paste'
+   ?new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:transfer})
+   :new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:transfer,
+      clientX:rect.left+Math.min(12,rect.width/2),clientY:rect.top+rect.height/2});
+  return !el.dispatchEvent(event);
+ },{kind,filename,mime,content});
+}
+const transferPng='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLttAAAAABJRU5ErkJggg==';
+
+test('default visual file transfers upload pasted images and dropped videos at their actual block anchors',async({page})=>{
+ test.setTimeout(90000);
+ const state=await mockVisualMediaServices(page);
+ await page.goto(fixture.origin+'/write/?new=1');
+ await expect(page.locator('[data-github-status]')).toContainText('Connected to');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const initial=await source.inputValue();
+ const opening=root.locator(':scope > p').filter({hasText:'Opening paragraph.'});
+ await opening.click();await page.keyboard.press('End');
+ expect(await dispatchVisualFile(opening,'paste','clipboard.png','image/png',transferPng)).toBe(true);
+ const image=root.locator('[data-writer-crepe-media="image"]');
+ await expect(image).toHaveCount(1);
+ expect(state.images).toHaveLength(1);expect(state.images[0]).toContain('-pasted-');
+ const rawImage=await image.getAttribute('data-writer-crepe-media-value');
+ const afterImage=initial.replace('Opening paragraph.','Opening paragraph.\n\n'+rawImage);
+ await expect(source).toHaveValue(afterImage);
+ const closing=root.locator(':scope > p').filter({hasText:'Closing paragraph.'});
+ await closing.scrollIntoViewIfNeeded();
+ // The caret remains near the opening paragraph; the drop must use coordinates.
+ expect(await dispatchVisualFile(closing,'drop','qa-dropped.mp4','video/mp4',Buffer.from('dropped video QA bytes').toString('base64'))).toBe(true);
+ const video=root.locator('[data-writer-crepe-media="video"]');
+ await expect(video).toHaveCount(1,{timeout:45000});
+ expect(state.parts).toHaveLength(1);expect(state.parts[0].toString()).toBe('dropped video QA bytes');
+ const rawVideo=await video.getAttribute('data-writer-crepe-media-value');
+ // The shared insertion path preserves the existing final line ending and
+ // adds the remaining separator for a raw HTML block at the end of the article.
+ expect(afterImage.endsWith('Closing paragraph.\n')).toBe(true);
+ const afterVideo=afterImage.replace('Closing paragraph.\n','Closing paragraph.\n\n'+rawVideo+'\n\n');
+ await expect(source).toHaveValue(afterVideo);
+ expect(afterVideo).not.toMatch(/(?:blob:|WRITER_VIDEO_UPLOAD|WRITER_IMAGE_UPLOAD)/);
+ await root.focus();await page.keyboard.press('Control+z');await expect(source).toHaveValue(afterImage);
+ await page.keyboard.press('Control+Shift+z');await expect(source).toHaveValue(afterVideo);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(afterVideo);
+ await page.reload();await expect(root).toBeVisible({timeout:30000});await expect(source).toHaveValue(afterVideo);
+});
+
+test('default visual file transfer keeps later edits and does not place a stale upload',async({page})=>{
+ const state=await mockVisualMediaServices(page,{holdImage:true});
+ await page.goto(fixture.origin+'/write/?new=1');
+ await expect(page.locator('[data-github-status]')).toContainText('Connected to');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const initial=await source.inputValue();
+ const opening=root.locator(':scope > p').first();
+ await opening.click();await page.keyboard.press('End');
+ expect(await dispatchVisualFile(opening,'paste','qa-stale.png','image/png',transferPng)).toBe(true);
+ const after=initial.replace('Opening paragraph.','Opening paragraph. Updated while uploading.');
+ try{
+  await expect.poll(()=>state.images.length).toBe(1);
+  await page.keyboard.insertText(' Updated while uploading.');
+  await expect(source).toHaveValue(after);
+ }finally{state.release();}
+ await expect(page.locator('.writer-toast')).toContainText('Image uploaded but not placed');
+ await expect(source).toHaveValue(after);
+ await expect(root.locator('[data-writer-crepe-media]')).toHaveCount(0);
+ await expect(root).toBeVisible();
 });

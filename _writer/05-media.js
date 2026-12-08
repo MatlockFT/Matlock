@@ -957,12 +957,13 @@
     };
   }
 
-  function articleUploadPath(filename) {
-    const scope = articleAssetScope();
+  function articleUploadPath(filename, scope = articleAssetScope()) {
     return 'assets/uploads/articles/' + scope.year + '/' + scope.month + '/' + scope.slug + '/' + filename;
   }
   async function uploadAsset(file, preferredName = '') {
     if (!githubCredential) throw new Error('Sign in with GitHub before uploading images.');
+    // Capture the owning article before asynchronous image optimization.
+    const scope = articleAssetScope();
     const optimized = await optimizeImage(file);
     let uploadName = preferredName || optimized.name;
     const optimizedExtension = optimized.name.match(/\.[^.]+$/)?.[0] || '';
@@ -971,7 +972,7 @@
       uploadName = `${preferredName.replace(/\.[^.]+$/, '')}${optimizedExtension}`;
     }
     const safeName = uploadName.replace(/[^A-Za-z0-9._-]+/g,'-');
-    const path = articleUploadPath(safeName);
+    const path = articleUploadPath(safeName,scope);
     const bytes = new Uint8Array(await optimized.blob.arrayBuffer());
     let binary = '';
     for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
