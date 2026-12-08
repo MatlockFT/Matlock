@@ -66,6 +66,16 @@ jobs:
           npm run build:search
           node scripts/qa/check-site-search.mjs _site
 
+      - name: Build locked Writer visual editor for the site
+        run: |
+          npm ci --prefix _writer --ignore-scripts --no-audit --no-fund
+          sudo install -d -m 0755 -o "$(id -u)" -g "$(id -g)" _site/assets/writer-crepe
+          node scripts/writer/build-crepe-editor.mjs _site/assets/writer-crepe
+          test -s _site/assets/writer-crepe/editor.js
+          test -s _site/assets/writer-crepe/editor.css
+          test ! -e _site/_writer
+          grep -Fq 'data-writer-crepe-toggle' _site/write/index.html
+
       - name: Verify recently published articles and Writer UI are in the build
         shell: bash
         run: |

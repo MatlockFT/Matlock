@@ -7,6 +7,9 @@ on:
     paths:
       - "write.html"
       - "assets/writer.js"
+      - "assets/writer-crepe-host.css"
+      - "scripts/writer/build-crepe-editor.mjs"
+      - "scripts/writer/writer-crepe-integration.spec.cjs"
       - "assets/writer-autocorrect-engine.js"
       - "assets/data/autocorrect/**"
       - "scripts/writer/writer-autocorrect-smoke.cjs"
@@ -53,6 +56,9 @@ on:
     paths:
       - "write.html"
       - "assets/writer.js"
+      - "assets/writer-crepe-host.css"
+      - "scripts/writer/build-crepe-editor.mjs"
+      - "scripts/writer/writer-crepe-integration.spec.cjs"
       - "assets/writer-autocorrect-engine.js"
       - "assets/data/autocorrect/**"
       - "scripts/writer/writer-autocorrect-smoke.cjs"
@@ -153,9 +159,42 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test scripts/writer/writer-preview-embeds.spec.cjs scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-qa-regressions.spec.cjs scripts/writer/writer-video-hybrid.spec.cjs scripts/writer/writer-members-stats.spec.cjs --workers=1 --reporter=line
 
+  crepe-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+      - name: Build pinned visual editor
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.55.0
+          sha256sum _writer/package-lock.json
+          npm ci --prefix _writer --ignore-scripts --no-audit --no-fund
+          node scripts/writer/build-crepe-editor.mjs
+          # Match the independent Pages build path; the deployed files must
+          # be byte-identical to the assets tested by this job.
+          node scripts/writer/build-crepe-editor.mjs "$RUNNER_TEMP/crepe-release/assets/writer-crepe"
+          cmp assets/writer-crepe/editor.js "$RUNNER_TEMP/crepe-release/assets/writer-crepe/editor.js"
+          cmp assets/writer-crepe/editor.css "$RUNNER_TEMP/crepe-release/assets/writer-crepe/editor.css"
+      - name: Audit isolated visual editor dependencies
+        run: npm audit --prefix _writer --audit-level=moderate
+      - name: Test actual Writer host, recovery and mocked save
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line
+      - name: Upload verified visual editor assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: writer-crepe-build
+          path: assets/writer-crepe/
+          if-no-files-found: error
+          retention-days: 3
+
   production-smoke:
     if: github.event_name != 'pull_request'
-    needs: quality
+    needs: [quality, crepe-integration]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -164,6 +203,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22.12.0"
+
+      - name: Download verified visual editor assets
+        uses: actions/download-artifact@v4
+        with:
+          name: writer-crepe-build
+          path: assets/writer-crepe
 
       - name: Wait for this Writer release to reach production
         env:
@@ -179,8 +224,14 @@ jobs:
           local_ux_css="$(sha256sum assets/writer-ux.css | awk '{print $1}')"
           local_splitflow_js="$(sha256sum assets/writer-splitflow.js | awk '{print $1}')"
           local_splitflow_css="$(sha256sum assets/writer-splitflow.css | awk '{print $1}')"
+          local_crepe_js="$(sha256sum assets/writer-crepe/editor.js | awk '{print $1}')"
+          local_crepe_css="$(sha256sum assets/writer-crepe/editor.css | awk '{print $1}')"
           ready=0
           for attempt in $(seq 1 48); do
+            curl -fsSL "https://mmamatlock.com/assets/writer-crepe/editor.js?release=${WRITER_SHA}-${attempt}" -o /tmp/live-crepe.js || true
+            curl -fsSL "https://mmamatlock.com/assets/writer-crepe/editor.css?release=${WRITER_SHA}-${attempt}" -o /tmp/live-crepe.css || true
+            live_crepe_js="$(sha256sum /tmp/live-crepe.js 2>/dev/null | awk '{print $1}')"
+            live_crepe_css="$(sha256sum /tmp/live-crepe.css 2>/dev/null | awk '{print $1}')"
             curl -fsSL "https://mmamatlock.com/assets/writer.js?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer.js || true
             curl -fsSL "https://mmamatlock.com/assets/writer.css?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer.css || true
             curl -fsSL "https://mmamatlock.com/assets/writer-shell.css?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer-shell.css || true
@@ -201,7 +252,7 @@ jobs:
             live_ux_css="$(sha256sum /tmp/live-writer-ux.css 2>/dev/null | awk '{print $1}')"
             live_splitflow_js="$(sha256sum /tmp/live-writer-splitflow.js 2>/dev/null | awk '{print $1}')"
             live_splitflow_css="$(sha256sum /tmp/live-writer-splitflow.css 2>/dev/null | awk '{print $1}')"
-            if [ "$live_js" = "$local_js" ] && [ "$live_css" = "$local_css" ] && [ "$live_shell_css" = "$local_shell_css" ] && [ "$live_word_js" = "$local_word_js" ] && [ "$live_word_core_js" = "$local_word_core_js" ] && [ "$live_word_css" = "$local_word_css" ] && [ "$live_ux_js" = "$local_ux_js" ] && [ "$live_ux_css" = "$local_ux_css" ] && [ "$live_splitflow_js" = "$local_splitflow_js" ] && [ "$live_splitflow_css" = "$local_splitflow_css" ]; then
+            if [ "$live_js" = "$local_js" ] && [ "$live_css" = "$local_css" ] && [ "$live_shell_css" = "$local_shell_css" ] && [ "$live_word_js" = "$local_word_js" ] && [ "$live_word_core_js" = "$local_word_core_js" ] && [ "$live_word_css" = "$local_word_css" ] && [ "$live_ux_js" = "$local_ux_js" ] && [ "$live_ux_css" = "$local_ux_css" ] && [ "$live_splitflow_js" = "$local_splitflow_js" ] && [ "$live_splitflow_css" = "$local_splitflow_css" ] && [ "$live_crepe_js" = "$local_crepe_js" ] && [ "$live_crepe_css" = "$local_crepe_css" ]; then
               echo "Current Writer assets are live."
               ready=1
               break
@@ -233,3 +284,8 @@ jobs:
         env:
           WRITER_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-smoke.spec.cjs scripts/writer/writer-wordtools-smoke.spec.cjs scripts/writer/writer-layout-smoke.spec.cjs scripts/writer/writer-splitflow-smoke.spec.cjs scripts/writer/writer-preview-scroll-contract.spec.cjs --workers=1 --reporter=line
+
+      - name: Exercise deployed opt-in visual editor (local drafts and mocked writes)
+        env:
+          WRITER_CREPE_BASE_URL: https://mmamatlock.com/write/
+        run: npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line

@@ -7,6 +7,7 @@ sitemap: false
 page_styles:
   - /assets/post-v3.css
   - /assets/writer.css
+  - /assets/writer-crepe-host.css
   - /assets/writer-wordtools.css
   - /assets/writer-ux.css
   - /assets/writer-splitflow.css
@@ -188,6 +189,7 @@ page_scripts:
           <button type="button" data-preview-size="desktop" aria-pressed="true">Desktop</button>
           <button type="button" data-preview-size="mobile" aria-pressed="false">Mobile</button>
         </div>
+        <button class="writer-preview-theme-toggle" type="button" data-writer-crepe-toggle aria-pressed="false" hidden>Visual editor</button>
         <button class="writer-preview-theme-toggle" type="button" data-preview-theme-toggle aria-pressed="false" aria-label="Use dark preview" title="Switch preview to dark mode">Dark</button>
         <button class="writer-preview-theme-toggle writer-autocorrect-toggle" type="button" data-autocorrect-toggle aria-pressed="true" aria-label="Auto-correct is on" title="Fix common live-typing mistakes and recognize fighter names in this article">Auto-correct</button>
         <span class="writer-autocorrect-status" data-autocorrect-status aria-live="polite"></span>
@@ -309,8 +311,10 @@ page_scripts:
         <aside class="writer-html-block-rail" data-html-block-rail hidden aria-label="Embedded HTML visuals" tabindex="-1"></aside>
 
         <label class="writer-body-label" for="writer-body">Article</label>
+        <p class="writer-crepe-note">Use Markdown editor for the existing insertion and media tools.</p>
         <div class="writer-editor-dropzone" data-editor-dropzone>
           <textarea id="writer-body" class="writer-body-editor" data-field="body" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Start writing…  Try /stats, /tale, /pick, /video, /youtube, /tweet, /image, /html or /source"></textarea>
+          <div class="writer-crepe-root" data-writer-crepe-root hidden aria-label="Visual article editor"></div>
           <div class="writer-drop-hint" data-drop-hint hidden>Drop image or video to upload and insert at the cursor</div>
         </div>
 

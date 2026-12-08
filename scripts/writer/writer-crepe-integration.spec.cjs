@@ -1,0 +1,212 @@
+const {test,expect}=require('@playwright/test');
+const fs=require('node:fs'),path=require('node:path');
+const {startWriterFixture}=require('./writer-preview-fixture.cjs');
+let fixture;
+const article=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8');
+const sections=[...article.matchAll(/<section\b[\s\S]*?<\/section>/gi)].map(m=>m[0]);
+const cards=['tale','stats','pick'].map(type=>sections.find(code=>code.includes('data-writer-block="'+type+'"')));
+test.beforeAll(async()=>{
+ fixture=process.env.WRITER_CREPE_BASE_URL
+   ? {origin:new URL(process.env.WRITER_CREPE_BASE_URL).origin,close:async()=>{}}
+   : await startWriterFixture();
+});
+test.afterAll(async()=>{await fixture.close()});
+const fullBody=article.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'').replace(/\r\n?/g,'\n');
+test.beforeEach(async({page},testInfo)=>{
+ expect(cards.every(Boolean)).toBe(true);
+ await page.route('**/*',route=>new URL(route.request().url()).origin===fixture.origin?route.continue():route.abort());
+ // Seed the intended draft before Writer boots. Replacing localStorage while
+ // a different dirty draft is open is invalid: pagehide correctly saves it.
+ const body=testInfo.title.startsWith('full UFC 335')
+   ? fullBody : 'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n';
+ await page.addInitScript(body=>{
+  if(localStorage.getItem('matlock-writer:new'))return;
+  localStorage.setItem('matlock-writer:new',JSON.stringify({title:'Crepe integration QA',filename:'2026-12-07-crepe-qa.md',body,htmlBlocks:[],currentPath:'',currentSha:'',currentPublished:false,savedAt:Date.now()}));
+ },body);
+});
+async function openVisual(page){
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ const before=await page.locator('#writer-body').inputValue();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('[data-writer-crepe-root] .ProseMirror')).toBeVisible({timeout:30000});
+ await expect(page.locator('#writer-body')).toBeHidden();
+ expect(await page.locator('#writer-body').inputValue()).toBe(before);
+ await expect(page.locator('[data-writer-crepe-graphic]')).toHaveCount(3);
+ return before;
+}
+test('actual Writer visual mode updates canonical prose immediately and recovers the draft',async({page})=>{
+ const before=await openVisual(page);
+ const p=page.locator('[data-writer-crepe-root] .ProseMirror p').first();
+ await p.click();await page.keyboard.press('End');await page.keyboard.insertText(' Immediate edit.');
+ const after=before.replace('Opening paragraph.','Opening paragraph. Immediate edit.');
+ expect(await page.locator('#writer-body').inputValue()).toBe(after);
+ await page.keyboard.press('Control+z');
+ expect(await page.locator('#writer-body').inputValue()).toBe(before);
+ await page.keyboard.press('Control+Shift+z');
+ expect(await page.locator('#writer-body').inputValue()).toBe(after);
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(after);
+ await page.reload();
+ await expect(page.locator('#writer-body')).toHaveValue(after);
+});
+test('existing Tale dialog updates visual state and undo restores the canonical graphic',async({page})=>{
+ const before=await openVisual(page);
+ const card=page.locator('[data-writer-crepe-graphic]').filter({has:page.locator('section[data-writer-block="tale"]')});
+ const code=()=>card.locator('section[data-writer-block="tale"]').getAttribute('data-writer-config');
+ const original=await code();
+ await card.locator('.writer-crepe-graphic-edit').click();
+ const dialog=page.locator('[data-tale-dialog]');
+ await expect(dialog).toBeVisible();
+ await dialog.locator('[data-tale-row-list] .writer-comparison-row:first-child [data-structured-a]').fill('CREPE HOST QA');
+ await dialog.locator('[data-tale-insert]').click();
+ await expect(dialog).toBeHidden();
+ expect(decodeURIComponent(await code())).toContain('CREPE HOST QA');
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).htmlBlocks.some(b=>b.code.includes('CREPE%20HOST%20QA')))).toBe(true);
+ await page.locator('[data-writer-crepe-root] .ProseMirror').focus();await page.keyboard.press('Control+z');
+ expect(await code()).toBe(original);
+ expect(await page.locator('#writer-body').inputValue()).toBe(before);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).htmlBlocks.some(b=>b.code.includes('CREPE%20HOST%20QA')))).toBe(false);
+});
+test('failed asset load retains exact source',async({page})=>{
+ await page.route('**/assets/writer-crepe/editor.js',route=>route.abort());
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ const before=await page.locator('#writer-body').inputValue();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeEnabled();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('#writer-body')).toHaveValue(before);
+});
+test('immediate visual edit uses existing Writer save',async({page})=>{
+ let payload;
+ const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization,content-type,accept,x-github-api-version','access-control-allow-methods':'GET,PUT,OPTIONS'};
+ await page.route('https://mmamatlock-writer-auth.fighttalkmma.workers.dev/**',route=>route.fulfill({status:401,headers,body:'{}'}));
+ await page.route('https://api.github.com/**',route=>{
+  const req=route.request(),url=new URL(req.url());
+  if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+  if(req.method()==='PUT'){payload=req.postDataJSON();return route.fulfill({status:200,headers,body:JSON.stringify({content:{sha:'crepe-qa-sha'}})})}
+  if(url.pathname.endsWith('/Matlock'))return route.fulfill({status:200,headers,body:'{"owner":{"login":"MatlockFT"},"name":"Matlock"}'});
+  if(url.pathname.endsWith('/_posts'))return route.fulfill({status:200,headers,body:'[]'});
+  return route.fulfill({status:404,headers,body:'{"message":"Not Found"}'});
+ });
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await page.click('[data-github-connect]');
+ await page.locator('.writer-token-fallback').evaluate(el=>el.open=true);
+ await page.fill('[data-github-token]','github_pat_qa_fake');
+ await page.click('[data-github-authorize]');
+ await expect(page.locator('[data-github-status]')).toContainText('Connected to MatlockFT/Matlock');
+ await page.locator('[data-writer-crepe-toggle]').click();
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror');
+ await expect(root).toBeVisible({timeout:30000});
+ await root.locator('p').first().click();await page.keyboard.press('End');await page.keyboard.insertText(' Saved immediately.');
+ await page.click('[data-save-draft]');
+ await expect.poll(()=>Boolean(payload)).toBe(true);
+ const saved=Buffer.from(payload.content,'base64').toString();
+ expect(saved).toContain('Opening paragraph. Saved immediately.');
+ expect(saved.match(/data-writer-block=/g)).toHaveLength(3);
+ expect(saved).not.toContain('matlock-writer-graphic');
+ expect(saved).not.toContain('[HTML VISUAL ·');
+});
+
+
+test('full UFC 335 article retains all 39 graphic identities and mobile layout',async({page})=>{
+ test.setTimeout(90000);
+ expect(sections).toHaveLength(39);
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ const source=page.locator('#writer-body');
+ const before=await source.inputValue();
+ expect(before.match(/^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\]$/gm)).toHaveLength(39);
+ const preview=page.locator('[data-preview-content] section[data-writer-html-block-id]');
+ await expect(preview).toHaveCount(39);
+ const original=await preview.evaluateAll(nodes=>nodes.map(n=>[n.dataset.writerHtmlBlockId,n.dataset.writerBlock,n.dataset.writerConfig]));
+ const start=Date.now();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ const visual=page.locator('[data-writer-crepe-root]');
+ await expect(visual.locator('.ProseMirror')).toBeVisible({timeout:30000});
+ await expect(source).toBeHidden();
+ const graphics=visual.locator('[data-writer-crepe-graphic]');
+ await expect(graphics).toHaveCount(39);
+ expect(await source.inputValue()).toBe(before);
+ expect(await graphics.evaluateAll(nodes=>nodes.map(n=>{
+  const card=n.querySelector('section[data-writer-block]');
+  return [n.dataset.writerCrepeGraphic.match(/#([A-Za-z0-9_-]+)\]$/)[1],card.dataset.writerBlock,card.dataset.writerConfig];
+ }))).toEqual(original);
+ console.log('CREPE_FULL_CARD_MOUNT_MS',Date.now()-start);
+ const first=visual.locator('.ProseMirror > p').first();
+ await first.click();await page.keyboard.press('End');await page.keyboard.insertText(' QA edit.');
+ expect(await source.inputValue()).not.toBe(before);
+ await page.keyboard.press('Control+z');
+ expect(await source.inputValue()).toBe(before);
+ await page.setViewportSize({width:390,height:844});
+ await expect(visual).toBeVisible();
+ await expect(graphics).toHaveCount(39);
+ const geometry=await visual.evaluate(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,width:innerWidth}));
+ expect(geometry.left).toBeGreaterThanOrEqual(-1);
+ expect(geometry.right).toBeLessThanOrEqual(geometry.width+1);
+ expect(await source.inputValue()).toBe(before);
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(source).toBeVisible();
+ expect(await source.inputValue()).toBe(before);
+});
+
+
+test('ordinary Writer does not load the optional editor assets',async({page})=>{
+ const loaded=[];
+ page.on('request',r=>{if(r.url().includes('/assets/writer-crepe/'))loaded.push(r.url())});
+ await page.goto(fixture.origin+'/write/?new=1');
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeHidden();
+ await page.locator('#writer-body').fill('Normal Writer remains available.');
+ expect(loaded).toEqual([]);
+});
+test('missing editor stylesheet keeps the exact Markdown accessible',async({page})=>{
+ await page.route('**/assets/writer-crepe/editor.css',route=>route.abort());
+ await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ const before=await page.locator('#writer-body').inputValue();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeEnabled();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('#writer-body')).toHaveValue(before);
+});
+
+
+test('file paste and drop use no temporary URLs and retain the existing source',async({page})=>{
+ const before=await openVisual(page);
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror');
+ const blocked=await root.evaluate(el=>{
+  const files=new DataTransfer();
+  files.items.add(new File([new Uint8Array([137,80,78,71])],'qa.png',{type:'image/png'}));
+  const pasted=new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:files});
+  const dropped=new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:files});
+  return [!el.dispatchEvent(pasted),!el.dispatchEvent(dropped)];
+ });
+ expect(blocked).toEqual([true,true]);
+ await expect(page.locator('[data-toast]')).toContainText('Switch to Markdown editor to upload');
+ await expect(page.locator('#writer-body')).toHaveValue(before);
+ await expect(root.locator('img[src^="blob:"]')).toHaveCount(0);
+});
+test('visual edits stay in the editor when local storage is unavailable',async({page})=>{
+ const before=await openVisual(page);
+ const p=page.locator('[data-writer-crepe-root] .ProseMirror p').first();
+ await p.click();await page.keyboard.press('End');await page.keyboard.insertText(' Only unsaved copy.');
+ const after=before.replace('Opening paragraph.','Opening paragraph. Only unsaved copy.');
+ await expect(page.locator('#writer-body')).toHaveValue(after);
+ await page.evaluate(()=>{
+  const original=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(key,value){
+   if(key==='matlock-writer:new')throw new DOMException('QA quota','QuotaExceededError');
+   return original.call(this,key,value);
+  };
+ });
+ await page.locator('[data-show-library]').click();
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-root] .ProseMirror')).toBeVisible();
+ await expect(page.locator('[data-local-status]')).toContainText('Local autosave unavailable');
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('#writer-body')).toHaveValue(after);
+});

@@ -340,11 +340,7 @@
     if (writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
     writerNavigationEpoch++;
     dirty = false;
-    app.dataset.writerScreen = 'media';
-    libraryView.hidden = true;
-    editorView.hidden = true;
-    mediaLibraryView.hidden = false;
-    setPublishingControls(Boolean(githubCredential));
+    setWriterScreen('media');
     setSaveState('Media');
     setDocumentStatus('Media library');
     setLocalStatus('Uploads and article usage', 'ready');
