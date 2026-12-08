@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { build } = require('esbuild');
 const { gzipSync, brotliCompressSync } = require('node:zlib');
+const { startWriterFixture } = require('./writer-preview-fixture.cjs');
 const root = path.resolve(__dirname, '../..');
 const sourcePath = '_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md';
 const article = fs.readFileSync(path.join(root, sourcePath), 'utf8').replace(/\r\n?/g, '\n');
@@ -58,6 +59,8 @@ const exactSections = markdown => [...markdown.matchAll(sectionPattern)].map(m =
 const proseOnly = markdown => markdown.replace(sectionPattern, '[GRAPHIC]');
 const originalHeadings = [...body.matchAll(/^##\s+(.+)$/gm)].map(m => m[1]);
 let bundle, themeCss;
+let hostFixture;
+test.afterAll(async () => { if (hostFixture) await hostFixture.close(); });
 const graphicSources = () => [...blocks.entries()].map(([id, block]) => [id, block.code]);
 test.beforeAll(async () => {
   const result = await build({
@@ -183,7 +186,11 @@ test('protected graphics: load, edit prose, reorder and export all 39 without so
   expect(dom.model.every(n => n.matchingDom)).toBe(true);
   expect(dom.directTokens).toEqual(rotatedTokens);
   expect(dom.allTokens).toEqual(rotatedTokens);
-  expect(await renderedMetadata()).toEqual(browserMetadata.slice(1).concat(browserMetadata[0]));
+  // The final entry is itself [type, config]. Passing it directly to
+  // concat flattened those two elements, falsely reporting a duplicate card.
+  const rotatedMetadata = [...browserMetadata.slice(1), browserMetadata[0]];
+  expect(rotatedMetadata).toHaveLength(39);
+  expect(await renderedMetadata()).toEqual(rotatedMetadata);
   const expectedEdited = body.replace(firstParagraph, firstParagraph + editText);
   let i = 0;
   const expectedMoved = expectedEdited.replace(sectionPattern, () => blocks.get(rotatedIds[i++]).code);
@@ -294,4 +301,174 @@ test('canonical Codec Tale, Stats and Pick renderers each edit one graphic and s
     await expect(page.locator('[data-writer-evaluation-graphic]').filter({hasText:'CREPE EVALUATION ONLY'})).toHaveCount(0);
     console.log('CREPE_GRAPHIC_EDIT ' + JSON.stringify({type,exact:true,retainedGraphics:39,undo:true}));
   }
+});
+
+
+test('native browser drag moves a protected graphic and undo restores exact source', async ({page}) => {
+  const chosen = [...blocks].filter(([,item]) => metadata(item.code).type === 'pick').slice(0,2);
+  expect(chosen).toHaveLength(2);
+  const [[aId,a],[bId,b]] = chosen;
+  const tokenFence = token => fence + markerLang + '\n' + token + '\n' + fence;
+  const fixture = 'Drag test.\n\n' + tokenFence(a.token) + '\n\n' + tokenFence(b.token) + '\n\nEnding paragraph.\n';
+  await page.evaluate(async ({markdown,sources}) => window.writerMilkdownEvaluation.mount(markdown,true,sources), {
+    markdown: fixture, sources: chosen.map(([id,item]) => [id,item.code])
+  });
+  const original = 'Drag test.\n\n' + a.code + '\n\n' + b.code + '\n\nEnding paragraph.\n';
+  const swapped = 'Drag test.\n\n' + b.code + '\n\n' + a.code + '\n\nEnding paragraph.\n';
+  expect(await page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(original);
+  const cards = page.locator('.ProseMirror > [data-writer-evaluation-graphic]');
+  await expect(cards).toHaveCount(2);
+  const before = await cards.allTextContents();
+  const source = cards.nth(1);
+  const target = cards.nth(0);
+  // Drag the actual atom by its label to the top edge of the preceding atom.
+  // Unlike rotateGraphics(), this travels through the browser's native
+  // dragstart/dragover/drop event handling and ProseMirror's drag transaction.
+  await source.locator('.writer-evaluation-graphic-label').dragTo(target, {targetPosition:{x:8,y:1}});
+  await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.snapshot().activeSources.map(([id])=>id))).toEqual([bId,aId]);
+  await expect(cards).toHaveCount(2);
+  expect(await cards.allTextContents()).toEqual([before[1],before[0]]);
+  expect(await page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(swapped);
+  await page.locator('.ProseMirror').focus();
+  await page.keyboard.press('Control+z');
+  await expect.poll(() => page.evaluate(() => window.writerMilkdownEvaluation.exportBody())).toBe(original);
+  console.log('CREPE_NATIVE_DRAG ' + JSON.stringify({ moved:true, exact:true, undo:true }));
+});
+
+test('Crepe graphic edit routes through the actual Writer dialogs and local draft recovery', async ({page}) => {
+  test.setTimeout(120000);
+  hostFixture = hostFixture || await startWriterFixture();
+  // Local, read-only fixture. The test-only bridge lives inside the existing
+  // Writer closure and delegates to its real dialog and save implementations.
+  // No production files, credentials, GitHub calls or new storage format.
+  const bundlePath = path.join(root,'assets/writer.js');
+  const liveWriter = fs.readFileSync(bundlePath,'utf8');
+  const injection = String.raw`
+    window.writerCrepeEvaluationHost = {
+      state: () => getState(),
+      open: id => openStructuredBlockById(id),
+      persist: () => persistLocalAutosave()
+    };
+    const originalSaveStructuredBlock = saveStructuredBlock;
+    saveStructuredBlock = function(type,label,code) {
+      const editedId = editingStructuredBlockId;
+      originalSaveStructuredBlock(type,label,code);
+      if (editedId && htmlBlocks.has(editedId)) {
+        const block = htmlBlocks.get(editedId);
+        window.dispatchEvent(new CustomEvent('writer-crepe-evaluation:saved', {
+          detail: { id: editedId, token: htmlBlockToken(block), code: block.code }
+        }));
+      }
+    };
+`;
+  const closureEnd = liveWriter.lastIndexOf('\n})();');
+  if (closureEnd < 0) throw new Error('Writer closure boundary missing');
+  const instrumented = liveWriter.slice(0,closureEnd) + '\n' + injection + liveWriter.slice(closureEnd);
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== hostFixture.origin) return route.abort();
+    if (url.pathname === '/assets/writer.js') return route.fulfill({status:200,contentType:'text/javascript',body:instrumented});
+    return route.continue();
+  });
+  // Use three real Writer-rendered cards from UFC 335 as a local-only draft.
+  // A canonical dialog currently rebuilds its config from editable fields;
+  // the test measures that behavior rather than fabricating an alternate form.
+  const sample = sections.slice(0,3);
+  expect(sample.map(code=>metadata(code).type)).toEqual(['tale','stats','pick']);
+  await page.addInitScript(({sample}) => {
+    localStorage.setItem('matlock-writer:new', JSON.stringify({
+      title:'Crepe Writer dialog integration QA', filename:'2026-12-07-crepe-integration-qa.md',
+      body:'Intro.\n\n'+sample.join('\n\n')+'\n\nClosing paragraph.\n',
+      htmlBlocks:[], currentPath:'', currentSha:'', currentPublished:false, savedAt:Date.now()
+    }));
+  },{sample});
+  await page.goto(hostFixture.origin+'/write/?new=1',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('[data-editor-view]')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.writerCrepeEvaluationHost?.state().htmlBlocks.length)).toBe(3);
+  await page.addStyleTag({content:themeCss});
+  await page.addStyleTag({content:'.writer-crepe-evaluation-host{position:fixed;inset:80px 10px 10px auto;width:min(560px,48vw);overflow:auto;z-index:500;background:#fff;padding:12px}.writer-evaluation-graphic{position:relative}.writer-evaluation-graphic-edit{font:12px Arial;padding:5px 9px;cursor:pointer}'});
+  await page.evaluate(() => {
+    const panel=document.createElement('div');
+    panel.className='writer-crepe-evaluation-host';
+    const mount=document.createElement('div');
+    mount.id='editor';
+    panel.append(mount);
+    document.body.append(panel);
+  });
+  await page.addScriptTag({content:bundle});
+  const initial = await page.evaluate(() => window.writerCrepeEvaluationHost.state());
+  const prepare = state => ({
+    markdown: state.body.replace(/^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\][ \t]*$/gm, token => fence+markerLang+'\n'+token.trim()+'\n'+fence),
+    sources: state.htmlBlocks.map(block=>[block.id,block.code])
+  });
+  const prepared = prepare(initial);
+  await page.evaluate(async ({markdown,sources}) => {
+    const api=window.writerMilkdownEvaluation, host=window.writerCrepeEvaluationHost;
+    await api.mount(markdown,true,sources);
+    document.addEventListener('writer-crepe-evaluation:edit',event=>{
+      const id=event.detail.token.match(/#([A-Za-z0-9_-]+)\]$/)?.[1];
+      if(!id || !host.open(id)) throw new Error('Canonical Writer dialog could not be opened');
+    });
+    window.addEventListener('writer-crepe-evaluation:saved',event=>{
+      const {id,token,code}=event.detail;
+      api.updateGraphic(id,token,code);
+    });
+  },prepared);
+  const before = await page.evaluate(() => window.writerMilkdownEvaluation.exportBody());
+  expect(exactSections(before)).toEqual(initial.htmlBlocks.map(block=>block.code));
+  const cases = [
+    {type:'tale',field:'[data-tale-row-list] .writer-comparison-row:first-child [data-structured-a]',value:'CREPE DIALOG TALE QA'},
+    {type:'stats',field:'[data-stats-row-list] .writer-comparison-row:first-child [data-structured-a]',value:'9.99'},
+    {type:'pick',field:'[data-pick-note]',value:'CREPE DIALOG PICK QA'}
+  ];
+  const observedChanges=[];
+  for(const item of cases){
+    const original = initial.htmlBlocks.find(block=>metadata(block.code).type===item.type);
+    const graphic = page.locator('[data-writer-evaluation-graphic]').filter({has:page.locator('section[data-writer-block="'+item.type+'"]')});
+    const dialog=page.locator('[data-'+item.type+'-dialog]');
+    const beforeState=await page.evaluate(()=>window.writerMilkdownEvaluation.snapshot().activeSources);
+    await graphic.locator('.writer-evaluation-graphic-edit').click();
+    await expect(dialog).toBeVisible();
+    await dialog.locator(item.field).fill(item.value);
+    await dialog.locator('[data-'+item.type+'-insert]').click();
+    await expect(dialog).toBeHidden();
+    await expect(graphic).toContainText(item.value);
+    const current=await page.evaluate(()=>({writer:window.writerCrepeEvaluationHost.state(),crepe:window.writerMilkdownEvaluation.snapshot(),body:window.writerMilkdownEvaluation.exportBody()}));
+    const edited=current.writer.htmlBlocks.find(block=>block.id===original.id);
+    expect(edited).toBeTruthy();
+    expect(current.crepe.activeSources).toEqual(current.writer.htmlBlocks.map(block=>[block.id,block.code]));
+    const prior= new Map(beforeState);
+    expect(current.crepe.activeSources.filter(([id,code])=>code!==prior.get(id)).map(([id])=>id)).toEqual([original.id]);
+    expect(exactSections(current.body)).toEqual(current.writer.htmlBlocks.map(block=>block.code));
+    expect(proseOnly(current.body)).toBe(proseOnly(before));
+    observedChanges.push({type:item.type,configKeysBefore:Object.keys(metadata(prior.get(original.id)).config),configKeysAfter:Object.keys(metadata(edited.code).config)});
+    // Canceling a real dialog must not change the selected graphic.
+    await graphic.locator('.writer-evaluation-graphic-edit').click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    expect(await page.evaluate(()=>window.writerMilkdownEvaluation.exportBody())).toBe(current.body);
+  }
+  const saved = await page.evaluate(() => ({
+    persisted:window.writerCrepeEvaluationHost.persist(),
+    writer:window.writerCrepeEvaluationHost.state(),
+    exported:window.writerMilkdownEvaluation.exportBody()
+  }));
+  expect(saved.persisted).toBe(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.locator('[data-editor-view]')).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.writerCrepeEvaluationHost?.state().htmlBlocks.length)).toBe(3);
+  const restored=await page.evaluate(()=>window.writerCrepeEvaluationHost.state());
+  expect(restored.htmlBlocks).toEqual(saved.writer.htmlBlocks);
+  expect(restored.body).toBe(saved.writer.body);
+  // Reconstruct the Crepe surface from the same existing Writer recovery state.
+  await page.evaluate(()=>{
+    const mount=document.createElement('div');
+    mount.id='editor';
+    document.body.append(mount);
+  });
+  await page.addScriptTag({content:bundle});
+  await page.evaluate(async ({markdown,sources})=>window.writerMilkdownEvaluation.mount(markdown,true,sources),prepare(restored));
+  expect(exactSections(await page.evaluate(()=>window.writerMilkdownEvaluation.exportBody()))).toEqual(exactSections(saved.exported));
+  console.log('CREPE_WRITER_DIALOGS '+JSON.stringify({edits:observedChanges,cancelPreserved:true,localRecovery:true,retainedIds:restored.htmlBlocks.map(block=>block.id)}));
 });

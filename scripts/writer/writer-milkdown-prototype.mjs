@@ -65,7 +65,22 @@ const graphicView = $view(graphicNode, () => node => {
   title.className = 'writer-evaluation-graphic-label';
   const preview = document.createElement('div');
   preview.className = 'post-page-v3 post-body';
-  dom.append(title, preview);
+  const edit = document.createElement('button');
+  edit.type = 'button';
+  edit.className = 'writer-evaluation-graphic-edit';
+  edit.textContent = 'Edit graphic';
+  edit.setAttribute('aria-label', 'Edit graphic');
+  // This host event is deliberately branch-only. A real Writer dialog owns
+  // field validation, configuration changes and rendering.
+  edit.addEventListener('mousedown', event => event.stopPropagation());
+  edit.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    dom.dispatchEvent(new CustomEvent('writer-crepe-evaluation:edit', {
+      bubbles: true, detail: {token: current.attrs.token}
+    }));
+  });
+  dom.append(title, edit, preview);
   let current;
   function render(next) {
     const match = tokenPattern.exec(next.attrs.token);
@@ -92,6 +107,7 @@ const graphicView = $view(graphicNode, () => node => {
       if (!next.eq(current)) render(next);
       return true;
     },
+    stopEvent(event) { return edit.contains(event.target); },
     ignoreMutation(mutation) { return mutation.type !== 'selection'; }
   };
 });
