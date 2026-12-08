@@ -698,3 +698,28 @@ test('default visual media does not place an image after its upload dialog is ca
  await expect(source).toHaveValue(before);
  await expect(root.locator('[data-writer-crepe-media]')).toHaveCount(0);
 });
+
+
+test('Markdown outline headings stay clickable below the toolbar with full-width details open',async({page})=>{
+ await page.setViewportSize({width:1920,height:820});
+ await page.goto(fixture.origin+'/write/?new=1');
+ const source=page.locator('#writer-body');
+ await expect(source).toBeVisible();
+ const details=page.locator('.writer-article-details');
+ if(!(await details.evaluate(el=>el.open)))await details.locator(':scope > summary').click();
+ const body='## Main section\nLead\n\n### Child section\nChild copy\n\n## Final section\nEnd';
+ await source.fill(body);
+ const more=page.locator('[data-writer-mode-more]');
+ if(!(await more.evaluate(el=>el.open)))await more.locator(':scope > summary').click();
+ await page.locator('[data-wordtool="outline"]').click();
+ const outline=page.locator('[data-wordtools-outline]');
+ await expect(outline).toBeVisible();
+ const child=outline.locator('.writer-wordtools-outline-item').filter({hasText:'Child section'});
+ await expect(child).toBeVisible();
+ await child.click();
+ await expect(child).toHaveAttribute('aria-current','location');
+ expect(await source.evaluate(el=>el.selectionStart)).toBe(body.indexOf('### Child section'));
+ expect(await page.locator('.writer-editor-pane').evaluate(el=>el.scrollTop)).toBe(0);
+ const box=await child.boundingBox(),toolbar=await page.locator('.writer-toolbar').boundingBox();
+ expect(box.y).toBeGreaterThanOrEqual(toolbar.y+toolbar.height-1);
+});
