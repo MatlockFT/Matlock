@@ -246,6 +246,60 @@ test('matchup section parser ignores fenced headings and nonfight sections',()=>
 });
 
 
+test('failed local recovery blocks library, media and browser-back navigation',async({page})=>{
+ const editor=page.locator('#writer-body');
+ await page.fill('[data-field="title"]','Recovery QA');
+ await editor.fill('Only unsaved copy.');
+ await page.evaluate(()=>{
+   const original=Storage.prototype.setItem;
+   Storage.prototype.setItem=function(key,value){
+     if(key==='matlock-writer:new')throw new DOMException('QA quota','QuotaExceededError');
+     return original.call(this,key,value);
+   };
+ });
+ await page.click('[data-show-library]');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ await expect(page.locator('[data-local-status]')).toContainText('Local autosave unavailable');
+ await expect(editor).toHaveValue('Only unsaved copy.');
+ await page.click('[data-show-media-library]');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ await page.evaluate(()=>history.back());
+ await expect.poll(()=>new URL(page.url()).searchParams.get('new')).toBe('1');
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ await expect(editor).toHaveValue('Only unsaved copy.');
+});
+test('preview table cell edit is recoverable when leaving immediately',async({page})=>{
+ const editor=page.locator('#writer-body');
+ await editor.fill('| Stat | A | B |\n| --- | --- | --- |\n| Reach | 72 | 70 |');
+ await page.locator('[data-preview-content] .writer-preview-table-shell').hover();
+ await page.click('[data-preview-table-edit]');
+ const cell=page.locator('[data-preview-content] table tbody td').nth(1);
+ await cell.evaluate(el=>{
+   el.textContent='74';
+   el.dispatchEvent(new Event('input',{bubbles:true}));
+   document.querySelector('[data-show-library]').click();
+ });
+ await expect(page.locator('[data-library-resume-local]')).toBeVisible();
+ await page.click('[data-library-resume-local]');
+ await expect(editor).toHaveValue(/\| Reach \| 74 \| 70 \|/);
+});
+test('generic graphic edit is saved before immediate navigation',async({page})=>{
+ await page.fill('[data-field="title"]','Visual recovery QA');
+ await page.click('[data-tool="html"]');
+ await page.fill('[data-html-code]','<section class="article-html-visual"><h2>Original graphic</h2></section>');
+ await page.click('[data-html-insert]');
+ await page.locator('[data-preview-content] .writer-preview-html-shell').hover();
+ await page.click('[data-preview-html-visual-edit]');
+ await page.locator('[data-preview-content] section[data-writer-html-block-id] h2').evaluate(el=>{
+   el.textContent='Updated graphic';
+   el.dispatchEvent(new Event('input',{bubbles:true}));
+   document.querySelector('[data-show-library]').click();
+ });
+ await page.click('[data-library-resume-local]');
+ await expect(page.locator('[data-preview-content] section[data-writer-html-block-id] h2')).toHaveText('Updated graphic');
+});
+
+
 test('structured graphic edits preserve blank lines and untouched historical fight metadata',async({page})=>{
  const fs=require('node:fs'),path=require('node:path');
  const article=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8');

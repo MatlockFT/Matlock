@@ -337,16 +337,10 @@
   }
 
   function showMediaLibrary({ updateRoute = true, replaceRoute = false } = {}) {
-    if (writerSaveNavigationBlocked()) return false;
-    if (dirty) {
-      persistLocalAutosave();
-      dirty = false;
-    }
-    app.dataset.writerScreen = 'media';
-    libraryView.hidden = true;
-    editorView.hidden = true;
-    mediaLibraryView.hidden = false;
-    setPublishingControls(Boolean(githubCredential));
+    if (writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
+    writerNavigationEpoch++;
+    dirty = false;
+    setWriterScreen('media');
     setSaveState('Media');
     setDocumentStatus('Media library');
     setLocalStatus('Uploads and article usage', 'ready');

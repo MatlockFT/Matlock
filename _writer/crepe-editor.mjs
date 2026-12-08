@@ -8,7 +8,7 @@ import { blockEdit } from '@milkdown/crepe/feature/block-edit';
 import { placeholder } from '@milkdown/crepe/feature/placeholder';
 import { toolbar } from '@milkdown/crepe/feature/toolbar';
 import { table } from '@milkdown/crepe/feature/table';
-import { imageBlock } from '@milkdown/crepe/feature/image-block';
+import { uploadConfig } from '@milkdown/kit/plugin/upload';
 import '@milkdown/crepe/theme/common/prosemirror.css';
 import '@milkdown/crepe/theme/common/reset.css';
 import '@milkdown/crepe/theme/common/cursor.css';
@@ -18,7 +18,6 @@ import '@milkdown/crepe/theme/common/block-edit.css';
 import '@milkdown/crepe/theme/common/placeholder.css';
 import '@milkdown/crepe/theme/common/toolbar.css';
 import '@milkdown/crepe/theme/common/table.css';
-import '@milkdown/crepe/theme/common/image-block.css';
 import '@milkdown/crepe/theme/frame.css';
 import { $node, $remark, $view, $prose } from '@milkdown/kit/utils';
 import { TextSelection, Plugin } from '@milkdown/kit/prose/state';
@@ -157,15 +156,17 @@ const hostSync = $prose(ctx => new Plugin({
   filterTransaction(tr) {
     if (!tr.docChanged || !protectedMode) return true;
     const seen = new Set();
-    let valid = true;
+    let valid = true, transientMedia = false;
     tr.doc.descendants(node => {
+      if (typeof node.attrs.src === 'string' && /^(blob:|file:|data:)/i.test(node.attrs.src)) transientMedia = true;
       if (node.type.name !== 'matlockWriterGraphic') return;
       const id = tokenPattern.exec(node.attrs.token)?.[2];
       if (!id || seen.has(id) || !sourceFor(node)) valid = false;
       seen.add(id);
     });
-    if (!valid) hostError?.(new Error('Duplicate or unresolved graphic; edit rejected.'), false);
-    return valid;
+    if (transientMedia) hostError?.(new Error('Use the Markdown editor to upload media.'), false);
+    else if (!valid) hostError?.(new Error('Duplicate or unresolved graphic; edit rejected.'), false);
+    return valid && !transientMedia;
   },
   view() {
     return {update(view, previous) {
@@ -201,8 +202,10 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
     .addFeature(blockEdit)
     .addFeature(placeholder)
     .addFeature(toolbar)
-    .addFeature(table)
-    .addFeature(imageBlock);
+    .addFeature(table);
+  crepe.editor.config(ctx => ctx.update(uploadConfig.key, previous => ({
+    ...previous, uploader: async () => []
+  })));
   if (protectedGraphics) crepe.editor.use(graphicRemark).use(graphicNode).use(graphicView).use(hostSync);
   crepe.on(listener => listener.markdownUpdated((ctx, markdown) => {
     lastUpdate = markdown;

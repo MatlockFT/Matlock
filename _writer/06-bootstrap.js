@@ -169,6 +169,16 @@
       const id=event.detail?.token?.match(/#([A-Za-z0-9_-]+)\]$/)?.[1];
       if(crepeSession && id && !openStructuredBlockById(id))showToast('Graphic could not be opened.');
     });
+    // All uploads belong to Writer's existing durable media workflow.
+    // Block file pastes/drops before Milkdown or the outer dropzone consumes them.
+    for (const type of ['paste','drop']) {
+      crepeRoot.addEventListener(type,event=>{
+        const transfer=event.clipboardData || event.dataTransfer;
+        if (!crepeSession || !transfer || (!transfer.files?.length && ![...(transfer.items || [])].some(item=>item.kind==='file'))) return;
+        event.preventDefault(); event.stopImmediatePropagation();
+        showToast('Switch to Markdown editor to upload images or videos.');
+      },true);
+    }
     // Existing cursor-based insertion tools must not use the hidden source caret.
     app.addEventListener('click',event=>{
       if(crepeSession && event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete]')) {
@@ -660,8 +670,9 @@ Object.values(fields).forEach(el => {
   });
 
   app.querySelector('[data-conflict-reload]').addEventListener('click', () => {
+    if (!window.confirm('Replace your local changes with the newer GitHub copy? Cancel to copy or download your current draft first.')) return;
     conflictDialog.close();
-    loadArticle(currentPath, { force: true });
+    loadArticle(currentPath, { force: true, discardLocal: true });
   });
   app.querySelector('[data-conflict-overwrite]').addEventListener('click', () => {
     conflictDialog.close();
@@ -848,9 +859,9 @@ window.addEventListener('matlock-writer:auth-expired', () => setPublishingContro
     const wantsNew = params.get('new') === '1';
     const wantsMedia = params.get('media') === '1';
 
-    if (fromPopState && dirty) {
-      persistLocalAutosave();
-      dirty = false;
+    if (fromPopState && !preserveDraftBeforeNavigation()) {
+      setWriterRoute(currentPath ? 'article' : 'new', { path: currentPath, replace: true });
+      return;
     }
 
     if (path && /^_posts\/.+\.md$/i.test(path)) {

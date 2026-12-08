@@ -5,7 +5,11 @@ let fixture;
 const article=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8');
 const sections=[...article.matchAll(/<section\b[\s\S]*?<\/section>/gi)].map(m=>m[0]);
 const cards=['tale','stats','pick'].map(type=>sections.find(code=>code.includes('data-writer-block="'+type+'"')));
-test.beforeAll(async()=>{fixture=await startWriterFixture()});
+test.beforeAll(async()=>{
+ fixture=process.env.WRITER_CREPE_BASE_URL
+   ? {origin:new URL(process.env.WRITER_CREPE_BASE_URL).origin,close:async()=>{}}
+   : await startWriterFixture();
+});
 test.afterAll(async()=>{await fixture.close()});
 const fullBody=article.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'').replace(/\r\n?/g,'\n');
 test.beforeEach(async({page},testInfo)=>{
@@ -167,4 +171,42 @@ test('missing editor stylesheet keeps the exact Markdown accessible',async({page
  await expect(page.locator('[data-writer-crepe-toggle]')).toBeEnabled();
  await expect(page.locator('#writer-body')).toBeVisible();
  await expect(page.locator('#writer-body')).toHaveValue(before);
+});
+
+
+test('file paste and drop use no temporary URLs and retain the existing source',async({page})=>{
+ const before=await openVisual(page);
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror');
+ const blocked=await root.evaluate(el=>{
+  const files=new DataTransfer();
+  files.items.add(new File([new Uint8Array([137,80,78,71])],'qa.png',{type:'image/png'}));
+  const pasted=new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:files});
+  const dropped=new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:files});
+  return [!el.dispatchEvent(pasted),!el.dispatchEvent(dropped)];
+ });
+ expect(blocked).toEqual([true,true]);
+ await expect(page.locator('[data-toast]')).toContainText('Switch to Markdown editor to upload');
+ await expect(page.locator('#writer-body')).toHaveValue(before);
+ await expect(root.locator('img[src^="blob:"]')).toHaveCount(0);
+});
+test('visual edits stay in the editor when local storage is unavailable',async({page})=>{
+ const before=await openVisual(page);
+ const p=page.locator('[data-writer-crepe-root] .ProseMirror p').first();
+ await p.click();await page.keyboard.press('End');await page.keyboard.insertText(' Only unsaved copy.');
+ const after=before.replace('Opening paragraph.','Opening paragraph. Only unsaved copy.');
+ await expect(page.locator('#writer-body')).toHaveValue(after);
+ await page.evaluate(()=>{
+  const original=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(key,value){
+   if(key==='matlock-writer:new')throw new DOMException('QA quota','QuotaExceededError');
+   return original.call(this,key,value);
+  };
+ });
+ await page.locator('[data-show-library]').click();
+ await expect(page.locator('[data-editor-view]')).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-root] .ProseMirror')).toBeVisible();
+ await expect(page.locator('[data-local-status]')).toContainText('Local autosave unavailable');
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('#writer-body')).toHaveValue(after);
 });

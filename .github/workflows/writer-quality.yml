@@ -173,6 +173,11 @@ jobs:
           sha256sum _writer/package-lock.json
           npm ci --prefix _writer --ignore-scripts --no-audit --no-fund
           node scripts/writer/build-crepe-editor.mjs
+          # Match the independent Pages build path; the deployed files must
+          # be byte-identical to the assets tested by this job.
+          node scripts/writer/build-crepe-editor.mjs "$RUNNER_TEMP/crepe-release/assets/writer-crepe"
+          cmp assets/writer-crepe/editor.js "$RUNNER_TEMP/crepe-release/assets/writer-crepe/editor.js"
+          cmp assets/writer-crepe/editor.css "$RUNNER_TEMP/crepe-release/assets/writer-crepe/editor.css"
       - name: Audit isolated visual editor dependencies
         run: npm audit --prefix _writer --audit-level=moderate
       - name: Test actual Writer host, recovery and mocked save
@@ -279,3 +284,8 @@ jobs:
         env:
           WRITER_BASE_URL: https://mmamatlock.com/write/
         run: npx playwright test scripts/writer/writer-smoke.spec.cjs scripts/writer/writer-wordtools-smoke.spec.cjs scripts/writer/writer-layout-smoke.spec.cjs scripts/writer/writer-splitflow-smoke.spec.cjs scripts/writer/writer-preview-scroll-contract.spec.cjs --workers=1 --reporter=line
+
+      - name: Exercise deployed opt-in visual editor (local drafts and mocked writes)
+        env:
+          WRITER_CREPE_BASE_URL: https://mmamatlock.com/write/
+        run: npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line

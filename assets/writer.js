@@ -1985,11 +1985,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
     });
     const button = shell.querySelector('[data-preview-table-edit]');
     if (button) button.textContent = enabled ? 'Done' : 'Edit cells';
-    if (!enabled) {
-      window.clearTimeout(table._writerTableTimer);
-      persistPreviewTable(table);
-      updatePreview();
-    }
+    if (!enabled) updatePreview();
   }
 
   function hydratePreviewTables() {
@@ -2012,10 +2008,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
         setPreviewTableEditing(shell, !shell.classList.contains('is-editing'));
       });
 
-      table.addEventListener('input', () => {
-        window.clearTimeout(table._writerTableTimer);
-        table._writerTableTimer = window.setTimeout(() => persistPreviewTable(table), 120);
-      });
+      // Update the single Markdown source before any navigation or save can
+      // occur. Only the existing local-storage write remains debounced.
+      table.addEventListener('input', () => persistPreviewTable(table));
 
       table.addEventListener('keydown', event => {
         if (event.key === 'Escape' && shell.classList.contains('is-editing')) {
@@ -2056,8 +2051,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
       section.setAttribute('spellcheck', 'true');
       section.focus({ preventScroll: true });
     } else {
-      window.clearTimeout(section._writerHtmlTimer);
-      persistPreviewHtmlVisual(section);
       section.removeAttribute('contenteditable');
       section.removeAttribute('spellcheck');
     }
@@ -2291,10 +2284,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
         openHtmlDialog(id);
       });
 
-      section.addEventListener('input', () => {
-        window.clearTimeout(section._writerHtmlTimer);
-        section._writerHtmlTimer = window.setTimeout(() => persistPreviewHtmlVisual(section), 120);
-      });
+      // Save generic HTML edits to their existing block immediately.
+      section.addEventListener('input', () => persistPreviewHtmlVisual(section));
 
       section.addEventListener('keydown', event => {
         if (event.key !== 'Escape' || !shell.classList.contains('is-editing')) return;
@@ -2316,6 +2307,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
   }
 
   let renderedPreviewBody = null;
+  let renderedPreviewWordCount = 0;
 
   function updatePreview() {
     guardCrepeHost();
@@ -2327,7 +2319,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
     const date = (originalPublicationDate() || localInputToIso(fields.publishAt.value) || today()).slice(0, 10);
     const tags = fields.tags.value.split(',').map(v => v.trim()).filter(Boolean);
     const expandedBody = expandHtmlBlocks(bodyEditor.value, { preview: true });
-    const words = countWords(expandedBody);
+    // Metadata-only refreshes reuse the count of the already-expanded body.
+    const words = expandedBody === renderedPreviewBody ? renderedPreviewWordCount : countWords(expandedBody);
     const minutes = Math.max(1, Math.ceil(words / 200));
 
     const setPreviewText = (selector, value) => {
@@ -2398,6 +2391,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = writerFigh
       hydratePreviewXEmbeds();
       }
       renderedPreviewBody = expandedBody;
+      renderedPreviewWordCount = words;
       renderHtmlBlockRail();
     }
 
@@ -2803,12 +2797,20 @@ async function githubFetch(path, options = {}, requireAuth = false) {
     return true;
   }
 
+  // A failed recovery write must never allow the editor to discard the only copy.
+  function preserveDraftBeforeNavigation() {
+    if (!dirty) return true;
+    if (persistLocalAutosave()) return true;
+    showToast('Local recovery is unavailable. Save to GitHub, download or copy your draft before leaving.', 8000);
+    return false;
+  }
+
+  let writerNavigationEpoch = 0;
+
   function showLibrary({ updateRoute = true, replaceRoute = false } = {}) {
-    if (writerSaveNavigationBlocked()) return false;
-    if (dirty) {
-      persistLocalAutosave();
-      dirty = false;
-    }
+    if (writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
+    writerNavigationEpoch++;
+    dirty = false;
     saveWriterPositionNow();
     setWriterScreen('library');
     setSaveState('Library');
@@ -2842,9 +2844,10 @@ async function githubFetch(path, options = {}, requireAuth = false) {
   }
 
   function resumeLocalNewDraft({ updateRoute = true, replaceRoute = false } = {}) {
-    if (writerSaveNavigationBlocked()) return false;
+    if (writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
     const saved = readLocalNewDraft();
     if (!saved) return false;
+    writerNavigationEpoch++;
     clearLocalFeaturedPreview();
     currentPath = '';
     currentSha = '';
@@ -2862,6 +2865,8 @@ async function githubFetch(path, options = {}, requireAuth = false) {
   }
 
 function persistLocalAutosave() {
+  window.clearTimeout(autosaveTimer);
+  autosaveTimer = 0;
   if (!dirty) return false;
   try {
     localStorage.setItem(localKey(), JSON.stringify(getState()));
@@ -2887,17 +2892,23 @@ function scheduleAutosave() {
       const raw = localStorage.getItem(key);
       if (!raw) return false;
       const saved = JSON.parse(raw);
-      if (remoteState && saved.currentSha !== remoteState.currentSha) return false;
-      const hasWork = (saved.title || saved.body || '').trim();
+      if (!saved || (remoteState && saved.currentPath !== remoteState.currentPath)) return false;
+      const hasWork = [saved.title, saved.body, saved.description, saved.imagePath].some(value => String(value || '').trim());
       if (!hasWork) return false;
+      const stale = Boolean(remoteState && saved.currentSha !== remoteState.currentSha);
 
-      const repaired = repairSavedHtmlVisualState(saved, remoteState);
+      // Preserve the original revision identity. Never repair against a different
+      // remote revision or silently rebase a local draft onto the new SHA.
+      const repaired = repairSavedHtmlVisualState(saved, stale ? null : remoteState);
+      if (stale && remoteState.currentPublished) repaired.state.currentPublished = true;
       applyState(repaired.state, { remote: Boolean(remoteState) });
       dirty = true;
       showEditor();
-      setSaveState(repaired.recovered ? 'Local changes restored · visuals repaired' : 'Local changes restored');
+      setSaveState(stale ? 'Unsaved local changes • newer GitHub version exists' : repaired.recovered ? 'Local changes restored · visuals repaired' : 'Local changes restored');
 
-      if (repaired.unresolved) {
+      if (stale) {
+        showToast('Recovered your local draft from an older GitHub version. Saving requires conflict review. Download or copy the draft to compare.' + (repaired.unresolved ? ' Some graphics still need recovery.' : ''), 10000);
+      } else if (repaired.unresolved) {
         showToast(
           `Restored local changes. ${repaired.recovered ? repaired.recovered + ' visual' + (repaired.recovered === 1 ? '' : 's') + ' repaired. ' : ''}` +
           `${repaired.unresolved} local visual${repaired.unresolved === 1 ? '' : 's'} still need recovery.`,
@@ -2916,8 +2927,7 @@ function scheduleAutosave() {
     if (writerSaveNavigationBlocked()) return false;
     if (dirty) {
       if (!window.confirm('Start a new article and leave the current unsaved changes?')) return false;
-      persistLocalAutosave();
-      dirty = false;
+      if (!preserveDraftBeforeNavigation()) return false;
     }
     const existingLocal = readLocalNewDraft();
     if (existingLocal && !allowExistingLocal) {
@@ -2925,6 +2935,8 @@ function scheduleAutosave() {
       showLibrary({ updateRoute: true });
       return false;
     }
+    writerNavigationEpoch++;
+    dirty = false;
     saveWriterPositionNow();
     clearWriterPositionFor('new');
     clearLocalFeaturedPreview();
@@ -3064,7 +3076,9 @@ function scheduleAutosave() {
       // Only merge local metadata into the normal card when it was based on the
       // exact GitHub revision represented by this Library entry. A SHA mismatch
       // is a real remote/local conflict and must not silently masquerade as fresh.
-      if (entry.sha && saved.currentSha !== entry.sha) return null;
+      // A stale recovery remains visible in the library, but its metadata must
+      // not replace the current remote metadata.
+      if (entry.sha && saved.currentSha !== entry.sha) return { ...saved, staleRecovery: true };
       const hasWork = [
         saved.title,
         saved.body,
@@ -3080,6 +3094,7 @@ function scheduleAutosave() {
   function libraryDisplayEntry(entry) {
     const local = localAutosaveForEntry(entry);
     if (!local) return { ...entry, hasLocalChanges: false };
+    if (local.staleRecovery) return { ...entry, hasLocalChanges: true, staleRecovery: true, localSavedAt: local.savedAt || 0 };
 
     const localTags = Array.isArray(local.tags)
       ? local.tags
@@ -3314,7 +3329,7 @@ function scheduleAutosave() {
       const status = entry.status || 'unknown';
       const statusText = status === 'scheduled' ? `Scheduled ${formatDateTime(entry.publishAt)}` : status === 'published' ? 'Published' : status === 'draft' ? 'Draft' : 'Loading';
       const remoteEdited = entry.editedAt ? `Edited ${formatDateTime(entry.editedAt)}` : entry.date ? `Dated ${formatDate(entry.date)}` : '';
-      const localEdited = entry.hasLocalChanges && entry.localSavedAt
+      const localEdited = entry.staleRecovery ? 'Local recovery • newer GitHub version exists' : entry.hasLocalChanges && entry.localSavedAt
         ? `Local changes ${new Date(entry.localSavedAt).toLocaleString([], { dateStyle:'medium', timeStyle:'short' })}`
         : entry.hasLocalChanges ? 'Local changes not yet saved to GitHub' : '';
       const edited = localEdited || remoteEdited;
@@ -3333,15 +3348,12 @@ function scheduleAutosave() {
     libraryList.innerHTML = localDraftCard + remoteCards;
   }
 
-  async function loadArticle(path, { force = false } = {}) {
+  async function loadArticle(path, { force = false, discardLocal = false } = {}) {
     if (writerSaveNavigationBlocked()) return false;
-    if (!force && dirty) {
-      if (!window.confirm('Open another article and leave the current unsaved changes?')) return;
-      persistLocalAutosave();
-      dirty = false;
-    }
+    if (!force && dirty && !window.confirm('Open another article and leave the current unsaved changes?')) return false;
+    if (!preserveDraftBeforeNavigation()) return false;
+    const navigation = ++writerNavigationEpoch;
     saveWriterPositionNow();
-    clearLocalFeaturedPreview();
     setSaveState('Loading…');
     try {
       const data = await githubFetch(`/contents/${encodeURIComponent(path).replace(/%2F/g,'/')}?ref=main`);
@@ -3352,16 +3364,31 @@ function scheduleAutosave() {
         if (!privateData?.post?.body_markdown) throw new Error('The private article could not be loaded.');
         state.body = privateData.post.body_markdown;
       }
+      // The user may have typed or selected another article while fetching.
+      if (navigation !== writerNavigationEpoch || writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
+      if (discardLocal) {
+        // Only the explicitly confirmed conflict-reload action discards this key,
+        // and only after a successful remote fetch.
+        localStorage.removeItem(`matlock-writer:${path}`);
+      }
+      clearLocalFeaturedPreview();
       applyState(state, { remote: true });
-      const restored = maybeRestoreLocal(`matlock-writer:${path}`, state);
+      const restored = !discardLocal && maybeRestoreLocal(`matlock-writer:${path}`, state);
       if (!restored) dirty = false;
       showEditor({ route: 'article', path });
       if ((state.body || '').trim() || state.title) setArticleDetailsOpen(false);
       if (!restored) {
         setSaveState(currentPublished ? 'Published article' : fields.publishAt.value ? 'Scheduled article' : 'Draft article');
       }
-      showToast(restored ? 'Article loaded with local changes.' : 'Article loaded.');
+      if (!restored) {
+        setLocalStatus('Local autosave ready', 'ready');
+        showToast('Article loaded.');
+      } else {
+        const recovered = persistLocalAutosave();
+        if (!recovered) setLocalStatus('Local autosave unavailable — download or copy your draft', 'error');
+      }
     } catch (error) {
+      if (navigation !== writerNavigationEpoch) return false;
       setSaveState('Load failed');
       showToast(`Could not load article: ${error.message}`, 5000);
     }
@@ -3369,19 +3396,22 @@ function scheduleAutosave() {
 
   async function duplicateArticle(path) {
     if (writerSaveNavigationBlocked()) return false;
-    if (dirty) {
-      if (!window.confirm('Duplicate another article and leave the current unsaved changes?')) return;
-      persistLocalAutosave();
-      dirty = false;
-    }
+    if (dirty && !window.confirm('Duplicate another article and leave the current unsaved changes?')) return false;
+    if (!preserveDraftBeforeNavigation()) return false;
     if (readLocalNewDraft()) {
       showToast('A browser-only draft already exists. Resume or discard it before duplicating another article.', 6000);
       return;
     }
-    clearLocalFeaturedPreview();
+    const navigation = ++writerNavigationEpoch;
     try {
       const data = await githubFetch(`/contents/${encodeURIComponent(path).replace(/%2F/g,'/')}?ref=main`);
       const state = stateFromFile(decodeBase64(data.content), path, data.sha);
+      if (navigation !== writerNavigationEpoch || writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
+      if (readLocalNewDraft()) {
+        showToast('A browser-only draft already exists. Resume or discard it before duplicating another article.', 6000);
+        return false;
+      }
+      clearLocalFeaturedPreview();
       state.title = `${state.title} — Copy`;
       state.filename = `${today()}-${slugify(state.title.replace(/— Copy$/, '').trim())}-copy.md`;
       state.publishAt = '';
@@ -3399,10 +3429,9 @@ function scheduleAutosave() {
       setArticleDetailsOpen(true);
       showEditor({ route: 'new' });
       dirty = true;
-      persistLocalAutosave();
-      setSaveState('Duplicated • local draft');
-      setLocalStatus('Saved locally', 'saved');
-      showToast('Article duplicated into a local draft.');
+      const recovered = persistLocalAutosave();
+      setSaveState(recovered ? 'Duplicated • local draft' : 'Unsaved copy • local recovery unavailable');
+      showToast(recovered ? 'Article duplicated into a local draft.' : 'Article duplicated in the editor. Local recovery is unavailable; save or download it.', 6000);
     } catch (error) {
       showToast(`Could not duplicate article: ${error.message}`, 5000);
     }
@@ -7468,16 +7497,10 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   }
 
   function showMediaLibrary({ updateRoute = true, replaceRoute = false } = {}) {
-    if (writerSaveNavigationBlocked()) return false;
-    if (dirty) {
-      persistLocalAutosave();
-      dirty = false;
-    }
-    app.dataset.writerScreen = 'media';
-    libraryView.hidden = true;
-    editorView.hidden = true;
-    mediaLibraryView.hidden = false;
-    setPublishingControls(Boolean(githubCredential));
+    if (writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
+    writerNavigationEpoch++;
+    dirty = false;
+    setWriterScreen('media');
     setSaveState('Media');
     setDocumentStatus('Media library');
     setLocalStatus('Uploads and article usage', 'ready');
@@ -7656,6 +7679,16 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       const id=event.detail?.token?.match(/#([A-Za-z0-9_-]+)\]$/)?.[1];
       if(crepeSession && id && !openStructuredBlockById(id))showToast('Graphic could not be opened.');
     });
+    // All uploads belong to Writer's existing durable media workflow.
+    // Block file pastes/drops before Milkdown or the outer dropzone consumes them.
+    for (const type of ['paste','drop']) {
+      crepeRoot.addEventListener(type,event=>{
+        const transfer=event.clipboardData || event.dataTransfer;
+        if (!crepeSession || !transfer || (!transfer.files?.length && ![...(transfer.items || [])].some(item=>item.kind==='file'))) return;
+        event.preventDefault(); event.stopImmediatePropagation();
+        showToast('Switch to Markdown editor to upload images or videos.');
+      },true);
+    }
     // Existing cursor-based insertion tools must not use the hidden source caret.
     app.addEventListener('click',event=>{
       if(crepeSession && event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete]')) {
@@ -8147,8 +8180,9 @@ Object.values(fields).forEach(el => {
   });
 
   app.querySelector('[data-conflict-reload]').addEventListener('click', () => {
+    if (!window.confirm('Replace your local changes with the newer GitHub copy? Cancel to copy or download your current draft first.')) return;
     conflictDialog.close();
-    loadArticle(currentPath, { force: true });
+    loadArticle(currentPath, { force: true, discardLocal: true });
   });
   app.querySelector('[data-conflict-overwrite]').addEventListener('click', () => {
     conflictDialog.close();
@@ -8335,9 +8369,9 @@ window.addEventListener('matlock-writer:auth-expired', () => setPublishingContro
     const wantsNew = params.get('new') === '1';
     const wantsMedia = params.get('media') === '1';
 
-    if (fromPopState && dirty) {
-      persistLocalAutosave();
-      dirty = false;
+    if (fromPopState && !preserveDraftBeforeNavigation()) {
+      setWriterRoute(currentPath ? 'article' : 'new', { path: currentPath, replace: true });
+      return;
     }
 
     if (path && /^_posts\/.+\.md$/i.test(path)) {
