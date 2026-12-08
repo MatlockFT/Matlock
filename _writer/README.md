@@ -65,3 +65,5 @@ Visual file paste and drop use the same durable image/video upload paths as the 
 Custom HTML visuals use the existing HTML dialog and canonical graphic token/payload records in visual mode, including label edits, removal, undo/redo and recovery. Custom HTML previews are isolated in a script-disabled, network-restricted sandbox; the existing publication Preview shows the full layout. No new saved format is introduced.
 
 Link and Source dialogs now use the actual visual selection or caret within one text block, including existing-link editing. Native link marks and the existing Markdown serializer retain surrounding blocks. Invalid URLs or stale and unsupported selections fail without modifying the article. Undo and recovery use existing editor history and local drafts.
+
+Fights uses the existing canonical matchup scanner and verified visual block positions for text navigation, existing graphics and missing Tale/Stats/Pick placement. Picks / Results edits the existing pick configurations as one native history transaction; unchanged rows are not rebuilt. Both managers reject a stale article snapshot. No separate fight or result records are stored.

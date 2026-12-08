@@ -2,7 +2,7 @@
 .writer-crepe-note{display:none}
 [data-crepe-active="true"] .writer-html-block-rail,
 [data-crepe-active="true"] .writer-toolbar-group:not(.writer-toolbar-rich) button:not([data-tool="link"]):not([data-tool="citation"]),
-[data-crepe-active="true"] .writer-toolbar-rich button:not([data-tool="tale"]):not([data-tool="stats"]):not([data-tool="prediction"]):not([data-tool="image"]):not([data-tool="video"]):not([data-tool="youtube"]):not([data-tool="x"]):not([data-tool="html"]){display:none!important}
+[data-crepe-active="true"] .writer-toolbar-rich button:not([data-tool="tale"]):not([data-tool="stats"]):not([data-tool="prediction"]):not([data-tool="image"]):not([data-tool="video"]):not([data-tool="youtube"]):not([data-tool="x"]):not([data-tool="html"]):not([data-tool="matchups"]):not([data-tool="picks-manager"]){display:none!important}
 [data-crepe-active="true"] .writer-toolbar-rich{border-left:0;padding-left:0}
 [data-crepe-active="true"] .writer-crepe-note{display:block;color:#aaa;font-size:.72rem;margin:.25rem 0}
 .writer-crepe-root{height:100%;min-height:320px;max-height:72vh;overflow:auto;background:#fff;color:#161616;border-radius:8px}
