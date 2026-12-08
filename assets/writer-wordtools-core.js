@@ -567,6 +567,12 @@
 
   function toggleOutline() {
     const open = outlinePanel.hidden;
+    // The floating controls menu sits above the outline header. Dismiss it
+    // when using the visual outline so its Close button remains clickable.
+    if(app.dataset.crepeActive==='true'){
+      const menu=outlineButton.closest('[data-writer-mode-more]');
+      if(menu)menu.open=false;
+    }
     outlinePanel.hidden = !open;
     outlineButton.setAttribute('aria-pressed', String(open));
     if (open) {

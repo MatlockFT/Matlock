@@ -1,5 +1,5 @@
 (() => {
-  const version = '20261208-visual-outline';
+  const version = '20261208-visual-outline2';
   const head = document.head;
 
   function loadStyle(href) {

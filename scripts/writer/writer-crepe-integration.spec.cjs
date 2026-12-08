@@ -1145,6 +1145,7 @@ test('default visual outline uses actual heading positions and selection counts 
  const modeMore=page.locator('[data-writer-mode-more]');
  if(!(await modeMore.evaluate(el=>el.open)))await modeMore.locator(':scope > summary').click();
  await page.locator('[data-wordtool="outline"]').click();
+ await expect(modeMore).not.toHaveAttribute('open','');
  const outline=page.locator('[data-wordtools-outline]'),items=outline.locator('[data-wordtools-outline-offset]');
  await expect(outline).toBeVisible();
  await expect(items).toHaveCount(4);
