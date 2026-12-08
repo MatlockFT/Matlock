@@ -280,3 +280,53 @@ test('structured graphic edits preserve blank lines and untouched historical fig
  const recovered=await page.locator('[data-preview-content] section[data-writer-block="tale"]').evaluate(el=>JSON.parse(decodeURIComponent(el.dataset.writerConfig)));
  expect(recovered).toEqual(expected);
 });
+
+
+test('editing a graphic then inserting another never replaces the selected visual', async({page})=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const article=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8');
+ const sample=article.match(/<section class="article-html-visual" data-writer-block="tale" data-writer-config="[^"]+">[\s\S]*?<\/section>/)?.[0];
+ expect(sample).toBeTruthy();
+ await page.evaluate(body=>localStorage.setItem('matlock-writer:new',JSON.stringify({
+  title:'Graphic insertion QA',body:'Opening.\n\n'+body+'\n\nClosing.\n',htmlBlocks:[],currentPath:'',currentSha:'',filename:'2026-12-07-insertion-qa.md',currentPublished:false,savedAt:Date.now()
+ })),sample);
+ await page.reload();
+ const editor=page.locator('#writer-body');
+ const before=await editor.inputValue();
+ const token=before.match(/^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\]$/m)[0];
+ const id=token.match(/#([A-Za-z0-9_-]+)\]$/)[1];
+ const original=page.locator('[data-preview-content] section[data-writer-block="tale"][data-writer-html-block-id="'+id+'"]');
+ await expect(original).toBeVisible();
+ await page.locator('[data-html-block-panel-toggle]').click();
+ await page.locator('[data-html-block-edit="'+id+'"]').click();
+ const dialog=page.locator('[data-tale-dialog]');
+ await expect(dialog).toBeVisible();
+ await dialog.locator('[data-tale-division="a"]').fill('Regression division');
+ await dialog.locator('[data-tale-insert]').click();
+ await expect(dialog).toBeHidden();
+ const edited=await original.getAttribute('data-writer-config');
+ expect(decodeURIComponent(edited)).toContain('Regression division');
+ expect(await editor.inputValue()).toBe(before);
+ const selection=await editor.evaluate(el=>({start:el.selectionStart,end:el.selectionEnd}));
+ expect(selection.start).toBe(selection.end);
+ expect(selection.start).toBeGreaterThan(before.indexOf(token)+token.length);
+ // Explicitly select the token again to verify that toolbar insertion is
+ // safe even when the user has intentionally selected an existing graphic.
+ await editor.evaluate((el,token)=>{el.focus();const at=el.value.indexOf(token);el.setSelectionRange(at,at+token.length)},token);
+ await page.locator('[data-tool="html"]').click();
+ await expect(page.locator('[data-html-dialog-title]')).toHaveText('Insert HTML visual');
+ await page.locator('[data-html-label]').fill('New independent graphic');
+ await page.locator('[data-html-code]').fill('<div>Independent graphic content.</div>');
+ await page.locator('[data-html-insert]').click();
+ await expect(original).toHaveAttribute('data-writer-config',edited);
+ await expect(page.locator('[data-preview-content]')).toContainText('Independent graphic content.');
+ const after=await editor.inputValue();
+ expect(after.match(/^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\]$/gm)).toHaveLength(2);
+ expect(after).toContain(token);
+ expect(after).toContain('Opening.');
+ expect(after).toContain('Closing.');
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).body)).toBe(after);
+ await page.reload();
+ await expect(original).toHaveAttribute('data-writer-config',edited);
+ await expect(editor).toHaveValue(after);
+});

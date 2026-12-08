@@ -38,8 +38,18 @@ function insertQuoteBlock() {
 }
 
 function insertBlock(text, { preserveScroll = false } = {}) {
-  const start = bodyEditor.selectionStart;
-  const end = bodyEditor.selectionEnd;
+  let start = bodyEditor.selectionStart;
+  let end = bodyEditor.selectionEnd;
+  // Rich-block insertion must not destroy a selected or partially selected
+  // visual token. Explicit graphic editing/deletion owns that operation.
+  const touched = htmlVisualTokenRefs(bodyEditor.value).filter(ref =>
+    start <= ref.index + ref.token.length && end >= ref.index);
+  if (touched.length) {
+    const last = touched[touched.length - 1];
+    const after = last.index + last.token.length;
+    const nextLine = bodyEditor.value.indexOf('\n', after);
+    start = end = nextLine === -1 ? after : nextLine + 1;
+  }
   const editorScrollTop = bodyEditor.scrollTop;
   const editorScrollLeft = bodyEditor.scrollLeft;
   const before = bodyEditor.value.slice(0, start);
