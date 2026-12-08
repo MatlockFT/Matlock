@@ -6044,14 +6044,25 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     return false;
   }
 
+  function validWriterLinkUrl(url) {
+    if(!/^https?:\/\//i.test(url)&&!url.startsWith('/'))return false;
+    if(/[\s\\\u0000-\u001f\u007f]/.test(url))return false;
+    try{return /^https?:$/.test(new URL(url,location.origin).protocol);}
+    catch{return false;}
+  }
   function openTool(type) {
     if ((crepeStructuredTools.has(type) || crepeMediaTools.has(type)) && !prepareCrepeInsertion(type)) return;
     if (type === 'link' || type === 'citation') {
       linkMode = type;
       const dialog = app.querySelector('[data-link-dialog]');
       dialog.querySelector('[data-link-dialog-title]').textContent = type === 'citation' ? 'Add source' : 'Add link';
-      dialog.querySelector('[data-link-label]').value = bodyEditor.value.slice(bodyEditor.selectionStart, bodyEditor.selectionEnd) || (type === 'citation' ? 'Source' : '');
-      dialog.querySelector('[data-link-url]').value = '';
+      let selection;
+      if(crepeSession){
+        selection=prepareCrepeLinkDialog();
+        if(!selection)return;
+      }
+      dialog.querySelector('[data-link-label]').value = (selection?selection.label:bodyEditor.value.slice(bodyEditor.selectionStart,bodyEditor.selectionEnd)) || (type === 'citation' ? 'Source' : '');
+      dialog.querySelector('[data-link-url]').value = selection?.url || '';
       dialog.showModal();
       dialog.querySelector('[data-link-url]').focus();
       return;
@@ -7657,6 +7668,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   let crepeSession = null, crepeLoading = false, crepeGeneration = 0, crepeDialogWrite = false;
   let pendingCrepeInsertion = null;
   let pendingCrepeHtmlEdit = null;
+  let pendingCrepeLink = null;
   let pendingCrepeMediaEdit = null;
   const CREPE_MODE_KEY='matlock-writer:editor-mode';
   let preferredEditorMode='visual';
@@ -7690,6 +7702,31 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   app.addEventListener('close',()=>window.requestAnimationFrame(maybeEnterDefaultCrepe),true);
   const crepeStructuredTools = new Set(['tale','stats','prediction','html']);
   const crepeMediaTools = new Set(['image','video','youtube','x']);
+  const crepeLinkTools = new Set(['link','citation']);
+  function prepareCrepeLinkDialog(){
+    pendingCrepeLink=null;
+    const session=crepeSession;
+    guardCrepeHost();
+    if(!session||session!==crepeSession)return null;
+    try{
+      const plan=session.api.prepareLink();
+      pendingCrepeLink={session,plan};
+      return plan;
+    }catch(error){showToast(error.message,6500);return null;}
+  }
+  function commitCrepeLink(label,url){
+    const pending=pendingCrepeLink,session=crepeSession;
+    if(!pending||!session||pending.session!==session||
+       !equalCrepeState(canonicalCrepeState(),session.state)){
+      showToast('The article changed. Reopen the link dialog.',6500);return false;
+    }
+    try{
+      const next=session.api.applyLink(pending.plan,label,url);
+      if(!equalCrepeState(canonicalCrepeState(),next))throw new Error('Link did not synchronize.');
+      pendingCrepeLink=null;
+      updatePreview();scheduleAutosave();return true;
+    }catch(error){console.error('Visual link:',error);showToast(error.message,6500);return false;}
+  }
   function prepareCrepeInsertion(type,coords) {
     pendingCrepeInsertion = null;
     if (!crepeSession) return true;
@@ -7903,6 +7940,11 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     pendingDefaultCrepe=false;
     pendingCrepeMediaEdit=null;
     if(crepeMediaEditDialog?.open)crepeMediaEditDialog.close();
+    if(pendingCrepeLink){
+      pendingCrepeLink=null;
+      const dialog=app.querySelector('[data-link-dialog]');
+      if(dialog?.open)dialog.close();
+    }
     if(pendingCrepeHtmlEdit||pendingCrepeInsertion?.type==='html'){
       pendingCrepeHtmlEdit=null;pendingCrepeInsertion=null;editingHtmlBlockId='';
       const dialog=app.querySelector('[data-html-dialog]');
@@ -8053,23 +8095,27 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         void insertVisualTransfer(files,type,coords).catch(error=>showToast(error.message,6500));
       },true);
     }
-    // Only the existing structured tools are integrated at this stage.
+    // Preserve the visual selection while opening the existing link dialog.
+    app.addEventListener('mousedown',event=>{
+      if(crepeSession&&crepeLinkTools.has(event.target.closest('[data-tool]')?.dataset.tool))event.preventDefault();
+    },true);
     // Other cursor-based tools must not use the hidden source caret.
     app.addEventListener('click',event=>{
       const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete],[data-wordtool],[data-wordtools-outline-offset]');
       const layoutTool=control && ['focus','fullscreen'].includes(control.dataset.wordtool);
       if(!crepeSession && control && !layoutTool) keepCurrentMarkdown();
-      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool)) {
+      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool) && !crepeLinkTools.has(control.dataset.tool)) {
         event.stopImmediatePropagation(); event.preventDefault();
         showToast('Switch to Markdown editor to use this insertion tool.');
       }
     },true);
-    for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]','[data-image-dialog]','[data-video-dialog]','[data-youtube-dialog]','[data-x-dialog]','[data-html-dialog]']) {
+    for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]','[data-image-dialog]','[data-video-dialog]','[data-youtube-dialog]','[data-x-dialog]','[data-html-dialog]','[data-link-dialog]']) {
       const dialog=app.querySelector(selector);
       dialog?.addEventListener('close',()=>{
         if(!dialog.open){
           pendingCrepeInsertion=null;
           if(selector==='[data-html-dialog]')pendingCrepeHtmlEdit=null;
+          if(selector==='[data-link-dialog]')pendingCrepeLink=null;
         }
       });
     }
@@ -8199,9 +8245,14 @@ Object.values(fields).forEach(el => {
     const dialog = app.querySelector('[data-link-dialog]');
     const label = dialog.querySelector('[data-link-label]').value.trim() || (linkMode === 'citation' ? 'Source' : 'link');
     const url = dialog.querySelector('[data-link-url]').value.trim();
-    if (!/^https?:\/\//i.test(url) && !url.startsWith('/')) { showToast('Enter a valid URL.'); return; }
-    insertAtCursor('[', `](${url})`, label);
-    dialog.close();
+    if (!validWriterLinkUrl(url)) { showToast('Enter a valid URL.'); return; }
+    if(crepeSession||pendingCrepeLink){
+      if(!commitCrepeLink(label,url))return;
+      dialog.close();crepeSession?.api.focus();
+    }else{
+      insertAtCursor('[', `](${url})`, label);
+      dialog.close();
+    }
   });
 
   app.querySelector('[data-video-history-select]')?.addEventListener('change', event => {

@@ -1,7 +1,7 @@
 [data-writer-crepe-root][hidden],[data-writer-crepe-toggle][hidden],#writer-body[hidden]{display:none!important}
 .writer-crepe-note{display:none}
 [data-crepe-active="true"] .writer-html-block-rail,
-[data-crepe-active="true"] .writer-toolbar-group:not(.writer-toolbar-rich),
+[data-crepe-active="true"] .writer-toolbar-group:not(.writer-toolbar-rich) button:not([data-tool="link"]):not([data-tool="citation"]),
 [data-crepe-active="true"] .writer-toolbar-rich button:not([data-tool="tale"]):not([data-tool="stats"]):not([data-tool="prediction"]):not([data-tool="image"]):not([data-tool="video"]):not([data-tool="youtube"]):not([data-tool="x"]):not([data-tool="html"]){display:none!important}
 [data-crepe-active="true"] .writer-toolbar-rich{border-left:0;padding-left:0}
 [data-crepe-active="true"] .writer-crepe-note{display:block;color:#aaa;font-size:.72rem;margin:.25rem 0}
