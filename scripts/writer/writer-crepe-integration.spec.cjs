@@ -25,7 +25,7 @@ test.beforeEach(async({page},testInfo)=>{
  },body);
 });
 async function openVisual(page){
- await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await page.goto(fixture.origin+'/write/?new=1');
  await expect(page.locator('[data-editor-view]')).toBeVisible();
  const before=await page.locator('#writer-body').inputValue();
  await page.locator('[data-writer-crepe-toggle]').click();
@@ -71,7 +71,7 @@ test('existing Tale dialog updates visual state and undo restores the canonical 
 });
 test('failed asset load retains exact source',async({page})=>{
  await page.route('**/assets/writer-crepe/editor.js',route=>route.abort());
- await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await page.goto(fixture.origin+'/write/?new=1');
  await expect(page.locator('[data-editor-view]')).toBeVisible();
  const before=await page.locator('#writer-body').inputValue();
  await page.locator('[data-writer-crepe-toggle]').click();
@@ -91,7 +91,7 @@ test('immediate visual edit uses existing Writer save',async({page})=>{
   if(url.pathname.endsWith('/_posts'))return route.fulfill({status:200,headers,body:'[]'});
   return route.fulfill({status:404,headers,body:'{"message":"Not Found"}'});
  });
- await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await page.goto(fixture.origin+'/write/?new=1');
  await page.click('[data-github-connect]');
  await page.locator('.writer-token-fallback').evaluate(el=>el.open=true);
  await page.fill('[data-github-token]','github_pat_qa_fake');
@@ -114,7 +114,7 @@ test('immediate visual edit uses existing Writer save',async({page})=>{
 test('full UFC 335 article retains all 39 graphic identities and mobile layout',async({page})=>{
  test.setTimeout(90000);
  expect(sections).toHaveLength(39);
- await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await page.goto(fixture.origin+'/write/?new=1');
  await expect(page.locator('[data-editor-view]')).toBeVisible();
  const source=page.locator('#writer-body');
  const before=await source.inputValue();
@@ -158,13 +158,14 @@ test('ordinary Writer does not load the optional editor assets',async({page})=>{
  page.on('request',r=>{if(r.url().includes('/assets/writer-crepe/'))loaded.push(r.url())});
  await page.goto(fixture.origin+'/write/?new=1');
  await expect(page.locator('#writer-body')).toBeVisible();
- await expect(page.locator('[data-writer-crepe-toggle]')).toBeHidden();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toHaveAttribute('aria-pressed','false');
  await page.locator('#writer-body').fill('Normal Writer remains available.');
  expect(loaded).toEqual([]);
 });
 test('missing editor stylesheet keeps the exact Markdown accessible',async({page})=>{
  await page.route('**/assets/writer-crepe/editor.css',route=>route.abort());
- await page.goto(fixture.origin+'/write/?new=1&crepe=1');
+ await page.goto(fixture.origin+'/write/?new=1');
  await expect(page.locator('[data-editor-view]')).toBeVisible();
  const before=await page.locator('#writer-body').inputValue();
  await page.locator('[data-writer-crepe-toggle]').click();
@@ -209,4 +210,40 @@ test('visual edits stay in the editor when local storage is unavailable',async({
  await page.locator('[data-writer-crepe-toggle]').click();
  await expect(page.locator('#writer-body')).toBeVisible();
  await expect(page.locator('#writer-body')).toHaveValue(after);
+});
+
+
+test('visual editor is discoverable after ordinary library navigation and reload',async({page})=>{
+ const loaded=[];
+ page.on('request',r=>{if(r.url().includes('/assets/writer-crepe/'))loaded.push(r.url())});
+ // The library normally fetches the article list; a blocked network request
+ // replaces the local-draft card with an error message. Serve the same
+ // successful empty listing used for an isolated, signed-out Writer test.
+ await page.route('https://api.github.com/**',route=>{
+  const url=new URL(route.request().url());
+  const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization,content-type,accept,x-github-api-version','access-control-allow-methods':'GET,OPTIONS'};
+  if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+  if(url.pathname.endsWith('/contents/_posts'))return route.fulfill({status:200,headers,body:'[]'});
+  return route.fulfill({status:404,headers,body:'{"message":"Not Found"}'});
+ });
+ await page.goto(fixture.origin+'/write/');
+ await expect(page.locator('[data-library-view]')).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeHidden();
+ await expect(page.locator('[data-library-resume-local]')).toBeVisible();
+ await page.locator('[data-library-resume-local]').click();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeVisible();
+ expect(new URL(page.url()).searchParams.has('crepe')).toBe(false);
+ expect(loaded).toEqual([]);
+ await page.reload();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('[data-writer-crepe-toggle]')).toBeVisible();
+ expect(loaded).toEqual([]);
+ const before=await page.locator('#writer-body').inputValue();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('[data-writer-crepe-root] .ProseMirror')).toBeVisible({timeout:30000});
+ expect(await page.locator('#writer-body').inputValue()).toBe(before);
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(page.locator('#writer-body')).toBeVisible();
+ await expect(page.locator('#writer-body')).toHaveValue(before);
 });

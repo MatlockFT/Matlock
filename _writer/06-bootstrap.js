@@ -161,7 +161,9 @@
       crepeLoading=false;crepeToggle.disabled=false;
     }
   }
-  if (crepeToggle && crepeRoot && new URLSearchParams(location.search).get('crepe')==='1') {
+  // Expose the optional editor in every normal Writer route. Loading it
+  // still requires an explicit click, so Markdown remains the default.
+  if (crepeToggle && crepeRoot) {
     crepeToggle.hidden=false;
     crepeToggle.addEventListener('click',()=>crepeSession?leaveCrepe():void enterCrepe());
     crepeRoot.addEventListener('writer-crepe:edit',event=>{
