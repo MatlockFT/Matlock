@@ -53,3 +53,5 @@ Visual mode now exposes the existing Tale of the Tape, Stats and Pick toolbar co
 Article details are one full-width collapsible panel above Write, Split and Preview. The visual editor has an independent persisted light/dark preference (`matlock-writer:crepe-theme`), defaulting to dark; preview theme and existing view preferences stay independent.
 
 Visual mode hides source-only tools until integrated. Preview controls appear in Split/Preview; preview theme and visual editor theme remain independent. No article source or backend change is required.
+
+Visual editing recognizes the existing raw inline image/video figures, YouTube embeds and X link markup as movable media nodes. The same canonical HTML/Markdown is exported; no media token or separate record is saved. The existing media dialogs and durable upload routines insert through the verified visual block anchor. A stale or canceled upload cannot target another article; uploaded files remain recoverable via the media library/upload manager. YouTube/X use safe link cards in the editor and actual embeds in Preview. Preview media layout controls, paste/drop and source-only tools remain in Markdown mode.

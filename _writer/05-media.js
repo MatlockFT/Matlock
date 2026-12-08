@@ -239,7 +239,7 @@
     const record = videoDiagnosticSelected();
     if (!record || !/^https:\/\/github\.com\/MatlockFT\/Matlock\/releases\/download\//.test(record.url || '')) return;
     if (bodyEditor.value.includes(record.url)) { showToast('This video is already in the editor.'); return; }
-    insertBlock(inlineVideoMarkup(record.url));
+    if(!placeWriterMedia('video',inlineVideoMarkup(record.url)))return;
     updateVideoDiagnostic(record.id, { stage: 'placed', detail: 'Recovered video inserted. Save the article.' });
     showToast('Recovered video placed. Save the article to keep it.');
   }
@@ -811,7 +811,7 @@
     return url;
   }
 
-  async function insertInlineVideo(file, caption = '') {
+  async function insertInlineVideo(file, caption = '', {place=null} = {}) {
     if (!githubCredential) {
       showToast('Connect GitHub before uploading a video, then try again.', 6000);
       if (!connectDialog.open) connectDialog.showModal();
@@ -825,8 +825,8 @@
       return '';
     }
 
-    const token = `<!-- WRITER_VIDEO_UPLOAD_${Date.now()} -->`;
-    insertBlock(token);
+    const token = place ? '' : `<!-- WRITER_VIDEO_UPLOAD_${Date.now()} -->`;
+    if(token)insertBlock(token);
     videoUploadInFlight = true;
     setPublishingControls(Boolean(githubCredential));
     clearVideoUploadProgress();
@@ -836,14 +836,20 @@
       const url = await uploadVideoAsset(file);
       updateVideoDiagnostic(activeVideoDiagnosticId, { stage: 'complete', detail: 'GitHub confirmed the published asset.', url, transferPercent: 100 });
       setVideoUploadProgress(100, 'Upload complete · placing video…');
-      if (replaceUploadToken(token, inlineVideoMarkup(url, caption))) {
+      const markup=inlineVideoMarkup(url,caption);
+      const placed=place?place(markup):replaceUploadToken(token,markup);
+      if (placed) {
         updateVideoDiagnostic(activeVideoDiagnosticId, { stage: 'placed', detail: 'Video inserted into the editor. Save the article.' });
         showToast('Video uploaded to GitHub Releases and placed.');
+      }
+      if(place&&!placed){
+        showToast('Video uploaded to GitHub but not placed. Use the upload manager to recover it.',8000);
+        return '';
       }
       scheduleAutosave();
       return url;
     } catch (error) {
-      replaceUploadToken(token, '');
+      if(token)replaceUploadToken(token, '');
       updateVideoDiagnostic(activeVideoDiagnosticId, {
         stage: 'error', error: error.message, detail: error.message,
         httpStatus: error.status || null,
@@ -1038,15 +1044,26 @@
     }
   }
 
-  async function insertInlineImage(file, alt = '', options = {}) {
+  async function insertInlineImage(file, alt = '', options = {}, {place=null} = {}) {
+    if(place&&imageUploadInFlight){showToast('An image upload is already running.');return '';}
+    if(place){imageUploadInFlight=true;setPublishingControls(Boolean(githubCredential));}
     try {
-      const path = await uploadAsset(file);
-      insertBlock(inlineImageMarkup(path, alt || file.name.replace(/\.[^.]+$/, ''), options));
+      const path=await uploadAsset(file);
+      const markup=inlineImageMarkup(path,alt||file.name.replace(/\.[^.]+$/,''),options);
+      if(place){
+        if(!place(markup)){
+          showToast('Image uploaded but not placed. Recover it from the media library or use '+path,9000);
+          return '';
+        }
+      }else insertBlock(markup);
       showToast('Image uploaded and placed.');
       return path;
-    } catch (error) {
-      showToast(`Image insert failed: ${error.message}`, 6000);
-      throw error;
+    } catch(error){
+      showToast('Image insert failed: '+error.message,6000);
+      if(!place)throw error;
+      return '';
+    } finally {
+      if(place){imageUploadInFlight=false;setPublishingControls(Boolean(githubCredential));}
     }
   }
 

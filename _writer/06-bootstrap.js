@@ -101,6 +101,7 @@
   bodyEditor.addEventListener('input',keepCurrentMarkdown);
   app.addEventListener('close',()=>window.requestAnimationFrame(maybeEnterDefaultCrepe),true);
   const crepeStructuredTools = new Set(['tale','stats','prediction']);
+  const crepeMediaTools = new Set(['image','video','youtube','x']);
   function prepareCrepeInsertion(type) {
     pendingCrepeInsertion = null;
     if (!crepeSession) return true;
@@ -149,6 +150,39 @@
       console.error('Visual graphic insertion',error);
       return false;
     }
+  }
+  function commitCrepeMedia(type,markup,pending=pendingCrepeInsertion) {
+    const session=crepeSession;
+    if(!pending||pending!==pendingCrepeInsertion||pending.session!==session||pending.type!==type||
+       !session||!equalCrepeState(canonicalCrepeState(),session.state)){
+      showToast('The article changed. Reopen the media tool to choose a new placement.',6500);return false;
+    }
+    const before=bodyEditor.value;
+    try{
+      const next=session.api.insertMedia(pending.anchor,markup,type);
+      if(!equalCrepeState(canonicalCrepeState(),next))throw new Error('Canonical media insertion mismatch.');
+      pendingCrepeInsertion=null;
+      updatePreview();scheduleAutosave();return true;
+    }catch(error){
+      if(bodyEditor.value!==before&&bodyEditor.value.includes(markup)){
+        pendingCrepeInsertion=null;
+        leaveCrepe('Media retained in Markdown. Visual mode closed to protect the article.');
+        return true;
+      }
+      showToast('Media not inserted. '+error.message,6500);
+      console.error('Visual media insertion',error);return false;
+    }
+  }
+  function placeWriterMedia(type,markup){
+    if(crepeSession||pendingCrepeInsertion?.type===type)return commitCrepeMedia(type,markup);
+    insertBlock(markup);return true;
+  }
+  // Capture the specific visual article and insertion point before a network
+  // upload. A delayed upload may not target a different article or dialog.
+  function visualMediaPlacement(type,dialog){
+    if(!crepeSession&&pendingCrepeInsertion?.type!==type)return null;
+    const pending=pendingCrepeInsertion;
+    return markup=>dialog.open&&commitCrepeMedia(type,markup,pending);
   }
   function canonicalCrepeState() {
     return {body: bodyEditor.value, blocks: htmlVisualTokenRefs(bodyEditor.value).map(ref => ({
@@ -301,12 +335,12 @@
       const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete],[data-wordtool],[data-wordtools-outline-offset]');
       const layoutTool=control && ['focus','fullscreen'].includes(control.dataset.wordtool);
       if(!crepeSession && control && !layoutTool) keepCurrentMarkdown();
-      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool)) {
+      if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool)) {
         event.stopImmediatePropagation(); event.preventDefault();
         showToast('Switch to Markdown editor to use this insertion tool.');
       }
     },true);
-    for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]']) {
+    for (const selector of ['[data-tale-dialog]','[data-stats-dialog]','[data-pick-dialog]','[data-image-dialog]','[data-video-dialog]','[data-youtube-dialog]','[data-x-dialog]']) {
       const dialog=app.querySelector(selector);
       dialog?.addEventListener('close',()=>{if(!dialog.open) pendingCrepeInsertion=null;});
     }
@@ -465,13 +499,12 @@ Object.values(fields).forEach(el => {
     try {
       let placed = false;
       if (file) {
-        placed = Boolean(await insertInlineVideo(file, caption));
+        placed = Boolean(await insertInlineVideo(file, caption, {place:visualMediaPlacement('video',dialog)}));
       } else if (url) {
         const markup = inlineVideoMarkup(url, caption);
         if (!markup) { showToast('Enter a valid direct video URL.'); return; }
-        insertBlock(markup);
-        showToast('Video placed.');
-        placed = true;
+        placed=placeWriterMedia('video',markup);
+        if(placed)showToast('Video placed.');
       } else {
         showToast('Choose a video or enter a direct video URL.');
         return;
@@ -494,7 +527,7 @@ Object.values(fields).forEach(el => {
     const id = youtubeId(dialog.querySelector('[data-youtube-url]').value.trim());
     if (!id) { showToast('I could not read that YouTube URL.'); return; }
     const title = dialog.querySelector('[data-youtube-title]').value.trim() || 'YouTube video';
-    insertBlock(`<div class="article-video-embed"><iframe src="https://www.youtube.com/embed/${id}" title="${title.replace(/"/g,'&quot;')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`);
+    if(!placeWriterMedia('youtube',`<div class="article-video-embed"><iframe src="https://www.youtube.com/embed/${id}" title="${title.replace(/"/g,'&quot;')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`))return;
     dialog.close();
   });
 
@@ -502,7 +535,7 @@ Object.values(fields).forEach(el => {
     const dialog = app.querySelector('[data-x-dialog]');
     const url = xStatusUrl(dialog.querySelector('[data-x-url]').value.trim());
     if (!url) { showToast('Paste a valid X or Twitter status URL.'); return; }
-    insertBlock(`[EMBED X](${url})`);
+    if(!placeWriterMedia('x',`[EMBED X](${url})`))return;
     dialog.querySelector('[data-x-url]').value = '';
     dialog.close();
   });
@@ -521,8 +554,11 @@ Object.values(fields).forEach(el => {
     button.disabled = true;
     button.textContent = file ? 'Uploading…' : 'Placing…';
     try {
-      if (file) await insertInlineImage(file, alt, options);
-      else if (url) insertBlock(inlineImageMarkup(url, alt, options));
+      if(file){
+        const place=visualMediaPlacement('image',dialog);
+        const path=await insertInlineImage(file,alt,options,{place});
+        if(!path)return;
+      } else if(url){if(!placeWriterMedia('image',inlineImageMarkup(url,alt,options)))return;}
       else { showToast('Choose an image or enter an image URL.'); return; }
       dialog.querySelector('[data-inline-image-file]').value = '';
       dialog.querySelector('[data-inline-image-url]').value = '';

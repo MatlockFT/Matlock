@@ -2131,7 +2131,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   }
 
   function openTool(type) {
-    if (crepeStructuredTools.has(type) && !prepareCrepeInsertion(type)) return;
+    if ((crepeStructuredTools.has(type) || crepeMediaTools.has(type)) && !prepareCrepeInsertion(type)) return;
     if (type === 'link' || type === 'citation') {
       linkMode = type;
       const dialog = app.querySelector('[data-link-dialog]');

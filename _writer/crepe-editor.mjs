@@ -130,6 +130,125 @@ const graphicView = $view(graphicNode, () => node => {
   };
 });
 
+
+// Existing Writer media markup is authoritative. This transient node displays
+// the original raw figure/embed without adding tokens to the saved article,
+// or maintaining a separate media configuration. Only recognized block shapes
+// are rendered; raw HTML never executes inside the editing surface.
+function safeMediaUrl(value) {
+  const src=String(value||'').trim();
+  if (/^\/(?![\/\\])/.test(src) && !/[\x00-\x20\\]/.test(src)) return src;
+  try {
+    const url=new URL(src);
+    if (['http:','https:'].includes(url.protocol) && !url.username && !url.password) return src;
+  } catch {}
+  return '';
+}
+function mediaDescription(kind,value) {
+  if(kind==='x'){
+    const src=safeMediaUrl(value);
+    if(!/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+$/.test(src))return null;
+    return {kind,src,title:'X post'};
+  }
+  if (!/^\s*<(?:figure|div)\b/i.test(value||'')) return null;
+  const template=document.createElement('template');
+  template.innerHTML=value;
+  const element=template.content.firstElementChild;
+  if(!element || template.content.children.length!==1 ||
+     [...template.content.childNodes].some(node=>node!==element && (node.nodeType!==3 || node.textContent.trim())))return null;
+  // No executable markup or unknown child content is projected into the DOM.
+  if([...element.querySelectorAll('*')].some(el=>!['IMG','FIGCAPTION','DIV','VIDEO','IFRAME','A','EM','STRONG','SPAN','BR','SOURCE'].includes(el.tagName)))return null;
+  let target, type;
+  if(element.matches('figure.article-inline-image')){
+    type='image'; target=element.querySelector(':scope > img');
+  }else if(element.matches('figure.article-inline-video')){
+    type='video'; target=element.querySelector(':scope > .article-inline-video-stage > video');
+  }else if(element.matches('div.article-video-embed')){
+    type='youtube';target=element.querySelector(':scope > iframe');
+  }else return null;
+  if(!target || (kind && kind!==type))return null;
+  const src=safeMediaUrl(target.getAttribute('src'));
+  if(!src)return null;
+  if(type==='youtube'&&!/^https:\/\/www\.youtube\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(src))return null;
+  const caption=element.querySelector(':scope > figcaption')?.textContent||'';
+  const title=target.getAttribute('alt')||target.getAttribute('aria-label')||target.getAttribute('title')||'';
+  return {kind:type,src,caption,title};
+}
+const mediaRemark=$remark('matlock-writer-media-remark',()=>()=>tree=>{
+  if(!Array.isArray(tree.children))return;
+  tree.children=tree.children.map(child=>{
+    if(child.type==='html'){
+      const info=mediaDescription('',child.value);
+      if(info)return {...child,type:'matlockWriterMedia',kind:info.kind,value:child.value};
+    }
+    if(child.type==='paragraph'&&child.children?.length===1){
+      const link=child.children[0];
+      if(link.type==='link'&&!link.title&&link.children?.length===1&&
+         link.children[0].type==='text'&&link.children[0].value==='EMBED X'&&mediaDescription('x',link.url)){
+        return {...child,type:'matlockWriterMedia',kind:'x',value:link.url};
+      }
+    }
+    return child;
+  });
+});
+const mediaNode=$node('matlockWriterMedia',()=>({
+  group:'block',atom:true,isolating:true,selectable:true,draggable:true,
+  attrs:{kind:{default:''},value:{default:''}},
+  toDOM:node=>['div',{'data-writer-crepe-media':node.attrs.kind,'data-writer-crepe-media-value':node.attrs.value,contenteditable:'false'},'Media'],
+  parseDOM:[{tag:'div[data-writer-crepe-media][data-writer-crepe-media-value]',getAttrs:dom=>({
+    kind:dom.getAttribute('data-writer-crepe-media'),
+    value:dom.getAttribute('data-writer-crepe-media-value')
+  })}],
+  parseMarkdown:{
+    match:node=>node.type==='matlockWriterMedia',
+    runner:(state,node,type)=>state.addNode(type,{kind:node.kind,value:node.value})
+  },
+  toMarkdown:{
+    match:node=>node.type.name==='matlockWriterMedia',
+    runner:(state,node)=>{
+      if(node.attrs.kind==='x'){
+        state.openNode('paragraph').openNode('link',undefined,{url:node.attrs.value})
+          .addNode('text',undefined,'EMBED X').closeNode().closeNode();
+      }else state.addNode('html',undefined,node.attrs.value);
+    }
+  }
+}));
+const mediaView=$view(mediaNode,()=>node=>{
+  const dom=document.createElement('div');
+  dom.contentEditable='false';dom.className='writer-crepe-media';
+  let current;
+  function render(next){
+    const {kind,value}=next.attrs,info=mediaDescription(kind,value);
+    dom.dataset.writerCrepeMedia=kind;
+    dom.dataset.writerCrepeMediaValue=value;
+    const label=document.createElement('span');
+    label.className='writer-crepe-media-label';
+    label.textContent={image:'Image',video:'Video',youtube:'YouTube',x:'X post'}[kind]||'Media';
+    dom.replaceChildren(label);
+    if(!info){dom.append(document.createTextNode('Media unavailable'));current=next;return;}
+    if(kind==='image'){
+      const img=document.createElement('img');
+      img.src=info.src;img.alt=info.title;img.loading='lazy';img.draggable=false;
+      dom.append(img);
+    }else if(kind==='video'){
+      const video=document.createElement('video');
+      video.src=info.src;video.controls=true;video.preload='none';video.playsInline=true;
+      video.setAttribute('aria-label',info.title||'Article video');dom.append(video);
+    }else{
+      const link=document.createElement('a');
+      link.href=info.src;link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent=info.title||info.src;dom.append(link);
+      const detail=document.createElement('small');detail.textContent='Full embed in Preview';dom.append(detail);
+    }
+    if(info.caption){const caption=document.createElement('span');caption.className='writer-crepe-media-caption';caption.textContent=info.caption;dom.append(caption);}
+    current=next;
+  }
+  render(node);
+  return {dom,update(next){if(next.type!==current.type)return false;if(!next.eq(current))render(next);return true;},
+    stopEvent(event){return Boolean(event.target.closest?.('video,a'));},
+    ignoreMutation(mutation){return mutation.type!=='selection';}};
+});
+
 const writerTokenLine = /^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\](?=[ \t]*\r?$)/gm;
 const fence = String.fromCharCode(96).repeat(3);
 function protect(body) {
@@ -163,6 +282,7 @@ const hostSync = $prose(ctx => new Plugin({
     let valid = true, transientMedia = false;
     tr.doc.descendants(node => {
       if (typeof node.attrs.src === 'string' && /^(blob:|file:|data:)/i.test(node.attrs.src)) transientMedia = true;
+      if(node.type.name==='matlockWriterMedia'&&!mediaDescription(node.attrs.kind,node.attrs.value))valid=false;
       if (node.type.name !== 'matlockWriterGraphic') return;
       const id = tokenPattern.exec(node.attrs.token)?.[2];
       if (!id || seen.has(id) || !sourceFor(node)) valid = false;
@@ -210,7 +330,7 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
   crepe.editor.config(ctx => ctx.update(uploadConfig.key, previous => ({
     ...previous, uploader: async () => []
   })));
-  if (protectedGraphics) crepe.editor.use(graphicRemark).use(graphicNode).use(graphicView).use(hostSync);
+  if (protectedGraphics) crepe.editor.use(graphicRemark).use(graphicNode).use(graphicView).use(mediaRemark).use(mediaNode).use(mediaView).use(hostSync);
   crepe.on(listener => listener.markdownUpdated((ctx, markdown) => {
     lastUpdate = markdown;
     // A graphic-only revision can leave the protected Markdown token unchanged.
@@ -411,38 +531,48 @@ function prepareGraphicInsertion() {
     return {source:text,position,offset,contextOffset};
   });
 }
-function insertGraphic(plan, id, token, code) {
-  if (!plan || graphicSources.has(id) || tokenPattern.exec(token)?.[2]!==id || !code) {
-    throw new Error('Invalid new graphic identity.');
-  }
-  return editor.action(ctx => {
+// One verified insertion path for both graphics and native media blocks.
+// Preserve source spans and native undo history instead of replacing the
+// whole article or inserting through the hidden textarea caret.
+function insertVerifiedNode(ctx,view,plan,node,source,register=()=>{}){
+  const before=markdown();
+  if(!plan||view.composing||before!==plan.source)throw new Error('The article changed while the insertion dialog was open.');
+  const previous=verifiedSource(ctx,before,view.state.doc);
+  if(!Number.isInteger(plan.offset)||plan.offset<0||plan.offset>before.length||
+     !Number.isInteger(plan.position)||plan.position<0||plan.position>view.state.doc.content.size)throw new Error('Invalid insertion point.');
+  const left=before.slice(0,plan.offset),right=before.slice(plan.offset);
+  const prefix=!left?'':left.endsWith('\n\n')?'':left.endsWith('\n')?'\n':'\n\n';
+  const suffix=!right?'\n':right.startsWith('\n\n')?'':right.startsWith('\n')?'\n':'\n\n';
+  const intended=left+prefix+source+suffix+right;
+  const tr=view.state.tr.insert(plan.position,node);
+  const parsed=verifiedSource(ctx,intended,tr.doc);
+  register();
+  view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
+  tr.setSelection(NodeSelection.create(tr.doc,plan.position));
+  tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
+  view.dispatch(closeHistory(tr));
+  const state=readState();
+  if(state.body!==unprotect(intended))throw new Error('Insertion did not preserve the verified source.');
+  return state;
+}
+function insertGraphic(plan,id,token,code){
+  if(!plan||graphicSources.has(id)||tokenPattern.exec(token)?.[2]!==id||!code)throw new Error('Invalid new graphic identity.');
+  return editor.action(ctx=>{
     const view=ctx.get(Core.editorViewCtx);
-    const before=markdown();
-    if (view.composing || before!==plan.source) throw new Error('The article changed while the graphic dialog was open.');
-    const previous=verifiedSource(ctx,before,view.state.doc);
-    if (!Number.isInteger(plan.offset) || plan.offset<0 || plan.offset>before.length ||
-        !Number.isInteger(plan.position) || plan.position<0 || plan.position>view.state.doc.content.size) {
-      throw new Error('Invalid graphic insertion point.');
-    }
-    const left=before.slice(0,plan.offset),right=before.slice(plan.offset);
-    const prefix=!left?'':left.endsWith('\n\n')?'':left.endsWith('\n')?'\n':'\n\n';
-    const suffix=!right?'\n':right.startsWith('\n\n')?'':right.startsWith('\n')?'\n':'\n\n';
-    const intended=left+prefix+protect(token)+suffix+right;
     const node=view.state.schema.nodes.matlockWriterGraphic.create({token,revision:0});
-    const tr=view.state.tr.insert(plan.position,node);
-    const parsed=verifiedSource(ctx,intended,tr.doc);
-    // The source metadata must name the current pre-insert document, not
-    // an older version. One native history event owns the insertion.
-    graphicSources.set(id,new Map([[0,code]]));
-    view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
-    tr.setSelection(NodeSelection.create(tr.doc,plan.position));
-    tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
-    view.dispatch(closeHistory(tr));
-    const state=readState();
-    if (state.body!==unprotect(intended) || !state.blocks.some(block=>block.id===id && block.token===token && block.code===code)) {
-      throw new Error('Graphic insertion did not preserve the verified source.');
-    }
+    const state=insertVerifiedNode(ctx,view,plan,node,protect(token),()=>graphicSources.set(id,new Map([[0,code]])));
+    if(!state.blocks.some(block=>block.id===id&&block.token===token&&block.code===code))throw new Error('Graphic insertion mismatch.');
     return state;
+  });
+}
+function insertMedia(plan,markup,kind){
+  return editor.action(ctx=>{
+    const view=ctx.get(Core.editorViewCtx);
+    const parsed=ctx.get(Core.parserCtx)(markup);
+    const node=parsed.firstChild;
+    if(parsed.childCount!==1||node?.type.name!=='matlockWriterMedia'||node.attrs.kind!==kind||
+       !mediaDescription(kind,node.attrs.value))throw new Error('Unsupported media or invalid media URL.');
+    return insertVerifiedNode(ctx,view,plan,node,markup);
   });
 }
 
@@ -493,6 +623,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }
