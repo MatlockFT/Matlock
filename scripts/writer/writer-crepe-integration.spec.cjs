@@ -7,13 +7,18 @@ const sections=[...article.matchAll(/<section\b[\s\S]*?<\/section>/gi)].map(m=>m
 const cards=['tale','stats','pick'].map(type=>sections.find(code=>code.includes('data-writer-block="'+type+'"')));
 test.beforeAll(async()=>{fixture=await startWriterFixture()});
 test.afterAll(async()=>{await fixture.close()});
-test.beforeEach(async({page})=>{
+const fullBody=article.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'').replace(/\r\n?/g,'\n');
+test.beforeEach(async({page},testInfo)=>{
  expect(cards.every(Boolean)).toBe(true);
  await page.route('**/*',route=>new URL(route.request().url()).origin===fixture.origin?route.continue():route.abort());
- await page.addInitScript(cards=>{
+ // Seed the intended draft before Writer boots. Replacing localStorage while
+ // a different dirty draft is open is invalid: pagehide correctly saves it.
+ const body=testInfo.title.startsWith('full UFC 335')
+   ? fullBody : 'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n';
+ await page.addInitScript(body=>{
   if(localStorage.getItem('matlock-writer:new'))return;
-  localStorage.setItem('matlock-writer:new',JSON.stringify({title:'Crepe integration QA',filename:'2026-12-07-crepe-qa.md',body:'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n',htmlBlocks:[],currentPath:'',currentSha:'',currentPublished:false,savedAt:Date.now()}));
- },cards);
+  localStorage.setItem('matlock-writer:new',JSON.stringify({title:'Crepe integration QA',filename:'2026-12-07-crepe-qa.md',body,htmlBlocks:[],currentPath:'',currentSha:'',currentPublished:false,savedAt:Date.now()}));
+ },body);
 });
 async function openVisual(page){
  await page.goto(fixture.origin+'/write/?new=1&crepe=1');
@@ -104,14 +109,9 @@ test('immediate visual edit uses existing Writer save',async({page})=>{
 
 test('full UFC 335 article retains all 39 graphic identities and mobile layout',async({page})=>{
  test.setTimeout(90000);
- const body=article.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'').replace(/\r\n?/g,'\n');
  expect(sections).toHaveLength(39);
  await page.goto(fixture.origin+'/write/?new=1&crepe=1');
  await expect(page.locator('[data-editor-view]')).toBeVisible();
- await page.evaluate(body=>localStorage.setItem('matlock-writer:new',JSON.stringify({
-  title:'Full card integration QA',filename:'2026-12-07-full-card-crepe-qa.md',body,htmlBlocks:[],currentPath:'',currentSha:'',currentPublished:false,savedAt:Date.now()
- })),body);
- await page.reload();
  const source=page.locator('#writer-body');
  const before=await source.inputValue();
  expect(before.match(/^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\]$/gm)).toHaveLength(39);
