@@ -378,3 +378,32 @@
     .division-rankings__history-button,
     .division-rankings__preview { transition: none; transform: none; }
 }
+
+.division-rankings__scope {
+    display: inline-flex;
+    margin-top: .8rem;
+    border: 1px solid var(--v3-rule);
+    border-radius: .4rem;
+    padding: .18rem;
+    gap: .18rem;
+    background: var(--v3-paper);
+}
+.division-rankings__scope button {
+    border: 0;
+    border-radius: .25rem;
+    background: transparent;
+    color: var(--v3-ink);
+    font: 750 .85rem/1.25 var(--v3-sans);
+    padding: .48rem 1.15rem;
+    cursor: pointer;
+}
+.division-rankings__scope button[aria-pressed="true"] {
+    background: var(--ranking-night);
+    color: var(--ranking-gold);
+}
+.division-rankings__promotion--oktagon {
+    --promotion-rule: #a88a35;
+    --promotion-paper: #fff3c1;
+    --promotion-ink: #54410a;
+}
+.division-rankings__movement { cursor: help; }
