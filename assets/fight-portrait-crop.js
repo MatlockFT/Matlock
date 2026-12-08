@@ -46,7 +46,7 @@
 
   function render(img, options = {}) {
     if (!(img instanceof HTMLImageElement)) return false;
-    const frame = options.frame || img.closest('.fc-portrait, .writer-tale-portrait') || img.parentElement;
+    const frame = options.frame || img.closest('.codec-portrait, .fc-portrait, .writer-tale-portrait') || img.parentElement;
     if (!(frame instanceof HTMLElement)) return false;
 
     const values = cropValues(img, options);
@@ -104,15 +104,11 @@
     context.clearRect(0, 0, frameWidth, frameHeight);
     context.save();
     context.beginPath();
-    context.ellipse(
-      frameWidth / 2,
-      frameHeight / 2,
-      frameWidth / 2,
-      frameHeight / 2,
-      0,
-      0,
-      Math.PI * 2
-    );
+    if (frame.matches('.codec-portrait')) {
+      context.rect(0, 0, frameWidth, frameHeight);
+    } else {
+      context.ellipse(frameWidth / 2, frameHeight / 2, frameWidth / 2, frameHeight / 2, 0, 0, Math.PI * 2);
+    }
     context.clip();
     context.drawImage(img, left, top, drawWidth, drawHeight);
     context.restore();
@@ -152,8 +148,8 @@
     const config = configFor(section);
     if (!config) return;
     const pairs = [
-      [section.querySelector('.fc-left .fc-portrait img[data-portrait-source], .fc-left .fc-portrait img'), config.a],
-      [section.querySelector('.fc-right .fc-portrait img[data-portrait-source], .fc-right .fc-portrait img'), config.b]
+      [section.querySelector('.codec-portrait[data-portrait-side="a"] img[data-portrait-source], .fc-left .fc-portrait img'), config.a],
+      [section.querySelector('.codec-portrait[data-portrait-side="b"] img[data-portrait-source], .fc-right .fc-portrait img'), config.b]
     ];
     for (const [img, fighter] of pairs) {
       if (!img || !fighter) continue;

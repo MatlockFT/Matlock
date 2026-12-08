@@ -55,11 +55,9 @@ test('all custom stat rows render and existing win-method labels are mapped',()=
  const fs=require('node:fs'),path=require('node:path');
  const code=fs.readFileSync(path.join(__dirname,'../../_writer/04-editor-tools.js'),'utf8');
  const extract=(a,b)=>code.slice(code.indexOf('  function '+a+'('),code.indexOf('  function '+b+'('));
- const render=new Function('normalizeComparisonRows','statsDefaultRowLabels','escapeHtml','metaRankMarkup','structuredSection',extract('buildStatsVisual','recentFormMarkup')+'\nreturn buildStatsVisual;')(
-   rows=>rows,[],String,()=>'',(_type,_cfg,html)=>html
- );
+ const render=require('../../_writer/comparison-graphics.js')(String).stats;
  const rows=Array.from({length:10},(_,i)=>({label:'Custom stat '+(i+1),a:'1',b:'2'}));
- expect(render({fighterA:'A',fighterB:'B',rows})).toContain('Custom stat 10');
+ expect(render({fighterA:'A',fighterB:'B',rows},rows)).toContain('Custom stat 10');
  const applied={};
  const apply=new Function('setComparisonValue','displayComparisonValue',extract('applyCareerComparisonValues','fighterSourceMeta')+'\nreturn applyCareerComparisonValues;')(
    (_c,label,_s,value)=>applied[label]=value,v=>v??'N/A'
@@ -71,6 +69,52 @@ test('all custom stat rows render and existing win-method labels are mapped',()=
  expect(applied['Split Decision Wins']).toBe('N/A');
 });
 
+
+
+test('Codec templates preserve existing UFC 335 configurations and upgrade in Writer',async({page})=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const article=fs.readFileSync(path.join(__dirname,'../../_posts/2026-11-12-ufc-335-oliveira-vs-lopes.md'),'utf8');
+ const cards=[...article.matchAll(/<section class="article-html-visual" data-writer-block="(tale|stats)" data-writer-config="([^"]+)">[\s\S]*?<\/section>/g)];
+ expect(cards.length).toBeGreaterThanOrEqual(2);
+ const expected=cards.map(match=>({type:match[1],config:JSON.parse(decodeURIComponent(match[2]))}));
+ await page.evaluate(({body})=>{
+   localStorage.setItem('matlock-writer:new',JSON.stringify({title:'Codec compatibility QA',body,htmlBlocks:[],currentPath:'',currentSha:'',filename:'2026-12-07-codec-qa.md',currentPublished:false,savedAt:Date.now()}));
+ },{body:cards.map(m=>m[0]).join('\n\n')});
+ await page.reload();
+ const preview=page.locator('[data-preview-content]');
+ const sections=preview.locator('section[data-writer-block="tale"],section[data-writer-block="stats"]');
+ await expect(sections).toHaveCount(cards.length);
+ await expect(preview.locator('.codec-comparison')).toHaveCount(cards.length);
+ await expect(preview.locator('.fight-compare-sleek,.fight-stats-sleek,.fc-ring,.fc-center-badge')).toHaveCount(0);
+ const actual=await sections.evaluateAll(nodes=>nodes.map(n=>({type:n.dataset.writerBlock,config:JSON.parse(decodeURIComponent(n.dataset.writerConfig))})));
+ expect(actual).toEqual(expected);
+ const first=preview.locator('.codec-comparison').first();
+ await expect(first.locator('.codec-side-a .codec-name')).toHaveCSS('color','rgb(80, 210, 154)');
+ await expect(first.locator('.codec-side-b .codec-name')).toHaveCSS('color','rgb(134, 184, 182)');
+ // Explicitly switch the preview on narrow viewports; the source pane is
+ // allowed to be the default visible workspace there.
+ for(const width of [1440,390,320]){
+   await page.setViewportSize({width,height:900});
+   await page.locator('[data-view="preview"]').click();
+   await expect(first).toBeVisible();
+   const metrics=await preview.locator('.codec-comparison').evaluateAll(nodes=>nodes.map(n=>({w:n.clientWidth,scroll:n.scrollWidth,rows:[...n.querySelectorAll('.codec-row')].map(row=>({w:row.clientWidth,scroll:row.scrollWidth}))})));
+   for(const card of metrics){expect(card.scroll).toBeLessThanOrEqual(card.w+1);for(const row of card.rows)expect(row.scroll).toBeLessThanOrEqual(row.w+1);}
+ }
+});
+test('Codec opponent refresh updates only the shared bounded context',()=>{
+ const factory=require('../../_writer/comparison-graphics.js');
+ const codec=factory(value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'));
+ const config={a:{name:'A',opponentsRecord:'8-2',opponentsPct:'80%'},b:{name:'B'},rows:[{label:'Age',a:'30',b:'31'}]};
+ const section='<section class="article-html-visual" data-writer-block="tale" data-writer-config="'+encodeURIComponent(JSON.stringify(config))+'">'+codec.tale(config,config.rows,[],[])+'</section>';
+ const updated={...config,a:{...config.a,opponentsRecord:'9-2',opponentsPct:'82%',opponentQuality:{score:60,recent6:70}}};
+ const output=codec.replaceOpponentContext(section,updated);
+ expect(output).toContain('9-2');
+ expect(output).toContain('Recent 6: 70.0');
+ expect(output).not.toContain('fc-opponents');
+ const withoutContext=value=>value.replace(/data-writer-config="[^"]*"/,'CONFIG').replace(/<!-- codec-opponent-context:start -->[\s\S]*?<!-- codec-opponent-context:end -->/,'CONTEXT');
+ expect(withoutContext(output)).toBe(withoutContext(section));
+ expect(JSON.parse(decodeURIComponent(output.match(/data-writer-config="([^"]+)"/)[1]))).toEqual(updated);
+});
 
 test('preview headings inside graphics do not change Markdown navigation',async({page})=>{
  const body='## First fight\n\n<section class="article-html-visual"><h2>Fighter A</h2><h2>Fighter B</h2></section>\n\n## Second fight\n\nSecond breakdown.';

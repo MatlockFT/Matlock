@@ -950,18 +950,18 @@
   outline:1px solid rgba(255,255,255,.34);
   outline-offset:5px;
 }
-.writer-preview-html-shell.is-tale-portrait-editing .fc-portrait[data-editable-portrait]{
+.writer-preview-html-shell.is-tale-portrait-editing :is(.codec-portrait,.fc-portrait)[data-editable-portrait]{
   cursor:grab!important;
   touch-action:none!important;
   outline:1px dashed rgba(255,255,255,.55);
   outline-offset:4px;
   box-shadow:0 0 0 5px rgba(255,255,255,.035),0 12px 28px rgba(0,0,0,.28);
 }
-.writer-preview-html-shell.is-tale-portrait-editing .fc-portrait[data-editable-portrait]:hover,
-.writer-preview-html-shell.is-tale-portrait-editing .fc-portrait[data-editable-portrait]:focus-visible{
+.writer-preview-html-shell.is-tale-portrait-editing :is(.codec-portrait,.fc-portrait)[data-editable-portrait]:hover,
+.writer-preview-html-shell.is-tale-portrait-editing :is(.codec-portrait,.fc-portrait)[data-editable-portrait]:focus-visible{
   outline-color:rgba(255,255,255,.9);
 }
-.writer-preview-html-shell.is-tale-portrait-editing .fc-portrait[data-editable-portrait].is-positioning{
+.writer-preview-html-shell.is-tale-portrait-editing :is(.codec-portrait,.fc-portrait)[data-editable-portrait].is-positioning{
   cursor:grabbing!important;
   outline-style:solid;
 }
