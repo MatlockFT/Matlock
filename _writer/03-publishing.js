@@ -268,7 +268,11 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
 
     const newerEdits = publicMarkdownForSave(desiredPublished, saveOptions) !== savedMarkdown
       || fields.publishAt.value !== savedSchedule || (fields.membersOnly?.checked && bodyEditor.value !== privateBodySnapshot);
+    // Preserve the active surface's coordinates under the newly saved
+    // article path, without carrying the browser-only draft's key forward.
     currentPath = path;
+    saveWriterPositionNow();
+    if(wasNewArticle)clearWriterPositionFor('new');
     currentSha = result.content?.sha || currentSha;
     currentPublished = desiredPublished;
     if (clearSchedule && fields.publishAt.value === savedSchedule) fields.publishAt.value = '';

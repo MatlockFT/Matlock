@@ -104,7 +104,7 @@
     if (item.kind === 'video') {
       return '<video src="' + src + '" controls muted playsinline preload="metadata" aria-label="' + escapeHtml(item.name || 'Video') + '"></video>';
     }
-    return '<img src="' + src + '" alt="" loading="lazy">';
+    return libraryThumbnailMarkup(item.url, 'Image unavailable');
   }
 
   function renderMediaLibrary() {
@@ -163,6 +163,7 @@
         '</div>' +
       '</article>';
     }).join('');
+    hydrateLibraryThumbnails(mediaLibraryList);
   }
 
   function mediaKindFromName(name, contentType = '') {
@@ -340,6 +341,7 @@
     if (writerSaveNavigationBlocked() || !preserveDraftBeforeNavigation()) return false;
     writerNavigationEpoch++;
     dirty = false;
+    saveWriterPositionNow();
     setWriterScreen('media');
     setSaveState('Media');
     setDocumentStatus('Media library');

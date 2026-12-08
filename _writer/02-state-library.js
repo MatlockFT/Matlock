@@ -27,6 +27,8 @@
   }
 
   function applyState(state, { remote = false } = {}) {
+    cancelWriterPositionRestore();
+    window.clearTimeout(writerPositionSaveTimer);
     leaveCrepe();
     fields.title.value = state.title || '';
     fields.description.value = state.description || '';
@@ -230,6 +232,8 @@ async function githubFetch(path, options = {}, requireAuth = false) {
   const WRITER_POSITION_PREFIX = 'matlock-writer:position:';
   let writerPositionSaveTimer = 0;
   let writerPositionRestoring = false;
+  let writerPositionTicket = 0;
+  let writerPositionInteraction = 0;
   let writerEditorWasFocused = false;
   let writerPositionMemoryInitialized = false;
 
@@ -271,6 +275,31 @@ async function githubFetch(path, options = {}, requireAuth = false) {
     };
   }
 
+  // Store positions in the existing per-article browser record. Graphic
+  // token IDs can be regenerated on remote load; they do not affect the
+  // native document's offsets. A changed text/structure invalidates native
+  // selection coordinates rather than selecting the wrong passage.
+  function writerVisualPositionSignature() {
+    const body=bodyEditor.value.replace(/^\[HTML VISUAL · .*? · #[A-Za-z0-9_-]+\]$/gm,'[HTML VISUAL]');
+    let hash=2166136261;
+    for(let i=0;i<body.length;i++)hash=Math.imul(hash^body.charCodeAt(i),16777619);
+    return body.length+':'+(hash>>>0).toString(16);
+  }
+
+  function captureWriterVisualPosition(){
+    if(!crepeSession||!crepeRoot?.clientHeight||crepeRoot.hidden)return null;
+    try{
+      return {signature:writerVisualPositionSignature(),selection:crepeSession.api.readPosition(),
+        scrollTop:crepeRoot.scrollTop,scrollLeft:crepeRoot.scrollLeft,
+        focused:crepeRoot.contains(document.activeElement)};
+    }catch{return null;}
+  }
+
+  function cancelWriterPositionRestore(){
+    ++writerPositionTicket;
+    writerPositionRestoring=false;
+  }
+
   function saveWriterPositionNow() {
     window.clearTimeout(writerPositionSaveTimer);
     writerPositionSaveTimer = 0;
@@ -282,15 +311,20 @@ async function githubFetch(path, options = {}, requireAuth = false) {
       index: Number(previous.previewAnchorIndex ?? -1),
       offset: Number(previous.previewAnchorOffset ?? 0)
     };
+    const markdownVisible=!crepeSession&&!crepeLoading&&!bodyEditor.hidden&&Boolean(bodyEditor.clientHeight);
+    const visual=captureWriterVisualPosition();
     const saved = {
       ...previous,
       version: 1,
-      editorScrollTop: bodyEditor.scrollTop,
-      editorScrollLeft: bodyEditor.scrollLeft,
-      selectionStart: bodyEditor.selectionStart,
-      selectionEnd: bodyEditor.selectionEnd,
-      selectionDirection: bodyEditor.selectionDirection || 'none',
-      editorFocused: writerEditorWasFocused || document.activeElement === bodyEditor,
+      ...(markdownVisible?{
+        editorScrollTop: bodyEditor.scrollTop,
+        editorScrollLeft: bodyEditor.scrollLeft,
+        selectionStart: bodyEditor.selectionStart,
+        selectionEnd: bodyEditor.selectionEnd,
+        selectionDirection: bodyEditor.selectionDirection || 'none',
+        editorFocused: writerEditorWasFocused || document.activeElement === bodyEditor
+      }:{}),
+      ...(visual?{visual}:{}),
       previewScrollTop: previewVisible ? writerPreviewPane.scrollTop : Number(previous.previewScrollTop) || 0,
       previewScrollLeft: previewVisible ? writerPreviewPane.scrollLeft : Number(previous.previewScrollLeft) || 0,
       previewAnchorIndex: anchor.index,
@@ -307,31 +341,52 @@ async function githubFetch(path, options = {}, requireAuth = false) {
     writerPositionSaveTimer = window.setTimeout(saveWriterPositionNow, 90);
   }
 
-  function restoreWriterPosition() {
-    if (!app.dataset.writerLayoutReady) return;
+  function restoreWriterPosition({selection=true,focus=true,preview=true}={}) {
+    if (!app.dataset.writerLayoutReady || app.dataset.writerScreen !== 'editor') return;
     const key = writerPositionKey();
     const saved = readWriterPosition();
     if (!saved) return;
-
+    const ticket=++writerPositionTicket;
+    const navigation=writerNavigationEpoch;
+    const body=bodyEditor.value;
+    const session=crepeSession;
+    writerPositionRestoring=true;
+    window.clearTimeout(writerPositionSaveTimer);
+    // Layout needs a frame to settle, but a pending restoration must never
+    // override a user's new pointer, key, selection or text input.
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
-      if (app.dataset.writerScreen !== 'editor' || writerPositionKey() !== key) return;
-      writerPositionRestoring = true;
-
-      if (saved.editorFocused && writerPositionRestoreFocusOnReload) {
-        bodyEditor.focus({ preventScroll: true });
-        writerEditorWasFocused = true;
+      if(ticket!==writerPositionTicket)return;
+      if(app.dataset.writerScreen !== 'editor' || writerPositionKey() !== key ||
+         navigation!==writerNavigationEpoch || body!==bodyEditor.value || session!==crepeSession){
+        writerPositionRestoring=false;return;
+      }
+      if(session&&crepeRoot?.clientHeight&&saved.visual){
+        const visual=saved.visual;
+        if(visual.signature===writerVisualPositionSignature()){
+          try{
+            if(selection)session.api.restorePosition(visual.selection,
+              focus&&visual.focused&&writerPositionRestoreFocusOnReload);
+            crepeRoot.scrollTop=Math.max(0,Math.min(crepeRoot.scrollHeight-crepeRoot.clientHeight,Number(visual.scrollTop)||0));
+            crepeRoot.scrollLeft=Math.max(0,Number(visual.scrollLeft)||0);
+          }catch(error){console.debug('Visual reading position:',error.message);}
+        }
+      }else if(!session&&!bodyEditor.hidden&&bodyEditor.clientHeight){
+        if(selection && saved.editorScrollTop!==undefined){
+          if(focus&&saved.editorFocused&&writerPositionRestoreFocusOnReload){
+            bodyEditor.focus({preventScroll:true});
+            writerEditorWasFocused=true;
+          }
+          const selectionLength=bodyEditor.value.length;
+          const start=Math.max(0,Math.min(selectionLength,Number(saved.selectionStart)||0));
+          const end=Math.max(start,Math.min(selectionLength,Number(saved.selectionEnd)||0));
+          try{bodyEditor.setSelectionRange(start,end,saved.selectionDirection||'none');}catch{}
+        }
+        const editorMax=Math.max(0,bodyEditor.scrollHeight-bodyEditor.clientHeight);
+        bodyEditor.scrollTop=Math.max(0,Math.min(editorMax,Number(saved.editorScrollTop)||0));
+        bodyEditor.scrollLeft=Math.max(0,Number(saved.editorScrollLeft)||0);
       }
 
-      const selectionLength = bodyEditor.value.length;
-      const start = Math.max(0, Math.min(selectionLength, Number(saved.selectionStart) || 0));
-      const end = Math.max(start, Math.min(selectionLength, Number(saved.selectionEnd) || 0));
-      try { bodyEditor.setSelectionRange(start, end, saved.selectionDirection || 'none'); } catch {}
-
-      const editorMax = Math.max(0, bodyEditor.scrollHeight - bodyEditor.clientHeight);
-      bodyEditor.scrollTop = Math.max(0, Math.min(editorMax, Number(saved.editorScrollTop) || 0));
-      bodyEditor.scrollLeft = Math.max(0, Number(saved.editorScrollLeft) || 0);
-
-      if (writerPreviewPane?.clientHeight) {
+      if (preview&&writerPreviewPane?.clientHeight) {
         const previewMax = Math.max(0, writerPreviewPane.scrollHeight - writerPreviewPane.clientHeight);
         writerPreviewPane.scrollTop = Math.max(0, Math.min(previewMax, Number(saved.previewScrollTop) || 0));
         writerPreviewPane.scrollLeft = Math.max(0, Number(saved.previewScrollLeft) || 0);
@@ -350,15 +405,32 @@ async function githubFetch(path, options = {}, requireAuth = false) {
         }
       }
 
-      window.requestAnimationFrame(() => { writerPositionRestoring = false; });
+      window.requestAnimationFrame(() => {
+        if(ticket===writerPositionTicket)writerPositionRestoring=false;
+      });
     }));
   }
 
   function initializeWriterPositionMemory() {
     if (writerPositionMemoryInitialized || !bodyEditor) return;
     writerPositionMemoryInitialized = true;
-    window.addEventListener('matlock-writer:layout-ready', restoreWriterPosition);
+    window.addEventListener('matlock-writer:layout-ready',()=>restoreWriterPosition());
     writerEditorWasFocused = document.activeElement === bodyEditor;
+    const userInteraction=event=>{
+      if(!event.isTrusted||app.dataset.writerScreen!=='editor')return;
+      ++writerPositionInteraction;
+      cancelWriterPositionRestore();
+    };
+    // Capture before the editor processes the event. This also protects
+    // an immediate first keystroke after returning from Library.
+    for(const type of ['pointerdown','keydown','beforeinput','wheel'])
+      app.addEventListener(type,userInteraction,{capture:true,passive:type==='wheel'});
+    crepeRoot?.addEventListener('scroll',scheduleWriterPositionSave,{passive:true});
+    crepeRoot?.addEventListener('focusin',scheduleWriterPositionSave);
+    crepeRoot?.addEventListener('focusout',scheduleWriterPositionSave);
+    app.addEventListener('matlock-writer:visual-context',event=>{
+      if(event.detail&&crepeSession)scheduleWriterPositionSave();
+    });
 
     bodyEditor.addEventListener('input', scheduleWriterPositionSave);
     bodyEditor.addEventListener('keyup', scheduleWriterPositionSave);
@@ -375,8 +447,11 @@ async function githubFetch(path, options = {}, requireAuth = false) {
       scheduleWriterPositionSave();
     });
     writerPreviewPane?.addEventListener('scroll', scheduleWriterPositionSave, { passive: true });
-    app.querySelectorAll('[data-view]').forEach(button => {
-      button.addEventListener('click', () => window.requestAnimationFrame(restoreWriterPosition));
+    app.querySelectorAll('button[data-view]').forEach(button => {
+      button.addEventListener('click',saveWriterPositionNow,true);
+      // The document and native selection are unchanged on a view switch.
+      // Restore only the scroll geometry of panes which become visible.
+      button.addEventListener('click',()=>restoreWriterPosition({selection:false,focus:false}));
     });
     window.addEventListener('beforeunload', saveWriterPositionNow);
     window.addEventListener('pagehide', saveWriterPositionNow);
@@ -881,6 +956,51 @@ function scheduleAutosave() {
     }
   }
 
+  // Article and Media Library use the canonical Writer asset resolver when
+  // a committed upload is not yet available on the deployed site.
+  function libraryThumbnailMarkup(path, placeholder = 'MATLOCK') {
+    const source = normalizeImagePath(path);
+    return source
+      ? `<img data-writer-library-image="${escapeHtml(source)}" alt="" loading="lazy" decoding="async">`
+      : `<span>${escapeHtml(placeholder)}</span>`;
+  }
+
+  function hydrateLibraryThumbnails(container) {
+    container.querySelectorAll('img[data-writer-library-image]').forEach(img => {
+      const source = img.dataset.writerLibraryImage;
+      let repositoryPath = '';
+      try {
+        const url = new URL(source, location.origin);
+        if (url.origin === location.origin && /^\/assets\/uploads\//i.test(url.pathname)) {
+          repositoryPath = url.pathname;
+        }
+      } catch {}
+      let attempt = 0;
+      img.onerror = () => {
+        if (!img.isConnected) return;
+        if (repositoryPath && attempt === 0) {
+          attempt = 1;
+          img.src = writerPreviewAssetUrl(repositoryPath);
+          return;
+        }
+        if (repositoryPath && attempt === 1) {
+          attempt = 2;
+          window.setTimeout(() => {
+            if (img.isConnected) img.src = writerPreviewAssetUrl(repositoryPath, 1);
+          }, 900);
+          return;
+        }
+        img.onerror = null;
+        const placeholder = document.createElement('span');
+        placeholder.textContent = 'Image unavailable';
+        img.replaceWith(placeholder);
+      };
+      img.onload = () => { img.onerror = null; };
+      // Register handlers before assigning src, including for cached errors.
+      img.src = source;
+    });
+  }
+
   function renderLibrary() {
     const localDraft = readLocalNewDraft();
     const counts = {
@@ -903,7 +1023,7 @@ function scheduleAutosave() {
       const savedAt = localDraft.savedAt ? new Date(localDraft.savedAt) : null;
       const edited = savedAt && !Number.isNaN(savedAt.getTime()) ? `Saved locally ${savedAt.toLocaleString([], { dateStyle:'medium', timeStyle:'short' })}` : 'Saved locally in this browser';
       return `<article class="writer-library-card writer-library-card-local" data-library-local-draft>
-        <div class="writer-library-thumb"><span>LOCAL</span></div>
+        <div class="writer-library-thumb">${libraryThumbnailMarkup(localDraft.imagePath, 'LOCAL')}</div>
         <div class="writer-library-card-body">
           <div class="writer-library-card-meta"><span class="writer-status-badge is-draft">Local draft</span><span>Not yet saved to GitHub</span></div>
           <h3>${escapeHtml(title)}</h3>
@@ -920,7 +1040,6 @@ function scheduleAutosave() {
 
     const remoteCards = entries.map(remoteEntry => {
       const entry = libraryDisplayEntry(remoteEntry);
-      const image = normalizeImagePath(entry.imagePath);
       const status = entry.status || 'unknown';
       const statusText = status === 'scheduled' ? `Scheduled ${formatDateTime(entry.publishAt)}` : status === 'published' ? 'Published' : status === 'draft' ? 'Draft' : 'Loading';
       const remoteEdited = entry.editedAt ? `Edited ${formatDateTime(entry.editedAt)}` : entry.date ? `Dated ${formatDate(entry.date)}` : '';
@@ -930,7 +1049,7 @@ function scheduleAutosave() {
       const edited = localEdited || remoteEdited;
       const live = libraryLiveUrl(remoteEntry);
       return `<article class="writer-library-card${entry.hasLocalChanges ? ' writer-library-card-has-local' : ''}" data-library-path="${escapeHtml(entry.path)}">
-        <div class="writer-library-thumb">${image ? `<img src="${escapeHtml(image)}" alt="" loading="lazy">` : '<span>MATLOCK</span>'}</div>
+        <div class="writer-library-thumb">${libraryThumbnailMarkup(entry.imagePath)}</div>
         <div class="writer-library-card-body">
           <div class="writer-library-card-meta"><span class="writer-status-badge is-${status}">${escapeHtml(statusText)}</span>${entry.hasLocalChanges ? '<span class="writer-library-local-changes">Local changes</span>' : ''}${entry.category ? `<span>${escapeHtml(entry.category)}</span>` : ''}</div>
           <h3>${escapeHtml(entry.title || entry.name)}</h3>
@@ -941,6 +1060,7 @@ function scheduleAutosave() {
     }).join('');
 
     libraryList.innerHTML = localDraftCard + remoteCards;
+    hydrateLibraryThumbnails(libraryList);
   }
 
   async function loadArticle(path, { force = false, discardLocal = false } = {}) {

@@ -41,8 +41,10 @@ assert.match(previewCss, /scrollbar-gutter:stable/,
   'Reserve gutter width to avoid layout jumps at the scroll threshold.');
 assert.match(shellCss, /\.writer-shell \.writer-workspace\[data-view-mode="split"\] \.writer-preview-pane\s*\{\s*position:relative;\s*top:auto;\s*max-height:none;/,
   'Desktop split preview must override the legacy sticky/max-height rule.');
-assert.match(stateSource, /function restoreWriterPosition\(\)/,
+assert.match(stateSource, /function restoreWriterPosition\((?:\{[^)]*\}=\{\})?\)/,
   'Keep refresh position restoration available.');
+assert.match(stateSource, /if\s*\(ticket\s*!==\s*writerPositionTicket\)\s*return;/,
+  'Prevent superseded position restoration from moving the current selection.');
 assert.match(browserSpec, /visual anchor drift/,
   'Browser test must measure actual geometry, not just explicit scroll writes.');
 assert.match(browserSpec, /immediate preview/,

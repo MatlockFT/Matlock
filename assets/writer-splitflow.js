@@ -71,10 +71,14 @@
     const heading = event.target.closest('h2, h3');
     // Only rendered document headings map to Markdown; ignore names in graphics.
     if (!heading || heading.parentElement !== previewContent || workspace.dataset.viewMode==='preview') return;
-    if(app.dataset.crepeActive==='true')return;
-
     const previewHeadings = Array.from(previewContent.children).filter(node=>node.matches('h2,h3'));
     const headingIndex = previewHeadings.indexOf(heading);
+    if(app.dataset.crepeActive==='true'){
+      app.dispatchEvent(new CustomEvent('matlock-writer:visual-preview-heading',{detail:{
+        index:headingIndex,headings:previewHeadings.map(node=>({level:Number(node.tagName.slice(1)),text:node.textContent}))
+      }}));
+      return;
+    }
     const sourceHeadings = markdownHeadingMatches();
     const source = sourceHeadings[headingIndex];
     if (!source || source.index == null) return;

@@ -77,3 +77,11 @@ The existing save-race, save-failure, publication-date, fighter-autofill and arc
 ## Interaction and usability QA
 
 `scripts/writer/writer-interaction-qa.spec.cjs` is the control-level regression suite, distinct from the article-data and editor integration suites. It exercises real pointer/keyboard interaction in Markdown and visual modes at desktop and phone-width viewports: both More menus, settings disclosures, view/theme/width controls, splitter drag and keyboard, independent wheel scrolling, outline navigation, focus/fullscreen, editor switching, exports, all rich-tool modals, dependent selects, editable row controls, and cancellation. It also covers library search/filter/navigation, read-only media scanning, history, connection and Live panel controls with mocked GitHub reads. Writes are explicitly rejected. The same suite runs locally and on the deployed Writer. Both floating menus dismiss consistently, and article-level shortcuts cannot open nested dialogs or save a partial modal edit.
+
+## Reading-position QA
+
+The existing per-article position key now retains the active visual document's native selection and scroll coordinates alongside the legacy Markdown and preview fields. Native coordinates are restored only for matching text/structure. Position restoration is invalidated by user input, article changes, or newer restoration requests; view switches restore geometry without moving the current caret. Visual preview headings navigate through the existing verified outline mapping. Regression coverage includes immediate typing after library return, visual reload, independent preview scrolling and visual library return. No article source or saved graphic schema changes.
+
+## Library image QA
+
+Article covers and image cards in the Media Library first use the canonical site path, then the existing Writer repository preview resolver for committed uploads that are not deployed yet. A single cache-busted retry is bounded; missing images get a stable placeholder rather than a broken image. Local drafts with an assigned cover use the same display path. Browser QA mocks deployed, pending-deployment and missing images and checks actual image decoding in both Library screens. No article metadata or upload storage is changed.
