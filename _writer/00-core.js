@@ -421,7 +421,9 @@
   function structuredHtmlLabel(code) {
     const source = String(code || '');
     const type = source.match(/data-writer-block=["']([^"']+)["']/i)?.[1] || '';
-    const encoded = source.match(/data-writer-config=["']([^"']+)["']/i)?.[1] || '';
+    // encodeURIComponent leaves apostrophes unescaped. Match the actual
+    // enclosing attribute quote instead of stopping at either quote type.
+    const encoded = source.match(/data-writer-config=(["'])([\s\S]*?)\1/i)?.[2] || '';
     if (!type || !encoded) return '';
     try {
       const config = JSON.parse(decodeURIComponent(encoded));
@@ -474,7 +476,7 @@
   }
 
   function expandHtmlBlocks(text, { preview = false } = {}) {
-    return String(text || '').replace(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]\s*$/gm, (token, label, id) => {
+    return String(text || '').replace(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\](?=[ \t]*\r?$)/gm, (token, label, id) => {
       const code = htmlBlocks.get(id)?.code || '';
       if (code) {
         if (!preview) return code;
@@ -489,6 +491,20 @@
 
   function normalizeWriterHtmlBlockCode(code) {
     let source=String(code||'');
+    // Upgrade saved comparison templates in Writer using their stored config.
+    // Previously published articles are not rewritten merely by opening them.
+    if (/class="(?:fight-compare-sleek|fight-stats-sleek)(?:\s|")/.test(source) ||
+        (/class="codec-comparison codec-(?:tale|stats)"/.test(source) &&
+         (/&amp;(?:amp;)*(?:#0*39|#x0*27|apos|#0*34|#x0*22|quot|#0*38|#x0*26|amp|nbsp|lt|gt);/i.test(source) ||
+          /data-writer-config="[^"]*&[^"]*;/.test(source)))) {
+      const meta = structuredMeta(source);
+      try {
+        if (meta?.type === 'tale' && meta.config?.a && meta.config?.b &&
+          (Array.isArray(meta.config.rows) || typeof meta.config.rows === 'string')) return buildTaleVisual(meta.config);
+        if (meta?.type === 'stats' && meta.config &&
+          (Array.isArray(meta.config.rows) || typeof meta.config.rows === 'string')) return buildStatsVisual(meta.config);
+      } catch {} // Keep original markup if a legacy config cannot be read.
+    }
     if (/data-writer-block="pick"/.test(source)) {
       const match=source.match(/data-writer-config="([^"]+)"/);
       if (match) {
@@ -503,11 +519,12 @@
 
   function rawHtmlVisualSections(text) {
     return [...String(text || '').matchAll(/<section\b[\s\S]*?<\/section>/gi)].map(match => {
-      const code = normalizeWriterHtmlBlockCode(match[0].trim());
+      const original = match[0].trim();
+      const code = normalizeWriterHtmlBlockCode(original);
       return {
         code,
         label: inferHtmlLabel(code),
-        legacyLabel: legacyHtmlLabel(code),
+        legacyLabel: legacyHtmlLabel(original),
         type: code.match(/data-writer-block=["']([^"']+)["']/i)?.[1] || ''
       };
     });
@@ -524,7 +541,7 @@
   }
 
   function htmlVisualTokenRefs(text) {
-    return [...String(text || '').matchAll(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]\s*$/gm)].map(match => ({
+    return [...String(text || '').matchAll(/^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\](?=[ \t]*\r?$)/gm)].map(match => ({
       token: match[0],
       label: cleanHtmlLabel(match[1]),
       id: match[2],
@@ -607,13 +624,36 @@
 
   function replaceHtmlToken(id, replacement) {
     const escaped = String(id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(`^\\[HTML VISUAL · .*? · #${escaped}\\]\\s*$`, 'm');
-    bodyEditor.value = bodyEditor.value.replace(re, replacement);
+    const re = new RegExp(`^\\[HTML VISUAL · .*? · #${escaped}\\](?=[ \\t]*\\r?$)`, 'm');
+    const value = bodyEditor.value;
+    const match = re.exec(value);
+    if (!match) return;
+    const start = match.index, end = start + match[0].length;
+    const selectionStart = bodyEditor.selectionStart, selectionEnd = bodyEditor.selectionEnd;
+    const direction = bodyEditor.selectionDirection;
+    const scrollTop = bodyEditor.scrollTop, scrollLeft = bodyEditor.scrollLeft;
+    // A metadata-only edit often leaves the token text identical. Assigning the
+    // same textarea value does not clear its selection, so the next insertion
+    // could replace the very graphic we just edited.
+    if (match[0] !== replacement) bodyEditor.setRangeText(replacement, start, end, 'preserve');
+    if (selectionStart <= end && selectionEnd >= start) {
+      const after = start + replacement.length;
+      const nextLine = bodyEditor.value.indexOf('\n', after);
+      const cursor = nextLine === -1 ? after : nextLine + 1;
+      bodyEditor.setSelectionRange(cursor, cursor);
+    } else {
+      const delta = replacement.length - match[0].length;
+      const shift = position => position > end ? position + delta : position;
+      bodyEditor.setSelectionRange(shift(selectionStart), shift(selectionEnd), direction);
+    }
+    bodyEditor.scrollTop = scrollTop;
+    bodyEditor.scrollLeft = scrollLeft;
   }
 
   function openHtmlDialog(blockId = '') {
     const dialog = app.querySelector('[data-html-dialog]');
-    const current = blockId && htmlBlocks.has(blockId) ? { block: htmlBlocks.get(blockId) } : htmlBlockAtCursor();
+    // Toolbar HTML means insert. Editing an existing block requires its ID.
+    const current = blockId && htmlBlocks.has(blockId) ? { block: htmlBlocks.get(blockId) } : null;
     editingHtmlBlockId = current?.block?.id || '';
     dialog.querySelector('[data-html-dialog-title]').textContent = current ? 'Edit HTML visual' : 'Insert HTML visual';
     dialog.querySelector('[data-html-label]').value = current?.block?.label || '';

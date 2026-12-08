@@ -4416,3 +4416,254 @@ html[data-theme="dark"] .post-page-v3 .article-toc-floating a.is-active{
 .gfl-card-label {font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-weight:650;}
 .gfl-source-note {font-size:.88rem;opacity:.75;}
 @media (max-width:640px) {.gfl-tale-visual .fc-portrait{min-height:76px}.gfl-tale-visual .gfl-tape-initials{font-size:24px}}
+
+/* Codec comparison graphics. Dark surfaces and primary green follow the
+   members-site system; the muted teal is a neutral fighter identifier.
+   Historic public cards retain their original markup and compatibility CSS. */
+.codec-comparison {
+  --codec-canvas: #080b09;
+  --codec-surface: #101310;
+  --codec-line: #28312b;
+  --codec-text: #edf2ee;
+  --codec-muted: #aab5ad;
+  --codec-a: #50d29a;
+  --codec-b: #86b8b6;
+  --codec-a-value: #b6d8c5;
+  --codec-b-value: #c0d9d8;
+  box-sizing: border-box;
+  container-type: inline-size;
+  container-name: codec-card;
+  width: 100%;
+  max-width: 100%;
+  margin: 1rem 0 1.35rem;
+  padding: 0;
+  border: 1px solid var(--codec-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--codec-canvas);
+  color: var(--codec-text);
+  font: 400 14px/1.4 Arial, Helvetica, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-align: left;
+}
+.codec-comparison * { box-sizing: border-box; min-width: 0; }
+.codec-comparison .codec-title {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--codec-line);
+  background: var(--codec-surface);
+  color: var(--codec-muted);
+  font: 600 11px/1.3 Arial, Helvetica, sans-serif;
+  letter-spacing: .09em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.codec-comparison .codec-identities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  border-bottom: 1px solid var(--codec-line);
+}
+.codec-comparison .codec-side-a { --codec-side: var(--codec-a); --codec-value: var(--codec-a-value); }
+.codec-comparison .codec-side-b { --codec-side: var(--codec-b); --codec-value: var(--codec-b-value); }
+.codec-comparison .codec-identity {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+  padding: 16px 12px;
+  border-top: 2px solid var(--codec-side);
+  text-align: center;
+}
+.codec-comparison .codec-identity + .codec-identity { border-left: 1px solid var(--codec-line); }
+.codec-comparison .codec-identity-text { display: grid; justify-items: center; align-content: start; gap: 3px; width: 100%; }
+.codec-comparison .codec-name {
+  color: var(--codec-side);
+  font: 600 clamp(15px, 4.6cqw, 25px)/1.15 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+.codec-comparison .codec-division,
+.codec-comparison .codec-rank {
+  color: var(--codec-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.codec-comparison .codec-rank { color: var(--codec-value); }
+.codec-comparison .codec-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  width: clamp(60px, 24cqw, 132px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--codec-surface);
+  border: 0;
+}
+.codec-comparison .codec-portrait > img[data-portrait-source] {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.codec-comparison .codec-portrait > canvas { border-radius: inherit; }
+.codec-comparison .codec-initials { color: var(--codec-side); font: 500 24px/1 Arial, Helvetica, sans-serif; }
+.codec-comparison .codec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  min-height: 38px;
+  border-bottom: 1px solid var(--codec-line);
+}
+.codec-comparison .codec-reading {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.codec-comparison .codec-reading.codec-side-b { text-align: right; }
+.codec-comparison .codec-reading strong {
+  color: var(--codec-value);
+  font: 600 14px/1.3 Arial, Helvetica, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.codec-comparison .codec-metric {
+  color: var(--codec-muted);
+  text-align: center;
+  font: 400 12px/1.35 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+.codec-comparison .codec-reading small { color: var(--codec-muted); font-size: 10px; line-height: 1.3; }
+.codec-comparison .codec-quick { background: var(--codec-surface); }
+.codec-comparison .codec-quick-reading { display: grid; }
+.codec-comparison .codec-group-title {
+  padding: 10px 14px 7px;
+  background: var(--codec-surface);
+  color: var(--codec-muted);
+  border-bottom: 1px solid var(--codec-line);
+  font: 600 11px/1.3 Arial, Helvetica, sans-serif;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.codec-comparison.codec-stats .codec-identity { padding-block: 14px; }
+.codec-comparison .codec-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--codec-line);
+}
+.codec-comparison .codec-form-column { padding: 10px 12px; }
+.codec-comparison .codec-form-column + .codec-form-column { border-left: 1px solid var(--codec-line); }
+.codec-comparison .codec-form-name { color: var(--codec-side); font: 600 12px/1.35 Arial, Helvetica, sans-serif; margin: 0 0 8px; overflow-wrap: anywhere; }
+.codec-comparison .codec-form-entry {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  padding: 8px 0;
+  border-top: 1px solid var(--codec-line);
+}
+.codec-comparison .codec-outcome {
+  display: grid;
+  place-items: center;
+  min-height: 22px;
+  border: 1px solid #45504a;
+  border-radius: 3px;
+  color: var(--codec-muted);
+  font: 600 10px/1 Arial, Helvetica, sans-serif;
+}
+.codec-comparison .codec-outcome[data-outcome="win"] { color: var(--codec-a); border-color: #365d4b; background: #14251e; }
+.codec-comparison .codec-form-entry strong { display: block; color: var(--codec-text); font: 600 12px/1.4 Arial, Helvetica, sans-serif; overflow-wrap: anywhere; }
+.codec-comparison .codec-form-entry small,
+.codec-comparison .codec-no-form { display: block; color: var(--codec-muted); font: 400 10px/1.4 Arial, Helvetica, sans-serif; overflow-wrap: anywhere; }
+.codec-comparison > .codec-group:last-child > .codec-row:last-child,
+.codec-comparison > .codec-data:last-child > .codec-row:last-child { border-bottom: 0; }
+@container codec-card (max-width: 420px) {
+  .codec-comparison .codec-identity { padding: 12px 8px; gap: 8px; }
+  .codec-comparison .codec-row { padding: 8px 9px; gap: 5px; }
+  .codec-comparison .codec-reading strong { font-size: 12px; }
+  .codec-comparison .codec-metric { font-size: 11px; }
+  .codec-comparison .codec-form-grid { grid-template-columns: 1fr; }
+  .codec-comparison .codec-form-column + .codec-form-column { border-left: 0; border-top: 1px solid var(--codec-line); }
+  .codec-comparison .codec-group-title { padding-inline: 9px; }
+}
+
+/* The selected fighter uses the same Codec palette as Tale and Stats.
+   Summary/navigation reads stable data attributes, not the visual classes. */
+.codec-comparison.codec-pick { text-align: center; }
+.codec-comparison.codec-pick .codec-title {
+  padding: 8px 12px;
+  border-top: 2px solid var(--codec-a);
+}
+.codec-comparison .codec-pick-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px 16px;
+  padding: 13px 12px;
+}
+.codec-comparison .codec-pick-fighter {
+  color: var(--codec-a);
+  font: 600 clamp(16px,4.5cqw,23px)/1.2 Arial,Helvetica,sans-serif;
+  overflow-wrap: anywhere;
+}
+.codec-comparison .codec-pick-detail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 7px;
+  color: var(--codec-b);
+  font: 500 13px/1.4 Arial,Helvetica,sans-serif;
+}
+.codec-comparison .codec-pick-separator { color: var(--codec-muted); }
+.codec-comparison .codec-pick-note {
+  padding: 9px 12px 11px;
+  border-top: 1px solid var(--codec-line);
+  color: var(--codec-muted);
+  font: 400 12px/1.4 Arial,Helvetica,sans-serif;
+  overflow-wrap: anywhere;
+}
+
+/* Codec portrait signal: identical display treatment on the cropped canvas
+   and its image fallback, on published pages and in Writer. No flicker. */
+.codec-comparison .codec-portrait { isolation: isolate; background: #101d15; }
+.codec-comparison .codec-portrait > img[data-portrait-source],
+.codec-comparison .codec-portrait > canvas.matlock-portrait-canvas {
+  filter: grayscale(1) contrast(1.16) brightness(.88) sepia(1) hue-rotate(78deg) saturate(1.5) blur(.42px);
+}
+.codec-comparison .codec-portrait:has(> img[data-portrait-source])::before,
+.codec-comparison .codec-portrait:has(> img[data-portrait-source])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.codec-comparison .codec-portrait:has(> img[data-portrait-source])::before {
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.27) 0 1px, transparent 1px 3px),
+    linear-gradient(to bottom, transparent 0 28%,rgba(104,214,149,.18) 29%,transparent 31% 60%,rgba(0,0,0,.23) 61% 63%,transparent 64% 80%,rgba(104,214,149,.13) 81%,transparent 83%);
+}
+.codec-comparison .codec-portrait:has(> img[data-portrait-source])::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27128%27%20height%3D%27128%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.84%20.68%27%20numOctaves%3D%272%27%20seed%3D%2723%27%2F%3E%3CfeColorMatrix%20type%3D%27saturate%27%20values%3D%270%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E");
+  background-size: 128px 128px;
+  opacity: .14;
+  mix-blend-mode: screen;
+}
+

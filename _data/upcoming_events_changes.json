@@ -1,7 +1,165 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T02:30:01.931Z",
+  "generated_at": "2026-12-08T01:54:13.233Z",
   "changes": [
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_moved|1",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Damian Pinas vs Chris Ewert moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 4,
+        "to_order": 5,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_moved|2",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Kyler Phillips vs Ethyn Ewing moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 5,
+        "to_order": 6,
+        "from_section": "Main Card",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_moved|3",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Chase Hooper vs Chris Padilla moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 6,
+        "to_order": 7,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_moved|4",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Chris Gutierrez vs Cody Haddon moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 7,
+        "to_order": 8,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_moved|5",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Quentin Pasley vs Junior Tafa moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 8,
+        "to_order": 9,
+        "from_section": "Early Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_moved|6",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Jacqueline Cavalcanti vs Michelle Montague moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 9,
+        "to_order": 10,
+        "from_section": "Early Prelims",
+        "to_section": "Early Prelims"
+      }
+    },
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_moved|7",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Malcolm Wellmaker vs John Yannis moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 10,
+        "to_order": 11,
+        "from_section": "Early Prelims",
+        "to_section": "Early Prelims"
+      }
+    },
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_moved|8",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_moved",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Roque Conceicao vs Nilson Rojas moved on Oliveira vs Lopes.",
+      "details": {
+        "from_order": 11,
+        "to_order": 13,
+        "from_section": "Early Prelims",
+        "to_section": "Early Prelims"
+      }
+    },
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_added|9",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_added",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "King Green vs Jared Gordon added to Oliveira vs Lopes.",
+      "details": {
+        "order": 4,
+        "section": "Main Card",
+        "weight_class": "Catchweight Bout"
+      }
+    },
+    {
+      "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_added|10",
+      "at": "2026-12-08T01:54:13.233Z",
+      "type": "bout_added",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Angela Hill vs Shanelle Dyer added to Oliveira vs Lopes.",
+      "details": {
+        "order": 12,
+        "section": "Early Prelims",
+        "weight_class": "Women's Strawweight Bout"
+      }
+    },
     {
       "id": "2026-12-07T02:30:01.931Z|ufc-335-2026-12-12-fight-card|bout_moved|1",
       "at": "2026-12-07T02:30:01.931Z",
@@ -4518,146 +4676,6 @@
       "details": {
         "from": "Poids coq féminins Combat de championnat",
         "to": "Women's Bantamweight Title Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|39",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Caio Borralho vs Yousri Belgaroui weight/class changed.",
-      "details": {
-        "from": "Poids moyens",
-        "to": "Middleweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|40",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Uroš Medić vs Kevin Holland weight/class changed.",
-      "details": {
-        "from": "Poids mi-moyens",
-        "to": "Welterweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|41",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Bilal Hasan vs Luis Gurule weight/class changed.",
-      "details": {
-        "from": "Poids mouche",
-        "to": "Flyweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|42",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Stephen Thompson vs Charles Radtke weight/class changed.",
-      "details": {
-        "from": "Poids mi-moyens",
-        "to": "Welterweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|43",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Drew Dober vs Chris Duncan weight/class changed.",
-      "details": {
-        "from": "Poids légers",
-        "to": "Lightweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|44",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Jim Miller vs Terrance McKinney weight/class changed.",
-      "details": {
-        "from": "Poids légers",
-        "to": "Lightweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|45",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Donte Johnson vs Cesar Almeida weight/class changed.",
-      "details": {
-        "from": "Poids moyens",
-        "to": "Middleweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|46",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Macy Chiasson vs Bia Mesquita weight/class changed.",
-      "details": {
-        "from": "Poids coq féminins",
-        "to": "Women's Bantamweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|47",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Adrian Yanez vs Juan Diaz weight/class changed.",
-      "details": {
-        "from": "Poids coq",
-        "to": "Bantamweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|48",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Nazim Sadykhov vs Jefferson Nascimento weight/class changed.",
-      "details": {
-        "from": "Poids légers",
-        "to": "Lightweight Bout"
       }
     }
   ]

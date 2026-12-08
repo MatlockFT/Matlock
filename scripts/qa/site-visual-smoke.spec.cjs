@@ -1052,6 +1052,36 @@ test.describe('On This Day share builder', () => {
 });
 
 
+
+test.describe('UFC 335 Codec graphics', () => {
+  test.use({ viewport: { width: 1365, height: 900 }, isMobile: false, hasTouch: false });
+  test('renders every comparison and pick, retains picks navigation and displays the portrait signal', async ({ page }) => {
+    await page.goto(targetUrl('/2026/11/12/ufc-335-oliveira-vs-lopes.html'), { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const article = page.locator('#article-content');
+    await expect(article.locator('.codec-tale')).toHaveCount(13);
+    await expect(article.locator('.codec-stats')).toHaveCount(13);
+    await expect(article.locator('.codec-pick')).toHaveCount(13);
+    await expect(article.locator('.article-pick-card')).toHaveCount(0);
+    const text = (await article.locator('.codec-comparison').allTextContents()).join(' ');
+    expect(text).not.toMatch(/&(?:amp;)*#(?:0*39|x0*27);/i);
+    expect(text).toContain('5\' 7"');
+    const picks = page.locator('[data-article-picks]');
+    await expect(picks).toBeVisible();
+    await expect(picks.locator('[data-article-picks-count]')).toHaveText('13 fights');
+    await picks.locator('[data-article-picks-toggle]').click();
+    await expect(picks.locator('[data-article-picks-list] li')).toHaveCount(13);
+    await expect(picks.locator('[data-article-picks-list] li').first()).toContainText('Diego Lopes');
+    await expect(picks.locator('[data-article-picks-list] li').first()).toContainText('SPLIT DEC');
+    const firstPortrait = article.locator('.codec-portrait:has(> img[data-portrait-source])').first();
+    await expect(firstPortrait.locator('img')).toHaveCSS('filter',/grayscale\(1\).*sepia\(1\).*blur\(/);
+    expect(await firstPortrait.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('repeating-linear-gradient');
+    const firstPick = article.locator('.codec-pick').first();
+    await expect(firstPick.locator('[data-article-pick-fighter]')).toHaveCSS('color','rgb(80, 210, 154)');
+    await page.setViewportSize({width:390,height:844});
+    expect(await article.locator('.codec-comparison').evaluateAll(nodes=>nodes.every(node=>node.scrollWidth<=node.clientWidth+1))).toBe(true);
+  });
+});
+
 test.describe('Long fight-card article layout regression', () => {
   const articlePath = '/2026/11/05/ufc-vegas-124-cortes-acosta-vs-walker.html';
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T12:02:48.215Z",
+  "generated_at": "2026-12-08T01:52:53.667Z",
   "events": [
     {
       "id": "ufc-335-2026-12-12-fight-card",
@@ -32,7 +32,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-03/OLIVEIRA_CHARLES_L_BMFMOCK.png?itok=Up-QPLgQ",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "-150"
+                  "moneyline": "-154"
                 },
                 {
                   "name": "Diego Lopes",
@@ -40,7 +40,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-06/LOPES_DIEGO_L_06-14.png?itok=UQIuHbZC",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "+118"
+                  "moneyline": "+120"
                 }
               ],
               "odds_source": "BestFightOdds",
@@ -57,7 +57,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-03/PEREIRA_ALEX_L.png?itok=AMZ6OfEA",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "+158"
+                  "moneyline": "+162"
                 },
                 {
                   "name": "Sergei Pavlovich",
@@ -65,7 +65,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-05/PAVLOVICH_SERGEI_L_05-30.png?itok=4VRfER2s",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "-205"
+                  "moneyline": "-210"
                 }
               ],
               "odds_source": "BestFightOdds",
@@ -99,6 +99,31 @@
             {
               "order": 4,
               "label": "",
+              "weight_class": "Catchweight Bout",
+              "fighters": [
+                {
+                  "name": "King Green",
+                  "initials": "KG",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/GREEN_KING_L_07-11.png?itok=VfpfdCUg",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "-245"
+                },
+                {
+                  "name": "Jared Gordon",
+                  "initials": "JG",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-05/GORDON_JARED_L_05-17.png?itok=JksSLA9u",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "+186"
+                }
+              ],
+              "odds_source": "BestFightOdds",
+              "odds_provider": "FanDuel"
+            },
+            {
+              "order": 5,
+              "label": "",
               "weight_class": "Light Heavyweight Bout",
               "fighters": [
                 {
@@ -120,9 +145,16 @@
               ],
               "odds_source": "BestFightOdds",
               "odds_provider": "FanDuel"
-            },
+            }
+          ]
+        },
+        {
+          "kind": "prelims",
+          "title": "Prelims",
+          "time": "5:00 PM ET",
+          "bouts": [
             {
-              "order": 5,
+              "order": 6,
               "label": "",
               "weight_class": "Bantamweight Bout",
               "fighters": [
@@ -145,16 +177,9 @@
               ],
               "odds_source": "BestFightOdds",
               "odds_provider": "FanDuel"
-            }
-          ]
-        },
-        {
-          "kind": "prelims",
-          "title": "Prelims",
-          "time": "5:00 PM ET",
-          "bouts": [
+            },
             {
-              "order": 6,
+              "order": 7,
               "label": "",
               "weight_class": "Lightweight Bout",
               "fighters": [
@@ -164,7 +189,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/HOOPER_CHASE_L_07-18.png?itok=ZcYh3rCA",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "+180"
+                  "moneyline": "+152"
                 },
                 {
                   "name": "Chris Padilla",
@@ -172,14 +197,14 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/PADILLA_CHRIS_L_08-22.png?itok=05VyJrky",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "-235"
+                  "moneyline": "-200"
                 }
               ],
               "odds_source": "BestFightOdds",
               "odds_provider": "FanDuel"
             },
             {
-              "order": 7,
+              "order": 8,
               "label": "",
               "weight_class": "Bantamweight Bout",
               "fighters": [
@@ -202,16 +227,9 @@
               ],
               "odds_source": "BestFightOdds",
               "odds_provider": "FanDuel"
-            }
-          ]
-        },
-        {
-          "kind": "early",
-          "title": "Early Prelims",
-          "time": "5:00 PM ET",
-          "bouts": [
+            },
             {
-              "order": 8,
+              "order": 9,
               "label": "",
               "weight_class": "Light Heavyweight Bout",
               "fighters": [
@@ -234,9 +252,16 @@
               ],
               "odds_source": "BestFightOdds",
               "odds_provider": "FanDuel"
-            },
+            }
+          ]
+        },
+        {
+          "kind": "early",
+          "title": "Early Prelims",
+          "time": "5:00 PM ET",
+          "bouts": [
             {
-              "order": 9,
+              "order": 10,
               "label": "",
               "weight_class": "Women's Bantamweight Bout",
               "fighters": [
@@ -261,7 +286,7 @@
               "odds_provider": "FanDuel"
             },
             {
-              "order": 10,
+              "order": 11,
               "label": "",
               "weight_class": "Featherweight Bout",
               "fighters": [
@@ -286,7 +311,32 @@
               "odds_provider": "FanDuel"
             },
             {
-              "order": 11,
+              "order": 12,
+              "label": "",
+              "weight_class": "Women's Strawweight Bout",
+              "fighters": [
+                {
+                  "name": "Angela Hill",
+                  "initials": "AH",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-05/HILL_ANGELA_L_05-30.png?itok=CwRO3dvX",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "+200"
+                },
+                {
+                  "name": "Shanelle Dyer",
+                  "initials": "SD",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/DYER_SHANELLE_L_08-22.png?itok=LZsyfDBX",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "-265"
+                }
+              ],
+              "odds_source": "BestFightOdds",
+              "odds_provider": "FanDuel"
+            },
+            {
+              "order": 13,
               "label": "",
               "weight_class": "Flyweight Bout",
               "fighters": [

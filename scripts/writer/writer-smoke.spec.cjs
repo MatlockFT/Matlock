@@ -358,8 +358,8 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   await statsDialog.locator('[data-stats-insert]').click();
   await expect(page.locator('[data-preview-content]')).toContainText('Alpha Fighter');
   await expect(page.locator('[data-preview-content]')).toContainText('4.20');
-  await expect(page.locator('[data-preview-content] .fight-stats-sleek')).toBeVisible();
-  await expect(page.locator('[data-preview-content] .fight-stats-sleek .fs-section-title')).toContainText(['Striking', 'Grappling']);
+  await expect(page.locator('[data-preview-content] .codec-stats')).toBeVisible();
+  await expect(page.locator('[data-preview-content] .codec-stats .codec-group-title')).toContainText(['Striking', 'Grappling']);
 
   // Typing a fighter name offers a match; choosing it applies live UFCStats values.
   await page.click('[data-tool="stats"]');
@@ -406,12 +406,13 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   await expect(page.locator('[data-preview-content]')).toContainText('10-1');
   await expect(page.locator('[data-preview-content]')).toContainText('Gamma Fighter');
   const taleSection = page.locator('[data-preview-content] section[data-writer-block="tale"]').filter({ hasText:'Alpha Fighter' }).first();
-  await expect(taleSection.locator('.fight-compare-sleek')).toBeVisible();
-  await expect(taleSection.locator('.fc-center-badge')).toContainText('MATCHUP');
-  await expect(taleSection.locator('.fc-section-title').first()).toContainText('Tale of the Tape');
-  await expect(taleSection.locator('.fc-left .fc-odds')).toHaveClass('fc-odds fc-red-odds');
-  await expect(taleSection.locator('.fc-right .fc-odds')).toHaveClass('fc-odds fc-blue-odds');
-  await expect(taleSection.locator('.fc-form-section')).toBeVisible();
+  await expect(taleSection.locator('.codec-tale')).toBeVisible();
+  await expect(taleSection.locator('.codec-title')).toHaveText('Tale of the Tape');
+  await expect(taleSection.locator('.codec-side-a .codec-name')).toHaveCSS('color','rgb(80, 210, 154)');
+  await expect(taleSection.locator('.codec-side-b .codec-name')).toHaveCSS('color','rgb(134, 184, 182)');
+  await expect(taleSection.locator('[data-live-odds-side="a"]')).toBeVisible();
+  await expect(taleSection.locator('[data-live-odds-side="b"]')).toBeVisible();
+  await expect(taleSection.locator('.codec-form-grid')).toBeVisible();
 
   const insertedConfig = await taleSection.evaluate(section => JSON.parse(decodeURIComponent(section.dataset.writerConfig)));
   expect(insertedConfig.version).toBe(6);
@@ -422,14 +423,16 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   expect(insertedConfig.a.y).toBeUndefined();
   expect(insertedConfig.a.zoom).toBeUndefined();
 
-  const outputCanvas = taleSection.locator('.fc-left .fc-portrait > canvas.matlock-portrait-canvas');
+  const outputCanvas = taleSection.locator('.codec-portrait[data-portrait-side="a"] > canvas.matlock-portrait-canvas');
   await expect(outputCanvas).toBeVisible();
+  await expect(outputCanvas).toHaveAttribute('data-portrait-signal','codec');
+  await expect(outputCanvas).toHaveCSS('filter',/grayscale\(1\).*sepia\(1\).*blur\(/);
   await expect.poll(async () => Boolean(await outputCanvas.getAttribute('data-portrait-render'))).toBe(true);
   const outputRender = JSON.parse(await outputCanvas.getAttribute('data-portrait-render'));
   for (const key of ['x','y','zoom','leftRatio','topRatio','widthRatio','heightRatio']) {
     expect(outputRender[key]).toBeCloseTo(editorRender[key], 3);
   }
-  await expect(taleSection.locator('.fc-left .fc-portrait')).toHaveClass(/portrait-canvas-ready/);
+  await expect(taleSection.locator('.codec-portrait[data-portrait-side="a"]')).toHaveClass(/portrait-canvas-ready/);
 
   // Final portrait placement is edited on the actual rendered Tale card.
   const taleBlockId = await taleSection.getAttribute('data-writer-html-block-id');
@@ -457,7 +460,7 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   await expect(taleShell.locator('[data-tale-crop-controls]')).toBeVisible();
   await expect(taleShell.locator('[data-tale-crop-side="a"]')).toContainText('Alpha Fighter');
 
-  const directFrame = taleSection.locator('.fc-left .fc-portrait');
+  const directFrame = taleSection.locator('.codec-portrait[data-portrait-side="a"]');
   await directFrame.scrollIntoViewIfNeeded();
   const directBox = await directFrame.boundingBox();
   expect(directBox).toBeTruthy();
@@ -487,7 +490,7 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   await expect(updatedTaleSection).toBeVisible();
   const updatedConfig = await updatedTaleSection.evaluate(section => JSON.parse(decodeURIComponent(section.dataset.writerConfig)));
   expect(updatedConfig.a.portrait).toEqual(directCrop);
-  const updatedCanvas = updatedTaleSection.locator('.fc-left .fc-portrait > canvas.matlock-portrait-canvas');
+  const updatedCanvas = updatedTaleSection.locator('.codec-portrait[data-portrait-side="a"] > canvas.matlock-portrait-canvas');
   await expect.poll(async () => Boolean(await updatedCanvas.getAttribute('data-portrait-render'))).toBe(true);
   const updatedRender = JSON.parse(await updatedCanvas.getAttribute('data-portrait-render'));
   expect(updatedRender.x).toBeCloseTo(directCrop.x,3);
@@ -620,7 +623,7 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   const stablePreviewText = await previewContent.innerText();
   const responsiveTale = page.locator('[data-preview-content] section[data-writer-block="tale"][data-writer-html-block-id="' + taleBlockId + '"]');
   const desktopConfig = await responsiveTale.getAttribute('data-writer-config');
-  const desktopCanvas = responsiveTale.locator('.fc-left .fc-portrait > canvas.matlock-portrait-canvas');
+  const desktopCanvas = responsiveTale.locator('.codec-portrait[data-portrait-side="a"] > canvas.matlock-portrait-canvas');
   await expect.poll(async () => Boolean(await desktopCanvas.getAttribute('data-portrait-render'))).toBe(true);
   const desktopCrop = JSON.parse(await desktopCanvas.getAttribute('data-portrait-render'));
 
@@ -650,7 +653,7 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
     expect(desktopCropAgain[key]).toBeCloseTo(desktopCrop[key], 3);
   }
 
-  // Pick visual uses a neutral blue treatment and a dark native-select scheme.
+  // Pick visual shares the Codec card system and retains the dark native-select scheme.
   await page.click('[data-tool="prediction"]');
   const pickDialog = page.locator('[data-pick-dialog]');
   await expect(pickDialog).toBeVisible();
@@ -665,17 +668,16 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   await pickRound.selectOption({label:'Round 3'});
   await pickDialog.locator('[data-pick-note]').fill('Sharp range management and cleaner late work.');
   await pickDialog.locator('[data-pick-insert]').click();
-  const pickCard = page.locator('[data-preview-content] .article-pick-card').filter({hasText:'Alpha Fighter'}).last();
+  const pickCard = page.locator('[data-preview-content] .codec-pick').filter({hasText:'Alpha Fighter'}).last();
   await expect(pickCard).toBeVisible();
-  await expect(pickCard).toHaveClass(/article-pick-card--slim/);
-  await expect(pickCard.locator('.article-pick-card__rule')).toContainText("Matlock's Pick");
-  await expect(pickCard.locator('.article-pick-card__fighter')).toHaveText('Alpha Fighter');
-  await expect(pickCard.locator('.article-pick-card__method')).toHaveText('Decision');
-  await expect(pickCard.locator('.article-pick-card__round')).toHaveText('Round 3');
-  await expect(pickCard.locator('.article-pick-card__note')).toContainText('Sharp range management');
-  await expect(pickCard.locator('.article-pick-card__accent')).toHaveCount(0);
-  await expect(pickCard.locator('.article-pick-card__centerline')).toHaveCSS('justify-content','center');
-  await expect(pickCard).toHaveCSS('border-top-color','rgba(255, 255, 255, 0.08)');
+  await expect(pickCard.locator('.codec-title')).toHaveText("Matlock's Pick");
+  await expect(pickCard.locator('[data-article-pick-fighter]')).toHaveText('Alpha Fighter');
+  await expect(pickCard.locator('[data-article-pick-fighter]')).toHaveCSS('color','rgb(80, 210, 154)');
+  await expect(pickCard.locator('[data-article-pick-method]')).toHaveText('Decision');
+  await expect(pickCard.locator('[data-article-pick-round]')).toHaveText('Round 3');
+  await expect(pickCard.locator('.codec-pick-note')).toContainText('Sharp range management');
+  await expect(pickCard.locator('.codec-pick-main')).toHaveCSS('justify-content','center');
+  await expect(pickCard.locator('.codec-title')).toHaveCSS('border-top-color','rgb(80, 210, 154)');
   const pickBox = await pickCard.boundingBox();
   expect(pickBox.height).toBeLessThan(150);
 

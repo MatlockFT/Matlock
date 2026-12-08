@@ -1143,8 +1143,9 @@
   }
 
   function previewTalePortraitNodes(section, side) {
-    const root = section?.querySelector(side === 'a' ? '.fc-left' : '.fc-right');
-    const frame = root?.querySelector('.fc-portrait');
+    const frame = section?.querySelector('.codec-portrait[data-portrait-side="' + side + '"]') ||
+      section?.querySelector(side === 'a' ? '.fc-left .fc-portrait' : '.fc-right .fc-portrait');
+    const root = frame?.parentElement;
     const image = frame?.querySelector('img[data-portrait-source], img');
     return { root, frame, image };
   }

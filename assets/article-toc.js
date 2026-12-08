@@ -220,7 +220,7 @@
         const picksPanel = picksRoot.querySelector('[data-article-picks-panel]');
         const picksList = picksRoot.querySelector('[data-article-picks-list]');
         const picksHeading = picksRoot.querySelector('.article-picks-heading');
-        const pickCards = Array.from(article.querySelectorAll('.article-pick-card')).filter((card) => !card.closest('[data-picks-summary="exclude"]'));
+        const pickCards = Array.from(article.querySelectorAll('.article-pick-card, [data-article-pick-card]')).filter((card) => !card.closest('[data-picks-summary="exclude"]'));
         const resultsByPick = postFightResults?.picks || {};
 
         const findFightHeading = (card) => {
@@ -281,13 +281,13 @@
 
             const entries = pickCards.map((card, index) => {
                 const config = readPickConfig(card);
-                const fighter = card.querySelector('.article-pick-card__fighter, .article-pick-card__main strong')?.textContent?.trim() || 'Pick ' + (index + 1);
+                const fighter = card.querySelector('[data-article-pick-fighter], .article-pick-card__fighter, .article-pick-card__main strong')?.textContent?.trim() || 'Pick ' + (index + 1);
                 // The card's method and round are sibling spans. Reading their combined
                 // textContent directly erases the separator ("KO/TKORound 1").
-                const detailNode = card.querySelector('.article-pick-card__result, .article-pick-card__main span');
+                const detailNode = card.querySelector('[data-article-pick-detail], .article-pick-card__result, .article-pick-card__main span');
                 const visibleDetailParts = [
-                    card.querySelector('.article-pick-card__method')?.textContent?.trim(),
-                    card.querySelector('.article-pick-card__round')?.textContent?.trim()
+                    card.querySelector('[data-article-pick-method], .article-pick-card__method')?.textContent?.trim(),
+                    card.querySelector('[data-article-pick-round], .article-pick-card__round')?.textContent?.trim()
                 ].filter(Boolean);
                 const configuredDetailParts = [config.method, config.round]
                     .map((part) => String(part || '').trim()).filter(Boolean);

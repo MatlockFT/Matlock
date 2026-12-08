@@ -1,6 +1,9 @@
 import fs from 'node:fs/promises';
 import { parseSherdogCareerProfile } from '../../_netlify-auth/netlify/functions/_writer-career-fallback.mjs';
 import { calculateOpponentQuality } from './opponent-quality.mjs';
+import createWriterComparisonGraphics from '../../_writer/comparison-graphics.js';
+
+const comparisonGraphics = createWriterComparisonGraphics(escapeHtml);
 
 const POST_PATH_INPUT = String(process.env.WRITER_STRENGTH_POST || '').trim();
 const CACHE_PATH = 'assets/data/writer-opponent-strength.json';
@@ -618,6 +621,11 @@ const updatedMarkdown=markdown.replace(
     if(!touched) return whole;
     changed++;
 
+    // Update only the bounded opponent context on Codec graphics. Older
+    // published articles retain their historical refresh path.
+    if (whole.includes('class="codec-comparison codec-tale"')) {
+      return comparisonGraphics.replaceOpponentContext(whole, config);
+    }
     const encodedConfig=encodeURIComponent(JSON.stringify(config));
     const updated=whole.replace(
       /data-writer-config="[^"]*"/,

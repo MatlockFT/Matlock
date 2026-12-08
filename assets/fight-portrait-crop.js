@@ -46,7 +46,7 @@
 
   function render(img, options = {}) {
     if (!(img instanceof HTMLImageElement)) return false;
-    const frame = options.frame || img.closest('.fc-portrait, .writer-tale-portrait') || img.parentElement;
+    const frame = options.frame || img.closest('.codec-portrait, .fc-portrait, .writer-tale-portrait') || img.parentElement;
     if (!(frame instanceof HTMLElement)) return false;
 
     const values = cropValues(img, options);
@@ -104,17 +104,34 @@
     context.clearRect(0, 0, frameWidth, frameHeight);
     context.save();
     context.beginPath();
-    context.ellipse(
-      frameWidth / 2,
-      frameHeight / 2,
-      frameWidth / 2,
-      frameHeight / 2,
-      0,
-      0,
-      Math.PI * 2
-    );
+    if (frame.matches('.codec-portrait')) {
+      context.rect(0, 0, frameWidth, frameHeight);
+    } else {
+      context.ellipse(frameWidth / 2, frameHeight / 2, frameWidth / 2, frameHeight / 2, 0, 0, Math.PI * 2);
+    }
     context.clip();
     context.drawImage(img, left, top, drawWidth, drawHeight);
+    // Static analog signal breakup. Clip a few thin bands and shift only
+    // their horizontal image position; the saved crop remains untouched.
+    // No image readback, animation, or changes to legacy circular portraits.
+    if (frame.matches('.codec-portrait')) {
+      const bands = [[.29,.016,1.35],[.62,.022,-1.7],[.81,.012,.8]];
+      for (const [yRatio, hRatio, displacement] of bands) {
+        const y = frameHeight * yRatio;
+        const h = Math.max(1, frameHeight * hRatio);
+        const shift = Math.max(-2.4, Math.min(2.4, displacement * frameWidth / 132));
+        context.save();
+        context.beginPath();
+        context.rect(0, y, frameWidth, h);
+        context.clip();
+        context.clearRect(0, y, frameWidth, h);
+        context.drawImage(img, left + shift, top, drawWidth, drawHeight);
+        context.restore();
+      }
+      canvas.dataset.portraitSignal = 'codec';
+    } else {
+      delete canvas.dataset.portraitSignal;
+    }
     context.restore();
 
     canvas.dataset.portraitRender = JSON.stringify({
@@ -152,8 +169,8 @@
     const config = configFor(section);
     if (!config) return;
     const pairs = [
-      [section.querySelector('.fc-left .fc-portrait img[data-portrait-source], .fc-left .fc-portrait img'), config.a],
-      [section.querySelector('.fc-right .fc-portrait img[data-portrait-source], .fc-right .fc-portrait img'), config.b]
+      [section.querySelector('.codec-portrait[data-portrait-side="a"] img[data-portrait-source], .fc-left .fc-portrait img'), config.a],
+      [section.querySelector('.codec-portrait[data-portrait-side="b"] img[data-portrait-source], .fc-right .fc-portrait img'), config.b]
     ];
     for (const [img, fighter] of pairs) {
       if (!img || !fighter) continue;

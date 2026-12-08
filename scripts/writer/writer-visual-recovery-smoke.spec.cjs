@@ -148,8 +148,8 @@ published: false
   const stats = page.locator('[data-preview-content] section[data-writer-block="stats"]');
   await expect(tale).toBeVisible();
   await expect(stats).toBeVisible();
-  await expect(tale).toContainText('MATCHUP');
-  await expect(stats).toContainText('STATS');
+  await expect(tale.locator('.codec-tale .codec-title')).toHaveText('Tale of the Tape');
+  await expect(stats.locator('.codec-stats .codec-title')).toHaveText('Fight Stats');
 
   await expect(page.locator('#writer-body')).toHaveValue(/HTML VISUAL · Alpha Fighter vs\. Beta Fighter/);
   await expect(page.locator('[data-html-block-panel-toggle]')).toBeVisible();

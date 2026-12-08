@@ -38,8 +38,18 @@ function insertQuoteBlock() {
 }
 
 function insertBlock(text, { preserveScroll = false } = {}) {
-  const start = bodyEditor.selectionStart;
-  const end = bodyEditor.selectionEnd;
+  let start = bodyEditor.selectionStart;
+  let end = bodyEditor.selectionEnd;
+  // Rich-block insertion must not destroy a selected or partially selected
+  // visual token. Explicit graphic editing/deletion owns that operation.
+  const touched = htmlVisualTokenRefs(bodyEditor.value).filter(ref =>
+    start <= ref.index + ref.token.length && end >= ref.index);
+  if (touched.length) {
+    const last = touched[touched.length - 1];
+    const after = last.index + last.token.length;
+    const nextLine = bodyEditor.value.indexOf('\n', after);
+    start = end = nextLine === -1 ? after : nextLine + 1;
+  }
   const editorScrollTop = bodyEditor.scrollTop;
   const editorScrollLeft = bodyEditor.scrollLeft;
   const before = bodyEditor.value.slice(0, start);
@@ -320,7 +330,12 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     })).filter(row=>row.label||row.a||row.b);
   }
 
-  function recentRowElement(row = {}) {
+  // Preserve metadata attached to untouched rows even when another part of
+  // the Tale is edited. Tie the snapshot to the row DOM, not its list index,
+  // so moving and deleting rows cannot attach data to the wrong opponent.
+  const recentRowSources = new WeakMap();
+
+  function recentRowElement(row = {}, original = row) {
     const item=document.createElement('div');
     item.className='writer-recent-row';
     item.innerHTML='<select data-recent-result aria-label="Result"><option value="">—</option><option value="W">W</option><option value="L">L</option><option value="D">D</option><option value="NC">NC</option></select>'+
@@ -337,12 +352,19 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     item.querySelector('[data-recent-detail]').value=row.detail||'';
     item.querySelector('[data-recent-promotion]').value=row.promotion||'';
     item.querySelector('[data-recent-round]').value=row.round ? 'R'+String(row.round).replace(/^R\s*/i,'') : '';
+    recentRowSources.set(item, { original: {...original}, baseline: readRecentRow(item) });
     return item;
   }
 
   function renderRecentRows(container, value) {
     if(!container) return;
-    container.replaceChildren(...normalizeRecentRows(value).map(recentRowElement));
+    const elements = Array.isArray(value)
+      ? value.flatMap(original => {
+          const row = normalizeRecentRows([original])[0];
+          return row ? [recentRowElement(row, original)] : [];
+        })
+      : normalizeRecentRows(value).map(row => recentRowElement(row));
+    container.replaceChildren(...elements);
   }
 
   function appendRecentRow(container, row = {}) {
@@ -352,15 +374,27 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     item.querySelector('[data-recent-result]')?.focus();
   }
 
-  function collectRecentRows(container) {
-    if(!container) return [];
-    return [...container.querySelectorAll('.writer-recent-row')].map(item=>({
+  function readRecentRow(item) {
+    return {
       result:item.querySelector('[data-recent-result]')?.value||'',
       opponent:item.querySelector('[data-recent-opponent]')?.value.trim()||'',
       detail:item.querySelector('[data-recent-detail]')?.value.trim()||'',
       promotion:item.querySelector('[data-recent-promotion]')?.value.trim()||'',
       round:(item.querySelector('[data-recent-round]')?.value.trim()||'').replace(/^R\s*/i,'')
-    })).filter(row=>row.result||row.opponent||row.detail);
+    };
+  }
+
+  function collectRecentRows(container) {
+    if(!container) return [];
+    return [...container.querySelectorAll('.writer-recent-row')].flatMap(item => {
+      const edited = readRecentRow(item);
+      if (!edited.result && !edited.opponent && !edited.detail) return [];
+      const saved = recentRowSources.get(item);
+      // Do not silently carry old fight time or other hidden metadata onto
+      // a materially edited fight. Untouched rows retain their exact payload.
+      return [saved && Object.keys(edited).every(key => edited[key] === saved.baseline[key])
+        ? {...saved.original} : edited];
+    });
   }
 
   function applyStructuredRowAction(button) {
@@ -1721,138 +1755,23 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   }
 
 
-  // An unranked fighter has no rank. Rankings are snapshotted per article.
-  function metaRankMarkup(value, cls) {
-    const n=String(value??'').trim().replace(/^#/,'').toUpperCase();
-    if(!/^(?:[1-9]|1[0-5]|C)$/.test(n)) return '';
-    return '<span class="'+cls+'" title="UFC Meta ranking">'+(n==='C'?'CHAMP':'#'+n)+'</span>';
-  }
+  const writerComparisonGraphics = createWriterComparisonGraphics(escapeHtml);
 
   function buildStatsVisual(config) {
-    const rows=normalizeComparisonRows(config.rows,statsDefaultRowLabels);
-    const fighterA=String(config.fighterA||'Fighter A').trim()||'Fighter A';
-    const fighterB=String(config.fighterB||'Fighter B').trim()||'Fighter B';
-    const renderRows=(items)=>items.map(row=>
-      '<div class="fs-stat-row"><strong>'+
-      escapeHtml(row.a||'—')+'</strong><span>'+escapeHtml(row.label)+'</span><strong>'+
-      escapeHtml(row.b||'—')+'</strong></div>'
-    ).join('');
-    const striking=rows.slice(0,4);
-    const grappling=rows.slice(4,8);
-    const additional=rows.slice(8);
-    const inner=
-      '<div class="fight-stats-sleek"><div class="fs-shell">'+
-        '<div class="fs-header">'+
-          '<div class="fs-fighter fs-fighter-left"><span class="fs-side-label">RED CORNER</span><strong>'+escapeHtml(fighterA)+metaRankMarkup(config.rankA,'fs-meta-rank')+'</strong></div>'+
-          '<div class="fs-header-center"><strong>STATS</strong><i></i></div>'+
-          '<div class="fs-fighter fs-fighter-right"><span class="fs-side-label">BLUE CORNER</span><strong>'+escapeHtml(fighterB)+metaRankMarkup(config.rankB,'fs-meta-rank')+'</strong></div>'+
-        '</div>'+
-        '<div class="fs-section">'+
-          '<div class="fs-section-title"><span>Striking</span></div>'+
-          renderRows(striking)+
-        '</div>'+
-        '<div class="fs-section fs-section-grappling">'+
-          '<div class="fs-section-title"><span>Grappling</span></div>'+
-          renderRows(grappling)+
-        '</div>'+
-        (additional.length ? '<div class="fs-section"><div class="fs-section-title"><span>Additional statistics</span></div>'+renderRows(additional)+'</div>' : '')+
-      '</div></div>';
-    return structuredSection('stats',config,inner);
-  }
-
-  function recentFormMarkup(value) {
-    return normalizeRecentRows(value).map(row=>{
-      const result=String(row.result||'').toUpperCase();
-      const resultClass=result==='W'?'win':result==='L'?'loss':'draw';
-      return '<div class="fc-form-row"><span class="fc-result '+resultClass+'">'+escapeHtml(result||'—')+
-        '</span><div class="fc-form-copy"><strong>'+escapeHtml(row.opponent)+
-        '</strong><small>'+escapeHtml(recentDisplayDetail(row))+'</small></div></div>';
-    }).join('');
-  }
-
-  function fighterPortraitMarkup(side, fighter) {
-    const image=String(fighter.image||'').trim();
-    const portrait=normalizeTalePortrait(fighter);
-    return '<div class="fc-portrait ring-'+side+'" data-portrait-side="'+(side==='left'?'a':'b')+'">'+
-      '<span class="fc-ring"></span><span class="fc-ring fc-ring-inner"></span>'+
-      (image?'<img class="fc-portrait-source" data-portrait-source src="'+escapeHtml(image)+'" alt="'+escapeHtml(fighter.name||'')+
-        '" data-portrait-x="'+portrait.x+'" data-portrait-y="'+portrait.y+'" data-portrait-zoom="'+portrait.zoom+'">':'')+
-      '</div>';
-  }
-
-  function fighterTopMarkup(side, fighter) {
-    const odds=String(fighter.odds||'').trim()||'—';
-    const oddsClass=side==='left'?' fc-red-odds':' fc-blue-odds';
-    const liveSide=side==='left'?'a':'b';
-    return '<div class="fc-fighter fc-'+side+'">'+
-      fighterPortraitMarkup(side,fighter)+
-      '<div class="fc-meta"><span class="fc-division">'+escapeHtml(fighter.division||'')+
-      '</span><h2>'+escapeHtml(fighter.name||'')+metaRankMarkup(fighter.rank,'fc-meta-rank')+
-      '</h2><div class="fc-meta-strip"><div class="fc-odds'+oddsClass+'" data-live-odds-side="'+liveSide+
-      '" data-live-odds-fighter="'+escapeHtml(fighter.name||'')+'" data-live-odds-state="pending"><span>ML</span><strong data-live-odds-value>'+
-      escapeHtml(odds)+'</strong></div><div class="fc-last5"><span class="fc-last5-record">'+
-      escapeHtml(fighter.last5||'—')+'</span><span class="fc-last5-label">Last 5</span></div></div></div></div>';
+    const rows = normalizeComparisonRows(config.rows, statsDefaultRowLabels);
+    return structuredSection('stats', config, writerComparisonGraphics.stats(config, rows));
   }
 
   function buildTaleVisual(config) {
-    config=normalizeTaleConfig(config);
-    const a=config.a||{}, b=config.b||{};
-    const rows=normalizeComparisonRows(config.rows,taleDefaultRowLabels);
-    const taleRows=rows.map(row=>
-      '<div class="fc-tale-row"><strong>'+escapeHtml(row.a||'—')+
-      '</strong><span>'+escapeHtml(row.label)+'</span><strong>'+escapeHtml(row.b||'—')+'</strong></div>'
-    ).join('');
-    const recentA=recentFormMarkup(a.recent), recentB=recentFormMarkup(b.recent);
-    const recent=recentA||recentB
-      ? '<div class="fc-form-section"><div class="fc-section-title fc-form-title"><span>Recent Form</span></div>'+
-        '<div class="fc-form-wrap"><div class="fc-column"><div class="fc-mobile-column-label"><span>RECENT FORM</span><strong>'+
-        escapeHtml(a.name||'Fighter A')+'</strong></div>'+recentA+
-        '</div><div class="fc-column"><div class="fc-mobile-column-label"><span>RECENT FORM</span><strong>'+
-        escapeHtml(b.name||'Fighter B')+'</strong></div>'+recentB+'</div></div></div>'
-      : '';
-    const opponents=(a.opponentsRecord||b.opponentsRecord||a.opponentsPct||b.opponentsPct)
-      ? '<div class="fc-opponents"><div class="fc-opponent-stat"><strong>'+escapeHtml(a.opponentsRecord||'—')+
-        '</strong><span>'+escapeHtml(a.opponentsPct||'')+'</span></div><div class="fc-opponent-label">OPPONENTS COMBINED RECORD</div>'+
-        '<div class="fc-opponent-stat"><strong>'+escapeHtml(b.opponentsRecord||'—')+'</strong><span>'+
-        escapeHtml(b.opponentsPct||'')+'</span></div></div>'
-      : '';
-    const qa=Number.isFinite(a.opponentQuality?.score) ? a.opponentQuality : null;
-    const qb=Number.isFinite(b.opponentQuality?.score) ? b.opponentQuality : null;
-    const quality=(qa||qb)
-      ? '<div class="fc-opponent-quality"><div class="fc-quality-value"><strong>'+escapeHtml(qa?qa.score.toFixed(1):'—')+'</strong><span>'+escapeHtml(qa?'Recent 6: '+qa.recent6.toFixed(1):'Awaiting verified history')+'</span></div><div class="fc-quality-label">OPPONENT QUALITY <small>FULL CAREER · /100</small></div><div class="fc-quality-value"><strong>'+escapeHtml(qb?qb.score.toFixed(1):'—')+'</strong><span>'+escapeHtml(qb?'Recent 6: '+qb.recent6.toFixed(1):'Awaiting verified history')+'</span></div></div>'
-      : '';
-    const eventDate=String(config.eventDate||a.source?.bookingDate||b.source?.bookingDate||'').trim();
-    const inner=
-      '<div class="fight-compare-sleek" data-live-odds-matchup data-live-odds-fighter-a="'+escapeHtml(a.name||'')+
-      '" data-live-odds-fighter-b="'+escapeHtml(b.name||'')+'" data-live-odds-event-date="'+escapeHtml(eventDate)+'"><div class="fc-shell">'+
-        '<div class="fc-top">'+fighterTopMarkup('left',a)+
-          '<div class="fc-center-badge"><strong>MATCHUP</strong><i></i></div>'+
-          fighterTopMarkup('right',b)+'</div>'+
-        '<div class="fc-tale"><div class="fc-section-title"><span>Tale of the Tape</span></div>'+taleRows+'</div>'+
-        recent+opponents+quality+
-      '</div></div>';
-    return structuredSection('tale',config,inner);
+    config = normalizeTaleConfig(config);
+    const recent = fighter => normalizeRecentRows(fighter.recent).map(row => ({ ...row, display: recentDisplayDetail(row) }));
+    return structuredSection('tale', config, writerComparisonGraphics.tale(
+      config, normalizeComparisonRows(config.rows, taleDefaultRowLabels), recent(config.a), recent(config.b)
+    ));
   }
 
   function buildPickVisual(config) {
-    const fighter = String(config.fighter || '').trim();
-    const method = String(config.method || '').trim();
-    const round = String(config.round || '').trim();
-    const note = String(config.note || '').trim();
-    const result =
-      (method ? '<span class="article-pick-card__method">' + escapeHtml(method) + '</span>' : '') +
-      (method && round ? '<span class="article-pick-card__dot" aria-hidden="true"></span>' : '') +
-      (round ? '<span class="article-pick-card__round">' + escapeHtml(round) + '</span>' : '');
-    const inner =
-      '<aside class="article-pick-card article-pick-card--slim">' +
-        '<div class="article-pick-card__rule"><span>Matlock\'s Pick</span></div>' +
-        '<div class="article-pick-card__centerline">' +
-          '<strong class="article-pick-card__fighter">' + escapeHtml(fighter) + '</strong>' +
-          (result ? '<span class="article-pick-card__divider" aria-hidden="true"></span><span class="article-pick-card__result">' + result + '</span>' : '') +
-        '</div>' +
-        (note ? '<p class="article-pick-card__note">' + escapeHtml(note) + '</p>' : '') +
-      '</aside>';
-    return structuredSection('pick', config, inner);
+    return structuredSection('pick', config, writerComparisonGraphics.pick(config));
   }
 
   function saveStructuredBlock(type, label, code) {

@@ -15,7 +15,7 @@
     return wins + '-' + losses + (third ? '-' + third : '');
   }
 
-  document.querySelectorAll('.fc-last5-record').forEach(node => {
+  document.querySelectorAll('.fc-last5-record, [data-last-five-record]').forEach(node => {
     const numeric = numericLastFive(node.textContent);
     if (numeric) node.textContent = numeric;
   });
