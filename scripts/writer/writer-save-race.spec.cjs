@@ -33,7 +33,7 @@ test('typing during a pending save remains recoverable and unsaved',async({page}
  await page.click('[data-save-draft]');
  await expect.poll(()=>Boolean(payload)).toBe(true);
  expect(Buffer.from(payload.content,'base64').toString()).toContain('Before save.');
- await fillWriterBody(page,'Before save. Added while saving.');
+ const editedBody=await fillWriterBody(page,'Before save. Added while saving.');
  await page.click('[data-show-library]');
  await expect(page.locator('[data-editor-view]')).toBeVisible();
  release();
@@ -41,10 +41,10 @@ test('typing during a pending save remains recoverable and unsaved',async({page}
  await expect(page.locator('[data-save-state]')).toBeVisible();
  await expect(page.locator('[data-save-state]')).toContainText('Unsaved');
  const recovered=await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key.startsWith('matlock-writer:_posts/')).map(([,v])=>JSON.parse(v)));
- expect(recovered.some(s=>s.body==='Before save. Added while saving.' && s.currentSha==='saved-sha')).toBe(true);
+ expect(recovered.some(s=>s.body===editedBody && s.currentSha==='saved-sha')).toBe(true);
  await page.reload();
  await waitForWriterSurface(page);
- await expect(page.locator('#writer-body')).toHaveValue('Before save. Added while saving.');
+ await expect(page.locator('#writer-body')).toHaveValue(editedBody);
  await page.click('[data-save-draft]');
  await expect.poll(()=>writes).toBe(2);
  await expect(page.locator('[data-save-state]')).toContainText('Saved');

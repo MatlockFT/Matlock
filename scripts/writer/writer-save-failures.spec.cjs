@@ -31,13 +31,13 @@ test('failed save retains local draft',async({page})=>{
  await page.click('[data-save-draft]');
  await expect.poll(()=>Boolean(payload)).toBe(true);
  expect(Buffer.from(payload.content,'base64').toString()).toContain('Before save.');
- await fillWriterBody(page,'Before save. Added while saving.');
+ const editedBody=await fillWriterBody(page,'Before save. Added while saving.');
  release();
  await expect(page.locator('[data-save-draft]')).toBeEnabled();
  await expect(page.locator('[data-save-state]')).toBeVisible();
  await expect(page.locator('[data-save-state]')).toContainText('Save failed');
  const recovered=await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key==='matlock-writer:new').map(([,v])=>JSON.parse(v)));
- expect(recovered.some(s=>s.body==='Before save. Added while saving.' && s.currentSha==='')).toBe(true);
+ expect(recovered.some(s=>s.body===editedBody && s.currentSha==='')).toBe(true);
 });
 
 test('failed save with unavailable storage must not promise recovery',async({page})=>{
@@ -69,11 +69,11 @@ test('failed save with unavailable storage must not promise recovery',async({pag
  await page.click('[data-save-draft]');
  await expect.poll(()=>Boolean(payload)).toBe(true);
  expect(Buffer.from(payload.content,'base64').toString()).toContain('Before save.');
- await fillWriterBody(page,'Before save. Added while saving.');
+ const editedBody=await fillWriterBody(page,'Before save. Added while saving.');
  release();
  await expect(page.locator('[data-save-draft]')).toBeEnabled();
  await expect(page.locator('[data-save-state]')).not.toContainText('local copy safe');
  const recovered=await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key==='matlock-writer:new').map(([,v])=>JSON.parse(v)));
  expect(recovered).toEqual([]);
- await expect(page.locator('#writer-body')).toHaveValue('Before save. Added while saving.');
+ await expect(page.locator('#writer-body')).toHaveValue(editedBody);
 });

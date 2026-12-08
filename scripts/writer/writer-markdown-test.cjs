@@ -28,6 +28,12 @@ async function waitForWriterSurface(page){
 async function fillWriterBody(page,value){
  const surface=await waitForWriterSurface(page);
  await surface.fill(value);
- await expect(page.locator('#writer-body')).toHaveValue(value);
+ // The pinned Markdown serializer emits a terminal newline after an
+ // edited paragraph. An untouched loaded article still retains its exact
+ // source. Assert the expected serialization, then reuse that exact body
+ // in the recovery assertions (never trim the recovered content).
+ const expected=visualMode?value+'\n':value;
+ await expect(page.locator('#writer-body')).toHaveValue(expected);
+ return expected;
 }
 module.exports={test,expect,visualMode,waitForWriterSurface,fillWriterBody};
