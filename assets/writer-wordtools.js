@@ -1,5 +1,5 @@
 (() => {
-  const version = '20260923-writerchrome6';
+  const version = '20261208-visual-outline';
   const head = document.head;
 
   function loadStyle(href) {

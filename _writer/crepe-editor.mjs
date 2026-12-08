@@ -25,7 +25,7 @@ import { closeHistory } from '@milkdown/kit/prose/history';
 
 let editor, crepe, graphicSources = new Map();
 let graphicRevision = 0;
-let hostChanged = null, hostError = null, hostMediaLayout = null, hostStructuredGraphic = null;
+let hostChanged = null, hostError = null, hostMediaLayout = null, hostStructuredGraphic = null, hostNavigation = null;
 let lastUpdate = null, lastExport = null, updateCount = 0, protectedMode = false;
 const lang = 'matlock-writer-graphic';
 const tokenPattern = /^\[HTML VISUAL · (.*?) · #([A-Za-z0-9_-]+)\]$/;
@@ -355,6 +355,30 @@ function projection(text, doc) {
 function readState() {
   return editor.action(ctx => projection(markdown(), ctx.get(Core.editorViewCtx).state.doc));
 }
+// An outline is a transient projection of real heading nodes, not another
+// saved article or a text search through raw graphics. Positions are valid
+// only in the mounted visual document. Selection counts exclude atom cards.
+function navigationContext(view){
+  const {doc,selection}=view.state,headings=[];
+  doc.forEach((node,offset)=>{
+    if(node.type.name==='heading'&&[2,3].includes(node.attrs.level))
+      headings.push({level:node.attrs.level,text:node.textContent,offset:offset+1});
+  });
+  const selectedText=selection instanceof TextSelection&&!selection.empty
+    ?doc.textBetween(selection.from,selection.to,'\n'):'';
+  const link=view.state.schema.marks.link;
+  return {headings,caret:selection.from,selectedText,
+    linkActive:Boolean(link&&link.isInSet(selection.$from.marks()))};
+}
+function readNavigationContext(){
+  return editor.action(ctx=>navigationContext(ctx.get(Core.editorViewCtx)));
+}
+function focusOutlineHeading(heading){
+  const current=readNavigationContext().headings.find(h=>h.offset===heading?.offset);
+  if(!current||current.level!==heading.level||current.text!==heading.text)
+    throw new Error('This heading changed. Choose it again from the outline.');
+  return focusFight({source:markdown(),position:current.offset});
+}
 const hostSync = $prose(ctx => new Plugin({
   filterTransaction(tr) {
     if (!tr.docChanged || !protectedMode) return true;
@@ -374,11 +398,18 @@ const hostSync = $prose(ctx => new Plugin({
   },
   view() {
     return {update(view, previous) {
-      if (!editor || !hostChanged || previous.doc.eq(view.state.doc)) return;
-      try {
-        const text = ctx.get(Core.documentSerializerCtx)(view.state.doc, Core.markdownSourceKey.getState(view.state));
-        hostChanged(projection(text, view.state.doc));
-      } catch (error) { hostError?.(error, true); }
+      if (!editor || !hostChanged) return;
+      const changed=!previous.doc.eq(view.state.doc);
+      if(changed){
+        try {
+          const text = ctx.get(Core.documentSerializerCtx)(view.state.doc, Core.markdownSourceKey.getState(view.state));
+          hostChanged(projection(text, view.state.doc));
+        } catch (error) { hostError?.(error, true);return; }
+      }
+      if(changed||!previous.selection.eq(view.state.selection)){
+        try{hostNavigation?.(navigationContext(view));}
+        catch(error){console.warn('Writer visual navigation:',error);}
+      }
     }};
   }
 }));
@@ -395,6 +426,7 @@ async function mount(markdown, protectedGraphics, sources = [], preserveSource =
   hostError = options.onError || null;
   hostMediaLayout = options.readMediaLayout || null;
   hostStructuredGraphic = options.isStructuredGraphic || null;
+  hostNavigation = options.onNavigation || null;
   const root = options.root;
   if (!root) throw new Error('Visual editor root missing');
   root.replaceChildren();
@@ -1032,7 +1064,7 @@ function domState() {
 }
 function listenerState() { return { lastUpdate, lastExport, updateCount }; }
 async function unmount() {
-  hostChanged = null; hostError = null; hostMediaLayout = null; hostStructuredGraphic = null; editor = undefined;
+  hostChanged = null; hostError = null; hostMediaLayout = null; hostStructuredGraphic = null; hostNavigation = null; editor = undefined;
   if (crepe) await crepe.destroy();
   crepe = undefined; graphicSources.clear();
 }
@@ -1040,6 +1072,6 @@ export async function open(root, body, sources, callbacks = {}) {
   try {
     await mount(protect(body), true, sources, true, {root, ...callbacks});
     if (readState().body !== body) throw new Error('Initial Markdown is not exact');
-    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, editHtmlGraphics, prepareFightPosition, focusFight, prepareLink, applyLink, focus, unmount, exportBody};
+    return {readState, updateGraphic, prepareGraphicInsertion, insertGraphic, insertMedia, updateMedia, prepareHtmlEdit, editHtmlGraphic, editHtmlGraphics, prepareFightPosition, focusFight, prepareLink, applyLink, focus, readNavigationContext, focusOutlineHeading, unmount, exportBody};
   } catch (error) { await unmount().catch(()=>{}); throw error; }
 }

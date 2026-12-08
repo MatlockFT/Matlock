@@ -24,7 +24,9 @@ test.beforeEach(async({page},testInfo)=>{
  // Seed the intended draft before Writer boots. Replacing localStorage while
  // a different dirty draft is open is invalid: pagehide correctly saves it.
  const body=testInfo.title.startsWith('full UFC 335')
-   ? fullBody : testInfo.title.startsWith('default visual fight managers')
+   ? fullBody : testInfo.title.startsWith('default visual outline')
+    ? '## First fight\n\nOpening paragraph.\n\n'+cards[0]+'\n\n### Notes\n\nFirst detail.\n\n## Second fight\n\n### Notes\n\nClosing paragraph.\n'
+    : testInfo.title.startsWith('default visual fight managers')
     ? '## QA Fighter A vs. QA Fighter B\n\n'+cards[0]+'\n\nFirst fight prose.\n\n'+cards[2]+'\n\n---\n\n## QA Fighter C vs. QA Fighter D\n\nSecond fight prose.\n\n'+cards[2]+'\n'
     : 'Opening paragraph.\n\n'+cards.join('\n\n')+'\n\nClosing paragraph.\n'+
      (testInfo.title.startsWith('default visual media restores')?'\n'+mediaSamples.join('\n\n')+'\n':'');
@@ -1124,4 +1126,69 @@ test('default visual fight managers target the right matchup and save results as
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('matlock-writer:new')).htmlBlocks.filter(b=>b.code.includes('QA%20first%20result')||b.code.includes('QA%20second%20result')).length)).toBe(2);
  await page.reload();await expect(root).toBeVisible({timeout:30000});await expect(source).toHaveValue(added);
  await expect.poll(configs).toEqual(changed);
+});
+
+
+test('default visual outline uses actual heading positions and selection counts without source edits',async({page})=>{
+ await page.setViewportSize({width:1920,height:820});
+ await page.goto(fixture.origin+'/write/?new=1');
+ const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
+ await expect(root).toBeVisible({timeout:30000});
+ const initial=await source.inputValue(),graphic=root.locator('[data-writer-crepe-graphic]');
+ await expect(graphic).toHaveCount(1);
+ const graphicId=await graphic.getAttribute('data-writer-crepe-graphic');
+ const config=await graphic.locator('section[data-writer-block]').getAttribute('data-writer-config');
+ await expect(page.locator('[data-writer-ux-more]')).toBeHidden();
+ await expect(page.locator('[data-insert="h2"]')).toBeHidden();
+ await expect(page.locator('[data-autocorrect-toggle]')).toBeHidden();
+ await expect(page.locator('[data-tool="citation"]')).toBeVisible();
+ const modeMore=page.locator('[data-writer-mode-more]');
+ if(!(await modeMore.evaluate(el=>el.open)))await modeMore.locator(':scope > summary').click();
+ await page.locator('[data-wordtool="outline"]').click();
+ const outline=page.locator('[data-wordtools-outline]'),items=outline.locator('[data-wordtools-outline-offset]');
+ await expect(outline).toBeVisible();
+ await expect(items).toHaveCount(4);
+ await expect(items.locator('strong')).toHaveText(['First fight','Notes','Second fight','Notes']);
+ await items.nth(3).click();
+ await expect(items.nth(3)).toHaveAttribute('aria-current','location');
+ await expect.poll(()=>root.evaluate(el=>{
+  const node=window.getSelection()?.anchorNode;
+  return [...el.querySelectorAll(':scope > h3')].indexOf(node?.parentElement?.closest('h3'));
+ })).toBe(1);
+ await expect(source).toHaveValue(initial);
+ const second=root.locator(':scope > h3').last();
+ await second.evaluate(el=>{
+  const selection=window.getSelection(),range=document.createRange();
+  range.selectNodeContents(el);range.collapse(false);
+  selection.removeAllRanges();selection.addRange(range);
+ });
+ await expect.poll(()=>second.evaluate(el=>window.getSelection()?.anchorNode?.parentElement?.closest('h3')===el)).toBe(true);
+ await page.keyboard.insertText(' updated');
+ const edited=initial.replace('## Second fight\n\n### Notes','## Second fight\n\n### Notes updated');
+ await expect(source).toHaveValue(edited);
+ await expect(items.nth(3).locator('strong')).toHaveText('Notes updated');
+ await page.keyboard.press('Control+z');
+ await expect(source).toHaveValue(initial);
+ await expect(items.nth(3).locator('strong')).toHaveText('Notes');
+ const prose=root.locator(':scope > p').filter({hasText:'Closing paragraph.'});
+ await prose.scrollIntoViewIfNeeded();
+ await root.focus();
+ await prose.evaluate(el=>{
+  const range=document.createRange(),selection=window.getSelection();
+  range.setStart(el.firstChild,0);range.setEnd(el.firstChild,'Closing paragraph'.length);
+  selection.removeAllRanges();selection.addRange(range);
+ });
+ await expect.poll(()=>page.evaluate(()=>window.getSelection()?.toString())).toBe('Closing paragraph');
+ await expect(page.locator('[data-wordtools-selection-stat]')).toContainText('2 words · 17 chars selected');
+ await expect(items.nth(3)).toHaveAttribute('aria-current','location');
+ await expect(source).toHaveValue(initial);
+ expect(await graphic.getAttribute('data-writer-crepe-graphic')).toBe(graphicId);
+ expect(await graphic.locator('section[data-writer-block]').getAttribute('data-writer-config')).toBe(config);
+ await page.locator('[data-wordtool="outline-close"]').click();
+ await expect(outline).toBeHidden();
+ await page.locator('[data-writer-crepe-toggle]').click();
+ await expect(source).toBeVisible();
+ await expect(source).toHaveValue(initial);
+ await expect(page.locator('[data-writer-ux-more]')).toBeVisible();
+ await expect(page.locator('[data-autocorrect-toggle]')).toBeVisible();
 });

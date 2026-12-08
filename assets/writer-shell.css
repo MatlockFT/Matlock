@@ -1937,10 +1937,7 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
 .writer-shell [data-writer-editor-mode="visual"] .writer-mode-status-visual{color:#d7cba6}
 .writer-shell [data-writer-view="write"] .writer-preview-controls{display:none}
 .writer-shell [data-crepe-active="true"] [data-autocorrect-toggle],
-.writer-shell [data-crepe-active="true"] [data-autocorrect-status],
-.writer-shell [data-crepe-active="true"] [data-wordtool="outline"],
-.writer-shell [data-crepe-active="true"] [data-wordtools-outline],
-.writer-shell [data-crepe-active="true"] [data-wordtools-selection-stat]{display:none!important}
+.writer-shell [data-crepe-active="true"] [data-autocorrect-status]{display:none!important}
 .writer-shell [data-crepe-active="true"] .writer-toolbar .writer-toolbar-rich{gap:.25rem}
 .writer-shell [data-crepe-active="true"] .writer-toolbar .writer-toolbar-rich>button{min-height:34px;padding:.35rem .65rem;color:#ddd;font-size:12px}
 @media(max-width:700px){

@@ -7994,6 +7994,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     }))};
   }
   const equalCrepeState = (a,b) => a.body === b.body && JSON.stringify(a.blocks) === JSON.stringify(b.blocks);
+  function publishCrepeNavigation(context){
+    app.dispatchEvent(new CustomEvent('matlock-writer:visual-context',{detail:context}));
+  }
   function leaveCrepe(message = '') {
     pendingDefaultCrepe=false;
     pendingCrepeMediaEdit=null;
@@ -8021,6 +8024,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     crepeSession = null;
     delete app.dataset.crepeActive;
     bodyEditor.hidden = false;
+    publishCrepeNavigation(null);
     if (crepeRoot) crepeRoot.hidden = true;
     if (crepeThemeToggle) crepeThemeToggle.hidden = true;
     app.dataset.writerEditorMode='markdown';
@@ -8107,6 +8111,9 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         readMediaLayout: readPreviewMediaLayout,
         isStructuredGraphic: code=>Boolean(structuredMeta(code)),
         onChange: next=>applyCrepeChange(generation,next),
+        onNavigation: context=>{
+          if(crepeSession&&generation===crepeGeneration)publishCrepeNavigation(context);
+        },
         onError:(error,fatal)=>{
           console.error(error);
           if (fatal) queueMicrotask(()=>{if(generation===crepeGeneration) leaveCrepe('Visual edit could not synchronize. Last valid Markdown retained.');});
@@ -8118,6 +8125,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
         await api.unmount(); return;
       }
       crepeSession={api,state:initial}; bodyEditor.hidden=true; app.dataset.crepeActive='true';
+      publishCrepeNavigation(api.readNavigationContext());
       app.dataset.writerEditorMode='visual';
       crepeRoot.style.visibility=''; crepeToggle.textContent='Markdown editor'; crepeToggle.title='Switch to Markdown editing'; crepeToggle.setAttribute('aria-pressed','true');
       if (crepeThemeToggle) crepeThemeToggle.hidden=false;
@@ -8173,10 +8181,25 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     app.addEventListener('mousedown',event=>{
       if(crepeSession&&crepeLinkTools.has(event.target.closest('[data-tool]')?.dataset.tool))event.preventDefault();
     },true);
+    // The existing outline UI sends live native heading positions in visual
+    // mode. No source edits or changes to the hidden textarea are needed.
+    app.addEventListener('matlock-writer:visual-outline-jump',event=>{
+      const session=crepeSession;
+      guardCrepeHost();
+      if(!session||session!==crepeSession)return;
+      try{
+        if(workspace.dataset.viewMode==='preview')app.querySelector('[data-view="split"]')?.click();
+        session.api.focusOutlineHeading(event.detail);
+        publishCrepeNavigation(session.api.readNavigationContext());
+      }catch(error){
+        showToast(error.message,5000);
+        publishCrepeNavigation(session.api.readNavigationContext());
+      }
+    });
     // Other cursor-based tools must not use the hidden source caret.
     app.addEventListener('click',event=>{
       const control=event.target.closest('[data-insert],[data-tool],[data-html-block-edit],[data-html-block-delete],[data-wordtool],[data-wordtools-outline-offset]');
-      const layoutTool=control && ['focus','fullscreen'].includes(control.dataset.wordtool);
+      const layoutTool=control && (['focus','fullscreen','outline','outline-close'].includes(control.dataset.wordtool)||control.hasAttribute('data-wordtools-outline-offset'));
       if(!crepeSession && control && !layoutTool) keepCurrentMarkdown();
       if(crepeSession && control && !layoutTool && !crepeStructuredTools.has(control.dataset.tool) && !crepeMediaTools.has(control.dataset.tool) && !crepeLinkTools.has(control.dataset.tool) && !crepeManagerTools.has(control.dataset.tool)) {
         event.stopImmediatePropagation(); event.preventDefault();
