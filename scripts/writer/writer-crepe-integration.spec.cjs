@@ -1238,6 +1238,7 @@ test('default visual find replaces editable text while protecting graphics URLs 
  expect(await graphic.locator('section[data-writer-block]').getAttribute('data-writer-config')).toBe(config);
  await dialog.locator('.writer-dialog-actions button[value="cancel"]').click();
  await expect(dialog).toBeHidden();
+ await expect(root).toBeFocused();
  await page.keyboard.press('Control+z');await expect(source).toHaveValue(initial);
  await page.keyboard.press('Control+Shift+z');await expect(source).toHaveValue(replaced);
  await page.keyboard.press('Control+h');

@@ -733,7 +733,27 @@
     updateOutlineActive();
   });
 
-  findDialog.addEventListener('close',()=>app.dispatchEvent(new CustomEvent('matlock-writer:visual-find-close')));
+  // Close synchronously for the visual dialog's explicit Close buttons.
+  // Native dialog close events are queued; the author can press undo before
+  // that event runs. Restore the writing surface before returning from click.
+  function notifyVisualFindClose(){
+    app.dispatchEvent(new CustomEvent('matlock-writer:visual-find-close'));
+  }
+  findDialog.addEventListener('click',event=>{
+    if(app.dataset.crepeActive!=='true'||!event.target.closest('button[value="cancel"]'))return;
+    event.preventDefault();
+    findDialog.close();
+    notifyVisualFindClose();
+  });
+  findDialog.addEventListener('cancel',event=>{
+    if(app.dataset.crepeActive!=='true')return;
+    event.preventDefault();
+    findDialog.close();
+    notifyVisualFindClose();
+  });
+  findDialog.addEventListener('close',()=>{
+    if(!findDialog.open)notifyVisualFindClose();
+  });
   app.querySelector('[data-wordtools-find-next]').addEventListener('click', () => findNext());
   app.querySelector('[data-wordtools-replace-one]').addEventListener('click', replaceCurrent);
   app.querySelector('[data-wordtools-replace-all]').addEventListener('click', replaceAll);
