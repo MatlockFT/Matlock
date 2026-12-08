@@ -993,9 +993,27 @@ test('default visual links and citations use selected text and native Markdown w
  await expect(root).toBeVisible({timeout:30000});
  const initial=await source.inputValue();
  const configs=await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig));
- const paragraph=root.locator(':scope > p').first(),dialog=page.locator('[data-link-dialog]');
- await paragraph.click();await page.keyboard.press('Home');
- for(let i=0;i<7;i++)await page.keyboard.press('Shift+ArrowRight');
+ const paragraph=root.locator(':scope > p').filter({hasText:'Opening paragraph.'}),dialog=page.locator('[data-link-dialog]');
+ // Establish the exact text range in the contenteditable surface. Home and
+ // Shift+Arrow can move into the adjacent noneditable graphic in Chromium.
+ async function selectText(target,text,from,to){
+  await target.scrollIntoViewIfNeeded();
+  await root.focus();
+  await target.evaluate((el,{text,from,to})=>{
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   let node;
+   while(node=walker.nextNode()){
+    const index=node.textContent.indexOf(text);
+    if(index<0)continue;
+    const selection=window.getSelection(),range=document.createRange();
+    range.setStart(node,index+from);range.setEnd(node,index+to);
+    selection.removeAllRanges();selection.addRange(range);
+    return;
+   }
+   throw new Error('Expected editable text node not found: '+text);
+  },{text,from,to});
+ }
+ await selectText(paragraph,'Opening paragraph.',0,7);
  // Prove the user selected real text before opening the host dialog.
  await expect.poll(()=>page.evaluate(()=>window.getSelection()?.toString())).toBe('Opening');
  await page.locator('[data-tool="link"]').click();
@@ -1013,7 +1031,7 @@ test('default visual links and citations use selected text and native Markdown w
  await expect(paragraph.locator('a')).toHaveAttribute('href','https://example.com/report');
  await root.focus();await page.keyboard.press('Control+z');await expect(source).toHaveValue(initial);
  await page.keyboard.press('Control+Shift+z');await expect(source).toHaveValue(linked);
- await paragraph.click();await page.keyboard.press('Home');await page.keyboard.press('ArrowRight');
+ await selectText(paragraph.locator('a'),'Opening',1,1);
  await page.locator('[data-tool="link"]').click();
  await expect(dialog.locator('[data-link-label]')).toHaveValue('Opening');
  await expect(dialog.locator('[data-link-url]')).toHaveValue('https://example.com/report');
@@ -1022,7 +1040,7 @@ test('default visual links and citations use selected text and native Markdown w
  const updated=linked.replace('https://example.com/report','https://example.com/updated');
  await expect(source).toHaveValue(updated);
  const closing=root.locator(':scope > p').filter({hasText:'Closing paragraph.'});
- await closing.click();await page.keyboard.press('End');
+ await selectText(closing,'Closing paragraph.',18,18);
  await page.locator('[data-tool="citation"]').click();
  await expect(dialog.locator('[data-link-label]')).toHaveValue('Source');
  await dialog.locator('[data-link-url]').fill('/news/');
@@ -1032,7 +1050,7 @@ test('default visual links and citations use selected text and native Markdown w
  await expect(closing.locator('a')).toHaveAttribute('href','/news/');
  await root.focus();await page.keyboard.press('Control+z');await expect(source).toHaveValue(updated);
  await page.keyboard.press('Control+Shift+z');await expect(source).toHaveValue(cited);
- await closing.click();await page.keyboard.press('Home');
+ await selectText(closing,'Closing paragraph.',0,0);
  await page.locator('[data-tool="link"]').click();
  await page.keyboard.press('Escape');await expect(dialog).toBeHidden();
  await expect(source).toHaveValue(cited);
