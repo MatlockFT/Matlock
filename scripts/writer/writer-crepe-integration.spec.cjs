@@ -216,9 +216,20 @@ test('visual edits stay in the editor when local storage is unavailable',async({
 test('visual editor is discoverable after ordinary library navigation and reload',async({page})=>{
  const loaded=[];
  page.on('request',r=>{if(r.url().includes('/assets/writer-crepe/'))loaded.push(r.url())});
+ // The library normally fetches the article list; a blocked network request
+ // replaces the local-draft card with an error message. Serve the same
+ // successful empty listing used for an isolated, signed-out Writer test.
+ await page.route('https://api.github.com/**',route=>{
+  const url=new URL(route.request().url());
+  const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization,content-type,accept,x-github-api-version','access-control-allow-methods':'GET,OPTIONS'};
+  if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+  if(url.pathname.endsWith('/contents/_posts'))return route.fulfill({status:200,headers,body:'[]'});
+  return route.fulfill({status:404,headers,body:'{"message":"Not Found"}'});
+ });
  await page.goto(fixture.origin+'/write/');
  await expect(page.locator('[data-library-view]')).toBeVisible();
  await expect(page.locator('[data-writer-crepe-toggle]')).toBeHidden();
+ await expect(page.locator('[data-library-resume-local]')).toBeVisible();
  await page.locator('[data-library-resume-local]').click();
  await expect(page.locator('#writer-body')).toBeVisible();
  await expect(page.locator('[data-writer-crepe-toggle]')).toBeVisible();
