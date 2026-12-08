@@ -44,6 +44,6 @@ Do not edit `assets/writer.js` directly. CI runs `npm run check:frontend` and fa
 
 A source change should normally be committed together with the regenerated `assets/writer.js`.
 
-## Optional visual editor (integration draft)
+## Optional visual editor
 
-The Crepe projection is built from `_writer/crepe-editor.mjs` using the isolated `_writer/package.json` dependency manifest. It does not change stored article Markdown, the visual config map, or Writer's save API. `npm ci --prefix _writer` installs the committed lockfile. `node scripts/writer/build-crepe-editor.mjs` generates the lazy-loaded local assets. Site QA and the existing Pages workflow generate the same two files directly in the Jekyll output; production smoke compares asset hashes against the tested build. The mode is exposed only via `?crepe=1` during the pilot. No generated visual editor assets are committed.
+The Crepe projection is built from `_writer/crepe-editor.mjs` using the isolated `_writer/package.json` dependency manifest. It does not change stored article Markdown, the visual config map, or Writer's save API. `npm ci --prefix _writer` installs the committed lockfile. `node scripts/writer/build-crepe-editor.mjs` generates the lazy-loaded local assets. Site QA and the existing Pages workflow generate the same two files directly in the Jekyll output; production smoke compares asset hashes against the tested build. The Visual editor toggle is available in the normal article toolbar. Markdown remains the default; neither visual asset is requested until the author clicks the toggle. The old `?crepe=1` links remain valid but are no longer required. No generated visual editor assets are committed.
