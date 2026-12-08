@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-07T23:15:51.013Z",
+  "updatedAt": "2026-12-08T00:34:31.913Z",
   "entries": {
     "ufc:2018-09-08:ufc-228-woodley-vs-till": {
       "strategyVersion": 7,
@@ -15461,12 +15461,23 @@
     "ufc:2018-12-08:ufc-231-holloway-vs-ortega": {
       "strategyVersion": 6,
       "status": "pageimage-kept",
-      "sourceType": "wikipedia-pageimage",
-      "checkedAt": "2026-09-09T07:53:33.503Z",
+      "sourceType": "tapology-event-poster",
+      "checkedAt": "2026-12-08T00:33:45.327Z",
       "wikipediaTitle": "UFC 231",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b5/UFC231poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "imageAlt": "UFC 231: Holloway vs. Ortega event image",
-      "imageCredit": "Wikipedia"
+      "imageUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2018-12-08-ufc-231-holloway-vs-ortega-3c05617479ad9361.jpg",
+      "imageAlt": "UFC 231: Holloway vs. Ortega event poster",
+      "imageCredit": "Tapology",
+      "imageStatus": "resolved",
+      "imageSourceUrl": "https://www.tapology.com/fightcenter/events/54119-ufc-231",
+      "imageSourceType": "tapology-event-poster",
+      "imageConfidence": 1,
+      "imageSubjectType": "event",
+      "imageMatchReason": "The Tapology event page matched the archive title and exact date; its event-bound poster bytes were dimension-checked, SHA-256 pinned, and mirrored to the immutable poster cache.",
+      "artworkType": "poster",
+      "tapologyPageUrl": "https://www.tapology.com/fightcenter/events/54119-ufc-231",
+      "tapologyBinding": "direct-event-page",
+      "posterSha256": "3c05617479ad9361e2fd5fa01d7b1ea2797743bad9ffa9a9477490537bf3640c",
+      "posterRegistryKey": "2018-12-08::ufc 231 holloway vs ortega"
     },
     "strikeforce:2006-12-08:strikeforce-triple-threat": {
       "strategyVersion": 6,
@@ -15496,12 +15507,23 @@
     "ufc:2016-12-09:ufc-fight-night-lewis-vs-abdurakhimov": {
       "strategyVersion": 6,
       "status": "pageimage-kept",
-      "sourceType": "wikipedia-pageimage",
-      "checkedAt": "2026-09-09T07:53:33.503Z",
+      "sourceType": "tapology-event-poster",
+      "checkedAt": "2026-12-08T00:33:25.501Z",
       "wikipediaTitle": "UFC Fight Night: Lewis vs. Abdurakhimov",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b1/UFC_Albany_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "imageAlt": "UFC Fight Night: Lewis vs. Abdurakhimov event image",
-      "imageCredit": "Wikipedia"
+      "imageUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2016-12-09-ufc-fight-night-lewis-vs-abdurakhimov-f4b8c49c97022c99.jpg",
+      "imageAlt": "UFC Fight Night: Lewis vs. Abdurakhimov event poster",
+      "imageCredit": "Tapology",
+      "imageStatus": "resolved",
+      "imageSourceUrl": "https://www.tapology.com/fightcenter/events/41370-ufc-fight-night",
+      "imageSourceType": "tapology-event-poster",
+      "imageConfidence": 1,
+      "imageSubjectType": "event",
+      "imageMatchReason": "The Tapology event page matched the archive title and exact date; its event-bound poster bytes were dimension-checked, SHA-256 pinned, and mirrored to the immutable poster cache.",
+      "artworkType": "poster",
+      "tapologyPageUrl": "https://www.tapology.com/fightcenter/events/41370-ufc-fight-night",
+      "tapologyBinding": "direct-event-page",
+      "posterSha256": "f4b8c49c97022c991227ec09f2b9ca3f72103e6924cbafb4b5c0f5ef6c6cf6e4",
+      "posterRegistryKey": "2016-12-09::ufc fight night lewis vs abdurakhimov"
     },
     "ufc:2017-12-09:ufc-fight-night-swanson-vs-ortega": {
       "strategyVersion": 6,
@@ -15526,12 +15548,23 @@
     "ufc:2023-12-09:ufc-fight-night-song-vs-gutierrez": {
       "strategyVersion": 6,
       "status": "pageimage-kept",
-      "sourceType": "wikipedia-pageimage",
-      "checkedAt": "2026-09-09T07:53:33.503Z",
+      "sourceType": "tapology-event-poster",
+      "checkedAt": "2026-12-08T00:34:16.047Z",
       "wikipediaTitle": "UFC Fight Night: Song vs. Gutiérrez",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ef/UFC_Fight_Night_233.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "imageAlt": "UFC Fight Night: Song vs. Gutiérrez event image",
-      "imageCredit": "Wikipedia"
+      "imageUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2023-12-09-ufc-fight-night-song-vs-gutierrez-a8ba56ed9b6dce82.jpg",
+      "imageAlt": "UFC Fight Night: Song vs. Gutiérrez event poster",
+      "imageCredit": "Tapology",
+      "imageStatus": "resolved",
+      "imageSourceUrl": "https://www.tapology.com/fightcenter/events/105194-ufc-fight-night",
+      "imageSourceType": "tapology-event-poster",
+      "imageConfidence": 1,
+      "imageSubjectType": "event",
+      "imageMatchReason": "The Tapology event page matched the archive title and exact date; its event-bound poster bytes were dimension-checked, SHA-256 pinned, and mirrored to the immutable poster cache.",
+      "artworkType": "poster",
+      "tapologyPageUrl": "https://www.tapology.com/fightcenter/events/105194-ufc-fight-night",
+      "tapologyBinding": "direct-event-page",
+      "posterSha256": "a8ba56ed9b6dce829c75685cf287079f4a8ce6a605fdc4c032454dec405db47d",
+      "posterRegistryKey": "2023-12-09::ufc fight night song vs gutierrez"
     },
     "pfl:2021-06-10:pfl-4": {
       "strategyVersion": 6,
