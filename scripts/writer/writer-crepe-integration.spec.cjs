@@ -743,15 +743,24 @@ test('default visual media restores and moves rich blocks one position with exac
  const moveErrors=[];
  page.on('console',msg=>{if(msg.type()==='error'&&msg.text().includes('Writer block move:'))moveErrors.push(msg.text());});
  await graphic.first().locator('[data-writer-crepe-move="up"]').click();
- await expect.poll(async()=>({
-  correct:(await source.inputValue())===reordered,
-  message:await page.locator('.writer-toast').textContent(),
-  errors:moveErrors
- }),{message:'Move must commit exact source; diagnostic includes any rejected transaction'}).toMatchObject({correct:true});
- await expect(source).toHaveValue(reordered);
+ try {
+  await expect(source).toHaveValue(reordered);
+ } catch(error) {
+  console.log('MOVE_DIAGNOSTIC '+JSON.stringify({
+   toast:await page.locator('.writer-toast').textContent(),
+   errors:moveErrors,
+   blockOrder:await root.locator(':scope > *').evaluateAll(nodes=>nodes.map(n=>({tag:n.tagName,graphic:n.dataset.writerCrepeGraphic||null,media:n.dataset.writerCrepeMedia||null})))
+  }));
+  throw error;
+ }
  await expect(root.locator(':scope > [data-writer-crepe-graphic]').first()).toHaveAttribute('data-writer-crepe-graphic',token);
  await expect(graphic.first().locator('section[data-writer-block]')).toHaveAttribute('data-writer-config',cfg);
- expect(await root.locator(':scope > *').first().getAttribute('data-writer-crepe-graphic')).toBe(token);
+ // Crepe can insert a block-handle decoration before the first real node.
+ expect(await root.locator(':scope > *').evaluateAll(nodes=>{
+  const graphicIndex=nodes.findIndex(n=>n.hasAttribute('data-writer-crepe-graphic'));
+  const paragraphIndex=nodes.findIndex(n=>n.tagName==='P'&&n.textContent==='Opening paragraph.');
+  return graphicIndex>=0&&paragraphIndex>graphicIndex;
+ })).toBe(true);
  await graphic.first().locator('[data-writer-crepe-move="up"]').click();
  await expect(source).toHaveValue(reordered);
  await root.focus();await page.keyboard.press('Control+z');
@@ -780,7 +789,6 @@ test('default visual media restores and moves rich blocks one position with exac
  await expect(graphic.nth(1)).toHaveAttribute('data-writer-crepe-graphic',thirdToken);
 });
 
-
 test('default visual media restores and edits image and video properties without changing other blocks',async({page})=>{
  await page.goto(fixture.origin+'/write/?new=1');
  const root=page.locator('[data-writer-crepe-root] .ProseMirror'),source=page.locator('#writer-body');
@@ -796,6 +804,7 @@ test('default visual media restores and edits image and video properties without
  await dialog.locator('[data-crepe-media-save]').click();
  await expect(dialog).toBeHidden();await expect(source).toHaveValue(initial);
  await image.locator('[data-writer-crepe-media-edit]').click();
+ await dialog.locator('[data-crepe-media-url]').fill('/assets/uploads/qa-replacement.png');
  await dialog.locator('[data-crepe-media-caption]').fill('Edited photo credit.');
  await dialog.locator('[data-crepe-media-accessible]').fill('New alt text');
  await dialog.locator('[data-crepe-media-flow]').selectOption('wrap');
@@ -809,6 +818,7 @@ test('default visual media restores and edits image and video properties without
  expect(changedImage).toContain('data-media-align="right"');
  expect(changedImage).toContain('data-media-flow="wrap"');
  expect(changedImage).toContain('loading="lazy"');
+ await expect(image.locator('img')).toHaveAttribute('src','/assets/uploads/qa-replacement.png');
  await expect(image.locator('img')).toHaveAttribute('alt','New alt text');
  await expect(image).toContainText('Edited photo credit.');
  await expect(image.locator('.writer-crepe-media-display')).toHaveAttribute('data-media-align','right');

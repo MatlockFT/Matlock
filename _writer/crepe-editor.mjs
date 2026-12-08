@@ -598,15 +598,25 @@ function moveRichBlock(view,position,expected,direction){
     const second=stripTail(before.slice(b.from,b.to));
     const intended=before.slice(0,a.from)+second.text+first.tail+between+
       first.text+second.tail+before.slice(b.to);
-    const tr=view.state.tr.replaceWith(left.offset,right.offset+right.node.nodeSize,[right.node,left.node]);
-    let parsed;
-    try { parsed=verifiedSource(ctx,intended,tr.doc); }
-    catch(error){throw new Error('Cannot move across this source boundary: '+error.message);}
-    const newPos=direction<0?left.offset:left.offset+right.node.nodeSize;
-    tr.setSelection(NodeSelection.create(tr.doc,newPos));
+    const buildMove=()=>{
+      const current=view.state.doc;
+      if(!current.nodeAt(left.offset)?.eq(left.node)||!current.nodeAt(right.offset)?.eq(right.node))
+        throw new Error('The adjacent blocks changed before the move.');
+      const tr=view.state.tr.replaceWith(left.offset,right.offset+right.node.nodeSize,[right.node,left.node]);
+      let parsed;
+      try { parsed=verifiedSource(ctx,intended,tr.doc); }
+      catch(error){throw new Error('Cannot move across this source boundary: '+error.message);}
+      const newPos=direction<0?left.offset:left.offset+right.node.nodeSize;
+      tr.setSelection(NodeSelection.create(tr.doc,newPos));
+      return tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
+    };
+    // Preflight before touching source history. A metadata-only dispatch can
+    // run Crepe appendTransaction hooks (e.g. the trailing cursor paragraph).
+    // Build the actual move against the resulting live state, never the old one.
+    buildMove();
     view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:previous.source}).setMeta('addToHistory',false));
-    tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
-    view.dispatch(closeHistory(tr));
+    if(markdown()!==before)throw new Error('The source changed before the move.');
+    view.dispatch(closeHistory(buildMove()));
     if(readState().body!==unprotect(intended)){
       hostError?.(new Error('Block move could not synchronize. Last valid source retained.'),true);
       return;
@@ -726,12 +736,17 @@ function updateMedia(plan,markup){
     if(fragment.childCount!==1||replacement?.type.name!=='matlockWriterMedia'||replacement.attrs.kind!==plan.kind||
        !mediaDescription(plan.kind,replacement.attrs.value))throw new Error('Enter a valid image or video URL.');
     const intended=before.slice(0,plan.from)+markup+before.slice(plan.to);
-    const tr=view.state.tr.replaceWith(plan.position,plan.position+node.nodeSize,replacement);
-    const parsed=verifiedSource(ctx,intended,tr.doc);
-    tr.setSelection(NodeSelection.create(tr.doc,plan.position));
+    const buildEdit=()=>{
+      if(!view.state.doc.nodeAt(plan.position)?.eq(node))throw new Error('The selected media has changed.');
+      const tr=view.state.tr.replaceWith(plan.position,plan.position+node.nodeSize,replacement);
+      const parsed=verifiedSource(ctx,intended,tr.doc);
+      tr.setSelection(NodeSelection.create(tr.doc,plan.position));
+      return tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
+    };
+    buildEdit();
     view.dispatch(view.state.tr.setMeta(Core.markdownSourceKey,{source:prior.source}).setMeta('addToHistory',false));
-    tr.setMeta(Core.markdownSourceKey,{source:parsed.source});
-    view.dispatch(closeHistory(tr));
+    if(markdown()!==before)throw new Error('The article changed before applying media properties.');
+    view.dispatch(closeHistory(buildEdit()));
     const next=readState();
     if(next.body!==unprotect(intended)){
       hostError?.(new Error('Media edit could not synchronize. Last valid source retained.'),true);
