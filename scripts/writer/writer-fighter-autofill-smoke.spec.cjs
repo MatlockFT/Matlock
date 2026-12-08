@@ -1,6 +1,14 @@
-const { test, expect } = require('./writer-markdown-test.cjs');
-
-const BASE = process.env.WRITER_BASE_URL || 'https://mmamatlock.com/write/';
+const { test, expect, visualMode, waitForWriterSurface } = require('./writer-markdown-test.cjs');
+const { startWriterFixture } = require('./writer-preview-fixture.cjs');
+let fixture;
+let BASE = process.env.WRITER_BASE_URL || 'https://mmamatlock.com/write/';
+test.beforeAll(async()=>{
+  if(visualMode&&!process.env.WRITER_BASE_URL){
+    fixture=await startWriterFixture();
+    BASE=fixture.origin+'/write/';
+  }
+});
+test.afterAll(async()=>{if(fixture)await fixture.close();});
 
 test('fighter lookup autofills verified stats and live UFCStats can override them', async ({ page }) => {
   test.setTimeout(45000);
@@ -170,6 +178,7 @@ test('fighter lookup autofills verified stats and live UFCStats can override the
 
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
   await page.click('[data-library-new]');
+  await waitForWriterSurface(page);
   await page.click('[data-tool="stats"]');
 
   const dialog = page.locator('[data-stats-dialog]');
@@ -236,6 +245,7 @@ test('Brad Tavares stays complete when the live probe fails', async ({ page }) =
 
   await page.goto(BASE, { waitUntil:'domcontentloaded' });
   await page.click('[data-library-new]');
+  await waitForWriterSurface(page);
 
   await page.click('[data-tool="stats"]');
   const statsDialog = page.locator('[data-stats-dialog]');
@@ -375,6 +385,7 @@ test('partial cached career is completed by the verified live fallback', async (
 
   await page.goto(BASE, { waitUntil:'domcontentloaded' });
   await page.click('[data-library-new]');
+  await waitForWriterSurface(page);
   await page.click('[data-tool="tale"]');
 
   const dialog = page.locator('[data-tale-dialog]');
@@ -457,6 +468,7 @@ test('fighters without a UFCStats sample show explicit N/A instead of blanks', a
 
   await page.goto(BASE, { waitUntil:'domcontentloaded' });
   await page.click('[data-library-new]');
+  await waitForWriterSurface(page);
 
   await page.click('[data-tool="stats"]');
   const statsDialog = page.locator('[data-stats-dialog]');
@@ -537,6 +549,7 @@ test("UFCStats-only fighters populate Writer stats without a fake UFC.com slug",
 
   await page.goto(BASE, { waitUntil:'domcontentloaded' });
   await page.click('[data-library-new]');
+  await waitForWriterSurface(page);
   await page.click('[data-tool="stats"]');
 
   const dialog = page.locator('[data-stats-dialog]');

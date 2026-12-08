@@ -1,4 +1,4 @@
-const { test, expect } = require('./writer-markdown-test.cjs');
+const { test, expect, visualMode, waitForWriterSurface } = require('./writer-markdown-test.cjs');
 const { startWriterFixture } = require('./writer-preview-fixture.cjs');
 
 const name = 'Mapped Fighter';
@@ -33,6 +33,7 @@ async function openWriter(page, memberResponse, directoryIdentity = { id: 'mappe
   });
   await page.goto(fixture.origin + '/write/');
   await page.click('[data-library-new]');
+  await waitForWriterSurface(page);
   return memberQueries;
 }
 
@@ -58,13 +59,17 @@ test('owner sees exact archive values and the inserted graphic survives a reload
   const preview = page.locator('[data-preview-content] [data-writer-block="stats"]');
   await expect(preview).toContainText('5.25');
   const config = await preview.getAttribute('data-writer-config');
+  const visualGraphic=page.locator('[data-writer-crepe-root] section[data-writer-block="stats"]');
+  if(visualMode)await expect(visualGraphic).toHaveAttribute('data-writer-config',config);
   const snapshot = await page.locator('#writer-body').inputValue();
   await expect.poll(() => page.evaluate(() =>
     JSON.parse(localStorage.getItem('matlock-writer:new') || '{}').htmlBlocks?.[0]?.code || ''
   )).toContain(config);
   await page.reload();
+  await waitForWriterSurface(page);
   await expect(page.locator('#writer-body')).toHaveValue(snapshot);
   await expect(preview).toHaveAttribute('data-writer-config',config);
+  if(visualMode)await expect(visualGraphic).toHaveAttribute('data-writer-config',config);
   expect(queries).toEqual(['?id=' + id]);
 
   const tale = await select(page,'tale');

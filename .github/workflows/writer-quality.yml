@@ -48,6 +48,7 @@ on:
       - "scripts/writer/writer-save-failures.spec.cjs"
       - "scripts/writer/writer-qa-regressions.spec.cjs"
       - "scripts/writer/writer-preview-fixture.cjs"
+      - "scripts/writer/writer-visual-recovery-smoke.spec.cjs"
       - "scripts/writer/writer-markdown-test.cjs"
       - "_netlify-auth/**"
       - ".github/workflows/writer-quality.yml"
@@ -98,6 +99,7 @@ on:
       - "scripts/writer/writer-save-failures.spec.cjs"
       - "scripts/writer/writer-qa-regressions.spec.cjs"
       - "scripts/writer/writer-preview-fixture.cjs"
+      - "scripts/writer/writer-visual-recovery-smoke.spec.cjs"
       - "scripts/writer/writer-markdown-test.cjs"
       - "_netlify-auth/**"
       - ".github/workflows/writer-quality.yml"
@@ -186,6 +188,11 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line
+      - name: Test shared save, publishing and fighter workflows in visual mode
+        env:
+          WRITER_TEST_VISUAL: "1"
+        run: |
+          npx playwright test scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-fighter-autofill-smoke.spec.cjs scripts/writer/writer-members-stats.spec.cjs --workers=1 --reporter=line
       - name: Upload verified visual editor assets
         uses: actions/upload-artifact@v4
         with:
@@ -219,6 +226,7 @@ jobs:
           local_js="$(sha256sum assets/writer.js | awk '{print $1}')"
           local_css="$(sha256sum assets/writer.css | awk '{print $1}')"
           local_shell_css="$(sha256sum assets/writer-shell.css | awk '{print $1}')"
+          local_crepe_host_css="$(sha256sum assets/writer-crepe-host.css | awk '{print $1}')"
           local_word_js="$(sha256sum assets/writer-wordtools.js | awk '{print $1}')"
           local_word_core_js="$(sha256sum assets/writer-wordtools-core.js | awk '{print $1}')"
           local_word_css="$(sha256sum assets/writer-wordtools.css | awk '{print $1}')"
@@ -237,6 +245,7 @@ jobs:
             curl -fsSL "https://mmamatlock.com/assets/writer.js?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer.js || true
             curl -fsSL "https://mmamatlock.com/assets/writer.css?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer.css || true
             curl -fsSL "https://mmamatlock.com/assets/writer-shell.css?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer-shell.css || true
+            curl -fsSL "https://mmamatlock.com/assets/writer-crepe-host.css?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer-crepe-host.css || true
             curl -fsSL "https://mmamatlock.com/assets/writer-wordtools.js?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer-wordtools.js || true
             curl -fsSL "https://mmamatlock.com/assets/writer-wordtools-core.js?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer-wordtools-core.js || true
             curl -fsSL "https://mmamatlock.com/assets/writer-wordtools.css?release=${WRITER_SHA}-${attempt}" -o /tmp/live-writer-wordtools.css || true
@@ -247,6 +256,7 @@ jobs:
             live_js="$(sha256sum /tmp/live-writer.js 2>/dev/null | awk '{print $1}')"
             live_css="$(sha256sum /tmp/live-writer.css 2>/dev/null | awk '{print $1}')"
             live_shell_css="$(sha256sum /tmp/live-writer-shell.css 2>/dev/null | awk '{print $1}')"
+            live_crepe_host_css="$(sha256sum /tmp/live-writer-crepe-host.css 2>/dev/null | awk '{print $1}')"
             live_word_js="$(sha256sum /tmp/live-writer-wordtools.js 2>/dev/null | awk '{print $1}')"
             live_word_core_js="$(sha256sum /tmp/live-writer-wordtools-core.js 2>/dev/null | awk '{print $1}')"
             live_word_css="$(sha256sum /tmp/live-writer-wordtools.css 2>/dev/null | awk '{print $1}')"
@@ -254,7 +264,7 @@ jobs:
             live_ux_css="$(sha256sum /tmp/live-writer-ux.css 2>/dev/null | awk '{print $1}')"
             live_splitflow_js="$(sha256sum /tmp/live-writer-splitflow.js 2>/dev/null | awk '{print $1}')"
             live_splitflow_css="$(sha256sum /tmp/live-writer-splitflow.css 2>/dev/null | awk '{print $1}')"
-            if [ "$live_js" = "$local_js" ] && [ "$live_css" = "$local_css" ] && [ "$live_shell_css" = "$local_shell_css" ] && [ "$live_word_js" = "$local_word_js" ] && [ "$live_word_core_js" = "$local_word_core_js" ] && [ "$live_word_css" = "$local_word_css" ] && [ "$live_ux_js" = "$local_ux_js" ] && [ "$live_ux_css" = "$local_ux_css" ] && [ "$live_splitflow_js" = "$local_splitflow_js" ] && [ "$live_splitflow_css" = "$local_splitflow_css" ] && [ "$live_crepe_js" = "$local_crepe_js" ] && [ "$live_crepe_css" = "$local_crepe_css" ]; then
+            if [ "$live_js" = "$local_js" ] && [ "$live_css" = "$local_css" ] && [ "$live_shell_css" = "$local_shell_css" ] && [ "$live_crepe_host_css" = "$local_crepe_host_css" ] && [ "$live_word_js" = "$local_word_js" ] && [ "$live_word_core_js" = "$local_word_core_js" ] && [ "$live_word_css" = "$local_word_css" ] && [ "$live_ux_js" = "$local_ux_js" ] && [ "$live_ux_css" = "$local_ux_css" ] && [ "$live_splitflow_js" = "$local_splitflow_js" ] && [ "$live_splitflow_css" = "$local_splitflow_css" ] && [ "$live_crepe_js" = "$local_crepe_js" ] && [ "$live_crepe_css" = "$local_crepe_css" ]; then
               echo "Current Writer assets are live."
               ready=1
               break
@@ -275,6 +285,12 @@ jobs:
       - name: Exercise fighter autofill workflow
         env:
           WRITER_BASE_URL: https://mmamatlock.com/write/
+        run: npx playwright test scripts/writer/writer-fighter-autofill-smoke.spec.cjs --workers=1 --reporter=line
+
+      - name: Exercise fighter autofill in deployed visual mode
+        env:
+          WRITER_BASE_URL: https://mmamatlock.com/write/
+          WRITER_TEST_VISUAL: "1"
         run: npx playwright test scripts/writer/writer-fighter-autofill-smoke.spec.cjs --workers=1 --reporter=line
 
       - name: Exercise visual recovery workflow

@@ -1,4 +1,4 @@
-const {test,expect}=require('./writer-markdown-test.cjs');
+const {test,expect,waitForWriterSurface,fillWriterBody}=require('./writer-markdown-test.cjs');
 const {startWriterFixture}=require('./writer-preview-fixture.cjs');
 let fixture;
 test.beforeAll(async()=>{fixture=await startWriterFixture();});
@@ -24,7 +24,7 @@ test('typing during a pending save remains recoverable and unsaved',async({page}
  await page.goto(fixture.origin+'/write/');
  await page.click('[data-library-new]');
  await page.fill('[data-field="title"]','Save race QA');
- await page.fill('#writer-body','Before save.');
+ await fillWriterBody(page,'Before save.');
  await page.click('[data-github-connect]');
  await page.locator('.writer-token-fallback').evaluate(el=>el.open=true);
  await page.fill('[data-github-token]','github_pat_qa_fake');
@@ -33,7 +33,7 @@ test('typing during a pending save remains recoverable and unsaved',async({page}
  await page.click('[data-save-draft]');
  await expect.poll(()=>Boolean(payload)).toBe(true);
  expect(Buffer.from(payload.content,'base64').toString()).toContain('Before save.');
- await page.fill('#writer-body','Before save. Added while saving.');
+ const editedBody=await fillWriterBody(page,'Before save. Added while saving.');
  await page.click('[data-show-library]');
  await expect(page.locator('[data-editor-view]')).toBeVisible();
  release();
@@ -41,9 +41,10 @@ test('typing during a pending save remains recoverable and unsaved',async({page}
  await expect(page.locator('[data-save-state]')).toBeVisible();
  await expect(page.locator('[data-save-state]')).toContainText('Unsaved');
  const recovered=await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key.startsWith('matlock-writer:_posts/')).map(([,v])=>JSON.parse(v)));
- expect(recovered.some(s=>s.body==='Before save. Added while saving.' && s.currentSha==='saved-sha')).toBe(true);
+ expect(recovered.some(s=>s.body===editedBody && s.currentSha==='saved-sha')).toBe(true);
  await page.reload();
- await expect(page.locator('#writer-body')).toHaveValue('Before save. Added while saving.');
+ await waitForWriterSurface(page);
+ await expect(page.locator('#writer-body')).toHaveValue(editedBody);
  await page.click('[data-save-draft]');
  await expect.poll(()=>writes).toBe(2);
  await expect(page.locator('[data-save-state]')).toContainText('Saved');
@@ -123,10 +124,11 @@ test('publishing an existing older draft uses current date and never renames its
  await expect(page.locator('[data-github-status]')).toContainText('Connected to MatlockFT/Matlock');
  await expect(page.locator('[data-library-path="'+path+'"]')).toBeVisible();
  await page.locator('[data-library-path="'+path+'"] [data-library-edit]').click();
+ await waitForWriterSurface(page);
  await expect(page.locator('#writer-body')).toHaveValue('Old draft body.');
  await expect(page.locator('[data-field="date"]')).toHaveValue('2026-11-12');
  await expect(page.locator('[data-publication-date]')).toHaveValue('Set on first publish');
- await page.fill('#writer-body','Edited before first publication.');
+ await fillWriterBody(page,'Edited before first publication.');
  await page.click('[data-publish]');
  await expect(page.locator('[data-publish-check-dialog]')).toBeVisible();
  await expect(page.locator('[data-publish-check-list]')).not.toContainText('Filename date does not match article date');
@@ -139,7 +141,7 @@ test('publishing an existing older draft uses current date and never renames its
  expect(writes[0].text).toContain('permalink: /2026/11/12/publication-date-qa.html');
  expect(writes[0].path.endsWith('/contents/'+path)).toBe(true);
  await expect(page.locator('[data-live-link]')).toHaveAttribute('href','/2026/11/12/publication-date-qa.html');
- await page.fill('#writer-body','Edited after publication.');
+ await fillWriterBody(page,'Edited after publication.');
  await page.click('[data-save-draft]');
  await expect.poll(()=>writes.length).toBe(2);
  expect(dates.scalar(writes[1].text.split('\n---\n')[0],'date')).toBe(first);
