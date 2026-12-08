@@ -186,16 +186,19 @@ jobs:
           cmp assets/writer-crepe/editor.css "$RUNNER_TEMP/crepe-release/assets/writer-crepe/editor.css"
       - name: Audit isolated visual editor dependencies
         run: npm audit --prefix _writer --audit-level=moderate
+      - name: Install visual QA browser runtime
+        id: visual_browser
+        run: npx playwright install --with-deps chromium
       - name: Test actual Writer host, recovery and mocked save
-        run: |
-          npx playwright install --with-deps chromium
-          npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line
+        run: npx playwright test scripts/writer/writer-crepe-integration.spec.cjs --workers=1 --reporter=line
       - name: Test shared save, publishing and fighter workflows in visual mode
+        if: ${{ !cancelled() && steps.visual_browser.outcome == 'success' }}
         env:
           WRITER_TEST_VISUAL: "1"
         run: |
           npx playwright test scripts/writer/writer-save-race.spec.cjs scripts/writer/writer-save-failures.spec.cjs scripts/writer/writer-fighter-autofill-smoke.spec.cjs scripts/writer/writer-members-stats.spec.cjs --workers=1 --reporter=line
       - name: Test ordinary Writer controls on desktop and phone-width layouts
+        if: ${{ !cancelled() && steps.visual_browser.outcome == 'success' }}
         run: npx playwright test scripts/writer/writer-interaction-qa.spec.cjs --workers=1 --reporter=line
       - name: Upload verified visual editor assets
         uses: actions/upload-artifact@v4
