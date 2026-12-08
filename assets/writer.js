@@ -7669,6 +7669,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
   let pendingCrepeInsertion = null;
   let pendingCrepeHtmlEdit = null;
   let pendingCrepeLink = null;
+  let capturedCrepeLink = null;
   let pendingCrepeMediaEdit = null;
   const CREPE_MODE_KEY='matlock-writer:editor-mode';
   let preferredEditorMode='visual';
@@ -7709,7 +7710,10 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     guardCrepeHost();
     if(!session||session!==crepeSession)return null;
     try{
-      const plan=session.api.prepareLink();
+      const captured=capturedCrepeLink;
+      capturedCrepeLink=null;
+      const plan=captured?.session===session&&equalCrepeState(captured.state,session.state)
+        ?captured.plan:session.api.prepareLink();
       pendingCrepeLink={session,plan};
       return plan;
     }catch(error){showToast(error.message,6500);return null;}
@@ -7940,6 +7944,7 @@ function insertBlock(text, { preserveScroll = false } = {}) {
     pendingDefaultCrepe=false;
     pendingCrepeMediaEdit=null;
     if(crepeMediaEditDialog?.open)crepeMediaEditDialog.close();
+    capturedCrepeLink=null;
     if(pendingCrepeLink){
       pendingCrepeLink=null;
       const dialog=app.querySelector('[data-link-dialog]');
@@ -8096,6 +8101,14 @@ function insertBlock(text, { preserveScroll = false } = {}) {
       },true);
     }
     // Preserve the visual selection while opening the existing link dialog.
+    app.addEventListener('pointerdown',event=>{
+      capturedCrepeLink=null;
+      const session=crepeSession;
+      if(!session||!crepeLinkTools.has(event.target.closest('[data-tool]')?.dataset.tool))return;
+      try{
+        capturedCrepeLink={session,state:session.state,plan:session.api.prepareLink()};
+      }catch(error){console.debug('Visual link selection:',error.message);}
+    },true);
     app.addEventListener('mousedown',event=>{
       if(crepeSession&&crepeLinkTools.has(event.target.closest('[data-tool]')?.dataset.tool))event.preventDefault();
     },true);

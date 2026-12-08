@@ -847,7 +847,19 @@ function editHtmlGraphic(plan,token,code){
 // Native link marks retain the actual selection, without a source caret.
 function prepareLink(){
   return editor.action(ctx=>{
-    const view=ctx.get(Core.editorViewCtx),doc=view.state.doc,selection=view.state.selection;
+    const view=ctx.get(Core.editorViewCtx),doc=view.state.doc;
+    // Browser selectionchange can reach ProseMirror after a toolbar pointer
+    // event. Resolve the actual DOM range before the modal takes focus.
+    let selection=view.state.selection;
+    const domSelection=view.dom.ownerDocument.getSelection();
+    if(domSelection?.anchorNode&&domSelection.focusNode&&
+       view.dom.contains(domSelection.anchorNode)&&view.dom.contains(domSelection.focusNode)){
+      const anchor=view.posAtDOM(domSelection.anchorNode,domSelection.anchorOffset);
+      const focus=view.posAtDOM(domSelection.focusNode,domSelection.focusOffset);
+      if(anchor>=0&&focus>=0&&anchor<=doc.content.size&&focus<=doc.content.size&&
+         doc.resolve(anchor).parent.isTextblock&&doc.resolve(focus).parent.isTextblock)
+        selection=TextSelection.create(doc,anchor,focus);
+    }
     const type=view.state.schema.marks.link;
     if(view.composing||!(selection instanceof TextSelection)||!selection.$from.sameParent(selection.$to)||
        !type||!selection.$from.parent.isTextblock||!selection.$from.parent.type.allowsMarkType(type))

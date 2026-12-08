@@ -996,7 +996,10 @@ test('default visual links and citations use selected text and native Markdown w
  const paragraph=root.locator(':scope > p').first(),dialog=page.locator('[data-link-dialog]');
  await paragraph.click();await page.keyboard.press('Home');
  for(let i=0;i<7;i++)await page.keyboard.press('Shift+ArrowRight');
+ // Prove the user selected real text before opening the host dialog.
+ await expect.poll(()=>page.evaluate(()=>window.getSelection()?.toString())).toBe('Opening');
  await page.locator('[data-tool="link"]').click();
+ await expect(dialog).toBeVisible();
  await expect(dialog.locator('[data-link-label]')).toHaveValue('Opening');
  await dialog.locator('[data-link-url]').fill('javascript:alert(1)');
  await dialog.locator('[data-link-insert]').click();
