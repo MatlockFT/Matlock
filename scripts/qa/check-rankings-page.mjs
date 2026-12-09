@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {scopeDivisions} from '../site-data/ufc/ranking-scope.mjs';
 
 const root=process.argv[2] || '_site';
 const html=fs.readFileSync(root+'/rankings/index.html','utf8');
@@ -20,9 +21,8 @@ assert.doesNotMatch(panels.ufc,/division-rankings__promotion--(?!ufc\b)[a-z]+/i)
 for (const [scope,panel] of Object.entries(panels)) {
   const sections=[...panel.matchAll(/<section class="division-rankings__board" id="([^"]+)"[\s\S]*?<\/section>/g)];
   let expected=0, expectedMovement=0;
-  for (const d of standings.divisions) {
-    const filter=r=>scope==='global'||r.promotion==='UFC';
-    const ranked=d.ranked.filter(filter), unranked=(d.unranked||[]).filter(filter);
+  for (const d of scopeDivisions(standings,scope)) {
+    const ranked=d.ranked, unranked=d.unranked||[];
     if (!ranked.length && !unranked.length) continue;
     expected++;
     const id=(scope==='global'?'global-':'')+d.slug;
@@ -30,7 +30,8 @@ for (const [scope,panel] of Object.entries(panels)) {
     assert(section,'Missing '+id);
     const ranks=[...section.matchAll(/class="division-rankings__rank">\s*(\d+)\s*<\/td>/g)].map(m=>Number(m[1]));
     assert.deepEqual(ranks,ranked.slice(1).map((_,i)=>i+2),'Noncontiguous ranks in '+id);
-    assert.equal([...section.matchAll(/data-fight-preview-trigger="/g)].length,ranked.length+unranked.length,'Incorrect fighters in '+id);
+    const identities=[...section.matchAll(/data-fight-preview-trigger="([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(identities,[...ranked,...unranked].map(f=>f.id),'Wrong fighter order or membership in '+id);
     const changes=movement.scopes[scope][d.slug]||{};
     for (const [key,change] of Object.entries(changes)) {
       assert(ranked.some(r=>r.id===key),'Movement for fighter outside scope');

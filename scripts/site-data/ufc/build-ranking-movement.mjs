@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+import {scopeCompatibility,scopeDivisions} from './ranking-scope.mjs';
 
 const STANDINGS = '_data/ufc_division_rankings.json';
 const CHANGES = '_data/ufc_division_rank_changes.json';
@@ -11,16 +12,13 @@ const WINDOW = 7 * DAY;
 const dateLabel = value => new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', timeZone:'UTC'}).format(new Date(value));
 
 function scopeRows(snapshot, slug, scope) {
-  const division = snapshot.divisions.find(d => d.slug === slug);
-  const rows = division?.ranked || [];
-  if (rows.some((r, i) => !r.id || r.rank !== i + 1) || new Set(rows.map(r => r.id)).size !== rows.length) {
-    throw new Error('Invalid ranked identities/order in ' + slug);
-  }
-  return new Map(rows.filter(r => scope === 'global' || r.promotion === 'UFC')
-    .map((fighter, i) => [fighter.id, {...fighter, rank:i+1}]));
+  const division = scopeDivisions(snapshot, scope).find(d => d.slug === slug);
+  return new Map((division?.ranked || []).map(f => [f.id,f]));
 }
 
 function buildMovement(snapshots, current, revision, history, now) {
+  const compatibility = scopeCompatibility(current);
+  for (const scope of ['ufc','global']) scopeDivisions(current,scope);
   const cutoff = now - WINDOW;
   // Use the last snapshot before the window, plus subsequent publications.
   // Never compare different schema/coverage generations.
@@ -32,14 +30,14 @@ function buildMovement(snapshots, current, revision, history, now) {
   let start = ordered.findIndex(x => Date.parse(x.publishedAt) >= cutoff);
   if (start < 0) start = ordered.length;
   let series = ordered.slice(Math.max(0, start - 1));
-  const incompatible = series.findLastIndex(x => x.snapshot.version !== current.version);
+  const incompatible = series.findLastIndex(x => x.snapshot.version !== current.version || scopeCompatibility(x.snapshot) !== compatibility);
   if (incompatible >= 0) series = series.slice(incompatible + 1);
   const result = {asOf:current.asOf, revision, windowDays:7, scopes:{ufc:{}, global:{}}};
   if (series.length < 2) return result;
   for (const scope of ['ufc','global']) {
-    for (const division of current.divisions) {
+    for (const division of scopeDivisions(current,scope)) {
       const slug = division.slug;
-      if (!series[0].snapshot.divisions.some(d => d.slug === slug)) continue;
+      if (!scopeDivisions(series[0].snapshot,scope).some(d => d.slug === slug)) continue;
       const boards = series.map(x => scopeRows(x.snapshot, slug, scope));
       const before = boards[0], after = boards.at(-1);
       const changes = {};
@@ -89,9 +87,24 @@ function selfTest() {
   assert.equal(r.scopes.ufc.welterweight.x,undefined);
   assert.match(r.scopes.global.welterweight.a.reason,/no new recorded bout/);
   assert.deepEqual(buildMovement(snapshots,c,'revision',h,Date.parse('2026-12-15T12:00:00Z')).scopes,{ufc:{},global:{}});
-  const changedSchema = {...c,version:5};
-  assert.deepEqual(buildMovement([...snapshots.slice(0,2),{publishedAt:c.asOf+'T12:00:00Z',snapshot:changedSchema}],changedSchema,'revision',h,Date.parse('2026-12-08T12:00:00Z')).scopes,{ufc:{},global:{}});
-  console.log('Seven-day movement, scope filtering, result attribution, new entrants, expiration and schema boundary checks passed.');
+  const independent = (s,ufc,methodVersion='test-1') => ({...s,version:5,ufcDivisions:[{slug:'welterweight',ranked:ufc}],
+    scopeProjection:{mode:'independent',generation:1,sourceSha256:'a'.repeat(64),methodVersion,cutoff:s.latestResultDate}});
+  const first = independent(a,[row('b','UFC',1),row('a','UFC',2)]);
+  const second = independent(b,[row('a','UFC',1),row('b','UFC',2,'2026-12-05')]);
+  const independentSeries = [first,second].map(s => ({publishedAt:s.asOf+'T12:00:00Z',snapshot:s}));
+  const explicit = buildMovement(independentSeries,second,'revision',h,Date.parse('2026-12-08T12:00:00Z'));
+  assert.equal(explicit.scopes.ufc.welterweight.a.delta,1);
+  assert.equal(explicit.scopes.global.welterweight.a.delta,-1);
+  assert.deepEqual([...scopeRows(first,'welterweight','ufc').keys()],['b','a']);
+  assert.deepEqual([...scopeRows(first,'welterweight','global').keys()],['a','b','c']);
+  assert.deepEqual(buildMovement([...snapshots.slice(0,2),independentSeries[1]],second,'revision',h,Date.parse('2026-12-08T12:00:00Z')).scopes,{ufc:{},global:{}});
+  const methodChange=independent(b,[row('a','UFC',1),row('b','UFC',2)],'test-2');
+  assert.deepEqual(buildMovement([independentSeries[0],{publishedAt:b.asOf+'T12:00:00Z',snapshot:methodChange}],methodChange,'revision',h,Date.parse('2026-12-08T12:00:00Z')).scopes,{ufc:{},global:{}});
+  assert.throws(()=>scopeDivisions({...c,version:5},'ufc'),/provenance/);
+  assert.throws(()=>scopeDivisions(independent(a,[row('c','PFL',1)]),'ufc'),/Non-UFC/);
+  assert.throws(()=>scopeDivisions(independent(a,[row('a','UFC',2)]),'ufc'),/identities\/order/);
+  assert.throws(()=>scopeDivisions(independent(a,[row('a','UFC',1),row('a','UFC',2)]),'ufc'),/identities\/order/);
+  console.log('Seven-day movement, explicit scope isolation, legacy compatibility, result attribution, expiration and method/schema boundary checks passed.');
 }
 
 function readJSON(path) { return JSON.parse(fs.readFileSync(path,'utf8')); }
