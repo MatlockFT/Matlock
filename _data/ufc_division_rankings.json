@@ -14686,22 +14686,22 @@
       "limit": 155,
       "ranked": [
         {
-          "name": "Arman Tsarukyan",
-          "id": "arman-tsarukyan",
-          "record": "11-2-0",
-          "promotion": "UFC",
-          "lastBout": "2026-09-19",
-          "rank": 1,
-          "memberId": "master-FTR-0590"
-        },
-        {
           "name": "Justin Gaethje",
           "id": "justin-gaethje",
           "record": "11-5-0",
           "promotion": "UFC",
           "memberId": "master-FTR-0247",
           "lastBout": "2026-06-14",
-          "rank": 2
+          "rank": 1
+        },
+        {
+          "name": "Arman Tsarukyan",
+          "id": "arman-tsarukyan",
+          "record": "11-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 2,
+          "memberId": "master-FTR-0590"
         },
         {
           "name": "Charles Oliveira",
@@ -16401,12 +16401,21 @@
       "limit": 185,
       "ranked": [
         {
+          "name": "Sean Strickland",
+          "id": "sean-strickland",
+          "record": "11-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-09",
+          "rank": 1,
+          "memberId": "master-FTR-0759"
+        },
+        {
           "name": "Dricus Du Plessis",
           "id": "dricus-du-plessis",
           "record": "10-1-0",
           "promotion": "UFC",
           "lastBout": "2026-07-18",
-          "rank": 1,
+          "rank": 2,
           "memberId": "master-FTR-0740"
         },
         {
@@ -16416,16 +16425,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0214",
           "lastBout": "2025-09-06",
-          "rank": 2
-        },
-        {
-          "name": "Sean Strickland",
-          "id": "sean-strickland",
-          "record": "11-4-0",
-          "promotion": "UFC",
-          "lastBout": "2026-05-09",
-          "rank": 3,
-          "memberId": "master-FTR-0759"
+          "rank": 3
         },
         {
           "name": "Brendan Allen",
@@ -17186,22 +17186,22 @@
       "limit": 205,
       "ranked": [
         {
-          "name": "Magomed Ankalaev",
-          "id": "magomed-ankalaev",
-          "record": "13-2-1",
-          "promotion": "UFC",
-          "lastBout": "2026-07-25",
-          "rank": 1,
-          "memberId": "master-FTR-0673"
-        },
-        {
           "name": "Carlos Ulberg",
           "id": "carlos-ulberg",
           "record": "10-1-0",
           "promotion": "UFC",
           "lastBout": "2026-04-11",
-          "rank": 2,
+          "rank": 1,
           "memberId": "master-FTR-0594"
+        },
+        {
+          "name": "Magomed Ankalaev",
+          "id": "magomed-ankalaev",
+          "record": "13-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "rank": 2,
+          "memberId": "master-FTR-0673"
         },
         {
           "name": "Navajo Stirling",
@@ -18199,22 +18199,22 @@
       "limit": 115,
       "ranked": [
         {
-          "name": "Tatiana Suarez",
-          "id": "tatiana-suarez",
-          "record": "9-1-0",
-          "promotion": "UFC",
-          "lastBout": "2026-11-07",
-          "rank": 1,
-          "memberId": "master-FTR-0456"
-        },
-        {
           "name": "Mackenzie Dern",
           "id": "mackenzie-dern",
           "record": "12-5-0",
           "promotion": "UFC",
           "lastBout": "2026-08-15",
-          "rank": 2,
+          "rank": 1,
           "memberId": "master-FTR-0463"
+        },
+        {
+          "name": "Tatiana Suarez",
+          "id": "tatiana-suarez",
+          "record": "9-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 2,
+          "memberId": "master-FTR-0456"
         },
         {
           "name": "Piera Rodriguez",
@@ -18646,22 +18646,22 @@
       "limit": 125,
       "ranked": [
         {
-          "name": "Valentina Shevchenko",
-          "id": "valentina-shevchenko",
-          "record": "12-1-1",
-          "promotion": "UFC",
-          "lastBout": "2025-11-15",
-          "rank": 1,
-          "memberId": "master-FTR-0718"
-        },
-        {
           "name": "Natalia Silva",
           "id": "natalia-silva",
           "record": "9-0-0",
           "promotion": "UFC",
           "lastBout": "2026-10-03",
-          "rank": 2,
+          "rank": 1,
           "memberId": "master-FTR-0647"
+        },
+        {
+          "name": "Valentina Shevchenko",
+          "id": "valentina-shevchenko",
+          "record": "12-1-1",
+          "promotion": "UFC",
+          "lastBout": "2025-11-15",
+          "rank": 2,
+          "memberId": "master-FTR-0718"
         },
         {
           "name": "Alexa Grasso",
@@ -19255,7 +19255,7 @@
     "generation": 110,
     "sourceSha256": "62cb55f7c3e5e43a5694dbe3c9648af6af732d4cff8a6b152460ca3a297050cd",
     "sourceModifiedAt": "2026-12-09T03:02:33.339Z",
-    "methodVersion": "ufc-glicko-resume-h2h-540-v1",
+    "methodVersion": "ufc-glicko-resume-h2h-540-champion-v2",
     "cutoff": "2026-12-05",
     "rosterBlob": "f1e3ff1e6b85e457626cec09f9d03c1d6c3b9172",
     "resultsBlob": "20861d255ecb447f2f70e7097404c515365280f9",
@@ -19271,6 +19271,7 @@
         "missing-identity": 1,
         "member-id-name-conflict": 2
       }
-    }
+    },
+    "titleholdersBlob": "c6ddd9532693b31c06a20eb92af38b8ab6c0c03e"
   }
 }
