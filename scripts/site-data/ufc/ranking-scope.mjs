@@ -1,0 +1,59 @@
+// Presentation-only contract for the single generated standings snapshot.
+// Version 4 is the existing legacy Global order with a filtered UFC view.
+// Version 5 supports independent projections and the phased UFC-first release.
+// UFC-first preserves the legacy Global board and movement compatibility.
+export function scopeCompatibility(snapshot, scope) {
+  if (!['ufc','global'].includes(scope)) throw new Error('Unknown ranking scope');
+  if (snapshot.version === 4) return 'legacy-v4';
+  const p = snapshot.scopeProjection;
+  if (snapshot.version !== 5 || !p || !['independent','ufc-first'].includes(p.mode) ||
+      !Number.isInteger(p.generation) || p.generation < 1 ||
+      !/^[a-f0-9]{64}$/.test(p.sourceSha256 || '') ||
+      typeof p.methodVersion !== 'string' || !p.methodVersion.trim() ||
+      p.cutoff !== snapshot.latestResultDate ||
+      !Array.isArray(snapshot.divisions) || !Array.isArray(snapshot.ufcDivisions)) {
+    throw new Error('Invalid independent ranking snapshot provenance or scope');
+  }
+  if (p.mode === 'ufc-first') {
+    const c=p.coverage;
+    if (p.globalMode!=='legacy'||!c||
+        !['ranked','priorRanked','held','originalUnranked'].every(k=>Number.isInteger(c[k])&&c[k]>=0)||
+        c.ranked+c.held!==c.priorRanked||c.ranked!==snapshot.ufcDivisions.reduce((n,d)=>n+d.ranked.length,0)||
+        c.held+c.originalUnranked!==snapshot.ufcDivisions.reduce((n,d)=>n+(d.unranked||[]).length,0)||
+        c.priorRanked!==snapshot.divisions.reduce((n,d)=>n+d.ranked.filter(f=>f.promotion==='UFC').length,0)||
+        c.originalUnranked!==snapshot.divisions.reduce((n,d)=>n+(d.unranked||[]).filter(f=>f.promotion==='UFC').length,0)||
+        !/^[a-f0-9]{40}$/.test(p.resultsBlob||'')||!/^[a-f0-9]{40}$/.test(p.rosterBlob||'')) {
+      throw new Error('Invalid phased ranking coverage or provenance');
+    }
+    return scope==='global'?'legacy-v4':'ufc-first-v5:'+p.methodVersion;
+  }
+  return 'independent-v5:' + p.methodVersion;
+}
+
+export function scopeDivisions(snapshot, scope) {
+  if (!['ufc','global'].includes(scope)) throw new Error('Unknown ranking scope');
+  scopeCompatibility(snapshot, scope);
+  if (!Array.isArray(snapshot.divisions)) throw new Error('Missing Global divisions');
+  const legacy = snapshot.version === 4;
+  const source = !legacy && scope === 'ufc' ? snapshot.ufcDivisions : snapshot.divisions;
+  const slugs = new Set();
+  return source.map(d => {
+    if (!d.slug || slugs.has(d.slug) || !Array.isArray(d.ranked) ||
+        !Array.isArray(d.unranked || [])) throw new Error('Invalid or duplicate division');
+    slugs.add(d.slug);
+    const ranked = d.ranked, unranked = d.unranked || [];
+    const all = [...ranked, ...unranked];
+    if (ranked.some((f,i) => f.rank !== i+1) || all.some(f => !f.id) ||
+        new Set(all.map(f => f.id)).size !== all.length) {
+      throw new Error('Invalid ranked identities/order in ' + d.slug);
+    }
+    if (!legacy && scope === 'ufc' && all.some(f => f.promotion !== 'UFC')) {
+      throw new Error('Non-UFC entry in independent UFC projection');
+    }
+    if (legacy && scope === 'ufc') {
+      return {...d,ranked:ranked.filter(f => f.promotion === 'UFC').map((f,i) => ({...f,rank:i+1})),
+        unranked:unranked.filter(f => f.promotion === 'UFC')};
+    }
+    return {...d,ranked,unranked};
+  });
+}

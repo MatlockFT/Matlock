@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+import {scopeCompatibility,scopeDivisions} from './ranking-scope.mjs';
 
 const STANDINGS = '_data/ufc_division_rankings.json';
 const CHANGES = '_data/ufc_division_rank_changes.json';
@@ -11,13 +12,8 @@ const WINDOW = 7 * DAY;
 const dateLabel = value => new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', timeZone:'UTC'}).format(new Date(value));
 
 function scopeRows(snapshot, slug, scope) {
-  const division = snapshot.divisions.find(d => d.slug === slug);
-  const rows = division?.ranked || [];
-  if (rows.some((r, i) => !r.id || r.rank !== i + 1) || new Set(rows.map(r => r.id)).size !== rows.length) {
-    throw new Error('Invalid ranked identities/order in ' + slug);
-  }
-  return new Map(rows.filter(r => scope === 'global' || r.promotion === 'UFC')
-    .map((fighter, i) => [fighter.id, {...fighter, rank:i+1}]));
+  const division=scopeDivisions(snapshot,scope).find(d=>d.slug===slug);
+  return new Map((division?.ranked||[]).map(f=>[f.id,f]));
 }
 
 function buildMovement(snapshots, current, revision, history, now) {
@@ -31,15 +27,20 @@ function buildMovement(snapshots, current, revision, history, now) {
   }
   let start = ordered.findIndex(x => Date.parse(x.publishedAt) >= cutoff);
   if (start < 0) start = ordered.length;
-  let series = ordered.slice(Math.max(0, start - 1));
-  const incompatible = series.findLastIndex(x => x.snapshot.version !== current.version);
-  if (incompatible >= 0) series = series.slice(incompatible + 1);
+  const window=ordered.slice(Math.max(0,start-1));
   const result = {asOf:current.asOf, revision, windowDays:7, scopes:{ufc:{}, global:{}}};
-  if (series.length < 2) return result;
   for (const scope of ['ufc','global']) {
-    for (const division of current.divisions) {
-      const slug = division.slug;
-      if (!series[0].snapshot.divisions.some(d => d.slug === slug)) continue;
+    const compatibility=scopeCompatibility(current,scope);
+    // Known pre-v4 formats are historical method boundaries, not inputs to
+    // the current scope parser. Unknown or malformed current-format data
+    // must still fail rather than silently resetting movement.
+    const incompatible=window.findLastIndex(x=>[1,2,3].includes(x.snapshot.version) ||
+      scopeCompatibility(x.snapshot,scope)!==compatibility);
+    const series=window.slice(incompatible+1);
+    if(series.length<2)continue;
+    for (const division of scopeDivisions(current,scope)) {
+      const slug=division.slug;
+      if (!scopeDivisions(series[0].snapshot,scope).some(d=>d.slug===slug)) continue;
       const boards = series.map(x => scopeRows(x.snapshot, slug, scope));
       const before = boards[0], after = boards.at(-1);
       const changes = {};
@@ -89,9 +90,32 @@ function selfTest() {
   assert.equal(r.scopes.ufc.welterweight.x,undefined);
   assert.match(r.scopes.global.welterweight.a.reason,/no new recorded bout/);
   assert.deepEqual(buildMovement(snapshots,c,'revision',h,Date.parse('2026-12-15T12:00:00Z')).scopes,{ufc:{},global:{}});
-  const changedSchema = {...c,version:5};
-  assert.deepEqual(buildMovement([...snapshots.slice(0,2),{publishedAt:c.asOf+'T12:00:00Z',snapshot:changedSchema}],changedSchema,'revision',h,Date.parse('2026-12-08T12:00:00Z')).scopes,{ufc:{},global:{}});
-  console.log('Seven-day movement, scope filtering, result attribution, new entrants, expiration and schema boundary checks passed.');
+  const phased=(s,rows,methodVersion='test-v1')=>({...s,version:5,ufcDivisions:[{slug:'welterweight',ranked:rows,unranked:[]}],
+    scopeProjection:{mode:'ufc-first',globalMode:'legacy',generation:1,sourceSha256:'a'.repeat(64),
+      methodVersion,cutoff:s.latestResultDate,resultsBlob:'b'.repeat(40),rosterBlob:'c'.repeat(40),
+      coverage:{ranked:2,priorRanked:2,held:0,originalUnranked:0}}});
+  const first=phased(c,[row('a','UFC',1),row('b','UFC',2,'2026-12-05')]);
+  const rollout=buildMovement([...snapshots.slice(0,2),{publishedAt:c.asOf+'T12:00:00Z',snapshot:first}],first,'revision',h,Date.parse('2026-12-08T12:00:00Z'));
+  assert.deepEqual(rollout.scopes.ufc,{},'No artificial UFC movement across method change');
+  assert.equal(rollout.scopes.global.welterweight.x.delta,'new','Retain Global movement at UFC launch');
+  const oldSchema={...a,version:3};
+  const older=[{publishedAt:'2026-12-03T12:00:00Z',snapshot:oldSchema},...snapshots.slice(0,2),
+    {publishedAt:c.asOf+'T12:00:00Z',snapshot:first}];
+  assert.deepEqual(buildMovement(older,first,'revision',h,Date.parse('2026-12-08T12:00:00Z')),rollout,
+    'Pre-v4 history is a boundary, not a current-format validation error');
+  const malformed={...first,scopeProjection:null};
+  assert.throws(()=>buildMovement([{publishedAt:'2026-12-06T12:00:00Z',snapshot:malformed},
+    {publishedAt:c.asOf+'T12:00:00Z',snapshot:first}],first,'revision',h,Date.parse('2026-12-08T12:00:00Z')),/provenance/);
+  assert.throws(()=>buildMovement([{publishedAt:c.asOf+'T12:00:00Z',snapshot:malformed}],malformed,
+    'revision',h,Date.parse('2026-12-08T12:00:00Z')),/provenance/);
+  const next=phased({...c,asOf:'2026-12-08'},[row('b','UFC',1,'2026-12-05'),row('a','UFC',2)]);
+  const published=[{publishedAt:c.asOf+'T12:00:00Z',snapshot:first},{publishedAt:next.asOf+'T12:00:00Z',snapshot:next}];
+  assert.equal(buildMovement(published,next,'revision',h,Date.parse('2026-12-08T15:00:00Z')).scopes.ufc.welterweight.b.delta,1);
+  assert.throws(()=>scopeDivisions({...c,version:5},'ufc'),/provenance/);
+  assert.throws(()=>scopeDivisions(phased(c,[row('a','UFC',1),row('c','PFL',2)]),'ufc'),/Non-UFC/);
+  assert.throws(()=>scopeDivisions(phased(c,[row('a','UFC',2),row('b','UFC',3)]),'ufc'),/identities\/order/);
+  assert.throws(()=>scopeDivisions(phased(c,[row('a','UFC',1),row('a','UFC',2)]),'ufc'),/identities\/order/);
+  console.log('Seven-day movement, scope isolation, Global continuity, UFC method boundary, attribution and expiration checks passed.');
 }
 
 function readJSON(path) { return JSON.parse(fs.readFileSync(path,'utf8')); }
