@@ -31,7 +31,11 @@ function buildMovement(snapshots, current, revision, history, now) {
   const result = {asOf:current.asOf, revision, windowDays:7, scopes:{ufc:{}, global:{}}};
   for (const scope of ['ufc','global']) {
     const compatibility=scopeCompatibility(current,scope);
-    const incompatible=window.findLastIndex(x=>scopeCompatibility(x.snapshot,scope)!==compatibility);
+    // Known pre-v4 formats are historical method boundaries, not inputs to
+    // the current scope parser. Unknown or malformed current-format data
+    // must still fail rather than silently resetting movement.
+    const incompatible=window.findLastIndex(x=>[1,2,3].includes(x.snapshot.version) ||
+      scopeCompatibility(x.snapshot,scope)!==compatibility);
     const series=window.slice(incompatible+1);
     if(series.length<2)continue;
     for (const division of scopeDivisions(current,scope)) {
@@ -94,6 +98,16 @@ function selfTest() {
   const rollout=buildMovement([...snapshots.slice(0,2),{publishedAt:c.asOf+'T12:00:00Z',snapshot:first}],first,'revision',h,Date.parse('2026-12-08T12:00:00Z'));
   assert.deepEqual(rollout.scopes.ufc,{},'No artificial UFC movement across method change');
   assert.equal(rollout.scopes.global.welterweight.x.delta,'new','Retain Global movement at UFC launch');
+  const oldSchema={...a,version:3};
+  const older=[{publishedAt:'2026-12-03T12:00:00Z',snapshot:oldSchema},...snapshots.slice(0,2),
+    {publishedAt:c.asOf+'T12:00:00Z',snapshot:first}];
+  assert.deepEqual(buildMovement(older,first,'revision',h,Date.parse('2026-12-08T12:00:00Z')),rollout,
+    'Pre-v4 history is a boundary, not a current-format validation error');
+  const malformed={...first,scopeProjection:null};
+  assert.throws(()=>buildMovement([{publishedAt:'2026-12-06T12:00:00Z',snapshot:malformed},
+    {publishedAt:c.asOf+'T12:00:00Z',snapshot:first}],first,'revision',h,Date.parse('2026-12-08T12:00:00Z')),/provenance/);
+  assert.throws(()=>buildMovement([{publishedAt:c.asOf+'T12:00:00Z',snapshot:malformed}],malformed,
+    'revision',h,Date.parse('2026-12-08T12:00:00Z')),/provenance/);
   const next=phased({...c,asOf:'2026-12-08'},[row('b','UFC',1,'2026-12-05'),row('a','UFC',2)]);
   const published=[{publishedAt:c.asOf+'T12:00:00Z',snapshot:first},{publishedAt:next.asOf+'T12:00:00Z',snapshot:next}];
   assert.equal(buildMovement(published,next,'revision',h,Date.parse('2026-12-08T15:00:00Z')).scopes.ufc.welterweight.b.delta,1);
