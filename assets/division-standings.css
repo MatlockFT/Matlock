@@ -76,6 +76,13 @@
     margin-top: .8rem;
 }
 
+.division-rankings__scope-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: .82rem;
+    color: var(--v3-muted);
+}
+
 .division-rankings__board {
     min-width: 0;
     scroll-margin-top: 5rem;
