@@ -1,7 +1,97 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T01:54:13.233Z",
+  "generated_at": "2026-12-09T23:25:07.170Z",
   "changes": [
+    {
+      "id": "2026-12-09T23:25:07.170Z|ufc-fight-night-2027-02-13-fight-card|bout_added|1",
+      "at": "2026-12-09T23:25:07.170Z",
+      "type": "bout_added",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Cody Garbrandt vs Carlos Vera added to Pyfer vs Nickal.",
+      "details": {
+        "order": 2,
+        "section": "Main Card",
+        "weight_class": "Bantamweight Bout"
+      }
+    },
+    {
+      "id": "2026-12-09T23:25:07.170Z|ufc-fight-night-2027-02-13-fight-card|bout_added|2",
+      "at": "2026-12-09T23:25:07.170Z",
+      "type": "bout_added",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Jovan Leka vs Thomas Petersen added to Pyfer vs Nickal.",
+      "details": {
+        "order": 3,
+        "section": "Main Card",
+        "weight_class": "Heavyweight Bout"
+      }
+    },
+    {
+      "id": "2026-12-09T23:25:07.170Z|ufc-fight-night-2027-02-13-fight-card|bout_added|3",
+      "at": "2026-12-09T23:25:07.170Z",
+      "type": "bout_added",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Taner Trembley vs Manolo Zecchini added to Pyfer vs Nickal.",
+      "details": {
+        "order": 4,
+        "section": "Main Card",
+        "weight_class": "Featherweight Bout"
+      }
+    },
+    {
+      "id": "2026-12-09T23:25:07.170Z|ufc-fight-night-2027-02-13-fight-card|bout_added|4",
+      "at": "2026-12-09T23:25:07.170Z",
+      "type": "bout_added",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Mitch Raposo vs Alex Perez added to Pyfer vs Nickal.",
+      "details": {
+        "order": 5,
+        "section": "Main Card",
+        "weight_class": "Flyweight Bout"
+      }
+    },
+    {
+      "id": "2026-12-09T23:25:07.170Z|ufc-fight-night-2027-02-13-fight-card|bout_added|5",
+      "at": "2026-12-09T23:25:07.170Z",
+      "type": "bout_added",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Sean King III vs Ollie Schmid added to Pyfer vs Nickal.",
+      "details": {
+        "order": 6,
+        "section": "Main Card",
+        "weight_class": "Featherweight Bout"
+      }
+    },
+    {
+      "id": "2026-12-09T23:25:07.170Z|ufc-fight-night-2027-02-13-fight-card|bout_added|6",
+      "at": "2026-12-09T23:25:07.170Z",
+      "type": "bout_added",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Cezary Oleksiejczuk vs Ryan Loder added to Pyfer vs Nickal.",
+      "details": {
+        "order": 7,
+        "section": "Main Card",
+        "weight_class": "Middleweight Bout"
+      }
+    },
     {
       "id": "2026-12-08T01:54:13.233Z|ufc-335-2026-12-12-fight-card|bout_moved|1",
       "at": "2026-12-08T01:54:13.233Z",
@@ -4589,93 +4679,6 @@
       "details": {
         "from": "Poids mi-moyens",
         "to": "Welterweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|broadcast_changed|33",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "broadcast_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "UFC Polymarket UFC 334: broadcast changed.",
-      "details": {
-        "from": "UFC Fight Pass",
-        "to": "Paramount+ · UFC Fight Pass"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|start_time_changed|34",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "start_time_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "UFC Polymarket UFC 334: Main Card start time changed.",
-      "details": {
-        "section": "Main Card",
-        "from": "Time TBA",
-        "to": "9:00 PM ET"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|start_time_changed|35",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "start_time_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "UFC Polymarket UFC 334: Prelims start time changed.",
-      "details": {
-        "section": "Prelims",
-        "from": "Time TBA",
-        "to": "5:00 PM ET"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|start_time_changed|36",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "start_time_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "UFC Polymarket UFC 334: Early Prelims start time changed.",
-      "details": {
-        "section": "Early Prelims",
-        "from": "Time TBA",
-        "to": "5:00 PM ET"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|37",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Ciryl Gane vs Josh Hokit weight/class changed.",
-      "details": {
-        "from": "Poids lourds Combat de championnat",
-        "to": "Heavyweight Title Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-2026-11-14-polymarket-ufc-334|bout_weight_changed|38",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Kayla Harrison vs Amanda Nunes weight/class changed.",
-      "details": {
-        "from": "Poids coq féminins Combat de championnat",
-        "to": "Women's Bantamweight Title Bout"
       }
     }
   ]
