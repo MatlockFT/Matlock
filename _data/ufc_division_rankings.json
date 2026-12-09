@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "asOf": "2026-12-07",
   "latestResultDate": "2026-12-05",
   "rankedCount": 936,
@@ -12533,5 +12533,6744 @@
     "RIZIN": "2026-11-08",
     "PFL": "2026-11-14",
     "MVP": "2026-05-16"
+  },
+  "ufcDivisions": [
+    {
+      "name": "Flyweight",
+      "slug": "flyweight",
+      "limit": 125,
+      "ranked": [
+        {
+          "name": "Joshua Van",
+          "id": "joshua-van",
+          "record": "10-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0225",
+          "lastBout": "2026-09-19",
+          "rank": 1
+        },
+        {
+          "name": "Manel Kape",
+          "id": "manel-kape",
+          "record": "7-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-20",
+          "rank": 2,
+          "memberId": "master-FTR-0525"
+        },
+        {
+          "name": "Kyoji Horiguchi",
+          "id": "kyoji-horiguchi",
+          "record": "11-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 3,
+          "memberId": "master-FTR-0486"
+        },
+        {
+          "name": "Alexandre Pantoja",
+          "id": "alexandre-pantoja",
+          "record": "14-5-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0226",
+          "lastBout": "2026-09-19",
+          "rank": 4
+        },
+        {
+          "name": "Tatsuro Taira",
+          "id": "tatsuro-taira",
+          "record": "7-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-09",
+          "rank": 5,
+          "memberId": "master-FTR-1910"
+        },
+        {
+          "name": "Brandon Royval",
+          "id": "brandon-royval",
+          "record": "8-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "rank": 6,
+          "memberId": "master-FTR-1179"
+        },
+        {
+          "name": "Asu Almabayev",
+          "id": "asu-almabayev",
+          "record": "7-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 7,
+          "memberId": "master-FTR-0535"
+        },
+        {
+          "name": "Loneer Kavanagh",
+          "id": "loneer-kavanagh",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 8,
+          "memberId": "master-JUDGEFTR-792d8e70ec14cc155d04"
+        },
+        {
+          "name": "Brandon Moreno",
+          "id": "brandon-moreno",
+          "record": "12-7-2",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0202",
+          "lastBout": "2026-09-12",
+          "rank": 9
+        },
+        {
+          "name": "Amir Albazi",
+          "id": "amir-albazi",
+          "record": "5-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 10,
+          "memberId": "master-FTR-0487"
+        },
+        {
+          "name": "Sumudaerji",
+          "id": "su-mudaerji",
+          "record": "6-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 11,
+          "memberId": "master-FTR-0661"
+        },
+        {
+          "name": "Kai Kara France",
+          "id": "kai-kara-france",
+          "record": "8-5-0",
+          "promotion": "UFC",
+          "lastBout": "2025-06-28",
+          "rank": 12,
+          "memberId": "master-FTR-1574"
+        },
+        {
+          "name": "Ramazan Temirov",
+          "id": "ramazan-temirov",
+          "record": "5-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 13,
+          "memberId": "master-FTR-4431"
+        },
+        {
+          "name": "Tagir Ulanbekov",
+          "id": "tagir-ulanbekov",
+          "record": "5-2-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-22",
+          "rank": 14,
+          "memberId": "master-FTR-4682"
+        },
+        {
+          "name": "Steve Erceg",
+          "id": "steve-erceg",
+          "record": "4-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "rank": 15,
+          "memberId": "master-FTR-1896"
+        },
+        {
+          "name": "Jafel Filho",
+          "id": "jafel-filho",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 16,
+          "memberId": "master-FTR-0948"
+        },
+        {
+          "name": "Edgar Chairez",
+          "id": "edgar-chairez",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-02-28",
+          "rank": 17,
+          "memberId": "master-FTR-0700"
+        },
+        {
+          "name": "Alex Perez",
+          "id": "alex-perez",
+          "record": "6-7-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 18,
+          "memberId": "master-FTR-0562"
+        },
+        {
+          "name": "Charles Johnson",
+          "id": "charles-johnson",
+          "record": "7-6-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0275",
+          "lastBout": "2026-06-27",
+          "rank": 19
+        },
+        {
+          "name": "Rei Tsuruya",
+          "id": "rei-tsuruya",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 20,
+          "memberId": "master-FTR-0690"
+        },
+        {
+          "name": "Mitch Raposo",
+          "id": "mitch-raposo",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 21,
+          "memberId": "master-FTR-0461"
+        },
+        {
+          "name": "Joseph Morales",
+          "id": "joseph-morales",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 22,
+          "memberId": "master-FTR-0500"
+        },
+        {
+          "name": "Jose Ochoa",
+          "id": "jose-ochoa",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-09",
+          "rank": 23,
+          "memberId": "master-FTR-4448"
+        },
+        {
+          "name": "Tim Elliott",
+          "id": "tim-elliott",
+          "record": "8-12-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-02",
+          "rank": 24,
+          "memberId": "master-FTR-0999"
+        },
+        {
+          "name": "Alden Coria",
+          "id": "alden-coria",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 25,
+          "memberId": "master-FTR-2015"
+        },
+        {
+          "name": "Andre Lima",
+          "id": "andre-lima",
+          "record": "5-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 26,
+          "memberId": "master-FTR-0935"
+        },
+        {
+          "name": "Alessandro Costa",
+          "id": "alessandro-costa",
+          "record": "4-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 27,
+          "memberId": "master-FTR-0592"
+        },
+        {
+          "name": "Hyunsung Park",
+          "id": "hyunsung-park",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-08-02",
+          "rank": 28,
+          "memberId": "master-FTR-0568"
+        },
+        {
+          "name": "Nyamjargal Tumendemberel",
+          "id": "nyamjargal-tumendemberel",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-07",
+          "rank": 29,
+          "memberId": "master-FTR-4477"
+        },
+        {
+          "name": "Luis Gurule",
+          "id": "luis-gurule",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 30,
+          "memberId": "master-FTR-0691"
+        },
+        {
+          "name": "Kevin Borjas",
+          "id": "kevin-borjas",
+          "record": "2-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 31,
+          "memberId": "master-FTR-1595"
+        },
+        {
+          "name": "Cody Durden",
+          "id": "cody-durden",
+          "record": "6-7-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "rank": 32,
+          "memberId": "master-JUDGEFTR-2b2cb4e3753372a75a93"
+        },
+        {
+          "name": "Clayton Carpenter",
+          "id": "clayton-carpenter",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-09",
+          "rank": 33,
+          "memberId": "master-FTR-0949"
+        },
+        {
+          "name": "Ode Osbourne",
+          "id": "ode-osbourne",
+          "record": "3-7-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "rank": 34,
+          "memberId": "master-JUDGEFTR-ef802c61380d1cc4e6c6"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Carlos Candelario",
+          "id": "carlos-candelario",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2022-11-05",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1205"
+        },
+        {
+          "name": "Daniel Da Silva",
+          "id": "daniel-da-silva",
+          "record": "0-5-0",
+          "promotion": "UFC",
+          "lastBout": "2024-02-24",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4338"
+        },
+        {
+          "name": "David Dvorak",
+          "id": "david-dvorak",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2023-06-10",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4205"
+        },
+        {
+          "name": "Denys Bondar",
+          "id": "denys-bondar",
+          "record": "0-3-0",
+          "promotion": "UFC",
+          "lastBout": "2024-02-24",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4718"
+        },
+        {
+          "name": "Juancamilo Ronderos",
+          "id": "juancamilo-ronderos",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2023-02-18",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4729"
+        },
+        {
+          "name": "Mateus Mendonca",
+          "id": "mateus-mendonca",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2024-02-24",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4717"
+        },
+        {
+          "name": "Shannon Ross",
+          "id": "shannon-ross",
+          "record": "0-3-0",
+          "promotion": "UFC",
+          "lastBout": "2023-12-09",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0569"
+        },
+        {
+          "name": "Bruno Silva",
+          "id": "bruno-silva",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "status": "Provisional"
+        },
+        {
+          "name": "Christian Natividad",
+          "id": "christian-natividad",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Donghun Choi",
+          "id": "donghun-choi",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2024-11-23",
+          "status": "Provisional",
+          "memberId": "master-FTR-4702"
+        },
+        {
+          "name": "Fabia Sintes",
+          "id": "fabia-sintes",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "status": "Provisional",
+          "memberId": "master-FTR-0657"
+        },
+        {
+          "name": "Igor Severino",
+          "id": "igor-severino",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2024-03-23",
+          "status": "Provisional",
+          "memberId": "master-FTR-4381"
+        },
+        {
+          "name": "Marcos Degli",
+          "id": "marcos-degli",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "status": "Provisional",
+          "memberId": "master-FTR-0462"
+        },
+        {
+          "name": "Michael Aljarouj",
+          "id": "michael-aljarouj",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "status": "Provisional",
+          "memberId": "master-FTR-0658"
+        },
+        {
+          "name": "Namsrai Batbayar",
+          "id": "namsrai-batbayar",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "status": "Provisional",
+          "memberId": "master-FTR-0936"
+        },
+        {
+          "name": "Nilson Rojas",
+          "id": "nilson-rojas",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "status": "Provisional",
+          "memberId": "master-FTR-4633"
+        },
+        {
+          "name": "Seungguk Choi",
+          "id": "seungguk-choi",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2023-02-04",
+          "status": "Provisional",
+          "memberId": "master-FTR-4730"
+        },
+        {
+          "name": "Imanol Rodriguez",
+          "id": "imanol-rodriguez",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "memberId": "master-FTR-4462",
+          "status": "History pending"
+        },
+        {
+          "name": "Luis Rodriguez",
+          "id": "luis-rodriguez",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-03-29",
+          "memberId": "master-FTR-1823",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Alibi Idiris",
+          "id": "alibi-idiris",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-02-21",
+          "memberId": "master-FTR-2012",
+          "status": "History pending"
+        },
+        {
+          "name": "Lucas Rocha",
+          "id": "lucas-rocha",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-10-11",
+          "memberId": "master-FTR-4467",
+          "status": "History pending"
+        },
+        {
+          "name": "Bilal Hasan",
+          "id": "bilal-hasan",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "memberId": "master-FTR-0920",
+          "status": "History pending"
+        }
+      ]
+    },
+    {
+      "name": "Bantamweight",
+      "slug": "bantamweight",
+      "limit": 135,
+      "ranked": [
+        {
+          "name": "Petr Yan",
+          "id": "petr-yan",
+          "record": "13-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 1,
+          "memberId": "master-FTR-0559"
+        },
+        {
+          "name": "Merab Dvalishvili",
+          "id": "merab-dvalishvili",
+          "record": "13-4-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0221",
+          "lastBout": "2026-10-24",
+          "rank": 2
+        },
+        {
+          "name": "Sean Omalley",
+          "id": "sean-omalley",
+          "record": "12-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0220",
+          "lastBout": "2026-06-14",
+          "rank": 3
+        },
+        {
+          "name": "Song Yadong",
+          "id": "song-yadong",
+          "record": "11-4-1",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 4,
+          "memberId": "master-FTR-0560"
+        },
+        {
+          "name": "Umar Nurmagomedov",
+          "id": "umar-nurmagomedov",
+          "record": "8-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 5,
+          "memberId": "master-FTR-0660"
+        },
+        {
+          "name": "Mario Bautista",
+          "id": "mario-bautista",
+          "record": "12-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "rank": 6,
+          "memberId": "master-FTR-0506"
+        },
+        {
+          "name": "David Martinez",
+          "id": "david-martinez",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 7,
+          "memberId": "master-FTR-0704"
+        },
+        {
+          "name": "Raul Rosas Jr.",
+          "id": "raul-rosas-jr",
+          "record": "7-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 8,
+          "memberId": "master-FTR-0609"
+        },
+        {
+          "name": "Aiemann Zahabi",
+          "id": "aiemann-zahabi",
+          "record": "7-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-14",
+          "rank": 9,
+          "memberId": "master-FTR-2018"
+        },
+        {
+          "name": "Cory Sandhagen",
+          "id": "cory-sandhagen",
+          "record": "9-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "rank": 10,
+          "memberId": "master-FTR-0731"
+        },
+        {
+          "name": "Raoni Barcelos",
+          "id": "raoni-barcelos",
+          "record": "10-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 11,
+          "memberId": "master-FTR-0501"
+        },
+        {
+          "name": "Payton Talbott",
+          "id": "payton-talbott",
+          "record": "6-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 12,
+          "memberId": "master-FTR-1769"
+        },
+        {
+          "name": "Elijah Smith",
+          "id": "elijah-smith",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 13,
+          "memberId": "master-FTR-1342"
+        },
+        {
+          "name": "Marlon Vera",
+          "id": "marlon-vera",
+          "record": "14-10-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 14,
+          "memberId": "master-FTR-0541"
+        },
+        {
+          "name": "Bryce Mitchell",
+          "id": "bryce-mitchell",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-06",
+          "rank": 15,
+          "memberId": "master-FTR-0531"
+        },
+        {
+          "name": "Deiveson Figueiredo",
+          "id": "deiveson-figueiredo",
+          "record": "4-5-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0203",
+          "lastBout": "2026-10-03",
+          "rank": 16
+        },
+        {
+          "name": "Montel Jackson",
+          "id": "montel-jackson",
+          "record": "10-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 17,
+          "memberId": "master-FTR-0602"
+        },
+        {
+          "name": "Marcus McGhee",
+          "id": "marcus-mcghee",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-06",
+          "rank": 18,
+          "memberId": "master-FTR-1676"
+        },
+        {
+          "name": "Charles Jourdain",
+          "id": "charles-jourdain",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 19,
+          "memberId": "master-FTR-0960"
+        },
+        {
+          "name": "Adrian Yanez",
+          "id": "adrian-yanez",
+          "record": "7-3-1",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "rank": 20,
+          "memberId": "master-FTR-0527"
+        },
+        {
+          "name": "Jean Matsumoto",
+          "id": "jean-matsumoto",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-27",
+          "rank": 21,
+          "memberId": "master-FTR-0524"
+        },
+        {
+          "name": "Brady Hiestand",
+          "id": "brady-hiestand",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 22,
+          "memberId": "master-FTR-1173"
+        },
+        {
+          "name": "Chris Gutierrez",
+          "id": "chris-gutierrez",
+          "record": "7-4-1",
+          "promotion": "UFC",
+          "lastBout": "2025-10-04",
+          "rank": 23,
+          "memberId": "master-FTR-0511"
+        },
+        {
+          "name": "Santiago Luna",
+          "id": "santiago-luna",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 24,
+          "memberId": "master-FTR-1055"
+        },
+        {
+          "name": "Davey Grant",
+          "id": "davey-grant",
+          "record": "9-8-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 25,
+          "memberId": "master-FTR-0528"
+        },
+        {
+          "name": "Rob Font",
+          "id": "rob-font",
+          "record": "10-8-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-07",
+          "rank": 26,
+          "memberId": "master-FTR-0523"
+        },
+        {
+          "name": "Suyoung You",
+          "id": "suyoung-you",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "rank": 27,
+          "memberId": "master-FTR-1903"
+        },
+        {
+          "name": "Ricky Simon",
+          "id": "ricky-simon",
+          "record": "9-7-1",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 28,
+          "memberId": "master-FTR-0502"
+        },
+        {
+          "name": "Damon Blackshear",
+          "id": "damon-blackshear",
+          "record": "5-4-1",
+          "promotion": "UFC",
+          "lastBout": "2025-07-26",
+          "rank": 29,
+          "memberId": "master-FTR-0621"
+        },
+        {
+          "name": "Kyler Phillips",
+          "id": "kyler-phillips",
+          "record": "6-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-18",
+          "rank": 30,
+          "memberId": "master-FTR-0537"
+        },
+        {
+          "name": "Kai Asakura",
+          "id": "kai-asakura",
+          "record": "9-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 31,
+          "memberId": "master-FTR-0688"
+        },
+        {
+          "name": "Cody Garbrandt",
+          "id": "cody-garbrandt",
+          "record": "9-7-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0229",
+          "lastBout": "2026-07-11",
+          "rank": 32
+        },
+        {
+          "name": "Heili Alateng",
+          "id": "heili-alateng",
+          "record": "6-4-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0271",
+          "lastBout": "2026-11-14",
+          "rank": 33
+        },
+        {
+          "name": "Said Nurmagomedov",
+          "id": "said-nurmagomedov",
+          "record": "6-4-0",
+          "promotion": "UFC",
+          "lastBout": "2025-07-26",
+          "rank": 34,
+          "memberId": "master-FTR-0611"
+        },
+        {
+          "name": "Benardo Sopaj",
+          "id": "benardo-sopaj",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-16",
+          "rank": 35,
+          "memberId": "master-FTR-0563"
+        },
+        {
+          "name": "Muin Gafurov",
+          "id": "muin-gafurov",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-02-07",
+          "rank": 36,
+          "memberId": "master-FTR-4441"
+        },
+        {
+          "name": "Timmy Cuamba",
+          "id": "timmy-cuamba",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "rank": 37,
+          "memberId": "master-FTR-0932"
+        },
+        {
+          "name": "Aleksandre Topuria",
+          "id": "aleksandre-topuria",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 38,
+          "memberId": "master-FTR-0714"
+        },
+        {
+          "name": "Colby Thicknesse",
+          "id": "colby-thicknesse",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 39,
+          "memberId": "master-JUDGEFTR-9174e6f51ac85bfa60d0"
+        },
+        {
+          "name": "Rinya Nakamura",
+          "id": "rinya-nakamura",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 40,
+          "memberId": "master-FTR-0626"
+        },
+        {
+          "name": "John Castaneda",
+          "id": "john-castaneda",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 41,
+          "memberId": "master-FTR-0512"
+        },
+        {
+          "name": "Cristian Quinonez",
+          "id": "cristian-quinonez",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-02-28",
+          "rank": 42,
+          "memberId": "master-FTR-0702"
+        },
+        {
+          "name": "Chang Ho Lee",
+          "id": "chang-ho-lee",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-01",
+          "rank": 43,
+          "memberId": "master-FTR-4686"
+        },
+        {
+          "name": "John Yannis",
+          "id": "john-yannis",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-06",
+          "rank": 44,
+          "memberId": "master-FTR-4497"
+        },
+        {
+          "name": "Malcolm Wellmaker",
+          "id": "malcolm-wellmaker",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 45,
+          "memberId": "master-FTR-0497"
+        },
+        {
+          "name": "Xiao Long",
+          "id": "xiao-long",
+          "record": "1-4-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0228",
+          "lastBout": "2026-08-29",
+          "rank": 46
+        },
+        {
+          "name": "Toshiomi Kazama",
+          "id": "toshiomi-kazama",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2025-08-09",
+          "rank": 47,
+          "memberId": "master-FTR-0627"
+        },
+        {
+          "name": "Chad Anheliger",
+          "id": "chad-anheliger",
+          "record": "2-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "rank": 48,
+          "memberId": "master-FTR-1212"
+        },
+        {
+          "name": "Saimon Oliveira",
+          "id": "saimon-oliveira",
+          "record": "0-4-0",
+          "promotion": "UFC",
+          "lastBout": "2025-10-11",
+          "rank": 49,
+          "memberId": "master-FTR-0754"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Casey Kenney",
+          "id": "casey-kenney",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2021-08-07",
+          "status": "Long layoff",
+          "memberId": "master-FTR-2029"
+        },
+        {
+          "name": "Frankie Saenz",
+          "id": "frankie-saenz",
+          "record": "5-5-0",
+          "promotion": "UFC",
+          "lastBout": "2020-08-01",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1374"
+        },
+        {
+          "name": "Garrett Armfield",
+          "id": "garrett-armfield",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2024-11-02",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4708"
+        },
+        {
+          "name": "Johnny Munoz",
+          "id": "johnny-munoz",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0204",
+          "lastBout": "2023-10-07",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Jonathan Martinez",
+          "id": "jonathan-martinez",
+          "record": "8-5-0",
+          "promotion": "UFC",
+          "lastBout": "2024-11-16",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0610"
+        },
+        {
+          "name": "Journey Newson",
+          "id": "journey-newson",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2022-12-17",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4726"
+        },
+        {
+          "name": "Jp Buys",
+          "id": "jp-buys",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2023-08-12",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1557"
+        },
+        {
+          "name": "Rani Yahya",
+          "id": "rani-yahya",
+          "record": "9-4-1",
+          "promotion": "UFC",
+          "lastBout": "2024-04-27",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0603"
+        },
+        {
+          "name": "Ronnie Lawrence",
+          "id": "ronnie-lawrence",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0280",
+          "lastBout": "2023-06-17",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Sergey Morozov",
+          "id": "sergey-morozov",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2022-12-17",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1864"
+        },
+        {
+          "name": "Terrence Mitchell",
+          "id": "terrence-mitchell",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2023-09-16",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4648"
+        },
+        {
+          "name": "Asaf Chopurov",
+          "id": "asaf-chopurov",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "status": "Provisional",
+          "memberId": "master-JUDGEFTR-2582f8d59d01caa7e775"
+        },
+        {
+          "name": "Borislav Nikolic",
+          "id": "borislav-nikolic",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "status": "Provisional",
+          "memberId": "master-FTR-0667"
+        },
+        {
+          "name": "Cody Chovancek",
+          "id": "cody-chovancek",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "status": "Provisional",
+          "memberId": "master-FTR-4533"
+        },
+        {
+          "name": "Dan Ige",
+          "id": "dan-ige",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "status": "Provisional",
+          "memberId": "master-FTR-1273"
+        },
+        {
+          "name": "Ethyn Ewing",
+          "id": "ethyn-ewing",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-04",
+          "status": "Provisional",
+          "memberId": "master-FTR-0496"
+        },
+        {
+          "name": "Hector de Sousa Santiago",
+          "id": "hector-de-sousa-santiago",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "status": "Provisional"
+        },
+        {
+          "name": "Ilimbek Akylbek",
+          "id": "ilimbek-akylbek",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "status": "Provisional",
+          "memberId": "master-FTR-0043"
+        },
+        {
+          "name": "Jamie Siraj",
+          "id": "jamie-siraj",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-18",
+          "status": "Provisional",
+          "memberId": "master-FTR-4671"
+        },
+        {
+          "name": "John Garza",
+          "id": "john-garza",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "status": "Provisional",
+          "memberId": "master-FTR-0679"
+        },
+        {
+          "name": "Juan Martinetti",
+          "id": "juan-martinetti",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-25",
+          "status": "Provisional"
+        },
+        {
+          "name": "Louis Jourdain",
+          "id": "louis-jourdain",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "status": "Provisional",
+          "memberId": "master-FTR-3948"
+        },
+        {
+          "name": "Mark Vologdin",
+          "id": "mark-vologdin",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "status": "Provisional",
+          "memberId": "master-FTR-0668"
+        },
+        {
+          "name": "Otari Tanzilovi",
+          "id": "otari-tanzilovi",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "status": "Provisional",
+          "memberId": "master-FTR-0642"
+        },
+        {
+          "name": "Pavel Andrusca",
+          "id": "pavel-andrusca",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "status": "Provisional",
+          "memberId": "master-FTR-1768"
+        },
+        {
+          "name": "Rafael Estevam",
+          "id": "rafael-estevam",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-04",
+          "status": "Provisional",
+          "memberId": "master-FTR-4314"
+        },
+        {
+          "name": "Juan Diaz",
+          "id": "juan-diaz",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "memberId": "master-FTR-0917",
+          "status": "History pending"
+        },
+        {
+          "name": "Abdul Hussein",
+          "id": "abdul-hussein",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "memberId": "master-FTR-4654",
+          "status": "History pending"
+        },
+        {
+          "name": "Jakub Wiklacz",
+          "id": "jakub-wiklacz",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-02-07",
+          "memberId": "master-FTR-3258",
+          "status": "History pending"
+        },
+        {
+          "name": "Cody Haddon",
+          "id": "cody-haddon",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-30",
+          "memberId": "master-FTR-4430",
+          "status": "History pending"
+        },
+        {
+          "name": "Victor Henry",
+          "id": "victor-henry",
+          "record": "5-2-0",
+          "promotion": "UFC",
+          "lastBout": "2025-04-05",
+          "memberId": "master-FTR-0517",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Serhiy Sidey",
+          "id": "serhiy-sidey",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-05-03",
+          "memberId": "master-FTR-2019",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Steven Koslow",
+          "id": "steven-koslow",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "memberId": "master-FTR-4615",
+          "status": "History pending"
+        },
+        {
+          "name": "Cameron Saaiman",
+          "id": "cameron-saaiman",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2025-04-26",
+          "memberId": "master-FTR-1202",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Hecher Sosa",
+          "id": "hecher-sosa",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0293",
+          "lastBout": "2026-12-05",
+          "status": "History pending"
+        },
+        {
+          "name": "Carlos Vera",
+          "id": "carlos-vera",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-03-15",
+          "memberId": "master-FTR-1207",
+          "status": "History pending"
+        },
+        {
+          "name": "Lawrence Lui",
+          "id": "lawrence-lui",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "memberId": "master-FTR-4634",
+          "status": "History pending"
+        },
+        {
+          "name": "Francesco Nuzzi",
+          "id": "francesco-nuzzi",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "memberId": "master-FTR-1369",
+          "status": "History pending"
+        },
+        {
+          "name": "Angel Pacheco",
+          "id": "angel-pacheco",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-02-28",
+          "memberId": "master-FTR-4673",
+          "status": "History pending"
+        },
+        {
+          "name": "Josias Musasa",
+          "id": "josias-musasa",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2025-09-27",
+          "memberId": "master-FTR-1556",
+          "status": "History pending"
+        },
+        {
+          "name": "Mahammadali Osmanli",
+          "id": "mahammadali-osmanli",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "memberId": "master-FTR-4621",
+          "status": "History pending"
+        }
+      ]
+    },
+    {
+      "name": "Featherweight",
+      "slug": "featherweight",
+      "limit": 145,
+      "ranked": [
+        {
+          "name": "Alexander Volkanovski",
+          "id": "alexander-volkanovski",
+          "record": "14-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 1,
+          "memberId": "master-FTR-0634"
+        },
+        {
+          "name": "Movsar Evloev",
+          "id": "movsar-evloev",
+          "record": "9-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 2,
+          "memberId": "master-FTR-0601"
+        },
+        {
+          "name": "Diego Lopes",
+          "id": "diego-lopes",
+          "record": "5-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-14",
+          "rank": 3,
+          "memberId": "master-FTR-0573"
+        },
+        {
+          "name": "Kevin Vallejos",
+          "id": "kevin-vallejos",
+          "record": "5-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 4,
+          "memberId": "master-FTR-1053"
+        },
+        {
+          "name": "Lerone Murphy",
+          "id": "lerone-murphy",
+          "record": "9-1-1",
+          "promotion": "UFC",
+          "lastBout": "2026-03-21",
+          "rank": 5,
+          "memberId": "master-FTR-0694"
+        },
+        {
+          "name": "Pat Sabatini",
+          "id": "pat-sabatini",
+          "record": "9-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-09",
+          "rank": 6,
+          "memberId": "master-FTR-0515"
+        },
+        {
+          "name": "Arnold Allen",
+          "id": "arnold-allen",
+          "record": "12-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-16",
+          "rank": 7,
+          "memberId": "master-FTR-1135"
+        },
+        {
+          "name": "Aljamain Sterling",
+          "id": "aljamain-sterling",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 8,
+          "memberId": "master-FTR-1052"
+        },
+        {
+          "name": "Steve Garcia",
+          "id": "steve-garcia",
+          "record": "6-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-14",
+          "rank": 9,
+          "memberId": "master-FTR-1897"
+        },
+        {
+          "name": "Joanderson Brito",
+          "id": "joanderson-brito",
+          "record": "8-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 10,
+          "memberId": "master-FTR-0516"
+        },
+        {
+          "name": "Sean Woodson",
+          "id": "sean-woodson",
+          "record": "8-1-1",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 11,
+          "memberId": "master-FTR-0662"
+        },
+        {
+          "name": "Youssef Zalal",
+          "id": "youssef-zalal",
+          "record": "8-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-25",
+          "rank": 12,
+          "memberId": "master-FTR-1996"
+        },
+        {
+          "name": "Luke Riley",
+          "id": "luke-riley",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 13,
+          "memberId": "master-FTR-0716"
+        },
+        {
+          "name": "Felipe Lima",
+          "id": "felipe-lima",
+          "record": "3-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 14,
+          "memberId": "master-FTR-1363"
+        },
+        {
+          "name": "Chepe Mariscal",
+          "id": "chepe-mariscal",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-15",
+          "rank": 15,
+          "memberId": "master-FTR-0551"
+        },
+        {
+          "name": "Nathaniel Wood",
+          "id": "nathaniel-wood",
+          "record": "7-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 16,
+          "memberId": "master-FTR-0756"
+        },
+        {
+          "name": "Jose Miguel Delgado",
+          "id": "jose-miguel-delgado",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "rank": 17,
+          "memberId": "master-FTR-0744"
+        },
+        {
+          "name": "Josh Emmett",
+          "id": "josh-emmett",
+          "record": "8-6-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0059",
+          "lastBout": "2026-03-14",
+          "rank": 18
+        },
+        {
+          "name": "David Onama",
+          "id": "david-onama",
+          "record": "5-2-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-01",
+          "rank": 19,
+          "memberId": "master-FTR-0508"
+        },
+        {
+          "name": "Tommy McMillen",
+          "id": "tommy-mcmillen",
+          "record": "3-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 20,
+          "memberId": "master-FTR-0649"
+        },
+        {
+          "name": "Jamall Emmers",
+          "id": "jamall-emmers",
+          "record": "6-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 21,
+          "memberId": "master-FTR-0556"
+        },
+        {
+          "name": "Aaron Pico",
+          "id": "aaron-pico",
+          "record": "9-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 22,
+          "memberId": "master-FTR-0475"
+        },
+        {
+          "name": "Dooho Choi",
+          "id": "dooho-choi",
+          "record": "6-4-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0277",
+          "lastBout": "2026-09-19",
+          "rank": 23
+        },
+        {
+          "name": "Daniel Santos",
+          "id": "daniel-santos",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0205",
+          "lastBout": "2026-10-24",
+          "rank": 24
+        },
+        {
+          "name": "Danny Silva",
+          "id": "danny-silva",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-21",
+          "rank": 25,
+          "memberId": "master-FTR-4672"
+        },
+        {
+          "name": "Kaan Ofli",
+          "id": "kaan-ofli",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-27",
+          "rank": 26,
+          "memberId": "master-FTR-0726"
+        },
+        {
+          "name": "Andre Fili",
+          "id": "andre-fili",
+          "record": "14-13-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0011",
+          "lastBout": "2026-10-10",
+          "rank": 27
+        },
+        {
+          "name": "Calvin Kattar",
+          "id": "calvin-kattar",
+          "record": "7-8-0",
+          "promotion": "UFC",
+          "lastBout": "2025-07-12",
+          "rank": 28,
+          "memberId": "master-FTR-1200"
+        },
+        {
+          "name": "Christian Rodriguez",
+          "id": "christian-rodriguez",
+          "record": "3-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-20",
+          "rank": 29,
+          "memberId": "master-FTR-0608"
+        },
+        {
+          "name": "Jordan Leavitt",
+          "id": "jordan-leavitt",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-06",
+          "rank": 30,
+          "memberId": "master-FTR-1537"
+        },
+        {
+          "name": "Yadier Del Valle",
+          "id": "yadier-del-valle",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 31,
+          "memberId": "master-FTR-4643"
+        },
+        {
+          "name": "Morgan Charriere",
+          "id": "morgan-charriere",
+          "record": "3-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 32,
+          "memberId": "master-FTR-0552"
+        },
+        {
+          "name": "Miles Johns",
+          "id": "miles-johns",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 33,
+          "memberId": "master-FTR-1722"
+        },
+        {
+          "name": "Marwan Rahiki",
+          "id": "marwan-rahiki",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 34,
+          "memberId": "master-FTR-0650"
+        },
+        {
+          "name": "Losene Keita",
+          "id": "losene-keita",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 35,
+          "memberId": "master-FTR-4480"
+        },
+        {
+          "name": "Gaston Bolanos",
+          "id": "gaston-bolanos",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-20",
+          "rank": 36,
+          "memberId": "master-FTR-1382"
+        },
+        {
+          "name": "Austin Bashi",
+          "id": "austin-bashi",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 37,
+          "memberId": "master-FTR-1145"
+        },
+        {
+          "name": "Michael Aswell Jr.",
+          "id": "michael-aswell-jr",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 38,
+          "memberId": "master-FTR-1699"
+        },
+        {
+          "name": "Gabriel Santos",
+          "id": "gabriel-santos",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 39,
+          "memberId": "master-FTR-0589"
+        },
+        {
+          "name": "Jack Jenkins",
+          "id": "jack-jenkins",
+          "record": "4-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 40,
+          "memberId": "master-FTR-0663"
+        },
+        {
+          "name": "Hyder Amil",
+          "id": "hyder-amil",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-20",
+          "rank": 41,
+          "memberId": "master-FTR-0745"
+        },
+        {
+          "name": "Bogdan Grad",
+          "id": "bogdan-grad",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 42,
+          "memberId": "master-FTR-0717"
+        },
+        {
+          "name": "Melsik Baghdasaryan",
+          "id": "melsik-baghdasaryan",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-20",
+          "rank": 43,
+          "memberId": "master-FTR-4660"
+        },
+        {
+          "name": "Jeongyeong Lee",
+          "id": "jeongyeong-lee",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "rank": 44,
+          "memberId": "master-FTR-0750"
+        },
+        {
+          "name": "Francis Marshall",
+          "id": "francis-marshall",
+          "record": "2-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "rank": 45,
+          "memberId": "master-FTR-0539"
+        },
+        {
+          "name": "Joosang Yoo",
+          "id": "joosang-yoo",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 46,
+          "memberId": "master-FTR-0504"
+        },
+        {
+          "name": "Kai Kamaka III",
+          "id": "kai-kamaka-iii",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0195",
+          "lastBout": "2026-10-10",
+          "rank": 47
+        },
+        {
+          "name": "Yi Zha",
+          "id": "yi-zha",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-01-31",
+          "rank": 48,
+          "memberId": "master-FTR-1990"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Austin Lingo",
+          "id": "austin-lingo",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2023-07-15",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0585"
+        },
+        {
+          "name": "Chan Sung Jung",
+          "id": "chan-sung-jung",
+          "record": "7-5-0",
+          "promotion": "UFC",
+          "lastBout": "2023-08-26",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1216"
+        },
+        {
+          "name": "Charles Rosa",
+          "id": "charles-rosa",
+          "record": "4-7-0",
+          "promotion": "UFC",
+          "lastBout": "2022-07-23",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4545"
+        },
+        {
+          "name": "Danny Henry",
+          "id": "danny-henry",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2020-07-11",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4780"
+        },
+        {
+          "name": "Shane Young",
+          "id": "shane-young",
+          "record": "2-4-0",
+          "promotion": "UFC",
+          "lastBout": "2023-09-09",
+          "status": "Long layoff",
+          "memberId": "master-FTR-5042"
+        },
+        {
+          "name": "Tucker Lutz",
+          "id": "tucker-lutz",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2023-07-15",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4216"
+        },
+        {
+          "name": "Anthony Romero",
+          "id": "anthony-romero-0",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Bolaji Oki",
+          "id": "bolaji-oki",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0289",
+          "lastBout": "2026-10-24",
+          "status": "Provisional"
+        },
+        {
+          "name": "Carlos Calderon",
+          "id": "carlos-calderon",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "status": "Provisional",
+          "memberId": "master-FTR-1204"
+        },
+        {
+          "name": "Dakota Hope",
+          "id": "dakota-hope",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "status": "Provisional",
+          "memberId": "master-FTR-0480"
+        },
+        {
+          "name": "Damien Anderson",
+          "id": "damien-anderson",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "status": "Provisional"
+        },
+        {
+          "name": "Ezra Elliot",
+          "id": "ezra-elliot",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "status": "Provisional"
+        },
+        {
+          "name": "Fernie Garcia",
+          "id": "fernie-garcia",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2024-02-10",
+          "status": "Provisional",
+          "memberId": "master-FTR-4721"
+        },
+        {
+          "name": "Gianni Vazquez",
+          "id": "gianni-vazquez",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "status": "Provisional",
+          "memberId": "master-FTR-1390"
+        },
+        {
+          "name": "Harry Hardwick",
+          "id": "harry-hardwick",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-14",
+          "status": "Provisional",
+          "memberId": "master-FTR-1409"
+        },
+        {
+          "name": "Isaac Thomson",
+          "id": "isaac-thomson",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-12-13",
+          "status": "Provisional",
+          "memberId": "master-FTR-4679"
+        },
+        {
+          "name": "Peter Petties",
+          "id": "peter-petties",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Ramiro Jimenez",
+          "id": "ramiro-jimenez",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Ramon Taveras",
+          "id": "ramon-taveras",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-09-27",
+          "status": "Provisional",
+          "memberId": "master-FTR-0529"
+        },
+        {
+          "name": "Roberto Romero",
+          "id": "roberto-romero",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-04-26",
+          "status": "Provisional",
+          "memberId": "master-FTR-4692"
+        },
+        {
+          "name": "Rodrigo Vera",
+          "id": "rodrigo-vera",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-30",
+          "status": "Provisional",
+          "memberId": "master-FTR-4665"
+        },
+        {
+          "name": "Ryan Kuse",
+          "id": "ryan-kuse",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "status": "Provisional",
+          "memberId": "master-FTR-4523"
+        },
+        {
+          "name": "Sean King III",
+          "id": "sean-king-iii",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "status": "Provisional",
+          "memberId": "master-FTR-4625"
+        },
+        {
+          "name": "Shane Collins",
+          "id": "shane-collins",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-20",
+          "status": "Provisional",
+          "memberId": "master-FTR-4662"
+        },
+        {
+          "name": "Thomas Pagliarulo",
+          "id": "thomas-pagliarulo",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Trevor Peek",
+          "id": "trevor-peek",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "status": "Provisional",
+          "memberId": "master-FTR-0550"
+        },
+        {
+          "name": "Vinicius Oliveira",
+          "id": "vinicius-oliveira",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0121",
+          "lastBout": "2026-06-20",
+          "status": "Provisional"
+        },
+        {
+          "name": "Zhu Kangjie",
+          "id": "zhu-kangjie",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-30",
+          "status": "Provisional",
+          "memberId": "master-FTR-4664"
+        },
+        {
+          "name": "Murtazali Magomedov",
+          "id": "murtazali-magomedov",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "memberId": "master-FTR-0460",
+          "status": "History pending"
+        },
+        {
+          "name": "Patricio Freire",
+          "id": "patricio-freire",
+          "record": "8-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "memberId": "master-FTR-2017",
+          "status": "History pending"
+        },
+        {
+          "name": "Yair Rodriguez",
+          "id": "yair-rodriguez",
+          "record": "11-4-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0184",
+          "lastBout": "2025-04-12",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Marcio Barbosa",
+          "id": "marcio-barbosa",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "memberId": "master-FTR-1672",
+          "status": "History pending"
+        },
+        {
+          "name": "Ollie Schmid",
+          "id": "ollie-schmid",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "memberId": "master-JUDGEFTR-a1762a3a3b5eae0ec8bd",
+          "status": "History pending"
+        },
+        {
+          "name": "Lerryan Douglas",
+          "id": "lerryan-douglas",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "memberId": "master-FTR-4522",
+          "status": "History pending"
+        },
+        {
+          "name": "Fernando Padilla",
+          "id": "fernando-padilla",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2024-12-14",
+          "memberId": "master-FTR-4407",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Kurtis Campbell",
+          "id": "kurtis-campbell",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "memberId": "master-FTR-1618",
+          "status": "History pending"
+        },
+        {
+          "name": "Alberto Montes",
+          "id": "alberto-montes",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "memberId": "master-FTR-4655",
+          "status": "History pending"
+        },
+        {
+          "name": "Jose Delano",
+          "id": "jose-delano",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0295",
+          "lastBout": "2026-11-07",
+          "status": "History pending"
+        },
+        {
+          "name": "Javier Reyes",
+          "id": "javier-reyes",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-27",
+          "memberId": "master-FTR-1465",
+          "status": "History pending"
+        },
+        {
+          "name": "Steven Nguyen",
+          "id": "steven-nguyen",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-07-26",
+          "memberId": "master-FTR-4111",
+          "status": "History pending"
+        },
+        {
+          "name": "Keiichiro Nakamura",
+          "id": "keiichiro-nakamura",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "memberId": "master-JUDGEFTR-287734de245853e0b414",
+          "status": "History pending"
+        },
+        {
+          "name": "Manolo Zecchini",
+          "id": "manolo-zecchini",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-04",
+          "memberId": "master-FTR-1665",
+          "status": "History pending"
+        },
+        {
+          "name": "Robert Ruchala",
+          "id": "robert-ruchala",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0294",
+          "lastBout": "2026-04-04",
+          "status": "History pending"
+        }
+      ]
+    },
+    {
+      "name": "Lightweight",
+      "slug": "lightweight",
+      "limit": 155,
+      "ranked": [
+        {
+          "name": "Arman Tsarukyan",
+          "id": "arman-tsarukyan",
+          "record": "11-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 1,
+          "memberId": "master-FTR-0590"
+        },
+        {
+          "name": "Justin Gaethje",
+          "id": "justin-gaethje",
+          "record": "11-5-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0247",
+          "lastBout": "2026-06-14",
+          "rank": 2
+        },
+        {
+          "name": "Charles Oliveira",
+          "id": "charles-oliveira",
+          "record": "18-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-07",
+          "rank": 3,
+          "memberId": "master-FTR-0533"
+        },
+        {
+          "name": "Quillan Salkilld",
+          "id": "quillan-salkilld",
+          "record": "6-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 4,
+          "memberId": "master-FTR-4427"
+        },
+        {
+          "name": "Paddy Pimblett",
+          "id": "paddy-pimblett",
+          "record": "8-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "rank": 5,
+          "memberId": "master-FTR-0675"
+        },
+        {
+          "name": "Ilia Topuria",
+          "id": "ilia-topuria",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-14",
+          "rank": 6,
+          "memberId": "master-FTR-0685"
+        },
+        {
+          "name": "Grant Dawson",
+          "id": "grant-dawson",
+          "record": "9-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 7,
+          "memberId": "master-FTR-0575"
+        },
+        {
+          "name": "Benoit Saint Denis",
+          "id": "benoit-saint-denis",
+          "record": "9-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "rank": 8,
+          "memberId": "master-FTR-0676"
+        },
+        {
+          "name": "Tom Nolan",
+          "id": "tom-nolan",
+          "record": "6-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0117",
+          "lastBout": "2026-10-31",
+          "rank": 9
+        },
+        {
+          "name": "Mateusz Gamrot",
+          "id": "mateusz-gamrot",
+          "record": "9-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 10,
+          "memberId": "master-FTR-0730"
+        },
+        {
+          "name": "Dustin Poirier",
+          "id": "dustin-poirier",
+          "record": "14-6-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0175",
+          "lastBout": "2025-07-19",
+          "rank": 11
+        },
+        {
+          "name": "Alexander Hernandez",
+          "id": "alexander-hernandez",
+          "record": "11-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 12,
+          "memberId": "master-FTR-0577"
+        },
+        {
+          "name": "Mauricio Ruffy",
+          "id": "mauricio-ruffy",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 13,
+          "memberId": "master-FTR-1695"
+        },
+        {
+          "name": "Rafael Fiziev",
+          "id": "rafael-fiziev",
+          "record": "8-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-27",
+          "rank": 14,
+          "memberId": "master-FTR-0680"
+        },
+        {
+          "name": "Chris Padilla",
+          "id": "chris-padilla",
+          "record": "5-0-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0297",
+          "lastBout": "2026-08-22",
+          "rank": 15
+        },
+        {
+          "name": "Tofiq Musayev",
+          "id": "tofiq-musayev",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 16,
+          "memberId": "master-FTR-4337"
+        },
+        {
+          "name": "Beneil Dariush",
+          "id": "beneil-dariush",
+          "record": "17-8-1",
+          "promotion": "UFC",
+          "lastBout": "2026-05-02",
+          "rank": 17,
+          "memberId": "master-FTR-1155"
+        },
+        {
+          "name": "Renato Moicano",
+          "id": "renato-moicano",
+          "record": "8-4-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0097",
+          "lastBout": "2026-10-31",
+          "rank": 18
+        },
+        {
+          "name": "Chris Duncan",
+          "id": "chris-duncan",
+          "record": "7-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 19,
+          "memberId": "master-FTR-0712"
+        },
+        {
+          "name": "Esteban Ribovics",
+          "id": "esteban-ribovics",
+          "record": "6-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0034",
+          "lastBout": "2026-10-03",
+          "rank": 20
+        },
+        {
+          "name": "Dan Hooker",
+          "id": "dan-hooker",
+          "record": "12-7-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 21,
+          "memberId": "master-FTR-0656"
+        },
+        {
+          "name": "Jalin Turner",
+          "id": "jalin-turner",
+          "record": "8-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 22,
+          "memberId": "master-FTR-0930"
+        },
+        {
+          "name": "Nurullo Aliev",
+          "id": "nurullo-aliev",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 23,
+          "memberId": "master-FTR-0636"
+        },
+        {
+          "name": "Manuel Torres",
+          "id": "manuel-torres",
+          "record": "5-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-27",
+          "rank": 24,
+          "memberId": "master-FTR-0681"
+        },
+        {
+          "name": "Marquel Mederos",
+          "id": "marquel-mederos",
+          "record": "4-0-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0296",
+          "lastBout": "2026-08-22",
+          "rank": 25
+        },
+        {
+          "name": "Ludovit Klein",
+          "id": "ludovit-klein",
+          "record": "7-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 26,
+          "memberId": "master-FTR-0564"
+        },
+        {
+          "name": "King Green",
+          "id": "king-green",
+          "record": "16-12-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0067",
+          "lastBout": "2026-10-03",
+          "rank": 27
+        },
+        {
+          "name": "Mairon Santos Alves",
+          "id": "mairon-santos-alves",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 28,
+          "memberId": "master-JUDGEFTR-569742407b19891d61f8"
+        },
+        {
+          "name": "Diego Ferreira",
+          "id": "diego-ferreira",
+          "record": "11-7-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 29,
+          "memberId": "master-FTR-0952"
+        },
+        {
+          "name": "Drakkar Klose",
+          "id": "drakkar-klose",
+          "record": "10-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 30,
+          "memberId": "master-FTR-0652"
+        },
+        {
+          "name": "Axel Sola",
+          "id": "axel-sola",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 31,
+          "memberId": "master-FTR-0669"
+        },
+        {
+          "name": "Fares Ziam",
+          "id": "fares-ziam",
+          "record": "7-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 32,
+          "memberId": "master-FTR-1361"
+        },
+        {
+          "name": "Terrance McKinney",
+          "id": "terrance-mckinney",
+          "record": "9-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 33,
+          "memberId": "master-FTR-0586"
+        },
+        {
+          "name": "Nasrat Haqparast",
+          "id": "nasrat-haqparast",
+          "record": "10-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 34,
+          "memberId": "master-FTR-0566"
+        },
+        {
+          "name": "Melquizael Costa",
+          "id": "melquizael-costa",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 35,
+          "memberId": "master-FTR-0584"
+        },
+        {
+          "name": "Rongzhu",
+          "id": "rong-zhu",
+          "record": "4-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 36,
+          "memberId": "master-FTR-5035"
+        },
+        {
+          "name": "Rafa Garcia",
+          "id": "rafa-garcia",
+          "record": "7-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 37,
+          "memberId": "master-FTR-3957"
+        },
+        {
+          "name": "Rafael Dos Anjos",
+          "id": "rafael-dos-anjos",
+          "record": "15-10-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 38,
+          "memberId": "master-FTR-1781"
+        },
+        {
+          "name": "Chase Hooper",
+          "id": "chase-hooper",
+          "record": "6-2-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0281",
+          "lastBout": "2026-07-18",
+          "rank": 39
+        },
+        {
+          "name": "Drew Dober",
+          "id": "drew-dober",
+          "record": "14-10-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0219",
+          "lastBout": "2026-11-14",
+          "rank": 40
+        },
+        {
+          "name": "Joaquim Silva",
+          "id": "joaquim-silva",
+          "record": "7-5-0",
+          "promotion": "UFC",
+          "lastBout": "2025-09-13",
+          "rank": 41,
+          "memberId": "master-FTR-0591"
+        },
+        {
+          "name": "Michael Chandler",
+          "id": "michael-chandler",
+          "record": "7-7-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0201",
+          "lastBout": "2026-06-14",
+          "rank": 42
+        },
+        {
+          "name": "Elves Brener",
+          "id": "elves-brener",
+          "record": "4-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 43,
+          "memberId": "master-FTR-1346"
+        },
+        {
+          "name": "Jai Herbert",
+          "id": "jai-herbert",
+          "record": "5-5-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0046",
+          "lastBout": "2026-10-10",
+          "rank": 44
+        },
+        {
+          "name": "Nazim Sadykhov",
+          "id": "nazim-sadykhov",
+          "record": "4-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-06-27",
+          "rank": 45,
+          "memberId": "master-FTR-0574"
+        },
+        {
+          "name": "Jim Miller",
+          "id": "jim-miller",
+          "record": "25-19-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0053",
+          "lastBout": "2026-11-14",
+          "rank": 46
+        },
+        {
+          "name": "Michael Johnson",
+          "id": "michael-johnson",
+          "record": "14-14-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-07",
+          "rank": 47,
+          "memberId": "master-FTR-0629"
+        },
+        {
+          "name": "Mason Jones",
+          "id": "mason-jones",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 48,
+          "memberId": "master-FTR-0695"
+        },
+        {
+          "name": "Kody Steele",
+          "id": "kody-steele",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 49,
+          "memberId": "master-FTR-4611"
+        },
+        {
+          "name": "Evan Elder",
+          "id": "evan-elder",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 50,
+          "memberId": "master-FTR-0915"
+        },
+        {
+          "name": "Kaue Fernandes",
+          "id": "kaue-fernandes",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 51,
+          "memberId": "master-JUDGEFTR-09a34298b0c037ede29e"
+        },
+        {
+          "name": "Dom Mar Fan",
+          "id": "dom-mar-fan",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 52,
+          "memberId": "master-FTR-1059"
+        },
+        {
+          "name": "Matt Frevola",
+          "id": "matt-frevola",
+          "record": "5-6-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0076",
+          "lastBout": "2025-10-18",
+          "rank": 53
+        },
+        {
+          "name": "Jared Gordon",
+          "id": "jared-gordon",
+          "record": "6-9-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0278",
+          "lastBout": "2026-11-14",
+          "rank": 54
+        },
+        {
+          "name": "Mateusz Rebecki",
+          "id": "mateusz-rebecki",
+          "record": "4-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 55,
+          "memberId": "master-FTR-0723"
+        },
+        {
+          "name": "Matheus Camilo",
+          "id": "matheus-camilo",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 56,
+          "memberId": "master-FTR-0495"
+        },
+        {
+          "name": "Claudio Puelles",
+          "id": "claudio-puelles",
+          "record": "5-4-0",
+          "promotion": "UFC",
+          "lastBout": "2025-09-13",
+          "rank": 57,
+          "memberId": "master-FTR-1244"
+        },
+        {
+          "name": "Gauge Young",
+          "id": "gauge-young",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 58,
+          "memberId": "master-FTR-1383"
+        },
+        {
+          "name": "Francisco Prado",
+          "id": "francisco-prado",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 59,
+          "memberId": "master-FTR-0693"
+        },
+        {
+          "name": "Charlie Campbell",
+          "id": "charlie-campbell",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-09-27",
+          "rank": 60,
+          "memberId": "master-FTR-0549"
+        },
+        {
+          "name": "Daniel Zellhuber",
+          "id": "daniel-zellhuber",
+          "record": "3-4-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0028",
+          "lastBout": "2026-02-28",
+          "rank": 61
+        },
+        {
+          "name": "Kyle Nelson",
+          "id": "kyle-nelson",
+          "record": "1-4-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0070",
+          "lastBout": "2026-10-17",
+          "rank": 62
+        },
+        {
+          "name": "Nikolas Motta",
+          "id": "nikolas-motta",
+          "record": "3-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 63,
+          "memberId": "master-FTR-1058"
+        },
+        {
+          "name": "Darrius Flowers",
+          "id": "darrius-flowers",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-04",
+          "rank": 64,
+          "memberId": "master-FTR-1295"
+        },
+        {
+          "name": "Maheshate",
+          "id": "hayisaer-maheshate",
+          "record": "2-4-0",
+          "promotion": "UFC",
+          "lastBout": "2025-08-23",
+          "rank": 65,
+          "memberId": "master-FTR-1658"
+        },
+        {
+          "name": "Mitch Ramirez",
+          "id": "mitch-ramirez",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "rank": 66,
+          "memberId": "master-FTR-4374"
+        },
+        {
+          "name": "Jeremy Stephens",
+          "id": "jeremy-stephens",
+          "record": "7-11-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0052",
+          "lastBout": "2026-05-09",
+          "rank": 67
+        },
+        {
+          "name": "Kyle Prepolec",
+          "id": "kyle-prepolec",
+          "record": "0-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 68,
+          "memberId": "master-FTR-4650"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Al Iaquinta",
+          "id": "al-iaquinta",
+          "record": "9-6-0",
+          "promotion": "UFC",
+          "lastBout": "2021-11-06",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1077"
+        },
+        {
+          "name": "Alex Reyes",
+          "id": "alex-reyes",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2024-08-17",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4649"
+        },
+        {
+          "name": "Carl Deaton",
+          "id": "carl-deaton",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2023-07-15",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4330"
+        },
+        {
+          "name": "Gregor Gillespie",
+          "id": "gregor-gillespie",
+          "record": "7-1-0",
+          "promotion": "UFC",
+          "lastBout": "2021-05-08",
+          "status": "Long layoff",
+          "memberId": "master-FTR-2041"
+        },
+        {
+          "name": "John Makdessi",
+          "id": "john-makdessi",
+          "record": "10-9-0",
+          "promotion": "UFC",
+          "lastBout": "2023-09-09",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1521"
+        },
+        {
+          "name": "Natan Levy",
+          "id": "natan-levy",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2022-12-03",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4210"
+        },
+        {
+          "name": "Vagner Rocha",
+          "id": "vagner-rocha",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2014-11-07",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1951"
+        },
+        {
+          "name": "Akbar Abdullaev",
+          "id": "akbar-abdullaev",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "status": "Provisional"
+        },
+        {
+          "name": "Artur Minev",
+          "id": "artur-minev",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-16",
+          "status": "Provisional"
+        },
+        {
+          "name": "Billy Quarantillo",
+          "id": "billy-quarantillo",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "status": "Provisional",
+          "memberId": "master-FTR-0606"
+        },
+        {
+          "name": "Brian Ortega",
+          "id": "brian-ortega",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "status": "Provisional",
+          "memberId": "master-FTR-1054"
+        },
+        {
+          "name": "Callum Connor",
+          "id": "callum-connor",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Cristian Perez Gonzalez",
+          "id": "cristian-perez-gonzalez",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "status": "Provisional"
+        },
+        {
+          "name": "Damian Rzepecki",
+          "id": "damian-rzepecki",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "status": "Provisional",
+          "memberId": "master-FTR-0672"
+        },
+        {
+          "name": "Gabe Green",
+          "id": "gabe-green",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2025-05-17",
+          "status": "Provisional",
+          "memberId": "master-FTR-1377"
+        },
+        {
+          "name": "Gregory Foster",
+          "id": "gregory-foster",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Josiah Harrell",
+          "id": "josiah-harrell",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "status": "Provisional",
+          "memberId": "master-FTR-1555"
+        },
+        {
+          "name": "Kamuela Kirk",
+          "id": "kamuela-kirk",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2023-07-08",
+          "status": "Provisional",
+          "memberId": "master-FTR-1577"
+        },
+        {
+          "name": "Lucas Brennan",
+          "id": "lucas-brennan",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-25",
+          "status": "Provisional",
+          "memberId": "master-FTR-4102"
+        },
+        {
+          "name": "Magomed Zaynukov",
+          "id": "magomed-zaynukov",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "status": "Provisional",
+          "memberId": "master-FTR-0671"
+        },
+        {
+          "name": "Mark Choinski",
+          "id": "mark-choinski",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-06-07",
+          "status": "Provisional",
+          "memberId": "master-FTR-4443"
+        },
+        {
+          "name": "Milos Janicic",
+          "id": "milos-janicic",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "status": "Provisional",
+          "memberId": "master-FTR-4501"
+        },
+        {
+          "name": "Nate Landwehr",
+          "id": "nate-landwehr",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "status": "Provisional",
+          "memberId": "master-FTR-0555"
+        },
+        {
+          "name": "Richie Miranda",
+          "id": "richie-miranda",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "status": "Provisional",
+          "memberId": "master-FTR-4502"
+        },
+        {
+          "name": "Samuel Sanches",
+          "id": "samuel-sanches",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "status": "Provisional",
+          "memberId": "master-FTR-0916"
+        },
+        {
+          "name": "Shoaib Yousaf",
+          "id": "shoaib-yousaf",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "status": "Provisional",
+          "memberId": "master-FTR-1060"
+        },
+        {
+          "name": "Sodiq Yusuff",
+          "id": "sodiq-yusuff",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-05-17",
+          "status": "Provisional",
+          "memberId": "master-FTR-1889"
+        },
+        {
+          "name": "Stan Dorsainvil",
+          "id": "stan-dorsainvil",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "status": "Provisional",
+          "memberId": "master-FTR-4640"
+        },
+        {
+          "name": "Thomas Gantt",
+          "id": "thomas-gantt",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "memberId": "master-FTR-0651",
+          "status": "History pending"
+        },
+        {
+          "name": "Salahdine Parnasse",
+          "id": "salahdine-parnasse",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "memberId": "master-FTR-0655",
+          "status": "History pending"
+        },
+        {
+          "name": "Manoel Sousa",
+          "id": "manoel-sousa",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0290",
+          "lastBout": "2026-08-08",
+          "status": "History pending"
+        },
+        {
+          "name": "John Mitchell",
+          "id": "john-mitchell",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "memberId": "master-FTR-1061",
+          "status": "History pending"
+        },
+        {
+          "name": "Trey Ogden",
+          "id": "trey-ogden",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2025-01-11",
+          "memberId": "master-FTR-1945",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Lance Gibson Jr.",
+          "id": "lance-gibson-jr",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-28",
+          "memberId": "master-FTR-2152",
+          "status": "History pending"
+        },
+        {
+          "name": "Abdul Kareem Al Selwady",
+          "id": "abdul-kareem-al-selwady",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-21",
+          "memberId": "master-FTR-4478",
+          "status": "History pending"
+        },
+        {
+          "name": "Mandel Nallo",
+          "id": "mandel-nallo",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "memberId": "master-FTR-4458",
+          "status": "History pending"
+        },
+        {
+          "name": "Noah Gugnon",
+          "id": "noah-gugnon",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "memberId": "master-FTR-4500",
+          "status": "History pending"
+        },
+        {
+          "name": "Tamia Hasohitsuku",
+          "id": "tamia-hasohitsuku",
+          "record": "4-6-0",
+          "promotion": "UFC",
+          "lastBout": "2025-02-01",
+          "status": "Identity review"
+        },
+        {
+          "name": "Anshul Jubli",
+          "id": "anshul-jubli",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2025-02-08",
+          "memberId": "master-FTR-4698",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Ottman Azaitar",
+          "id": "ottman-azaitar",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2024-12-14",
+          "memberId": "master-FTR-1753",
+          "status": "Long layoff"
+        }
+      ]
+    },
+    {
+      "name": "Welterweight",
+      "slug": "welterweight",
+      "limit": 170,
+      "ranked": [
+        {
+          "name": "Islam Makhachev",
+          "id": "islam-makhachev",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 1,
+          "memberId": "master-FTR-0546"
+        },
+        {
+          "name": "Michael Morales",
+          "id": "michael-morales",
+          "record": "7-0-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-15",
+          "rank": 2,
+          "memberId": "master-FTR-1702"
+        },
+        {
+          "name": "Sean Brady",
+          "id": "sean-brady",
+          "record": "9-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-09",
+          "rank": 3,
+          "memberId": "master-FTR-0471"
+        },
+        {
+          "name": "Ian Machado Garry",
+          "id": "ian-machado-garry",
+          "record": "11-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 4,
+          "memberId": "master-FTR-0580"
+        },
+        {
+          "name": "Carlos Prates",
+          "id": "carlos-prates",
+          "record": "7-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-02",
+          "rank": 5,
+          "memberId": "master-FTR-0494"
+        },
+        {
+          "name": "Gabriel Bonfim",
+          "id": "gabriel-bonfim",
+          "record": "7-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-06",
+          "rank": 6,
+          "memberId": "master-FTR-0929"
+        },
+        {
+          "name": "Mike Malott",
+          "id": "mike-malott",
+          "record": "8-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0084",
+          "lastBout": "2026-10-17",
+          "rank": 7
+        },
+        {
+          "name": "Jack Della Maddalena",
+          "id": "jack-della-maddalena",
+          "record": "8-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-02",
+          "rank": 8,
+          "memberId": "master-FTR-1433"
+        },
+        {
+          "name": "Leon Edwards",
+          "id": "leon-edwards",
+          "record": "14-5-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0071",
+          "lastBout": "2025-11-15",
+          "rank": 9
+        },
+        {
+          "name": "Belal Muhammad",
+          "id": "belal-muhammad",
+          "record": "15-6-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0193",
+          "lastBout": "2026-06-06",
+          "rank": 10
+        },
+        {
+          "name": "Uros Medic",
+          "id": "uros-medic",
+          "record": "6-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 11,
+          "memberId": "master-FTR-0761"
+        },
+        {
+          "name": "Joaquin Buckley",
+          "id": "joaquin-buckley",
+          "record": "6-4-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0224",
+          "lastBout": "2026-10-17",
+          "rank": 12
+        },
+        {
+          "name": "Yaroslav Amosov",
+          "id": "yaroslav-amosov",
+          "record": "6-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 13,
+          "memberId": "master-FTR-0472"
+        },
+        {
+          "name": "Jacobe Smith",
+          "id": "jacobe-smith",
+          "record": "5-0-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0235",
+          "lastBout": "2026-10-31",
+          "rank": 14
+        },
+        {
+          "name": "Jeremiah Wells",
+          "id": "jeremiah-wells",
+          "record": "6-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 15,
+          "memberId": "master-FTR-1475"
+        },
+        {
+          "name": "Neil Magny",
+          "id": "neil-magny",
+          "record": "25-13-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 16,
+          "memberId": "master-FTR-0581"
+        },
+        {
+          "name": "Jean Paul Lebosnoyani",
+          "id": "jean-paul-lebosnoyani",
+          "record": "3-0-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0232",
+          "lastBout": "2026-10-31",
+          "rank": 17
+        },
+        {
+          "name": "Daniil Donchenko",
+          "id": "daniil-donchenko",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 18,
+          "memberId": "master-FTR-0492"
+        },
+        {
+          "name": "Daniel Rodriguez",
+          "id": "daniel-rodriguez",
+          "record": "9-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 19,
+          "memberId": "master-FTR-1279"
+        },
+        {
+          "name": "Kevin Holland",
+          "id": "kevin-holland",
+          "record": "7-5-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0064",
+          "lastBout": "2026-11-14",
+          "rank": 20
+        },
+        {
+          "name": "Jonathan Micallef",
+          "id": "jonathan-micallef",
+          "record": "3-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-02",
+          "rank": 21,
+          "memberId": "master-FTR-0706"
+        },
+        {
+          "name": "Sam Patterson",
+          "id": "sam-patterson",
+          "record": "5-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "rank": 22,
+          "memberId": "master-FTR-4316"
+        },
+        {
+          "name": "Myktybek Orolbai",
+          "id": "myktybek-orolbai",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 23,
+          "memberId": "master-FTR-4642"
+        },
+        {
+          "name": "Jake Matthews",
+          "id": "jake-matthews",
+          "record": "12-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 24,
+          "memberId": "master-FTR-1056"
+        },
+        {
+          "name": "Randy Brown",
+          "id": "randy-brown",
+          "record": "14-9-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0234",
+          "lastBout": "2026-10-31",
+          "rank": 25
+        },
+        {
+          "name": "Nicolas Dalby",
+          "id": "nicolas-dalby",
+          "record": "8-5-1",
+          "promotion": "UFC",
+          "lastBout": "2025-11-22",
+          "rank": 26,
+          "memberId": "master-FTR-0510"
+        },
+        {
+          "name": "Geoff Neal",
+          "id": "geoff-neal",
+          "record": "8-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-02-21",
+          "rank": 27,
+          "memberId": "master-FTR-1385"
+        },
+        {
+          "name": "Seokhyeon Ko",
+          "id": "seokhyeon-ko",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 28,
+          "memberId": "master-JUDGEFTR-5ed85fe08403cd92445c"
+        },
+        {
+          "name": "Punahele Soriano",
+          "id": "punahele-soriano",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 29,
+          "memberId": "master-FTR-0659"
+        },
+        {
+          "name": "Chris Curtis",
+          "id": "chris-curtis",
+          "record": "2-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-14",
+          "rank": 30,
+          "memberId": "master-FTR-1227"
+        },
+        {
+          "name": "Muslim Salikhov",
+          "id": "muslim-salikhov",
+          "record": "9-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 31,
+          "memberId": "master-FTR-1731"
+        },
+        {
+          "name": "Carlos Leal",
+          "id": "carlos-leal",
+          "record": "5-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-02-21",
+          "rank": 32,
+          "memberId": "master-FTR-0520"
+        },
+        {
+          "name": "Chidi Njokuani",
+          "id": "chidi-njokuani",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 33,
+          "memberId": "master-FTR-0467"
+        },
+        {
+          "name": "Joel Alvarez",
+          "id": "joel-alvarez",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 34,
+          "memberId": "master-FTR-0468"
+        },
+        {
+          "name": "Khaos Williams",
+          "id": "khaos-williams",
+          "record": "7-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 35,
+          "memberId": "master-FTR-0598"
+        },
+        {
+          "name": "Conor McGregor",
+          "id": "conor-mcgregor",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0180",
+          "lastBout": "2026-07-11",
+          "rank": 36
+        },
+        {
+          "name": "Charles Radtke",
+          "id": "charles-radtke",
+          "record": "5-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0211",
+          "lastBout": "2026-11-14",
+          "rank": 37
+        },
+        {
+          "name": "Santiago Ponzinibbio",
+          "id": "santiago-ponzinibbio",
+          "record": "11-9-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "rank": 38,
+          "memberId": "master-FTR-1849"
+        },
+        {
+          "name": "Themba Gorimbo",
+          "id": "themba-gorimbo",
+          "record": "4-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-02",
+          "rank": 39,
+          "memberId": "master-FTR-1916"
+        },
+        {
+          "name": "Ramiz Brahimaj",
+          "id": "ramiz-brahimaj",
+          "record": "5-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 40,
+          "memberId": "master-FTR-2013"
+        },
+        {
+          "name": "Nikolay Veretennikov",
+          "id": "nikolay-veretennikov",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-16",
+          "rank": 41,
+          "memberId": "master-FTR-0732"
+        },
+        {
+          "name": "Oban Elliott",
+          "id": "oban-elliott",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 42,
+          "memberId": "master-FTR-0707"
+        },
+        {
+          "name": "Eric Nolan",
+          "id": "eric-nolan",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 43,
+          "memberId": "master-FTR-4456"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Abubakar Nurmagomedov",
+          "id": "abubakar-nurmagomedov",
+          "record": "3-3-1",
+          "promotion": "UFC",
+          "lastBout": "2023-06-03",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0362"
+        },
+        {
+          "name": "Aj Fletcher",
+          "id": "aj-fletcher",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2023-09-23",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1075"
+        },
+        {
+          "name": "Andre Fialho",
+          "id": "andre-fialho",
+          "record": "2-6-0",
+          "promotion": "UFC",
+          "lastBout": "2023-09-23",
+          "status": "Long layoff",
+          "memberId": "master-FTR-2024"
+        },
+        {
+          "name": "Bassil Hafez",
+          "id": "bassil-hafez",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2024-11-16",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4415"
+        },
+        {
+          "name": "James Krause",
+          "id": "james-krause",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2020-10-17",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1441"
+        },
+        {
+          "name": "Li Jingliang",
+          "id": "li-jingliang",
+          "record": "11-6-0",
+          "promotion": "UFC",
+          "lastBout": "2024-08-17",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1628"
+        },
+        {
+          "name": "Marcio Alexandre",
+          "id": "marcio-alexandre",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2015-12-12",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Mike Diamond",
+          "id": "mike-diamond",
+          "record": "0-3-0",
+          "promotion": "UFC",
+          "lastBout": "2023-09-09",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4724"
+        },
+        {
+          "name": "Sheldon Westcott",
+          "id": "sheldon-westcott",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2016-01-02",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4886"
+        },
+        {
+          "name": "Song Kenan",
+          "id": "song-kenan",
+          "record": "6-5-0",
+          "promotion": "UFC",
+          "lastBout": "2024-11-23",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1890"
+        },
+        {
+          "name": "Tim Means",
+          "id": "tim-means",
+          "record": "13-12-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0114",
+          "lastBout": "2024-10-05",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Austin Vanderford",
+          "id": "austin-vanderford",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-10-04",
+          "status": "Provisional",
+          "memberId": "master-FTR-4162"
+        },
+        {
+          "name": "Bruce Whitehead",
+          "id": "bruce-whitehead",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "status": "Provisional",
+          "memberId": "master-FTR-0648"
+        },
+        {
+          "name": "Cam Nelson",
+          "id": "cam-nelson",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "status": "Provisional",
+          "memberId": "master-FTR-4637"
+        },
+        {
+          "name": "Ignacio Bahamondes",
+          "id": "ignacio-bahamondes",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "status": "Provisional",
+          "memberId": "master-FTR-0747"
+        },
+        {
+          "name": "Isaac Moreno",
+          "id": "isaac-moreno",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Jack Hermansson",
+          "id": "jack-hermansson",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0045",
+          "lastBout": "2025-11-22",
+          "status": "Provisional"
+        },
+        {
+          "name": "Jefferson Nascimento",
+          "id": "jefferson-nascimento",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-27",
+          "status": "Provisional",
+          "memberId": "master-FTR-4659"
+        },
+        {
+          "name": "Max Holloway",
+          "id": "max-holloway",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "status": "Provisional",
+          "memberId": "master-FTR-0698"
+        },
+        {
+          "name": "Michael Oliveira",
+          "id": "michael-oliveira",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "status": "Provisional",
+          "memberId": "master-FTR-0940"
+        },
+        {
+          "name": "Roberto Soldic",
+          "id": "roberto-soldic",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "status": "Provisional",
+          "memberId": "master-JUDGEFTR-61e1bf00129148c57169"
+        },
+        {
+          "name": "Sean Mcinerney",
+          "id": "sean-mcinerney",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Taiyilake Nueraji",
+          "id": "taiyilake-nueraji",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2025-08-23",
+          "status": "Provisional",
+          "memberId": "master-FTR-0737"
+        },
+        {
+          "name": "Val Woodburn",
+          "id": "val-woodburn",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2024-02-17",
+          "status": "Provisional",
+          "memberId": "master-FTR-4719"
+        },
+        {
+          "name": "Shavkat Rakhmonov",
+          "id": "shavkat-rakhmonov",
+          "record": "7-0-0",
+          "promotion": "UFC",
+          "lastBout": "2024-12-07",
+          "memberId": "master-FTR-1880",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Tahir Abdullayev",
+          "id": "tahir-abdullayev",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "memberId": "master-FTR-1057",
+          "status": "History pending"
+        },
+        {
+          "name": "José Souza",
+          "id": "jose-souza",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "memberId": "master-FTR-0458",
+          "status": "History pending"
+        },
+        {
+          "name": "Ty Miller",
+          "id": "ty-miller",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "memberId": "master-FTR-4503",
+          "status": "History pending"
+        },
+        {
+          "name": "Levan Chokheli",
+          "id": "levan-chokheli",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "memberId": "master-FTR-4289",
+          "status": "History pending"
+        },
+        {
+          "name": "Gunnar Nelson",
+          "id": "gunnar-nelson",
+          "record": "9-6-0",
+          "promotion": "UFC",
+          "lastBout": "2025-03-22",
+          "memberId": "master-JUDGEFTR-a461531934d691c360c6",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Farman Hasanov",
+          "id": "farman-hasanov",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0233",
+          "lastBout": "2026-10-31",
+          "status": "History pending"
+        },
+        {
+          "name": "Rodrigo Sezinando",
+          "id": "rodrigo-sezinando",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "memberId": "master-FTR-4605",
+          "status": "History pending"
+        },
+        {
+          "name": "Islam Dulatov",
+          "id": "islam-dulatov",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "memberId": "master-FTR-4690",
+          "status": "History pending"
+        },
+        {
+          "name": "Jonny Parsons",
+          "id": "jonny-parsons",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "memberId": "master-FTR-0459",
+          "status": "History pending"
+        },
+        {
+          "name": "Billy Goff",
+          "id": "billy-goff",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "memberId": "master-FTR-4504",
+          "status": "Identity review"
+        },
+        {
+          "name": "Theodor Berggren",
+          "id": "theodor-berggren",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "memberId": "master-FTR-1917",
+          "status": "History pending"
+        },
+        {
+          "name": "Ding Meng",
+          "id": "ding-meng",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "memberId": "master-FTR-4636",
+          "status": "History pending"
+        },
+        {
+          "name": "Daniel Frunza",
+          "id": "daniel-frunza",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-01",
+          "memberId": "master-FTR-1277",
+          "status": "History pending"
+        },
+        {
+          "name": "Leon Shahbazyan",
+          "id": "leon-shahbazyan",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "memberId": "master-FTR-1624",
+          "status": "History pending"
+        }
+      ]
+    },
+    {
+      "name": "Middleweight",
+      "slug": "middleweight",
+      "limit": 185,
+      "ranked": [
+        {
+          "name": "Dricus Du Plessis",
+          "id": "dricus-du-plessis",
+          "record": "10-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "rank": 1,
+          "memberId": "master-FTR-0740"
+        },
+        {
+          "name": "Nassourdine Imavov",
+          "id": "nassourdine-imavov",
+          "record": "9-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0214",
+          "lastBout": "2025-09-06",
+          "rank": 2
+        },
+        {
+          "name": "Sean Strickland",
+          "id": "sean-strickland",
+          "record": "11-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-09",
+          "rank": 3,
+          "memberId": "master-FTR-0759"
+        },
+        {
+          "name": "Brendan Allen",
+          "id": "brendan-allen",
+          "record": "14-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 4,
+          "memberId": "master-FTR-0640"
+        },
+        {
+          "name": "Caio Borralho",
+          "id": "caio-borralho",
+          "record": "9-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0198",
+          "lastBout": "2026-11-14",
+          "rank": 5
+        },
+        {
+          "name": "Khamzat Chimaev",
+          "id": "khamzat-chimaev",
+          "record": "5-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-09",
+          "rank": 6,
+          "memberId": "master-FTR-0739"
+        },
+        {
+          "name": "Ikram Aliskerov",
+          "id": "ikram-aliskerov",
+          "record": "6-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 7,
+          "memberId": "master-FTR-0682"
+        },
+        {
+          "name": "Gregory Rodrigues",
+          "id": "gregory-rodrigues",
+          "record": "11-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0040",
+          "lastBout": "2026-08-22",
+          "rank": 8
+        },
+        {
+          "name": "Joe Pyfer",
+          "id": "joe-pyfer",
+          "record": "7-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-28",
+          "rank": 9,
+          "memberId": "master-FTR-1507"
+        },
+        {
+          "name": "Anthony Hernandez",
+          "id": "anthony-hernandez",
+          "record": "9-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 10,
+          "memberId": "master-FTR-1117"
+        },
+        {
+          "name": "Abus Magomedov",
+          "id": "abus-magomedov",
+          "record": "9-4-1",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 11,
+          "memberId": "master-FTR-2023"
+        },
+        {
+          "name": "Roman Kopylov",
+          "id": "roman-kopylov",
+          "record": "9-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 12,
+          "memberId": "master-FTR-0645"
+        },
+        {
+          "name": "Christian Leroy Duncan",
+          "id": "christian-leroy-duncan",
+          "record": "8-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 13,
+          "memberId": "master-FTR-0641"
+        },
+        {
+          "name": "Shara Magomedov",
+          "id": "shara-magomedov",
+          "record": "5-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0108",
+          "lastBout": "2026-06-27",
+          "rank": 14
+        },
+        {
+          "name": "Bo Nickal",
+          "id": "bo-nickal",
+          "record": "6-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-14",
+          "rank": 15,
+          "memberId": "master-FTR-0617"
+        },
+        {
+          "name": "Edmen Shahbazyan",
+          "id": "edmen-shahbazyan",
+          "record": "10-6-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0188",
+          "lastBout": "2026-09-19",
+          "rank": 16
+        },
+        {
+          "name": "Israel Adesanya",
+          "id": "israel-adesanya",
+          "record": "13-6-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0185",
+          "lastBout": "2026-12-05",
+          "rank": 17
+        },
+        {
+          "name": "Yousri Belgaroui",
+          "id": "yousri-belgaroui",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 18,
+          "memberId": "master-FTR-0628"
+        },
+        {
+          "name": "JunYong Park",
+          "id": "junyong-park",
+          "record": "10-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 19,
+          "memberId": "master-FTR-4295"
+        },
+        {
+          "name": "Nursulton Ruziboev",
+          "id": "nursulton-ruziboev",
+          "record": "5-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 20,
+          "memberId": "master-FTR-0521"
+        },
+        {
+          "name": "Jared Cannonier",
+          "id": "jared-cannonier",
+          "record": "8-7-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 21,
+          "memberId": "master-FTR-0741"
+        },
+        {
+          "name": "Ismail Naurdiev",
+          "id": "ismail-naurdiev",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 22,
+          "memberId": "master-JUDGEFTR-29889ea8286d50a872d5"
+        },
+        {
+          "name": "Kamaru Usman",
+          "id": "kamaru-usman",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0062",
+          "lastBout": "2026-07-18",
+          "rank": 23
+        },
+        {
+          "name": "Damian Pinas",
+          "id": "damian-pinas",
+          "record": "3-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 24,
+          "memberId": "master-FTR-1269"
+        },
+        {
+          "name": "Cam Rowston",
+          "id": "cam-rowston",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 25,
+          "memberId": "master-FTR-4607"
+        },
+        {
+          "name": "Jacob Malkoun",
+          "id": "jacob-malkoun",
+          "record": "6-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 26,
+          "memberId": "master-JUDGEFTR-b0388ec46e0144429b30"
+        },
+        {
+          "name": "Baisangur Susurkaev",
+          "id": "baisangur-susurkaev",
+          "record": "3-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-09",
+          "rank": 27,
+          "memberId": "master-FTR-4450"
+        },
+        {
+          "name": "Ryan Gandra",
+          "id": "ryan-gandra",
+          "record": "3-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 28,
+          "memberId": "master-FTR-4624"
+        },
+        {
+          "name": "Brunno Ferreira",
+          "id": "brunno-ferreira",
+          "record": "6-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 29,
+          "memberId": "master-FTR-0683"
+        },
+        {
+          "name": "Donte Johnson",
+          "id": "donte-johnson",
+          "record": "3-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 30,
+          "memberId": "master-FTR-0699"
+        },
+        {
+          "name": "Michal Oleksiejczuk",
+          "id": "michal-oleksiejczuk",
+          "record": "6-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-27",
+          "rank": 31,
+          "memberId": "master-FTR-0751"
+        },
+        {
+          "name": "Ateba Gautier",
+          "id": "ateba-gautier",
+          "record": "5-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 32,
+          "memberId": "master-FTR-0646"
+        },
+        {
+          "name": "Rodolfo Vieira",
+          "id": "rodolfo-vieira",
+          "record": "7-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 33,
+          "memberId": "master-FTR-1812"
+        },
+        {
+          "name": "Tresean Gore",
+          "id": "tresean-gore",
+          "record": "4-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 34,
+          "memberId": "master-FTR-0753"
+        },
+        {
+          "name": "Vicente Luque",
+          "id": "vicente-luque",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 35,
+          "memberId": "master-FTR-0503"
+        },
+        {
+          "name": "Kelvin Gastelum",
+          "id": "kelvin-gastelum",
+          "record": "9-8-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-11",
+          "rank": 36,
+          "memberId": "master-FTR-0442"
+        },
+        {
+          "name": "Marvin Vettori",
+          "id": "marvin-vettori",
+          "record": "8-9-1",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 37,
+          "memberId": "master-JUDGEFTR-3dd2ad89d93c3667ff28"
+        },
+        {
+          "name": "Dustin Stoltzfus",
+          "id": "dustin-stoltzfus",
+          "record": "4-7-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 38,
+          "memberId": "master-FTR-0465"
+        },
+        {
+          "name": "Marc Andre Barriault",
+          "id": "marc-andre-barriault",
+          "record": "5-10-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "rank": 39,
+          "memberId": "master-FTR-0637"
+        },
+        {
+          "name": "Jackson McVey",
+          "id": "jackson-mcvey",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 40,
+          "memberId": "master-FTR-4520"
+        },
+        {
+          "name": "Cesar Almeida",
+          "id": "cesar-almeida",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "rank": 41,
+          "memberId": "master-FTR-0919"
+        },
+        {
+          "name": "Eric McConico",
+          "id": "eric-mcconico",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 42,
+          "memberId": "master-FTR-0522"
+        },
+        {
+          "name": "Kyle Daukaus",
+          "id": "kyle-daukaus",
+          "record": "3-6-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0069",
+          "lastBout": "2026-10-17",
+          "rank": 43
+        },
+        {
+          "name": "Brad Tavares",
+          "id": "brad-tavares",
+          "record": "16-11-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-14",
+          "rank": 44,
+          "memberId": "master-FTR-0579"
+        },
+        {
+          "name": "Cody Brundage",
+          "id": "cody-brundage",
+          "record": "6-7-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0025",
+          "lastBout": "2026-05-16",
+          "rank": 45
+        },
+        {
+          "name": "Andre Petroski",
+          "id": "andre-petroski",
+          "record": "9-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 46,
+          "memberId": "master-FTR-0958"
+        },
+        {
+          "name": "Marco Tulio",
+          "id": "marco-tulio",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 47,
+          "memberId": "master-FTR-0752"
+        },
+        {
+          "name": "Mansur Abdul Malik",
+          "id": "mansur-abdul-malik",
+          "record": "3-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 48,
+          "memberId": "master-FTR-0466"
+        },
+        {
+          "name": "Robert Valentin Frey",
+          "id": "robert-valentin-frey",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 49,
+          "memberId": "master-FTR-0939"
+        },
+        {
+          "name": "Gilbert Urbina",
+          "id": "gilbert-urbina",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 50,
+          "memberId": "master-FTR-0664"
+        },
+        {
+          "name": "Azamat Bekoev",
+          "id": "azamat-bekoev",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-04",
+          "rank": 51,
+          "memberId": "master-FTR-0950"
+        },
+        {
+          "name": "Ozzy Diaz",
+          "id": "ozzy-diaz",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 52,
+          "memberId": "master-FTR-0757"
+        },
+        {
+          "name": "Djorden Santos",
+          "id": "djorden-santos",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 53,
+          "memberId": "master-FTR-0758"
+        },
+        {
+          "name": "Ryan Loder",
+          "id": "ryan-loder",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-22",
+          "rank": 54,
+          "memberId": "master-FTR-0951"
+        },
+        {
+          "name": "Robert Bryczek",
+          "id": "robert-bryczek",
+          "record": "1-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 55,
+          "memberId": "master-FTR-4622"
+        },
+        {
+          "name": "Andrey Pulyaev",
+          "id": "andrey-pulyaev",
+          "record": "1-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 56,
+          "memberId": "master-FTR-0684"
+        },
+        {
+          "name": "Wes Schultz",
+          "id": "wes-schultz",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 57,
+          "memberId": "master-FTR-4521"
+        },
+        {
+          "name": "Dusko Todorovic",
+          "id": "dusko-todorovic",
+          "record": "4-7-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 58,
+          "memberId": "master-FTR-0938"
+        },
+        {
+          "name": "Nick Klein",
+          "id": "nick-klein",
+          "record": "0-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "rank": 59,
+          "memberId": "master-FTR-2009"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Aj Dobson",
+          "id": "aj-dobson",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2024-03-23",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1074"
+        },
+        {
+          "name": "Albert Duraev",
+          "id": "albert-duraev",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2023-07-15",
+          "status": "Long layoff",
+          "memberId": "master-FTR-3281"
+        },
+        {
+          "name": "Bryan Barberena",
+          "id": "bryan-barberena",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2024-03-16",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1197"
+        },
+        {
+          "name": "Denis Tiuliulin",
+          "id": "denis-tiuliulin",
+          "record": "1-5-0",
+          "promotion": "UFC",
+          "lastBout": "2024-08-03",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0545"
+        },
+        {
+          "name": "Ian Heinisch",
+          "id": "ian-heinisch",
+          "record": "3-4-0",
+          "promotion": "UFC",
+          "lastBout": "2021-07-24",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4016"
+        },
+        {
+          "name": "Phillip Hawes",
+          "id": "phillip-hawes",
+          "record": "5-4-0",
+          "promotion": "UFC",
+          "lastBout": "2024-01-13",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1773"
+        },
+        {
+          "name": "Abubakar Vagaev",
+          "id": "abubakar-vagaev",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "status": "Provisional",
+          "memberId": "master-JUDGEFTR-a7e602361db129c3c91a"
+        },
+        {
+          "name": "Aliaskhab Khizriev",
+          "id": "aliaskhab-khizriev",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0212",
+          "lastBout": "2024-02-03",
+          "status": "Provisional"
+        },
+        {
+          "name": "Anvarbek Daniyalbekov",
+          "id": "anvarbek-daniyalbekov",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "status": "Provisional",
+          "memberId": "master-FTR-8877"
+        },
+        {
+          "name": "Benjamin Johnston",
+          "id": "benjamin-johnston",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-02",
+          "status": "Provisional"
+        },
+        {
+          "name": "Cezary Oleksiejczuk",
+          "id": "cezary-oleksiejczuk",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2025-12-13",
+          "status": "Provisional",
+          "memberId": "master-FTR-4678"
+        },
+        {
+          "name": "Chris Ewert",
+          "id": "christopher-ewert",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Joseph Kropschot",
+          "id": "joseph-kropschot",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "status": "Provisional"
+        },
+        {
+          "name": "Justin Jones",
+          "id": "justin-jones",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2015-04-04",
+          "status": "Provisional",
+          "memberId": "master-FTR-2947"
+        },
+        {
+          "name": "Martin Kozak",
+          "id": "martin-kozak",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Mickey Gall",
+          "id": "mickey-gall",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0237",
+          "lastBout": "2026-10-31",
+          "status": "Provisional"
+        },
+        {
+          "name": "Modestino Rodrigues",
+          "id": "modestino-rodrigues",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "status": "Provisional"
+        },
+        {
+          "name": "Nick Diaz",
+          "id": "nick-diaz",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2021-09-25",
+          "status": "Provisional",
+          "memberId": "master-FTR-0444"
+        },
+        {
+          "name": "Nick Galanti",
+          "id": "nick-galanti",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "status": "Provisional",
+          "memberId": "master-FTR-4613"
+        },
+        {
+          "name": "Treston Vines",
+          "id": "treston-vines",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-10-04",
+          "status": "Provisional",
+          "memberId": "master-FTR-0733"
+        },
+        {
+          "name": "Vlasto Cepo",
+          "id": "vlasto-cepo",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "status": "Provisional",
+          "memberId": "master-FTR-0665"
+        },
+        {
+          "name": "Yi Sak Lee",
+          "id": "yi-sak-lee",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-30",
+          "status": "Provisional",
+          "memberId": "master-FTR-4663"
+        },
+        {
+          "name": "Matthieu Letho Duclos",
+          "id": "matthieu-letho-duclos",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "memberId": "master-FTR-4629",
+          "status": "History pending"
+        },
+        {
+          "name": "Zachary Reese",
+          "id": "zachary-reese",
+          "record": "4-4-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0236",
+          "lastBout": "2026-10-31",
+          "status": "History pending"
+        },
+        {
+          "name": "Luis Felipe Dias",
+          "id": "luis-felipe-dias",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "memberId": "master-FTR-4630",
+          "status": "History pending"
+        },
+        {
+          "name": "Torrez Finney",
+          "id": "torrez-finney",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-01-31",
+          "memberId": "master-FTR-4674",
+          "status": "History pending"
+        },
+        {
+          "name": "Mantas Kondratavicius",
+          "id": "mantas-kondratavicius",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "memberId": "master-FTR-0942",
+          "status": "History pending"
+        },
+        {
+          "name": "Julien Leblanc",
+          "id": "julien-leblanc",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "memberId": "master-FTR-3228",
+          "status": "History pending"
+        }
+      ]
+    },
+    {
+      "name": "Light Heavyweight",
+      "slug": "light-heavyweight",
+      "limit": 205,
+      "ranked": [
+        {
+          "name": "Magomed Ankalaev",
+          "id": "magomed-ankalaev",
+          "record": "13-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "rank": 1,
+          "memberId": "master-FTR-0673"
+        },
+        {
+          "name": "Carlos Ulberg",
+          "id": "carlos-ulberg",
+          "record": "10-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-11",
+          "rank": 2,
+          "memberId": "master-FTR-0594"
+        },
+        {
+          "name": "Navajo Stirling",
+          "id": "navajo-stirling",
+          "record": "7-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 3,
+          "memberId": "master-FTR-0481"
+        },
+        {
+          "name": "Dominick Reyes",
+          "id": "dominick-reyes",
+          "record": "11-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 4,
+          "memberId": "master-FTR-0734"
+        },
+        {
+          "name": "Jiri Prochazka",
+          "id": "jiri-prochazka",
+          "record": "6-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 5,
+          "memberId": "master-FTR-0692"
+        },
+        {
+          "name": "Paulo Costa",
+          "id": "paulo-costa",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-11",
+          "rank": 6,
+          "memberId": "master-FTR-0473"
+        },
+        {
+          "name": "Volkan Oezdemir",
+          "id": "volkan-oezdemir",
+          "record": "9-7-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-22",
+          "rank": 7,
+          "memberId": "master-FTR-0713"
+        },
+        {
+          "name": "Alonzo Menifield",
+          "id": "alonzo-menifield",
+          "record": "12-6-1",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 8,
+          "memberId": "master-FTR-0686"
+        },
+        {
+          "name": "Khalil Rountree Jr.",
+          "id": "khalil-rountree-jr",
+          "record": "10-7-0",
+          "promotion": "UFC",
+          "lastBout": "2025-10-04",
+          "rank": 9,
+          "memberId": "master-FTR-1602"
+        },
+        {
+          "name": "Abdulrakhman Yakhyaev",
+          "id": "abdulrakhman-yakhyaev",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 10,
+          "memberId": "master-FTR-4534"
+        },
+        {
+          "name": "Bogdan Guskov",
+          "id": "bogdan-guskov",
+          "record": "4-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "rank": 11,
+          "memberId": "master-FTR-0674"
+        },
+        {
+          "name": "Azamat Murzakanov",
+          "id": "azamat-murzakanov",
+          "record": "6-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 12,
+          "memberId": "master-FTR-0474"
+        },
+        {
+          "name": "Modestas Bukauskas",
+          "id": "modestas-bukauskas",
+          "record": "8-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 13,
+          "memberId": "master-FTR-0709"
+        },
+        {
+          "name": "Jamahal Hill",
+          "id": "jamahal-hill",
+          "record": "6-4-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0049",
+          "lastBout": "2025-06-21",
+          "rank": 14
+        },
+        {
+          "name": "Dustin Jacoby",
+          "id": "dustin-jacoby",
+          "record": "10-5-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0032",
+          "lastBout": "2026-07-25",
+          "rank": 15
+        },
+        {
+          "name": "Jan Blachowicz",
+          "id": "jan-blachowicz",
+          "record": "12-9-2",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 16,
+          "memberId": "master-FTR-0666"
+        },
+        {
+          "name": "Roman Dolidze",
+          "id": "roman-dolidze",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0215",
+          "lastBout": "2026-08-22",
+          "rank": 17
+        },
+        {
+          "name": "Jim Crute",
+          "id": "jim-crute",
+          "record": "6-4-2",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0268",
+          "lastBout": "2025-09-27",
+          "rank": 18
+        },
+        {
+          "name": "Nikita Krylov",
+          "id": "nikita-krylov",
+          "record": "10-10-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 19,
+          "memberId": "master-FTR-0708"
+        },
+        {
+          "name": "Iwo Baraniewski",
+          "id": "iwo-baraniewski",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 20,
+          "memberId": "master-FTR-0710"
+        },
+        {
+          "name": "Zhang Mingyang",
+          "id": "zhang-mingyang",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-30",
+          "rank": 21,
+          "memberId": "master-FTR-0687"
+        },
+        {
+          "name": "Ion Cutelaba",
+          "id": "ion-cutelaba",
+          "record": "9-12-1",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 22,
+          "memberId": "master-FTR-0605"
+        },
+        {
+          "name": "Uran Satybaldiev",
+          "id": "uran-satybaldiev",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 23,
+          "memberId": "master-FTR-4689"
+        },
+        {
+          "name": "Diyar Nurgozhay",
+          "id": "diyar-nurgozhay",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 24,
+          "memberId": "master-FTR-1062"
+        },
+        {
+          "name": "Billy Elekana",
+          "id": "billy-elekana",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 25,
+          "memberId": "master-JUDGEFTR-f29a38e069c6f9fb95a3"
+        },
+        {
+          "name": "Oumar Sy",
+          "id": "oumar-sy",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 26,
+          "memberId": "master-FTR-1754"
+        },
+        {
+          "name": "Rodolfo Bellato",
+          "id": "rodolfo-bellato",
+          "record": "2-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 27,
+          "memberId": "master-FTR-0760"
+        },
+        {
+          "name": "Julius Walker",
+          "id": "julius-walker",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0061",
+          "lastBout": "2026-10-10",
+          "rank": 28
+        },
+        {
+          "name": "Brendson Ribeiro",
+          "id": "brendson-ribeiro",
+          "record": "3-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 29,
+          "memberId": "master-FTR-0643"
+        },
+        {
+          "name": "Felipe Franco",
+          "id": "felipe-franco",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 30,
+          "memberId": "master-FTR-0644"
+        },
+        {
+          "name": "Junior Tafa",
+          "id": "junior-tafa",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-06",
+          "rank": 31,
+          "memberId": "master-FTR-1562"
+        },
+        {
+          "name": "Ibo Aslan",
+          "id": "ibo-aslan",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2025-12-06",
+          "rank": 32,
+          "memberId": "master-FTR-0711"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Aleksa Camur",
+          "id": "aleksa-camur",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2023-08-05",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1080"
+        },
+        {
+          "name": "Anton Turkalj",
+          "id": "anton-turkalj",
+          "record": "0-3-0",
+          "promotion": "UFC",
+          "lastBout": "2024-03-30",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0956"
+        },
+        {
+          "name": "Devin Clark",
+          "id": "devin-clark",
+          "record": "7-8-0",
+          "promotion": "UFC",
+          "lastBout": "2024-02-10",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0624"
+        },
+        {
+          "name": "Henrique Da Silva",
+          "id": "henrique-da-silva",
+          "record": "2-4-0",
+          "promotion": "UFC",
+          "lastBout": "2017-09-22",
+          "status": "Long layoff",
+          "memberId": "master-FTR-3161"
+        },
+        {
+          "name": "Alik Lorenz",
+          "id": "alik-lorenz",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "status": "Provisional",
+          "memberId": "master-FTR-1063"
+        },
+        {
+          "name": "Chris Daukaus",
+          "id": "chris-daukaus",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2023-08-12",
+          "status": "Provisional",
+          "memberId": "master-FTR-1228"
+        },
+        {
+          "name": "Christian Edwards",
+          "id": "christian-edwards",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "status": "Provisional",
+          "memberId": "master-FTR-4157"
+        },
+        {
+          "name": "Daniel Spohn",
+          "id": "daniel-spohn",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2014-07-06",
+          "status": "Provisional",
+          "memberId": "master-FTR-4935"
+        },
+        {
+          "name": "Ivan Gnizditskiy",
+          "id": "ivan-gnizditskiy",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "status": "Provisional",
+          "memberId": "master-FTR-8876"
+        },
+        {
+          "name": "Liu Ce",
+          "id": "liu-ce",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "status": "Provisional",
+          "memberId": "master-FTR-1631"
+        },
+        {
+          "name": "Luis Hernandez",
+          "id": "luis-hernandez",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "status": "Provisional",
+          "memberId": "master-FTR-4620"
+        },
+        {
+          "name": "Luke Fernandez",
+          "id": "luke-fernandez",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-07",
+          "status": "Provisional",
+          "memberId": "master-FTR-4464"
+        },
+        {
+          "name": "Muhammad Said",
+          "id": "muhammad-said",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "status": "Provisional"
+        },
+        {
+          "name": "Quentin Pasley",
+          "id": "quentin-pasley",
+          "record": "0-0-0",
+          "promotion": "UFC",
+          "status": "Provisional"
+        },
+        {
+          "name": "Reinier De Ridder",
+          "id": "reinier-de-ridder",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "status": "Provisional",
+          "memberId": "master-FTR-0742"
+        },
+        {
+          "name": "Robert Whittaker",
+          "id": "robert-whittaker",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "status": "Provisional",
+          "memberId": "master-FTR-0743"
+        },
+        {
+          "name": "Sedriques Dumas",
+          "id": "sedriques-dumas",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "status": "Provisional",
+          "memberId": "master-FTR-0544"
+        },
+        {
+          "name": "Lucas Fernando",
+          "id": "lucas-fernando",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "memberId": "master-FTR-0469",
+          "status": "History pending"
+        },
+        {
+          "name": "Magomed Tuchalov",
+          "id": "magomed-tuchalov",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "memberId": "master-FTR-0945",
+          "status": "History pending"
+        },
+        {
+          "name": "Rafael Tobias",
+          "id": "rafael-tobias",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "memberId": "master-FTR-0470",
+          "status": "History pending"
+        },
+        {
+          "name": "Levi Rodrigues Jr.",
+          "id": "levi-rodrigues-jr",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "memberId": "master-FTR-1626",
+          "status": "History pending"
+        },
+        {
+          "name": "Kevin Christian",
+          "id": "kevin-christian",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-02",
+          "memberId": "master-FTR-0928",
+          "status": "History pending"
+        }
+      ]
+    },
+    {
+      "name": "Heavyweight",
+      "slug": "heavyweight",
+      "limit": 265,
+      "ranked": [
+        {
+          "name": "Ciryl Gane",
+          "id": "ciryl-gane",
+          "record": "12-2-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0024",
+          "lastBout": "2026-11-14",
+          "rank": 1
+        },
+        {
+          "name": "Alexander Volkov",
+          "id": "alexander-volkov",
+          "record": "15-5-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0200",
+          "lastBout": "2026-10-24",
+          "rank": 2
+        },
+        {
+          "name": "Sergei Pavlovich",
+          "id": "sergei-pavlovich",
+          "record": "9-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0106",
+          "lastBout": "2026-05-30",
+          "rank": 3
+        },
+        {
+          "name": "Josh Hokit",
+          "id": "josh-hokit",
+          "record": "5-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 4,
+          "memberId": "master-FTR-0923"
+        },
+        {
+          "name": "Curtis Blaydes",
+          "id": "curtis-blaydes",
+          "record": "15-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 5,
+          "memberId": "master-FTR-1260"
+        },
+        {
+          "name": "Johnny Walker",
+          "id": "johnny-walker",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 6,
+          "memberId": "master-FTR-0593"
+        },
+        {
+          "name": "Rizvan Kuniev",
+          "id": "rizvan-kuniev",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 7,
+          "memberId": "master-FTR-0635"
+        },
+        {
+          "name": "Vitor Petrino",
+          "id": "vitor-petrino",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 8,
+          "memberId": "master-FTR-4638"
+        },
+        {
+          "name": "Mario Pinto",
+          "id": "mario-pinto",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 9,
+          "memberId": "master-FTR-0653"
+        },
+        {
+          "name": "Waldo Cortes Acosta",
+          "id": "waldo-cortes-acosta",
+          "record": "10-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 10,
+          "memberId": "master-FTR-0736"
+        },
+        {
+          "name": "Valter Walker",
+          "id": "valter-walker",
+          "record": "5-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "rank": 11,
+          "memberId": "master-FTR-0946"
+        },
+        {
+          "name": "Derrick Lewis",
+          "id": "derrick-lewis",
+          "record": "20-12-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0030",
+          "lastBout": "2026-06-14",
+          "rank": 12
+        },
+        {
+          "name": "Tallison Teixeira",
+          "id": "tallison-teixeira",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 13,
+          "memberId": "master-FTR-0705"
+        },
+        {
+          "name": "Brando Peričić",
+          "id": "brando-pericic",
+          "record": "3-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-02",
+          "rank": 14,
+          "memberId": "master-FTR-0696"
+        },
+        {
+          "name": "Serghei Spivac",
+          "id": "serghei-spivac",
+          "record": "9-7-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 15,
+          "memberId": "master-FTR-1865"
+        },
+        {
+          "name": "Shamil Gaziev",
+          "id": "shamil-gaziev",
+          "record": "4-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-21",
+          "rank": 16,
+          "memberId": "master-FTR-0542"
+        },
+        {
+          "name": "Ante Delija",
+          "id": "ante-delija",
+          "record": "6-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-02-21",
+          "rank": 17,
+          "memberId": "master-FTR-0735"
+        },
+        {
+          "name": "Marcin Tybura",
+          "id": "marcin-tybura",
+          "record": "14-11-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0222",
+          "lastBout": "2026-08-01",
+          "rank": 18
+        },
+        {
+          "name": "Mick Parkin",
+          "id": "mick-parkin",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 19,
+          "memberId": "master-FTR-0755"
+        },
+        {
+          "name": "Thomas Petersen",
+          "id": "thomas-petersen",
+          "record": "4-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 20,
+          "memberId": "master-FTR-0947"
+        },
+        {
+          "name": "Ryan Spann",
+          "id": "ryan-spann",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 21,
+          "memberId": "master-FTR-0654"
+        },
+        {
+          "name": "Steven Asplund",
+          "id": "steven-asplund",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 22,
+          "memberId": "master-FTR-1900"
+        },
+        {
+          "name": "Tanner Boser",
+          "id": "tanner-boser",
+          "record": "5-5-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0112",
+          "lastBout": "2026-10-17",
+          "rank": 23
+        },
+        {
+          "name": "Robelis Despaigne",
+          "id": "robelis-despaigne",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 24,
+          "memberId": "master-FTR-4530"
+        },
+        {
+          "name": "Kennedy Nzechukwu",
+          "id": "kennedy-nzechukwu",
+          "record": "2-2-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0227",
+          "lastBout": "2026-08-22",
+          "rank": 25
+        },
+        {
+          "name": "Jhonata Diniz",
+          "id": "jhonata-diniz",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0223",
+          "lastBout": "2026-10-17",
+          "rank": 26
+        },
+        {
+          "name": "Louie Sutherland",
+          "id": "louie-sutherland",
+          "record": "1-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 27,
+          "memberId": "master-FTR-0697"
+        },
+        {
+          "name": "Tai Tuivasa",
+          "id": "tai-tuivasa",
+          "record": "8-11-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0111",
+          "lastBout": "2026-09-19",
+          "rank": 28
+        },
+        {
+          "name": "Sean Sharaf",
+          "id": "sean-sharaf",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 29,
+          "memberId": "master-FTR-4623"
+        },
+        {
+          "name": "Guilherme Pat",
+          "id": "guilherme-pat",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 30,
+          "memberId": "master-FTR-1399"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Jake Collier",
+          "id": "jake-collier",
+          "record": "2-6-0",
+          "promotion": "UFC",
+          "lastBout": "2023-09-23",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1437"
+        },
+        {
+          "name": "Jon Jones",
+          "id": "jon-jones",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0057",
+          "lastBout": "2024-11-16",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Josh Parisian",
+          "id": "josh-parisian",
+          "record": "2-5-0",
+          "promotion": "UFC",
+          "lastBout": "2024-03-09",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1551"
+        },
+        {
+          "name": "Parker Porter",
+          "id": "parker-porter",
+          "record": "4-4-0",
+          "promotion": "UFC",
+          "lastBout": "2023-08-26",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0961"
+        },
+        {
+          "name": "Tom Aspinall",
+          "id": "tom-aspinall",
+          "record": "8-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-10-25",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1932"
+        },
+        {
+          "name": "Travis Browne",
+          "id": "travis-browne",
+          "record": "9-7-1",
+          "promotion": "UFC",
+          "lastBout": "2017-07-08",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0982"
+        },
+        {
+          "name": "Aleksandar Rakic",
+          "id": "aleksandar-rakic",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "status": "Provisional",
+          "memberId": "master-FTR-1081"
+        },
+        {
+          "name": "Alex Pereira",
+          "id": "alex-pereira",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0006",
+          "lastBout": "2026-06-14",
+          "status": "Provisional"
+        },
+        {
+          "name": "Alexander Poppeck",
+          "id": "alexander-poppeck",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "status": "Provisional",
+          "memberId": "master-FTR-4652"
+        },
+        {
+          "name": "Gabriel Lorenco",
+          "id": "gabriel-lorenco",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "status": "Provisional",
+          "memberId": "master-FTR-5034"
+        },
+        {
+          "name": "Javad Mahjoub",
+          "id": "javad-mahjoub",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "status": "Provisional",
+          "memberId": "master-FTR-0639"
+        },
+        {
+          "name": "Joel Faglier",
+          "id": "joel-faglier",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "status": "Provisional",
+          "memberId": "master-FTR-0638"
+        },
+        {
+          "name": "Jose Montanha Da Silva",
+          "id": "jose-montanha-da-silva",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "status": "Provisional"
+        },
+        {
+          "name": "Jovan Leka",
+          "id": "jovan-leka",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "status": "Provisional",
+          "memberId": "master-FTR-4651"
+        },
+        {
+          "name": "Lucas Armand",
+          "id": "lucas-armand",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "status": "Provisional",
+          "memberId": "master-FTR-4618"
+        },
+        {
+          "name": "Max Gimenis",
+          "id": "max-gimenis",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-08",
+          "status": "Provisional",
+          "memberId": "master-FTR-4685"
+        },
+        {
+          "name": "Terrance Chatman",
+          "id": "terrance-chatman",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "status": "Provisional",
+          "memberId": "master-FTR-1913"
+        },
+        {
+          "name": "Anthony Wint",
+          "id": "anthony-wint",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "memberId": "master-FTR-1122",
+          "status": "History pending"
+        },
+        {
+          "name": "Tyrell Fortune",
+          "id": "tyrell-fortune",
+          "record": "7-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-25",
+          "memberId": "master-FTR-1948",
+          "status": "History pending"
+        },
+        {
+          "name": "Gokhan Saricam",
+          "id": "gokhan-saricam",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-18",
+          "memberId": "master-FTR-1396",
+          "status": "History pending"
+        },
+        {
+          "name": "Allen Frye Jr.",
+          "id": "allen-frye-jr",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "memberId": "master-FTR-1102",
+          "status": "History pending"
+        },
+        {
+          "name": "Denzel Freeman",
+          "id": "denzel-freeman",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-01-24",
+          "memberId": "master-FTR-4677",
+          "status": "History pending"
+        },
+        {
+          "name": "Gable Steveson",
+          "id": "gable-steveson",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "memberId": "master-FTR-0677",
+          "status": "History pending"
+        },
+        {
+          "name": "Rj Harris",
+          "id": "rj-harris",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "memberId": "master-FTR-1804",
+          "status": "History pending"
+        },
+        {
+          "name": "Marcus Buchecha",
+          "id": "marcus-buchecha",
+          "record": "0-2-1",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0209",
+          "lastBout": "2026-04-25",
+          "status": "History pending"
+        },
+        {
+          "name": "Elisha Ellison",
+          "id": "elisha-ellison",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "memberId": "master-FTR-0678",
+          "status": "History pending"
+        },
+        {
+          "name": "Alvin Hines",
+          "id": "alvin-hines",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "memberId": "master-FTR-1104",
+          "status": "History pending"
+        }
+      ]
+    },
+    {
+      "name": "Women's Strawweight",
+      "slug": "womens-strawweight",
+      "limit": 115,
+      "ranked": [
+        {
+          "name": "Tatiana Suarez",
+          "id": "tatiana-suarez",
+          "record": "9-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 1,
+          "memberId": "master-FTR-0456"
+        },
+        {
+          "name": "Mackenzie Dern",
+          "id": "mackenzie-dern",
+          "record": "12-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 2,
+          "memberId": "master-FTR-0463"
+        },
+        {
+          "name": "Piera Rodriguez",
+          "id": "piera-rodriguez",
+          "record": "6-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "rank": 3,
+          "memberId": "master-FTR-0607"
+        },
+        {
+          "name": "Denise Gomes",
+          "id": "denise-gomes",
+          "record": "7-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 4,
+          "memberId": "master-FTR-0498"
+        },
+        {
+          "name": "Alexia Thainara",
+          "id": "alexia-thainara",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 5,
+          "memberId": "master-FTR-1097"
+        },
+        {
+          "name": "Iasmin Lucindo",
+          "id": "iasmin-lucindo",
+          "record": "5-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 6,
+          "memberId": "master-FTR-0519"
+        },
+        {
+          "name": "Gillian Robertson",
+          "id": "gillian-robertson",
+          "record": "6-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-15",
+          "rank": 7,
+          "memberId": "master-FTR-0464"
+        },
+        {
+          "name": "Loopy Godinez",
+          "id": "loopy-godinez",
+          "record": "9-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 8,
+          "memberId": "master-JUDGEFTR-794b7cbd098317e137b5"
+        },
+        {
+          "name": "Fatima Kline",
+          "id": "fatima-kline",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "rank": 9,
+          "memberId": "master-FTR-0720"
+        },
+        {
+          "name": "Yan Xiaonan",
+          "id": "yan-xiaonan",
+          "record": "9-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 10,
+          "memberId": "master-FTR-1985"
+        },
+        {
+          "name": "Jessica Andrade",
+          "id": "jessica-andrade",
+          "record": "10-6-0",
+          "promotion": "UFC",
+          "lastBout": "2025-08-16",
+          "rank": 11,
+          "memberId": "master-FTR-0572"
+        },
+        {
+          "name": "Tabatha Ricci",
+          "id": "tabatha-ricci",
+          "record": "7-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "rank": 12,
+          "memberId": "master-FTR-0477"
+        },
+        {
+          "name": "Amanda Lemos",
+          "id": "amanda-lemos",
+          "record": "9-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 13,
+          "memberId": "master-FTR-0485"
+        },
+        {
+          "name": "Jaqueline Amorim",
+          "id": "jaqueline-amorim",
+          "record": "5-2-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0051",
+          "lastBout": "2026-05-30",
+          "rank": 14
+        },
+        {
+          "name": "Talita Alencar",
+          "id": "talita-alencar",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "rank": 15,
+          "memberId": "master-FTR-0570"
+        },
+        {
+          "name": "Angela Hill",
+          "id": "angela-hill",
+          "record": "13-16-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-30",
+          "rank": 16,
+          "memberId": "master-FTR-0538"
+        },
+        {
+          "name": "Amanda Ribas",
+          "id": "amanda-ribas",
+          "record": "5-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0190",
+          "lastBout": "2025-07-26",
+          "rank": 17
+        },
+        {
+          "name": "Sam Hughes",
+          "id": "sam-hughes",
+          "record": "6-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-03-14",
+          "rank": 18,
+          "memberId": "master-FTR-1846"
+        },
+        {
+          "name": "Stephanie Bruna Luciano",
+          "id": "stephanie-bruna-luciano",
+          "record": "3-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "rank": 19,
+          "memberId": "master-FTR-4384"
+        },
+        {
+          "name": "Yazmin Jauregui",
+          "id": "yazmin-jauregui",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 20,
+          "memberId": "master-FTR-1989"
+        },
+        {
+          "name": "Ketlen Souza",
+          "id": "ketlen-souza",
+          "record": "4-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 21,
+          "memberId": "master-JUDGEFTR-0a532cadafc2e3463cea"
+        },
+        {
+          "name": "Julia Polastri",
+          "id": "julia-polastri",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "rank": 22,
+          "memberId": "master-FTR-0724"
+        },
+        {
+          "name": "Loma Lookboonmee",
+          "id": "loma-lookboonmee",
+          "record": "7-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-30",
+          "rank": 23,
+          "memberId": "master-FTR-1634"
+        },
+        {
+          "name": "Alice Ardelean",
+          "id": "alice-ardelean",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0284",
+          "lastBout": "2026-05-16",
+          "rank": 24
+        },
+        {
+          "name": "Karolina Kowalkiewicz",
+          "id": "karolina-kowalkiewicz",
+          "record": "9-10-0",
+          "promotion": "UFC",
+          "lastBout": "2025-10-11",
+          "rank": 25,
+          "memberId": "master-FTR-0725"
+        },
+        {
+          "name": "Elise Reed",
+          "id": "elise-reed",
+          "record": "4-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 26,
+          "memberId": "master-FTR-1343"
+        },
+        {
+          "name": "Nicolle Caliari",
+          "id": "nicolle-caliari",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-24",
+          "rank": 27,
+          "memberId": "master-JUDGEFTR-a95fa2d0489f2d17d38d"
+        },
+        {
+          "name": "Vanessa Demopoulos",
+          "id": "vanessa-demopoulos",
+          "record": "5-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 28,
+          "memberId": "master-FTR-4096"
+        },
+        {
+          "name": "Shauna Bannon",
+          "id": "shauna-bannon",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-16",
+          "rank": 29,
+          "memberId": "master-FTR-4668"
+        },
+        {
+          "name": "Polyana Viana",
+          "id": "polyana-viana",
+          "record": "4-7-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0091",
+          "lastBout": "2026-05-16",
+          "rank": 30
+        },
+        {
+          "name": "Montserrat Conejo",
+          "id": "montserrat-conejo",
+          "record": "1-4-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-01",
+          "rank": 31,
+          "memberId": "master-FTR-4687"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Ashley Yoder",
+          "id": "ashley-yoder",
+          "record": "3-8-0",
+          "promotion": "UFC",
+          "lastBout": "2023-10-14",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0975"
+        },
+        {
+          "name": "Cynthia Calvillo",
+          "id": "cynthia-calvillo",
+          "record": "5-2-1",
+          "promotion": "UFC",
+          "lastBout": "2023-04-08",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1263"
+        },
+        {
+          "name": "Hannah Goldy",
+          "id": "hannah-goldy",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2023-09-23",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1407"
+        },
+        {
+          "name": "Kanako Murata",
+          "id": "kanako-murata",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2023-10-07",
+          "status": "Long layoff",
+          "memberId": "master-FTR-3893"
+        },
+        {
+          "name": "Marnic Mann",
+          "id": "marnic-mann",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2024-04-27",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4410"
+        },
+        {
+          "name": "Carol Foro",
+          "id": "carol-foro",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "status": "Provisional",
+          "memberId": "master-FTR-4647"
+        },
+        {
+          "name": "Delphine Benouaich",
+          "id": "delphine-benouaich",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "status": "Provisional",
+          "memberId": "master-FTR-4631"
+        },
+        {
+          "name": "Gigi Canuto",
+          "id": "gigi-canuto",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "status": "Provisional",
+          "memberId": "master-FTR-4646"
+        },
+        {
+          "name": "Marina Spasic",
+          "id": "marina-spasic",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-01",
+          "status": "Provisional"
+        },
+        {
+          "name": "Melissa Amaya",
+          "id": "melissa-amaya",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "status": "Provisional"
+        },
+        {
+          "name": "Sofia Montenegro",
+          "id": "sofia-montenegro",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "status": "Provisional",
+          "memberId": "master-FTR-4632"
+        },
+        {
+          "name": "Valesca Machado",
+          "id": "valesca-machado",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "status": "Provisional"
+        },
+        {
+          "name": "Shanelle Dyer",
+          "id": "shanelle-dyer",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "memberId": "master-FTR-4641",
+          "status": "History pending"
+        },
+        {
+          "name": "Mizuki Inoue",
+          "id": "mizuki-inoue",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-10-25",
+          "memberId": "master-FTR-4200",
+          "status": "Identity review"
+        },
+        {
+          "name": "Puja Tomar",
+          "id": "puja-tomar",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-03-22",
+          "memberId": "master-FTR-4695",
+          "status": "History pending"
+        },
+        {
+          "name": "Luana Pinheiro",
+          "id": "luana-pinheiro",
+          "record": "3-4-0",
+          "promotion": "UFC",
+          "lastBout": "2025-05-17",
+          "memberId": "master-FTR-1641",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Rayanne Dos Santos",
+          "id": "rayanne-dos-santos",
+          "record": "0-3-0",
+          "promotion": "UFC",
+          "lastBout": "2025-05-31",
+          "memberId": "master-FTR-0571",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Xiong Jingnan",
+          "id": "xiong-jingnan",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-29",
+          "memberId": "master-FTR-0937",
+          "status": "History pending"
+        }
+      ]
+    },
+    {
+      "name": "Women's Flyweight",
+      "slug": "womens-flyweight",
+      "limit": 125,
+      "ranked": [
+        {
+          "name": "Valentina Shevchenko",
+          "id": "valentina-shevchenko",
+          "record": "12-1-1",
+          "promotion": "UFC",
+          "lastBout": "2025-11-15",
+          "rank": 1,
+          "memberId": "master-FTR-0718"
+        },
+        {
+          "name": "Natalia Silva",
+          "id": "natalia-silva",
+          "record": "9-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 2,
+          "memberId": "master-FTR-0647"
+        },
+        {
+          "name": "Alexa Grasso",
+          "id": "alexa-grasso",
+          "record": "7-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 3,
+          "memberId": "master-FTR-0965"
+        },
+        {
+          "name": "Manon Fiorot",
+          "id": "manon-fiorot",
+          "record": "8-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 4,
+          "memberId": "master-FTR-0749"
+        },
+        {
+          "name": "Jasmine Jasudavicius",
+          "id": "jasmine-jasudavicius",
+          "record": "9-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "rank": 5,
+          "memberId": "master-JUDGEFTR-4f8483b46272e38795d9"
+        },
+        {
+          "name": "Erin Blanchfield",
+          "id": "erin-blanchfield",
+          "record": "8-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "rank": 6,
+          "memberId": "master-JUDGEFTR-16e8e39f8dc985a488d3"
+        },
+        {
+          "name": "Maycee Barber",
+          "id": "maycee-barber",
+          "record": "9-3-0",
+          "promotion": "UFC",
+          "memberId": "master-FTR-0080",
+          "lastBout": "2026-03-28",
+          "rank": 7
+        },
+        {
+          "name": "Casey Oneill",
+          "id": "casey-oneill",
+          "record": "7-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 8,
+          "memberId": "master-FTR-1209"
+        },
+        {
+          "name": "Rose Namajunas",
+          "id": "rose-namajunas",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-01-24",
+          "rank": 9,
+          "memberId": "master-FTR-1828"
+        },
+        {
+          "name": "Katlyn Cerminara",
+          "id": "katlyn-cerminara",
+          "record": "10-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "rank": 10,
+          "memberId": "master-FTR-4320"
+        },
+        {
+          "name": "Wang Cong",
+          "id": "wang-cong",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-03",
+          "rank": 11,
+          "memberId": "master-FTR-0488"
+        },
+        {
+          "name": "Karine Silva",
+          "id": "karine-silva",
+          "record": "6-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 12,
+          "memberId": "master-JUDGEFTR-ef07dc15ac83f5e2ac02"
+        },
+        {
+          "name": "Miranda Maverick",
+          "id": "miranda-maverick",
+          "record": "8-4-0",
+          "promotion": "UFC",
+          "lastBout": "2025-06-14",
+          "rank": 13,
+          "memberId": "master-FTR-1724"
+        },
+        {
+          "name": "Tracy Cortez",
+          "id": "tracy-cortez",
+          "record": "4-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-11",
+          "rank": 14,
+          "memberId": "master-FTR-1941"
+        },
+        {
+          "name": "Carli Judice",
+          "id": "carli-judice",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "rank": 15,
+          "memberId": "master-FTR-4639"
+        },
+        {
+          "name": "Dione Barbosa",
+          "id": "dione-barbosa",
+          "record": "4-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "rank": 16,
+          "memberId": "master-FTR-0513"
+        },
+        {
+          "name": "Eduarda Moura",
+          "id": "eduarda-moura",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-19",
+          "rank": 17,
+          "memberId": "master-FTR-0489"
+        },
+        {
+          "name": "Jj Aldrich",
+          "id": "jj-aldrich",
+          "record": "8-6-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "rank": 18,
+          "memberId": "master-FTR-0613"
+        },
+        {
+          "name": "Lauren Murphy",
+          "id": "lauren-murphy",
+          "record": "7-4-0",
+          "promotion": "UFC",
+          "lastBout": "2025-07-12",
+          "rank": 19,
+          "memberId": "master-FTR-1622"
+        },
+        {
+          "name": "Veronica Hardy",
+          "id": "veronica-hardy",
+          "record": "5-3-0",
+          "promotion": "UFC",
+          "lastBout": "2025-10-04",
+          "rank": 20,
+          "memberId": "master-FTR-2021"
+        },
+        {
+          "name": "Jamey Lyn Horth",
+          "id": "jamey-lyn-horth",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-18",
+          "rank": 21,
+          "memberId": "master-FTR-1450"
+        },
+        {
+          "name": "Gabriella Fernandes",
+          "id": "gabriella-fernandes",
+          "record": "3-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 22,
+          "memberId": "master-JUDGEFTR-c8ac6b9d9f012bb6f7c0"
+        },
+        {
+          "name": "Juliana Miller",
+          "id": "juliana-miller",
+          "record": "3-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-08",
+          "rank": 23,
+          "memberId": "master-FTR-4371"
+        },
+        {
+          "name": "Melissa Gatto",
+          "id": "melissa-gatto",
+          "record": "2-3-1",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 24,
+          "memberId": "master-JUDGEFTR-a4b300251718dc9c9b3c"
+        },
+        {
+          "name": "Ernesta Kareckaite",
+          "id": "ernesta-kareckaite",
+          "record": "1-1-1",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 25,
+          "memberId": "master-JUDGEFTR-c6e2f96cb31a349d5e24"
+        },
+        {
+          "name": "Tereza Bleda",
+          "id": "tereza-bleda",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2025-12-13",
+          "rank": 26,
+          "memberId": "master-FTR-4680"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Cortney Casey",
+          "id": "cortney-casey",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2022-07-09",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1254"
+        },
+        {
+          "name": "Jennifer Maia",
+          "id": "jennifer-maia",
+          "record": "6-6-0",
+          "promotion": "UFC",
+          "lastBout": "2023-10-14",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1474"
+        },
+        {
+          "name": "Joanne Wood",
+          "id": "joanne-wood",
+          "record": "7-5-0",
+          "promotion": "UFC",
+          "lastBout": "2024-03-09",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0966"
+        },
+        {
+          "name": "Lucie Pudilova",
+          "id": "lucie-pudilova",
+          "record": "0-4-0",
+          "promotion": "UFC",
+          "lastBout": "2024-07-20",
+          "status": "Long layoff",
+          "memberId": "master-FTR-1646"
+        },
+        {
+          "name": "Mandy Bohm",
+          "id": "mandy-bohm",
+          "record": "1-2-0",
+          "promotion": "UFC",
+          "lastBout": "2023-05-13",
+          "status": "Long layoff",
+          "memberId": "master-FTR-4086"
+        },
+        {
+          "name": "Anna Melisano",
+          "id": "anna-melisano",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-07-18",
+          "status": "Provisional",
+          "memberId": "master-FTR-4658"
+        },
+        {
+          "name": "Lucia Szabova",
+          "id": "lucia-szabova",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "status": "Provisional",
+          "memberId": "master-FTR-4606"
+        },
+        {
+          "name": "Regina Malpica Rivera",
+          "id": "regina-malpica-rivera",
+          "record": "1-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-12",
+          "status": "Provisional",
+          "memberId": "master-FTR-4627"
+        },
+        {
+          "name": "Tainara Lisboa",
+          "id": "tainara-lisboa",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "status": "Provisional",
+          "memberId": "master-FTR-1905"
+        },
+        {
+          "name": "Zhang Weili",
+          "id": "zhang-weili",
+          "record": "0-1-0",
+          "promotion": "UFC",
+          "lastBout": "2025-11-15",
+          "status": "Provisional",
+          "memberId": "master-FTR-0719"
+        },
+        {
+          "name": "Jeisla Chaves",
+          "id": "jeisla-chaves",
+          "record": "1-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-08-22",
+          "memberId": "master-FTR-2010",
+          "status": "History pending"
+        },
+        {
+          "name": "Yuneisy Duben",
+          "id": "yuneisy-duben",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-06",
+          "memberId": "master-FTR-2011",
+          "status": "History pending"
+        },
+        {
+          "name": "Mackenzie Stiller",
+          "id": "mackenzie-stiller",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "memberId": "master-FTR-4614",
+          "status": "History pending"
+        }
+      ]
+    },
+    {
+      "name": "Women's Bantamweight",
+      "slug": "womens-bantamweight",
+      "limit": 135,
+      "ranked": [
+        {
+          "name": "Kayla Harrison",
+          "id": "kayla-harrison",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 1,
+          "memberId": "master-FTR-0921"
+        },
+        {
+          "name": "Ailin Perez",
+          "id": "ailin-perez",
+          "record": "7-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 2,
+          "memberId": "master-JUDGEFTR-e533936d0e6716944518"
+        },
+        {
+          "name": "Luana Santos",
+          "id": "luana-santos",
+          "record": "5-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "rank": 3,
+          "memberId": "master-FTR-1642"
+        },
+        {
+          "name": "Amanda Nunes",
+          "id": "amanda-nunes",
+          "record": "13-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 4,
+          "memberId": "master-FTR-0922"
+        },
+        {
+          "name": "Bia Mesquita",
+          "id": "bia-mesquita",
+          "record": "4-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 5,
+          "memberId": "master-FTR-0728"
+        },
+        {
+          "name": "Joselyne Edwards",
+          "id": "joselyne-edwards",
+          "record": "8-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-25",
+          "rank": 6,
+          "memberId": "master-FTR-1545"
+        },
+        {
+          "name": "Yana Santos",
+          "id": "yana-santos",
+          "record": "7-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-31",
+          "rank": 7,
+          "memberId": "master-FTR-1987"
+        },
+        {
+          "name": "Jacqueline Cavalcanti",
+          "id": "jacqueline-cavalcanti",
+          "record": "4-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-16",
+          "rank": 8,
+          "memberId": "master-FTR-4667"
+        },
+        {
+          "name": "Karol Rosa",
+          "id": "karol-rosa",
+          "record": "7-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-20",
+          "rank": 9,
+          "memberId": "master-FTR-1581"
+        },
+        {
+          "name": "Chelsea Chandler",
+          "id": "chelsea-chandler",
+          "record": "3-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "rank": 10,
+          "memberId": "master-FTR-1223"
+        },
+        {
+          "name": "Nora Cornolle",
+          "id": "nora-cornolle",
+          "record": "4-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 11,
+          "memberId": "master-FTR-4628"
+        },
+        {
+          "name": "Macy Chiasson",
+          "id": "macy-chiasson",
+          "record": "6-4-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-14",
+          "rank": 12,
+          "memberId": "master-FTR-0918"
+        },
+        {
+          "name": "Alice Pereira",
+          "id": "alice-pereira",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 13,
+          "memberId": "master-FTR-0478"
+        },
+        {
+          "name": "Melissa Croden",
+          "id": "melissa-croden",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-17",
+          "rank": 14,
+          "memberId": "master-FTR-4616"
+        },
+        {
+          "name": "Klaudia Sygula",
+          "id": "klaudia-sygula",
+          "record": "2-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-09-05",
+          "rank": 15,
+          "memberId": "master-FTR-0490"
+        },
+        {
+          "name": "Dariya Zheleznyakova",
+          "id": "dariya-zheleznyakova",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-10-10",
+          "rank": 16,
+          "memberId": "master-FTR-1289"
+        },
+        {
+          "name": "Melissa Mullins",
+          "id": "melissa-mullins",
+          "record": "2-3-0",
+          "promotion": "UFC",
+          "lastBout": "2026-06-20",
+          "rank": 17,
+          "memberId": "master-FTR-4661"
+        },
+        {
+          "name": "Priscila Cachoeira",
+          "id": "priscila-cachoeira",
+          "record": "2-5-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "rank": 18,
+          "memberId": "master-FTR-0491"
+        }
+      ],
+      "unranked": [
+        {
+          "name": "Raquel Pennington",
+          "id": "raquel-pennington",
+          "record": "12-6-0",
+          "promotion": "UFC",
+          "lastBout": "2024-10-05",
+          "status": "Long layoff",
+          "memberId": "master-FTR-0408"
+        },
+        {
+          "name": "Michelle Montague",
+          "id": "michelle-montague",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-04-25",
+          "memberId": "master-FTR-1705",
+          "status": "History pending"
+        },
+        {
+          "name": "Nina Milosevic",
+          "id": "nina-milosevic",
+          "record": "2-0-0",
+          "promotion": "UFC",
+          "lastBout": "2026-11-07",
+          "memberId": "master-FTR-4536",
+          "status": "History pending"
+        },
+        {
+          "name": "Julianna Pena",
+          "id": "julianna-pena",
+          "record": "8-4-0",
+          "promotion": "UFC",
+          "lastBout": "2025-06-07",
+          "memberId": "master-FTR-0406",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Miesha Tate",
+          "id": "miesha-tate",
+          "record": "7-6-0",
+          "promotion": "UFC",
+          "lastBout": "2025-05-03",
+          "memberId": "master-FTR-1008",
+          "status": "Long layoff"
+        },
+        {
+          "name": "Josiane Nunes",
+          "id": "josiane-nunes",
+          "record": "1-3-0",
+          "promotion": "UFC",
+          "lastBout": "2025-03-15",
+          "memberId": "master-FTR-4696",
+          "status": "Long layoff"
+        }
+      ]
+    },
+    {
+      "name": "Women's Featherweight",
+      "slug": "womens-featherweight",
+      "limit": 145,
+      "ranked": [],
+      "unranked": [
+        {
+          "name": "Zarah Fairn",
+          "id": "zarah-fairn",
+          "record": "0-3-0",
+          "promotion": "UFC",
+          "lastBout": "2023-01-21",
+          "status": "Long layoff",
+          "memberId": "master-FTR-2038"
+        }
+      ]
+    },
+    {
+      "name": "Women's Super Atomweight",
+      "slug": "womens-super-atomweight",
+      "limit": 108,
+      "ranked": [],
+      "unranked": []
+    }
+  ],
+  "scopeProjection": {
+    "mode": "ufc-first",
+    "generation": 110,
+    "sourceSha256": "62cb55f7c3e5e43a5694dbe3c9648af6af732d4cff8a6b152460ca3a297050cd",
+    "sourceModifiedAt": "2026-12-09T03:02:33.339Z",
+    "methodVersion": "ufc-glicko-resume-h2h-540-v1",
+    "cutoff": "2026-12-05",
+    "rosterBlob": "f1e3ff1e6b85e457626cec09f9d03c1d6c3b9172",
+    "resultsBlob": "20861d255ecb447f2f70e7097404c515365280f9",
+    "globalMode": "legacy",
+    "coverage": {
+      "ranked": 438,
+      "priorRanked": 535,
+      "held": 97,
+      "originalUnranked": 203,
+      "holdReasons": {
+        "insufficient-canonical-bouts": 78,
+        "inactive": 16,
+        "missing-identity": 1,
+        "member-id-name-conflict": 2
+      }
+    }
   }
 }
