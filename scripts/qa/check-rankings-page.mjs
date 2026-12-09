@@ -1,11 +1,18 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {scopeDivisions} from '../site-data/ufc/ranking-scope.mjs';
 
 const root=process.argv[2] || '_site';
 const html=fs.readFileSync(root+'/rankings/index.html','utf8');
 const redirect=fs.readFileSync(root+'/ufc-rankings/index.html','utf8');
 const standings=JSON.parse(fs.readFileSync('_data/ufc_division_rankings.json','utf8'));
+const titleBytes=fs.readFileSync('_data/ufc_titleholders.json');
+const titleholders=JSON.parse(titleBytes);
+if(standings.version===5&&standings.scopeProjection.mode==='ufc-first'){
+  const blob=createHash('sha1').update('blob '+titleBytes.length+'\0').update(titleBytes).digest('hex');
+  assert.equal(standings.scopeProjection.titleholdersBlob,blob,'Ranking candidate must use current titleholder registry');
+}
 const movement=JSON.parse(fs.readFileSync('_data/matlock_rank_movement.json','utf8'));
 assert.match(redirect,/\/rankings\//,'Old URL must redirect to the new one');
 assert.match(html,/data-ranking-scope-button="ufc" aria-pressed="false"/);
@@ -44,11 +51,23 @@ for (const [scope,panel] of Object.entries(panels)) {
   let expected=0, expectedMovement=0;
   for (const d of scopeDivisions(standings,scope)) {
     const ranked=d.ranked, unranked=d.unranked||[];
+    const champions=Object.entries(titleholders.divisions[d.slug]||{}).filter(([,status])=>status==='champion').map(([id])=>id);
+    assert(champions.length<=1,'Conflicting undisputed champions '+d.slug);
+    if(champions.length){
+      assert.equal(ranked[0]?.id,champions[0],scope+' undisputed champion must occupy #1 in '+d.slug);
+      assert.equal(ranked[0]?.promotion,'UFC');
+      assert(!unranked.some(f=>f.id===champions[0]),'Champion is also unranked');
+    }
     if (!ranked.length && !unranked.length) continue;
     expected++;
     const id=(scope==='global'?'global-':'')+d.slug;
     const section=sections.find(m=>m[1]===id)?.[0];
     assert(section,'Missing '+id);
+    if(champions.length){
+      const leader=section.match(/<div class="division-rankings__leader">[\s\S]*?data-fight-preview-trigger="([^"]+)"/);
+      assert.equal(leader?.[1],champions[0],'Rendered leader must be champion '+id);
+      assert.match(section,/<span class="division-rankings__lead-rank"><span class="division-rankings__sr">Rank <\/span>01<\/span>/);
+    }
     const ranks=[...section.matchAll(/class="division-rankings__rank">\s*(\d+)\s*<\/td>/g)].map(m=>Number(m[1]));
     assert.deepEqual(ranks,ranked.slice(1).map((_,i)=>i+2),'Noncontiguous ranks in '+id);
     const expectedRows=[...ranked,...unranked];
@@ -81,4 +100,4 @@ for (const [scope,panel] of Object.entries(panels)) {
   assert.equal([...panel.matchAll(/data-movement-date="/g)].length,expectedMovement,'Movement marker count differs from verified projection');
 }
 assert.equal(new Set([...html.matchAll(/\bid="((?:global-)?[a-z-]+-title)"/g)].map(m=>m[1])).size,[...html.matchAll(/\bid="((?:global-)?[a-z-]+-title)"/g)].length,'Duplicate division heading IDs');
-console.log('Built rankings route, redirect, both scopes, rank positions, fighter counts and movement markers verified.');
+console.log('Built rankings route, redirect, both scopes, rank positions, undisputed champions, fighter counts and movement markers verified.');
