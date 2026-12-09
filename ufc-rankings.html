@@ -41,9 +41,6 @@ page_scripts:
         {% assign scoped_divisions = rankings.divisions %}
         {% if scope == "ufc" and rankings.version == 5 %}
             {% assign scoped_divisions = rankings.ufcDivisions %}
-            {% if rankings.scopeProjection.mode == "ufc-first" %}
-            <p class="division-rankings__scope-note">Independent UFC rankings · {{ rankings.scopeProjection.coverage.ranked }} ranked · {{ rankings.scopeProjection.coverage.held }} awaiting qualification or inactive</p>
-            {% endif %}
         {% endif %}
         {% for slug in order %}
         {% assign division = scoped_divisions | where: "slug", slug | first %}
