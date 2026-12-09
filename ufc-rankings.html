@@ -38,16 +38,25 @@ page_scripts:
     </div>
     {% for scope in scopes %}
     <div class="division-rankings__grid" id="rankings-{{ scope }}" data-ranking-scope="{{ scope }}"{% if scope == "ufc" %} hidden{% endif %}>
+        {% assign scoped_divisions = rankings.divisions %}
+        {% if scope == "ufc" and rankings.version == 5 %}
+            {% assign scoped_divisions = rankings.ufcDivisions %}
+            {% if rankings.scopeProjection.mode == "ufc-first" %}
+            <p class="division-rankings__scope-note">Independent UFC rankings · {{ rankings.scopeProjection.coverage.ranked }} ranked · {{ rankings.scopeProjection.coverage.held }} awaiting qualification or inactive</p>
+            {% endif %}
+        {% endif %}
         {% for slug in order %}
-        {% assign division = rankings.divisions | where: "slug", slug | first %}
+        {% assign division = scoped_divisions | where: "slug", slug | first %}
         {% unless division %}{% continue %}{% endunless %}
         {% assign titleholders = site.data.ufc_titleholders.divisions[slug] %}
         {% assign scope_ranked = division.ranked %}
         {% assign scope_unranked = division.unranked %}
         {% assign board_id = slug %}
         {% if scope == "ufc" %}
-            {% assign scope_ranked = scope_ranked | where: "promotion", "UFC" %}
-            {% assign scope_unranked = scope_unranked | where: "promotion", "UFC" %}
+            {% if rankings.version == 4 %}
+                {% assign scope_ranked = scope_ranked | where: "promotion", "UFC" %}
+                {% assign scope_unranked = scope_unranked | where: "promotion", "UFC" %}
+            {% endif %}
         {% else %}
             {% assign board_id = "global-" | append: slug %}
         {% endif %}
