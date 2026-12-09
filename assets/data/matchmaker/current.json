@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-09T07:59:03.154Z"
+      "checkedAt": "2026-12-09T23:16:41.946Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-09T07:59:35.161Z",
+      "checkedAt": "2026-12-09T23:17:12.862Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -8249,7 +8249,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -50313,7 +50317,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -51738,7 +51746,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -67876,7 +67888,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -169214,7 +169230,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -210574,7 +210594,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -238678,7 +238702,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -258622,7 +258650,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -289146,7 +289178,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -294352,7 +294388,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -313437,7 +313477,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -317566,7 +317610,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
