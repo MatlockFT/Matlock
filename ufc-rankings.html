@@ -17,10 +17,10 @@ page_scripts:
 {% assign rankings = site.data.ufc_division_rankings %}
 {% assign changes = site.data.ufc_division_rank_changes %}
 {% assign rolling_changes = site.data.matlock_rank_movement %}
-{% assign scopes = "ufc,global" | split: "," %}
+{% assign scopes = "global,ufc" | split: "," %}
 {% assign record_results_through = rankings.recordResultsThrough | default: rankings.latestResultDate %}
 {% assign order = "heavyweight,light-heavyweight,middleweight,welterweight,lightweight,featherweight,bantamweight,flyweight,womens-featherweight,womens-bantamweight,womens-flyweight,womens-strawweight,womens-super-atomweight" | split: "," %}
-<article class="division-rankings" data-division-rankings data-editorial-v3
+<article class="division-rankings" data-division-rankings data-editorial-v3 data-active-ranking-scope="global"
     data-fight-history-url="{{ '/assets/data/ufc-division-fight-history.json' | relative_url }}?v={{ rankings.asOf }}-{{ record_results_through }}-{{ changes.revision }}"
     data-rankings-as-of="{{ rankings.asOf }}" data-rankings-through="{{ record_results_through }}"
     data-rankings-revision="{{ changes.revision }}">
@@ -33,11 +33,11 @@ page_scripts:
     </header>
 
     <div class="division-rankings__scope" role="group" aria-label="Ranking scope" hidden>
-        <button type="button" data-ranking-scope-button="ufc" aria-pressed="true" aria-controls="rankings-ufc">UFC</button>
-        <button type="button" data-ranking-scope-button="global" aria-pressed="false" aria-controls="rankings-global">Global</button>
+        <button type="button" data-ranking-scope-button="global" aria-pressed="true" aria-controls="rankings-global">Global</button>
+        <button type="button" data-ranking-scope-button="ufc" aria-pressed="false" aria-controls="rankings-ufc">UFC</button>
     </div>
     {% for scope in scopes %}
-    <div class="division-rankings__grid" id="rankings-{{ scope }}" data-ranking-scope="{{ scope }}"{% if scope == "global" %} hidden{% endif %}>
+    <div class="division-rankings__grid" id="rankings-{{ scope }}" data-ranking-scope="{{ scope }}"{% if scope == "ufc" %} hidden{% endif %}>
         {% for slug in order %}
         {% assign division = rankings.divisions | where: "slug", slug | first %}
         {% unless division %}{% continue %}{% endunless %}
