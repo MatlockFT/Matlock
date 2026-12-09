@@ -39,15 +39,21 @@ page_scripts:
     {% for scope in scopes %}
     <div class="division-rankings__grid" id="rankings-{{ scope }}" data-ranking-scope="{{ scope }}"{% if scope == "global" %} hidden{% endif %}>
         {% for slug in order %}
-        {% assign division = rankings.divisions | where: "slug", slug | first %}
+        {% assign scoped_divisions = rankings.divisions %}
+        {% if scope == "ufc" and rankings.version == 5 %}
+            {% assign scoped_divisions = rankings.ufcDivisions %}
+        {% endif %}
+        {% assign division = scoped_divisions | where: "slug", slug | first %}
         {% unless division %}{% continue %}{% endunless %}
         {% assign titleholders = site.data.ufc_titleholders.divisions[slug] %}
         {% assign scope_ranked = division.ranked %}
         {% assign scope_unranked = division.unranked %}
         {% assign board_id = slug %}
         {% if scope == "ufc" %}
-            {% assign scope_ranked = scope_ranked | where: "promotion", "UFC" %}
-            {% assign scope_unranked = scope_unranked | where: "promotion", "UFC" %}
+            {% if rankings.version == 4 %}
+                {% assign scope_ranked = scope_ranked | where: "promotion", "UFC" %}
+                {% assign scope_unranked = scope_unranked | where: "promotion", "UFC" %}
+            {% endif %}
         {% else %}
             {% assign board_id = "global-" | append: slug %}
         {% endif %}
@@ -55,7 +61,7 @@ page_scripts:
         {% assign division_changes = nil %}
         {% if rolling_changes and rolling_changes.revision == changes.revision and rolling_changes.asOf == rankings.asOf %}
             {% assign division_changes = rolling_changes.scopes[scope][slug] %}
-        {% elsif scope == "global" and changes.asOf == rankings.asOf %}
+        {% elsif rankings.version == 4 and scope == "global" and changes.asOf == rankings.asOf %}
             {% assign division_changes = changes.divisions[slug] %}
         {% endif %}
         {% assign leader = scope_ranked | first %}
