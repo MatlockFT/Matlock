@@ -8,7 +8,6 @@
     const list = panel.querySelector('[data-preview-bouts]');
     const membersLink = panel.querySelector('[data-preview-members]');
     const announcement = page.querySelector('[data-preview-announcement]');
-    const touchPrimary = window.matchMedia('(hover: none) and (pointer: coarse)');
     const labels = {W: 'Win', L: 'Loss', D: 'Draw', NC: 'No contest'};
     const methods = {
         'Decision - Unanimous': 'Unanimous decision',
@@ -29,7 +28,9 @@
     const scopeButtons = [...page.querySelectorAll('[data-ranking-scope-button]')];
     const scopePanels = [...page.querySelectorAll('[data-ranking-scope]')];
     function selectScope(scope) {
+        if (!scopePanels.some(panel => panel.dataset.rankingScope === scope)) return;
         close();
+        page.dataset.activeRankingScope = scope;
         scopeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.rankingScopeButton === scope)));
         scopePanels.forEach(panel => { panel.hidden = panel.dataset.rankingScope !== scope; });
     }
@@ -37,8 +38,9 @@
         scopeControls.hidden = false;
         scopeButtons.forEach(button => button.addEventListener('click', () => selectScope(button.dataset.rankingScopeButton)));
         const target = document.getElementById(location.hash.slice(1));
-        if (target?.closest('[data-ranking-scope="global"]')) selectScope('global');
-        else if (!target && location.hash && document.getElementById('global-' + location.hash.slice(1))) selectScope('global');
+        const targetScope = target?.closest('[data-ranking-scope]')?.dataset.rankingScope;
+        if (targetScope) selectScope(targetScope);
+        else selectScope('global');
     }
     // A cached page must never keep a stale movement visible indefinitely.
     page.querySelectorAll('[data-movement-date]').forEach(marker => {
@@ -156,8 +158,10 @@
         heading.textContent = name;
         status.textContent = 'Loading recent bouts…';
         list.replaceChildren();
-        if (pinned) membersLink.href = profile.href;
-        membersLink.hidden = !pinned;
+        const href = profile.getAttribute('href');
+        if (pinned && href) membersLink.href = href;
+        else membersLink.removeAttribute('href');
+        membersLink.hidden = !(pinned && href);
         button.setAttribute('aria-expanded', 'true');
         panel.setAttribute('aria-hidden', 'false');
         position();
@@ -210,12 +214,10 @@
     });
     page.addEventListener('click', (event) => {
         const button = event.target.closest('[data-fight-preview-button]');
-        const profile = event.target.closest('.division-rankings__name');
-        const touchTap = profile && event.detail > 0 &&
-            (event.pointerType === 'touch' || (!event.pointerType && touchPrimary.matches));
-        if (!button && !touchTap) return;
-        if (touchTap) event.preventDefault();
-        const trigger = (button || profile).closest('[data-fight-preview-trigger]');
+        // A fighter-name link always navigates, including on touch devices.
+        // Only the dedicated history button opens the pinned fight preview.
+        if (!button) return;
+        const trigger = button.closest('[data-fight-preview-trigger]');
         if (current?.pinned && trigger === current.trigger) close();
         else open(trigger, true, true);
     });

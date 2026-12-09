@@ -4,13 +4,12 @@
 {% assign rank_move = movement_entry.delta | default: movement_entry %}
 {% assign movement_date = movement_entry.changedOn | default: changes.asOf %}
 {% assign movement_reason = movement_entry.reason %}
-{% if listed_fighter.memberId %}
-    {% capture member_url %}https://members.mmamatlock.com/referee-report?view=fighter&amp;id={{ listed_fighter.memberId | url_encode }}{% endcapture %}
-{% else %}
-    {% capture member_url %}https://members.mmamatlock.com/referee-report?view=fighters&amp;q={{ listed_fighter.name | url_encode }}{% endcapture %}
-{% endif %}
 <span class="division-rankings__fighter" data-fight-preview-trigger="{{ listed_fighter.id | escape }}">
-    <a class="division-rankings__name" href="{{ member_url }}">{{ listed_fighter.name | escape }}</a>
+    {% if listed_fighter.memberId %}
+        <a class="division-rankings__name" href="https://members.mmamatlock.com/referee-report?view=fighter&amp;id={{ listed_fighter.memberId | url_encode }}">{{ listed_fighter.name | escape }}</a>
+    {% else %}
+        <span class="division-rankings__name division-rankings__name--unlinked" title="Members profile not yet verified">{{ listed_fighter.name | escape }}</span>
+    {% endif %}
     {% if title_status %}
     <span class="division-rankings__belt{% if title_status == 'interim' %} division-rankings__belt--interim{% endif %}">
         <span aria-hidden="true"></span>
