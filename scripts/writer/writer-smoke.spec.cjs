@@ -232,6 +232,8 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   await more.locator('summary').click();
 
   const previewFrame = page.locator('[data-preview-frame]');
+  await expect(previewFrame).toHaveAttribute('data-preview-theme', 'dark');
+  await page.click('[data-preview-theme-toggle]');
   await expect(previewFrame).toHaveAttribute('data-preview-theme', 'light');
   await page.click('[data-preview-theme-toggle]');
   await expect(previewFrame).toHaveAttribute('data-preview-theme', 'dark');

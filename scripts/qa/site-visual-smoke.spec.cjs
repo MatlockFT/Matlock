@@ -661,6 +661,8 @@ test.describe('V3 site rollout', () => {
       await expect(page.locator(ready).first()).toBeVisible({ timeout: 30000 });
       await expect(page.locator('.v3-wordmark')).toBeVisible();
       await expect(page.locator('.site-theme-toggle')).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      await expect(page.locator('.site-theme-toggle')).toHaveAttribute('aria-pressed', 'true');
       const robots = await page.locator('meta[name="robots"]').getAttribute('content');
       expect(robots || '').not.toContain('noindex');
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -707,6 +709,10 @@ test.describe('V3 site rollout', () => {
     expect(articleGeometry.bodyWidth).toBeGreaterThanOrEqual(730);
     expect(articleGeometry.bodyWidth).toBeLessThanOrEqual(765);
     expect(articleGeometry.railLeft - articleGeometry.bodyRight).toBeGreaterThanOrEqual(24);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.locator('.site-theme-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).not.toHaveClass(/v3-theme-transitioning/, { timeout: 1200 });
     const articleHeadingColor = await page.locator('.post-header h1').evaluate(node => getComputedStyle(node).color);
     expect(articleHeadingColor).toBe('rgb(17, 17, 17)');
     await page.waitForFunction(() => {
@@ -714,6 +720,24 @@ test.describe('V3 site rollout', () => {
       return list?.getAttribute('aria-busy') === 'false';
     }, null, { timeout: 30000 });
     expect(await page.locator('.post-rail-news-item').count()).toBeGreaterThan(0);
+  });
+});
+
+test.describe('Theme preference persistence', () => {
+  test.use({ viewport: { width: 1365, height: 900 }, isMobile: false, hasTouch: false, colorScheme: 'light' });
+
+  test('defaults dark even on light systems and remembers explicit choices across pages', async ({ page }) => {
+    await page.goto(targetUrl('/'), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('.site-theme-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('.site-theme-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.goto(targetUrl('/breakdowns/'), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('.site-theme-toggle')).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('.site-theme-toggle').click();
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 });
 
@@ -731,6 +755,11 @@ test.describe('Homepage editorial shell', () => {
     await expect(page.locator('.v3-trending')).toBeVisible();
     await expect(page.locator('.site-live-strip-inner')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('.site-theme-toggle')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('.site-theme-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('.site-theme-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).not.toHaveClass(/v3-theme-transitioning/, { timeout: 1200 });
     await expect(page.locator('[data-readability-toggle]')).toHaveCount(0);
     await expect(page.locator('[data-motion-toggle]')).toHaveCount(0);
     await page.evaluate(() => document.fonts?.ready).catch(() => {});

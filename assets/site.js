@@ -36,7 +36,7 @@
     }
 
     function defaultTheme() {
-        return document.body.hasAttribute("data-editorial-shell") || document.querySelector("[data-globe-home]") ? "light" : "dark";
+        return "dark";
     }
 
     function dispatchDisplayChange() {
@@ -72,7 +72,7 @@
 
     if (v3ThemePage) {
         const storedTheme = readPreference("matlock-v3-theme");
-        syncThemeState(storedTheme || "light");
+        syncThemeState(storedTheme === "light" || storedTheme === "dark" ? storedTheme : defaultTheme());
 
         themeToggle?.addEventListener("click", () => {
             const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";

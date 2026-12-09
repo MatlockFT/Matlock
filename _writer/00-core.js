@@ -157,9 +157,9 @@
 
   function readPreviewTheme() {
     try {
-      return localStorage.getItem('matlock-v3-theme') === 'dark' ? 'dark' : 'light';
+      return localStorage.getItem('matlock-v3-theme') === 'light' ? 'light' : 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   }
 

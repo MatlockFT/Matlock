@@ -38,12 +38,12 @@
     {% endif %}
 
     {% if use_editorial_shell %}
-        <meta name="theme-color" content="#ffffff">
-        <meta name="color-scheme" content="light dark">
+        <meta name="theme-color" content="#080808">
+        <meta name="color-scheme" content="dark light">
         <script>
             (() => {
                 const root = document.documentElement;
-                let theme = "light";
+                let theme = "dark";
 
                 try {
                     const storedTheme = localStorage.getItem("matlock-v3-theme");
@@ -52,6 +52,7 @@
                     // Keep the V3 default when storage is unavailable.
                 }
 
+                document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#080808" : "#ffffff");
                 root.dataset.theme = theme;
                 root.classList.toggle("dark-mode", theme === "dark");
                 root.classList.toggle("light-mode", theme === "light");
@@ -374,8 +375,8 @@
                                 class="site-theme-toggle"
                                 type="button"
                                 data-theme-toggle
-                                aria-pressed="false"
-                                aria-label="Turn on dark mode"
+                                aria-pressed="true"
+                                aria-label="Turn off dark mode"
                             >
                                 <span class="site-theme-toggle-track" aria-hidden="true">
                                     <span class="site-theme-toggle-knob"></span>
