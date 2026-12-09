@@ -19,7 +19,7 @@ assert.match(html,/data-ranking-scope-button="ufc" aria-pressed="false"/);
 assert.match(html,/data-ranking-scope-button="global" aria-pressed="true"/);
 assert.doesNotMatch(html,/UFC · RIZIN · PFL\/MVP/);
 if(standings.version===5&&standings.scopeProjection.mode==='ufc-first'){
-  assert.match(html,/Independent UFC rankings/);
+  assert.doesNotMatch(html,/class="division-rankings__scope-note"|awaiting qualification or inactive/);
   for(const d of standings.divisions){
     const u=scopeDivisions(standings,'ufc').find(x=>x.slug===d.slug);
     assert(u,'Missing projected division');
