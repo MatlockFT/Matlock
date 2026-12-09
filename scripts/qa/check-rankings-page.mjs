@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {scopeDivisions} from '../site-data/ufc/ranking-scope.mjs';
 
 const root=process.argv[2] || '_site';
 const html=fs.readFileSync(root+'/rankings/index.html','utf8');
@@ -10,6 +11,23 @@ assert.match(redirect,/\/rankings\//,'Old URL must redirect to the new one');
 assert.match(html,/data-ranking-scope-button="ufc" aria-pressed="false"/);
 assert.match(html,/data-ranking-scope-button="global" aria-pressed="true"/);
 assert.doesNotMatch(html,/UFC · RIZIN · PFL\/MVP/);
+if(standings.version===5&&standings.scopeProjection.mode==='ufc-first'){
+  assert.match(html,/Independent UFC rankings/);
+  for(const d of standings.divisions){
+    const u=scopeDivisions(standings,'ufc').find(x=>x.slug===d.slug);
+    assert(u,'Missing projected division');
+    const original=[...d.ranked,...(d.unranked||[])].filter(f=>f.promotion==='UFC');
+    const projected=[...u.ranked,...(u.unranked||[])];
+    assert.deepEqual(projected.map(f=>f.id).sort(),original.map(f=>f.id).sort(),'UFC roster lost or duplicated');
+    const byId=new Map(original.map(f=>[f.id,f]));
+    for(const f of projected){
+      const old=byId.get(f.id);
+      assert.equal(f.name,old.name);assert.equal(f.record,old.record);assert.equal(f.lastBout,old.lastBout);
+      if(old.memberId)assert.equal(f.memberId,old.memberId);
+      if(f.rank===undefined&&old.rank!==undefined)assert(f.status,'Missing qualification status');
+    }
+  }
+}
 const split=html.indexOf('id="rankings-global" data-ranking-scope="global"');
 const ufcStart=html.indexOf('id="rankings-ufc" data-ranking-scope="ufc"');
 const end=html.indexOf('id="division-fight-preview"');
@@ -24,9 +42,8 @@ assert.doesNotMatch(panels.ufc,/division-rankings__promotion--(?!ufc\b)[a-z]+/i)
 for (const [scope,panel] of Object.entries(panels)) {
   const sections=[...panel.matchAll(/<section class="division-rankings__board" id="([^"]+)"[\s\S]*?<\/section>/g)];
   let expected=0, expectedMovement=0;
-  for (const d of standings.divisions) {
-    const filter=r=>scope==='global'||r.promotion==='UFC';
-    const ranked=d.ranked.filter(filter), unranked=(d.unranked||[]).filter(filter);
+  for (const d of scopeDivisions(standings,scope)) {
+    const ranked=d.ranked, unranked=d.unranked||[];
     if (!ranked.length && !unranked.length) continue;
     expected++;
     const id=(scope==='global'?'global-':'')+d.slug;
