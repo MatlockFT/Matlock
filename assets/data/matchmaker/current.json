@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-09T23:16:41.946Z"
+      "checkedAt": "2026-12-10T11:20:18.855Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-09T23:17:12.862Z",
+      "checkedAt": "2026-12-10T11:20:52.920Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -8250,9 +8250,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Mitch Raposo",
+        "opponentId": "mitch-raposo"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -50318,9 +50320,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Cody Garbrandt",
+        "opponentId": "cody-garbrandt"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -51747,9 +51751,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Ryan Loder",
+        "opponentId": "ryan-loder"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -67889,9 +67895,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Carlos Vera",
+        "opponentId": "carlos-vera"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -169231,9 +169239,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Thomas Petersen",
+        "opponentId": "thomas-petersen"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -210595,9 +210605,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Taner Trembley",
+        "opponentId": "taner-trembley"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -238703,9 +238715,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Alex Perez",
+        "opponentId": "alex-perez"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -258651,9 +258665,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Sean King III",
+        "opponentId": "sean-king-iii"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -289179,9 +289195,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Cezary Oleksiejczuk",
+        "opponentId": "cezary-oleksiejczuk"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -294389,9 +294407,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Ollie Schmid",
+        "opponentId": "ollie-schmid"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -313478,9 +313498,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Manolo Zecchini",
+        "opponentId": "manolo-zecchini"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -317611,9 +317633,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Jovan Leka",
+        "opponentId": "jovan-leka"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
