@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T23:25:07.170Z",
+  "generated_at": "2026-12-11T21:32:49.625Z",
   "changes": [
+    {
+      "id": "2026-12-11T21:32:49.625Z|ufc-335-2026-12-12-fight-card|bout_weight_changed|1",
+      "at": "2026-12-11T21:32:49.625Z",
+      "type": "bout_weight_changed",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "Quentin Pasley vs Junior Tafa weight/class changed.",
+      "details": {
+        "from": "Light Heavyweight Bout",
+        "to": "Catchweight Bout"
+      }
+    },
     {
       "id": "2026-12-09T23:25:07.170Z|ufc-fight-night-2027-02-13-fight-card|bout_added|1",
       "at": "2026-12-09T23:25:07.170Z",
@@ -4665,20 +4679,6 @@
       "details": {
         "from": "Poids coq féminins",
         "to": "Women's Bantamweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-07-fight-card|bout_weight_changed|32",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Bonfim vs Brady",
-      "event_date": "2026-11-07",
-      "summary": "Jonny Parsons vs José Souza weight/class changed.",
-      "details": {
-        "from": "Poids mi-moyens",
-        "to": "Welterweight Bout"
       }
     }
   ]
