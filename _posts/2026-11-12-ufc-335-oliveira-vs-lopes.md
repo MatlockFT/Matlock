@@ -31,12 +31,14 @@ members_only: false
 created_at: "2026-11-12T23:07:52Z"
 published_at: "2026-12-07T21:17:01Z"
 permalink: /2026/11/12/ufc-335-oliveira-vs-lopes.html
-last_modified_at: "2026-12-09T00:25:00.184Z"
+last_modified_at: "2026-12-11T21:24:22.480Z"
 ---
 
 UFC 335: Oliveira vs. Lopes takes place Saturday, December 12, 2026, at T-Mobile Arena in Las Vegas. The main card begins at 9 p.m. ET on Paramount+.
 
 Charles Oliveira defends the BMF title against Diego Lopes in the lightweight main event. Alex Pereira meets Sergei Pavlovich in a five-round heavyweight co-main event. Brandon Moreno faces Charles Johnson at flyweight, and Quentin Pasley makes his UFC debut against Junior Tafa at light heavyweight.
+
+<div class="article-video-embed"><iframe src="https://www.youtube.com/embed/ZVNRZsR-l0o" title="UFC 335 | PREDCTION & BREAKDOWN" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
 ## Charles Oliveira vs. Diego Lopes
 
