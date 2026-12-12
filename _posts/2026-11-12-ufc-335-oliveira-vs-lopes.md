@@ -31,7 +31,7 @@ members_only: false
 created_at: "2026-11-12T23:07:52Z"
 published_at: "2026-12-07T21:17:01Z"
 permalink: /2026/11/12/ufc-335-oliveira-vs-lopes.html
-last_modified_at: "2026-12-11T21:24:22.480Z"
+last_modified_at: "2026-12-12T22:33:31.057Z"
 ---
 
 UFC 335: Oliveira vs. Lopes takes place Saturday, December 12, 2026, at T-Mobile Arena in Las Vegas. The main card begins at 9 p.m. ET on Paramount+.
@@ -446,6 +446,6 @@ I favor Conceição's Muay Thai here, especially if he can back Rojas up against
 
 I'll take Conceição to win inside the distance, but I don't have a strong preference between a knockout and a submission. This is one of my lower-confidence picks on the card.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Roque%20Concei%C3%A7%C3%A3o%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%202%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Roque%20Concei%C3%A7%C3%A3o%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%202%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Winner%20-%20Unanimous%20DEC%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Roque Conceição</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 2</span></div></div></aside>
 </section>
