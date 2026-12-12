@@ -30,7 +30,7 @@ The [Global Fight League](https://www.mmagfl.com/) is scheduled to make its debu
 
 GFL was originally supposed to launch in 2025 with a roster that included several former UFC champions, but its planned events were canceled. The December debut looks considerably different. Much of the card consists of fighters from the regional circuit, and there are three undefeated fighters on Miami's roster and one on Buenos Aires' roster.
 
-GFL's original 2025 plans included heavyweight and light heavyweight teams' roster slots. The revised format caps the men's divisions at 185 pounds and introduces unusual limits such as 160 and 150 pounds, alongside a 110-pound women's division. The current card contains two 155-pound fights following the revisions to the original lineup.
+GFL's original 2025 format included heavyweight and light heavyweight divisions. The revised format caps the men's divisions at 185 pounds and introduces unusual limits such as 160 and 150 pounds, alongside a 110-pound women's division. The current card contains two 155-pound fights following the revisions to the original lineup.
 
 The first three fights will be available free on GFL's social channels at 7 p.m. ET (9 p.m. local time), with the remaining seven airing on [pay-per-view](https://www.mmagfl.com/watch) at 8 p.m. ET (10 p.m. local time) for $14.95 in the United States. The local ticket listing separately advertises fights beginning at 8 p.m. local time, before the team competition.
 
@@ -184,7 +184,7 @@ Both fighters are willing to pursue submissions, so the important question is wh
 
 [Nicolás Rodríguez](https://www.sherdog.com/fighter/Nicolas-Rodriguez-384227) has won six of his nine fights by decision, and all three of his losses have gone to the judges. Jeremy de la Mata accounts for two of those defeats. Rodríguez bounced back from their second meeting with wins over Nazareno Pirchio and Ezequiel Corvella, the latter at XFC Young Guns 14 in August for the XFC Latam flyweight title. He's been competing at 125 pounds regularly and has fought in FFC and the Argentine regional scene. The Corvella win is informative: Corvella already had nine wins, six by submission, and Rodríguez beat him over three rounds. One of Rodríguez's two TKO wins was an ankle injury stoppage.
 
-[Corvan Allen](https://www.sherdog.com/fighter/Corvan-Allen-195519) is 33 and has been competing professionally since 2015. He has won seven of his nine victories by decision, but unlike Rodríguez, he has been finished in all three of his losses. He was stopped by Royce Butler in February 2025 before winning three consecutive unanimous decisions against Jose Alejandro Avalos, Chance Ikei and Alvin Welch. His experience includes LFA and Cage Warriors. Most importantly, Allen took the [559 Fights flyweight title](https://www.sherdog.com/events/559-Fights-120-559-Fights-107155) from Chance Ikei in January. [Ikei](https://www.sherdog.com/fighter/Chance-Ikei-363545) was 6–0 before that fight, and has since beaten Enrique Pacheco and Agapito Orozco in LFA to improve to 8–1. Allen remains the only fighter to beat him. Allen's two submission defeats came in 2021–22; he has since gone 8–1, with the sole loss a third-round TKO to Butler.
+[Corvan Allen](https://www.sherdog.com/fighter/Corvan-Allen-195519) is 33 and has been competing professionally since 2015. He has won seven of his nine victories by decision, but unlike Rodríguez, he has been finished in all three of his losses. He was stopped by Royce Butler in February 2025 before winning three consecutive unanimous decisions against Jose Alejandro Avalos, Chance Ikei and Alvin Welch. His experience includes LFA and Cage Warriors. Most importantly, Allen won the [559 Fights flyweight title](https://www.sherdog.com/events/559-Fights-120-559-Fights-107155) by beating Chance Ikei in January. [Ikei](https://www.sherdog.com/fighter/Chance-Ikei-363545) was 6–0 before that fight, and has since beaten Enrique Pacheco and Agapito Orozco in LFA to improve to 8–1. Allen remains the only fighter to beat him. Allen's two submission defeats came in 2021–22; he has since gone 8–1, with the sole loss a third-round TKO to Butler.
 
 I'm expecting this to go the distance. Their combined twenty-four documented fights have produced sixteen decisions, and neither has much of a record of finishing opponents with strikes. Rodríguez has never been finished and has beaten a capable submission threat in Corvella. XFC has [highlights of rounds two and three](https://www.youtube.com/watch?v=X1eAYMBDEXA) from that fight. Allen's Ikei win, however, is a stronger result against a prospect who has continued to succeed in LFA. His flyweight title also establishes that the scheduled weight isn't entirely new to him, despite his history in heavier divisions. I give Allen a slight edge by decision. Rodríguez is still a reasonable upset pick.
 
@@ -240,7 +240,7 @@ The common opponent is interesting, but both women beating Artaza doesn't necess
 
 **Final prediction: Miami Monsters 31, Buenos Aires Gauchos 9.**
 
-I favor Miami in nine individual fights, but I don't expect this to be as lopsided as that number might suggest. Neal is the clearest favorite. Cook–Martinez, Allen–Rodríguez and Mara–Artaza are all close enough to go either way, and both of the unbeaten lightweights have yet to prove themselves against high-level opposition. I'm considerably more confident in Miami winning the team contest than I am in the projected nine individual wins.
+I favor Miami in nine individual fights, but I don't expect this to be as lopsided as that number might suggest. Neal is the clearest favorite. Cook–Martinez, Allen–Rodríguez and Mara–Artaza are all close enough to go either way, and the undefeated fighters near lightweight have yet to prove themselves against high-level opposition. I'm considerably more confident in Miami winning the team contest than I am in the projected nine individual wins.
 
 ### How Buenos Aires can win
 
@@ -249,7 +249,7 @@ I favor Miami in nine individual fights, but I don't expect this to be as lopsid
 | My individual winner and method picks | 9 | 31 |
 | Same winners, every fight goes to a decision | 12 | 28 |
 | Rodríguez and Artaza win by decision instead | 13 | 27 |
-| Rodríguez wins a decision, Artaza and Pareja get finishes, and two other projected Miami decision winners lose decisions | 21 | 19 |
+| Rodríguez, Ríos and Ponce win decisions; Artaza and Pareja win by finish | 21 | 19 |
 
 The last scenario illustrates the scale of the comeback Buenos Aires needs against my particular set of predictions: five other winners change, and two of the Gauchos' wins come by finish. A decision changing sides swings the team margin by four points; a predicted decision win changing into a finish for the opponent swings it by six. Even turning one of the projected Miami stoppages into a Buenos Aires decision loss is worth two points in the overall margin.
 
