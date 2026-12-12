@@ -23,7 +23,8 @@ editorial_notes: >-
   and conflicting fighter records. Expanded technical evidence from published
   fight reports; corrected Gonzales takedown-stat interpretation and revised
   Lampros's method. Verified the team score and scenarios. No independent
-  full-fight footage review claimed.
+  full-fight footage review claimed. Reordered December 11 to lead with a
+  short opening and the fight breakdowns; scoring and event notes follow.
 created_at: 2026-11-13
 published_at: "2026-12-12T03:45:09.101Z"
 last_modified_at: "2026-12-12T03:45:09.101Z"
@@ -32,41 +33,10 @@ image: ""
 members_only: false
 ---
 
-The [Global Fight League](https://www.mmagfl.com/) is scheduled to make its debut Friday, December 18, at Microestadio Antonio Rotili in Lanús, Buenos Aires, Argentina. The opening event pits the Buenos Aires Gauchos against the Miami Monsters in ten fights, with former Bellator competitors Grant Neal and Justin Gonzales among the more familiar names on the card.
 
-GFL was originally supposed to launch with two shows on May 24 and 25, 2025, and a roster that included several former UFC champions. Both shows were canceled. [MMA Fighting](https://www.mmafighting.com/gfl/518374/gfl-announces-new-signings-for-december-relaunch-in-argentina) reported in October that former UFC title challenger Marlon Moraes had joined Miami's roster but wasn't expected to fight on the December card. The December debut looks considerably different. Much of the card consists of fighters from the regional circuit, and there are three undefeated fighters on Miami's roster and one on Buenos Aires' roster.
+After two canceled launch events in 2025, the [Global Fight League](https://www.mmagfl.com/) is finally set to make its debut on December 18 in Lanús, Buenos Aires, Argentina. The Buenos Aires Gauchos will host the Miami Monsters in a ten-fight team competition featuring former Bellator fighters Grant Neal and Justin Gonzales alongside some interesting undefeated prospects.
 
-The [November 9 lineup](https://www.mmafighting.com/gfl/520221/gfl-reveals-first-official-fight-card-for-dec-18) also revealed changes to GFL's weight classes. Heavyweight and light heavyweight were removed, welterweight moved to 165 pounds, and 160- and 150-pound divisions were introduced. Women's bantamweight was removed and strawweight moved to 110 pounds. I'm using the advertised weight limits below rather than assuming all these bouts are administered under standard divisional limits.
-
-The first three fights will be available free on GFL's social channels at 7 p.m. ET (9 p.m. local time), with the remaining seven airing on [pay-per-view](https://www.mmagfl.com/watch) at 8 p.m. ET (10 p.m. local time) for $14.95 in the United States. The local ticket listing separately advertises fights beginning at 8 p.m. local time, before the team competition.
-
-## How the GFL works
-
-The GFL is doing something a little different with this event. In its December 10 scoring announcement, GFL confirmed there is no designated main event or co-main event among the ten team bouts. Each contributes equally, even though the first three are free and the last seven are on PPV. A completed fight with an ordinary win, loss or draw distributes four points.
-
-| Result | Winner | Loser |
-| --- | ---: | ---: |
-| KO/TKO or submission | 4 | 0 |
-| Decision | 3 | 1 |
-| Draw | 2 | 2 |
-
-There are 40 points available across ten completed fights. A team can win fewer fights and still win the event: four finishes and six decision losses would give that team 22 points, compared with 18 for the team that won six fights by decision. Three wins aren't enough to take the team result outright: even three finishes and seven decision losses only yield 19 points. Seven wins guarantee at least 21 points if there are no draws or nonstandard results.
-
-The interesting part is what this could mean in the third round. A fighter whose team needs a four-point win might have a reason to pursue a finish even after winning the first two rounds. A fighter who's behind could preserve a team point by going the distance, but landing a finish would turn a projected 1–3 result into 4–0. The coaches' priorities may change depending on the score as the night progresses.
-
-In a November 21 [public response](https://x.com/mmagfl/status/2123890026690056660), GFL described the 2026–27 competition as an eight-team knockout tournament in which the winning team advances. It said ties would be broken first by the number of finishes and then by finish duration, although it hasn't specified exactly how multiple finish times are compared. The eight-team tournament is also confirmed in the promotion's November 2 [franchise announcement](https://www.mmagfl.com/news). Its first regular season and playoffs are planned for 2028. The promotion hasn't clearly published a no-contest, disqualification or canceled-bout scoring procedure, so the predictions below assume all ten fights produce a result.
-
-## Changes to the fight card
-
-The [original lineup](https://www.mmafighting.com/gfl/520221/gfl-reveals-first-official-fight-card-for-dec-18) was announced November 9. The updated poster reported by [FightBook MMA](https://www.fightbookmma.com/gfl-showdown-argentina-buenos-aires-gauchos-miami-monsters-december-18/) on December 8 includes three changes to matchups or contracted weights:
-
-- **Matías Ponce vs. Omar Morales (165 lb)** is now Matías Ponce vs. Justin Gonzales (150 lb). GFL announced Gonzales as the opponent on December 5. Ponce has a different stylistic assignment against a more recently active veteran, at a weight fifteen pounds lower than originally listed.
-- **Lionel Abojer vs. Dustin Lampros (145 lb)** is now Mariano Pupi vs. Dustin Lampros (145 lb). Abojer's nine submission wins made him an interesting opponent for Lampros; Pupi has a more varied record but has lost three of his last five.
-- **Eduardo Cajal vs. Jacob Diaz** has moved from 150 to 155 pounds, with both fighters remaining on the card.
-
-The [ticketing page](https://www.passline.com/eventos/global-fight-league-buenos-aires-gauchos-v-miami-monsters) still lists Morales and Abojer, although it has Cajal vs. Diaz at 155 pounds. I've prioritized the newer promotional lineup. I haven't found an official explanation for the withdrawals or the change in weight. As of December 11, I haven't found any subsequent confirmed change to the ten bouts on the December 8 poster. The full running order and the three fights scheduled for the free broadcast haven't been confirmed in the sources reviewed. The fights below are arranged by contracted weight, not billing.
-
-A note on records: the GFL poster lists Ponce at 11-5, Juárez at 5-2, Diaz at 6-2 and Mara at 7-4. Documented bout results support 12-5 (1 NC) for Ponce, 6-2 for Juárez, 6-2 (1 NC) for Diaz and 7-4-1 for Mara. The comparison graphics use the documented histories rather than simply copying the poster. MMA Fighting's October 29 roster report also gives Ponce and Juárez the higher records. Other event databases disagree on several totals, including Macias and Gomez. Macias's own promotion still lists him at 6-0 in its December rankings, and FightMatrix's December 6 atomweight rankings corroborate Gomez at 6-2. Cajal has a disqualification win in addition to the eight wins broken down by method. Last-five records include no-contests where applicable. The following predictions are based on career records, opposition, activity, documented methods of victory and defeat, and matchup considerations rather than a comprehensive review of fight footage. Ages are calculated for fight night, and listed heights can differ across sources. Confidence refers to the winner, not the precise method. The finish rate in each graphic is the proportion of documented wins by KO/TKO or submission; it is not the probability of finishing this opponent. Disqualification wins are counted in the denominator, not as KO or submission wins.
+What interests me most about this event is that winning the most fights doesn't necessarily win you the night. A finish is worth more than a decision, and even a fighter who loses on the scorecards can contribute a point to their team. Let's get into the fights.
 
 ## Dante Romero vs. Grant Neal
 
@@ -228,6 +198,22 @@ Both women beat Artaza by unanimous decision in 2025, but that doesn't establish
 
 **Prediction: Melissa Gomez — Decision | Gauchos 1–3 Monsters** · Winner confidence: Moderate
 
+## How the GFL works
+
+There is no designated main event or co-main event. Each of the ten fights contributes four points in total to the team competition, distributed as follows:
+
+| Result | Winner | Loser |
+| --- | ---: | ---: |
+| KO/TKO or submission | 4 | 0 |
+| Decision | 3 | 1 |
+| Draw | 2 | 2 |
+
+There are 40 points available across ten completed fights. A team can win fewer fights and still win the event: four finishes and six decision losses would give that team 22 points, compared with 18 for the team that won six fights by decision. Three wins aren't enough to take the team result outright: even three finishes and seven decision losses only yield 19 points. Seven wins guarantee at least 21 points if there are no draws or nonstandard results.
+
+The interesting part is what this could mean in the third round. A fighter whose team needs a four-point win might have a reason to pursue a finish even after winning the first two rounds. A fighter who's behind could preserve a team point by going the distance, but landing a finish would turn a projected 1–3 result into 4–0. The coaches' priorities may change depending on the score as the night progresses.
+
+In a November 21 [public response](https://x.com/mmagfl/status/2123890026690056660), GFL described the 2026–27 competition as an eight-team knockout tournament in which the winning team advances. It said ties would be broken first by the number of finishes and then by finish duration, although it hasn't specified exactly how multiple finish times are compared. The eight-team tournament is also confirmed in the promotion's November 2 [franchise announcement](https://www.mmagfl.com/news). Its first regular season and playoffs are planned for 2028. The promotion hasn't clearly published a no-contest, disqualification or canceled-bout scoring procedure, so the predictions below assume all ten fights produce a result.
+
 ## Team predictions
 
 | Fight | Pick | Confidence | Buenos Aires | Miami |
@@ -269,6 +255,14 @@ These are mathematical ranges, assuming all ten bouts end in a win or loss. Four
 Against my exact picks, Buenos Aires needs to make up an initial twenty-point margin. A decision changing sides swings that margin by four points; a predicted decision win turning into a finish for the other team swings it by six. Even turning a projected Miami stoppage into a Buenos Aires decision loss takes two points off the margin.
 
 Rodríguez and Artaza are obvious upset possibilities, with Pareja's submission threat and Cajal's guillotine giving Buenos Aires other routes to four points. This is a set of individual picks rather than a calibrated forecast of the most probable final score.
+
+## Event notes
+
+The first three fights will be available free on GFL's social channels at 7 p.m. ET (9 p.m. local time), followed by the remaining seven on [pay-per-view](https://www.mmagfl.com/watch) at 8 p.m. ET for $14.95 in the United States.
+
+Since the [November 9 announcement](https://www.mmafighting.com/gfl/520221/gfl-reveals-first-official-fight-card-for-dec-18), Justin Gonzales has replaced Omar Morales against Matías Ponce (now at 150 pounds), Mariano Pupi has replaced Lionel Abojer against Dustin Lampros, and Eduardo Cajal vs. Jacob Diaz has moved from 150 to 155 pounds. The [December 8 lineup](https://www.fightbookmma.com/gfl-showdown-argentina-buenos-aires-gauchos-miami-monsters-december-18/) takes precedence over the older ticket listing. The fight order above is by weight; the official running order has not been confirmed.
+
+A note on records: the GFL poster lists Ponce at 11-5, Juárez at 5-2, Diaz at 6-2 and Mara at 7-4. Documented bout results support 12-5 (1 NC) for Ponce, 6-2 for Juárez, 6-2 (1 NC) for Diaz and 7-4-1 for Mara. The comparison graphics use the documented histories rather than simply copying the poster. MMA Fighting's October 29 roster report also gives Ponce and Juárez the higher records. Other event databases disagree on several totals, including Macias and Gomez. Macias's own promotion still lists him at 6-0 in its December rankings, and FightMatrix's December 6 atomweight rankings corroborate Gomez at 6-2. Cajal has a disqualification win in addition to the eight wins broken down by method. Last-five records include no-contests where applicable. The following predictions are based on career records, opposition, activity, documented methods of victory and defeat, and matchup considerations rather than a comprehensive review of fight footage. Ages are calculated for fight night, and listed heights can differ across sources. Confidence refers to the winner, not the precise method. The finish rate in each graphic is the proportion of documented wins by KO/TKO or submission; it is not the probability of finishing this opponent. Disqualification wins are counted in the denominator, not as KO or submission wins.
 
 ## Sources
 
