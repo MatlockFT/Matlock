@@ -3,6 +3,8 @@ layout: default
 title: "MMA Breakdowns, Fight Picks, News and Event Tools"
 description: "MMA Matlock combines original fight breakdowns with fight-card picks, upcoming event tools, MMA news, and MMA history."
 permalink: /
+homepage_lead_override: /2026/11/12/ufc-335-oliveira-vs-lopes.html
+homepage_lead_override_until: "2026-12-14T00:00:00-06:00"
 ads: true
 v3_text_masthead: true
 page_styles:
@@ -19,6 +21,22 @@ page_scripts:
     {% assign homepage_posts = homepage_posts | push: post %}
   {% endunless %}
 {% endfor %}
+
+{% comment %}Temporary editorial lead override. Keep the remaining stories in their original chronological order and restore automatic ordering at the first build after the cutoff.{% endcomment %}
+{% assign now_epoch = site.time | date: "%s" | plus: 0 %}
+{% assign override_until_epoch = page.homepage_lead_override_until | date: "%s" | plus: 0 %}
+{% if page.homepage_lead_override and now_epoch < override_until_epoch %}
+  {% assign selected_lead = homepage_posts | where: "url", page.homepage_lead_override | first %}
+  {% if selected_lead %}
+    {% assign reordered_posts = "" | split: "" | push: selected_lead %}
+    {% for post in homepage_posts %}
+      {% unless post.url == selected_lead.url %}
+        {% assign reordered_posts = reordered_posts | push: post %}
+      {% endunless %}
+    {% endfor %}
+    {% assign homepage_posts = reordered_posts %}
+  {% endif %}
+{% endif %}
 
 {% assign lead_post = homepage_posts.first %}
 {% assign side_posts = homepage_posts | slice: 1, 2 %}
