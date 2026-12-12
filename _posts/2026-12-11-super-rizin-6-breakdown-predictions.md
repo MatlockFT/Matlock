@@ -20,14 +20,13 @@ preserve_line_breaks: true
 hide_picks_summary: true
 members_only: false
 created_at: 2026-12-11
-last_modified_at: "2026-12-12T06:27:09.908Z"
+last_modified_at: "2026-12-12T20:23:13.754Z"
 published_at: "2026-12-12T06:21:29.411Z"
 permalink: /2026/12/11/super-rizin-6-breakdown-predictions.html
 image:
   path: "https://d1uzk9o9cg136f.cloudfront.net/f/16782696/rc/2026/12/03/bb16da8fdb9adde5b5345b836a0d8faec98f9196_xlarge.jpg"
   alt: "Official SUPER RIZIN.6 event artwork — December 31, 2026, Vantelin Dome Nagoya"
   position: center center
-  caption: "Artwork: RIZIN Fighting Federation"
 ---
 
 RIZIN will close out 2026 in Nagoya with three championship fights, the Japanese heavyweight Grand Prix final and Shinya Aoki's retirement fight. Razhabali Shaidulloev will defend his featherweight title against 20-year-old Kyoma Akimoto, while Mikuru Asakura will run it back with lightweight champion Luiz Gustavo more than seven years after their first encounter.
@@ -36,28 +35,6 @@ RIZIN will close out 2026 in Nagoya with three championship fights, the Japanese
 Scheduled start: 1 p.m. JST (December 30 at 10 p.m. CT / 11 p.m. ET). English-language broadcast on RIZIN.TV.
 
 [Seika Izawa](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9284) is expected to return, but her opponent has not been announced. The 17 confirmed matchups are below; the running order has yet to be announced.
-
-## My picks
-
-| Fight | Pick | Method |
-| --- | --- | --- |
-| Razhabali Shaidulloev vs. Kyoma Akimoto | Razhabali Shaidulloev | TKO — R2 |
-| Luiz Gustavo vs. Mikuru Asakura | Luiz Gustavo | KO/TKO — R2 |
-| Shinya Aoki vs. Taisei Sakuraba | Shinya Aoki | Submission — R1 |
-| Danny Sabatello vs. Yrysbek Tilenov | Yrysbek Tilenov | Decision |
-| Chihiro Suzuki vs. YA-MAN | Chihiro Suzuki | KO/TKO — R2 |
-| Saori Oshima vs. Natasha Kuziutina | Natasha Kuziutina | Decision |
-| Tsuyoshi Sudario vs. King Edokpolo | King Edokpolo | KO/TKO — R2 |
-| Kleber Koike Erbst vs. Hyuma Yasui | Kleber Koike Erbst | Submission — R2 |
-| Jose Torres vs. Enzo Massami Iamazato | Jose Torres | Decision |
-| Hiroya vs. Jo Hiramoto | Jo Hiramoto | Decision |
-| Hinotori vs. Tatsuki Shinotsuka | Hinotori | TKO — R1 |
-| Yutaro Muramoto vs. Erson Yamamoto | Yutaro Muramoto | Decision |
-| Daichi Tomizawa vs. Don't Mind Kawabata | Daichi Tomizawa | KO/TKO — R2 |
-| Alan Yamaniha vs. Arihito Yamamoto | Alan Yamaniha | Decision |
-| Souru Hamaguchi vs. Daisuke Kobayashi | Souru Hamaguchi | KO/TKO — R1 |
-| Masashi Inada vs. Kosuke Kindaichi | Kosuke Kindaichi | Decision |
-| Christian Akira Matsuo vs. Sora Kaneko | Sora Kaneko | Decision |
 
 ## [Razhabali Shaidulloev](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-4524) vs. [Kyoma Akimoto](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-4472)
 
@@ -80,7 +57,7 @@ Akimoto is just 20 years old and has won six straight since losing to Yuki Motoy
 Akimoto's run includes four stoppages in his last five fights, but his only loss came against a much more experienced grappler in Yuki Motoya. Shaidulloev can close the distance much faster than Koike and is a far greater threat with his strikes. I'd like to see Akimoto use his height advantage with straight punches and avoid letting Shaidulloev get his hands locked around his waist. Even if Akimoto defends the initial takedown, he still has to get clear of Shaidulloev in the clinch. Akimoto has a bright future, but I think he's getting this fight a little too early in his career.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Razhabali%20Shaidulloev%22%2C%22method%22%3A%22TKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
-<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Razhabali Shaidulloev</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 2</span></div></div></aside>
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Razhabali Shaidulloev</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
 ## [Luiz Gustavo](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-4143) vs. [Mikuru Asakura](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-4108)
@@ -98,7 +75,7 @@ Gustavo has a lot of power in his hooks, even when he's the one backing up. Agai
 Asakura was stopped in the first round by Ren Hiramoto and Shaidulloev, although he also beat Suzuki and Koike between those losses. He stopped Shinya Aoki with ground-and-pound in September, but Gustavo at lightweight is a much tougher striking matchup. Gustavo can be caught coming forward, but I favor him to hurt Asakura when they get into longer exchanges.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Luiz%20Gustavo%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
-<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Luiz Gustavo</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 2</span></div></div></aside>
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Luiz Gustavo</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
 ## [Shinya Aoki](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-1884) vs. [Taisei Sakuraba](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-4440)
@@ -116,7 +93,7 @@ Aoki has 32 submission wins, but 11 of his 13 losses have come by KO or TKO. Fou
 Taisei has a judo background and submitted Olympic gold medalist Masato Uchishiba with a kneebar in QUINTET before making his MMA debut. He stopped Yusuke Yachi in 26 seconds in his first MMA fight. He was then submitted by Daisuke Nakamura, submitted Sho Patrick Usami with a third-round kneebar and was stopped by Gustavo in March, suffering fractures to both sides of his jaw. I'd much rather see him keep this fight standing than try to match Aoki on the ground. If Aoki can get himself attached to Sakuraba, I think he'll find a submission.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Shinya%20Aoki%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%221%22%2C%22note%22%3A%22%22%7D">
-<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Shinya Aoki</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Submission</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 1</span></div></div></aside>
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Shinya Aoki</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Submission</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>1</span></div></div></aside>
 </section>
 
 ## [Danny Sabatello](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-2281) vs. [Yrysbek Tilenov](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9264)
@@ -152,7 +129,7 @@ Suzuki hasn't fought in MMA since May 2025, when a cut over his left eye brought
 YA-MAN could absolutely knock him out, but Suzuki has beaten far better MMA fighters and has more options if the striking exchanges aren't going his way. I'll side with Suzuki.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Chihiro%20Suzuki%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
-<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Chihiro Suzuki</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 2</span></div></div></aside>
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Chihiro Suzuki</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
 ## [Saori Oshima](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9265) vs. [Natasha Kuziutina](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-7672)
@@ -188,7 +165,7 @@ Edokpolo is about 6'8" and has nearly ten inches of reach on Sudario. He's a for
 I'd like to see Sudario close the distance and make Edokpolo carry some of his weight rather than stand at the end of his punches and knees. Ueda did try to take Edokpolo down from the clinch but couldn't get him to the mat. That doesn't necessarily mean he'll have an easy time defending Sudario's takedowns, but it's a good sign for a guy who is still relatively new to the sport. At striking range, I have a hard time picking against him.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22King%20Edokpolo%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
-<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>King Edokpolo</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 2</span></div></div></aside>
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>King Edokpolo</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
 ## [Kleber Koike Erbst](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-4327) vs. [Hyuma Yasui](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9267)
@@ -206,7 +183,7 @@ Yasui is a judoka who picked up a unanimous decision over Ryan Cafaro in October
 Yasui might be able to take Koike down and land some shots, but can he maintain his posture without having to continually defend submissions? Yasui's loss to Jinnosuke Kashimura is useful here. Kashimura threatened him with an omoplata and transitioned to other submissions when Yasui got on top. Yasui was able to survive, but he lost the decision. Koike is considerably more experienced in those positions. I'd much rather see Yasui keep this standing.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Kleber%20Koike%20Erbst%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
-<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Kleber Koike Erbst</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Submission</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 2</span></div></div></aside>
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Kleber Koike Erbst</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Submission</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
 ## [Jose Torres](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-2053) vs. [Enzo Massami Iamazato](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9268)
@@ -256,7 +233,7 @@ Hinotori wrestled for six years, placing second nationally at the under-20 level
 Hiroya didn't waste much time trying to strike with Shinotsuka in his MMA debut. He got him down and finished him with ground-and-pound. Shinotsuka subsequently beat Tomizawa, another striker, but hasn't demonstrated that he can fend off the wrestling of someone with Hinotori's background. I expect Hinotori to pursue the takedown early.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Hinotori%22%2C%22method%22%3A%22TKO%22%2C%22round%22%3A%221%22%2C%22note%22%3A%22%22%7D">
-<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Hinotori</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 1</span></div></div></aside>
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Hinotori</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>1</span></div></div></aside>
 </section>
 
 ## [Yutaro Muramoto](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9273) vs. [Erson Yamamoto](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9206)
@@ -288,7 +265,7 @@ Kawabata is an accomplished judoka making his professional MMA debut at 37. This
 I expect Kawabata to be dangerous once he gets a good grip on Tomizawa. Getting there without taking damage is going to be his biggest issue, and I don't know how well he's going to react to getting hit in his first MMA fight. I'll favor Tomizawa to keep him at striking range and eventually find a finish.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Daichi%20Tomizawa%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
-<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Daichi Tomizawa</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 2</span></div></div></aside>
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Daichi Tomizawa</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
 ## Special rules and Koshien
@@ -320,7 +297,7 @@ Yamaniha is 40 years old and has submitted Seigo Yamamoto twice, most recently w
 Hamaguchi has gone 3-0 this year, finishing Yuma Matsui, Haruto Sunada and 2024 Koshien winner Sanou Yokouchi in the first round. He comes from Kyokushin karate, judo and wrestling. Against Sunada, he switched to southpaw after his first takedown attempt was defended, threw him from the clinch and advanced to mount for the finish. He also holds a decision win over Arihito Yamamoto, who's fighting on this card. He knocked out Yokouchi in 81 seconds at DEEP's October 30 event. Five of his eight career wins have come inside the distance. Kobayashi has won all seven of his professional victories by decision. He was knocked out by Kaito Oda in February but bounced back with a decision over Mutsuki Miyajima in August. I favor Hamaguchi to produce the more damaging offense in the ten minutes they have to work with.
 
 <section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Souru%20Hamaguchi%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%221%22%2C%22note%22%3A%22%22%7D">
-<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Souru Hamaguchi</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 1</span></div></div></aside>
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Souru Hamaguchi</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>1</span></div></div></aside>
 </section>
 
 ### [Masashi Inada](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9280) vs. [Kosuke Kindaichi](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9281)
