@@ -8,18 +8,18 @@ html[data-theme] body[data-editorial-shell] .site-header .site-navigation {
   border-bottom-color: var(--theme-pine) !important;
 }
 
-.division-rankings .division-rankings__hero {
+.division-rankings[data-active-ranking-scope="global"] .division-rankings__hero {
   border-color: #35604c;
   border-top-color: #c34a62;
   background: radial-gradient(ellipse at 88% 100%, #2a6349, transparent 75%), #10271f;
 }
 
-.division-rankings .division-rankings__leader {
+.division-rankings[data-active-ranking-scope="global"] .division-rankings__leader {
   border-color: #3d6c55;
   background: linear-gradient(109deg, #162d23 19%, #234b39 66%, #33694d);
 }
 
-.division-rankings .division-rankings__preview { border-top-color: var(--theme-accent); }
+.division-rankings[data-active-ranking-scope="global"] .division-rankings__preview { border-top-color: var(--theme-accent); }
 
 .christmas-snow-canvas {
   position: fixed;
