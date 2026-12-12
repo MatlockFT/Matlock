@@ -26,15 +26,14 @@ editorial_notes: >-
   independent full-fight footage review claimed.
 created_at: 2026-11-13
 published_at: "2026-12-12T03:45:09.101Z"
-last_modified_at: "2026-12-12T03:45:09.101Z"
+last_modified_at: "2026-12-12T04:37:06.042Z"
 permalink: /2026/11/13/gfl-showdown-argentina-miami-vs-buenos-aires.html
 image:
   path: /assets/uploads/articles/2026/11/gfl-showdown-argentina-miami-vs-buenos-aires/gfl-showdown-argentina-banner.webp
-  alt: "GFL Showdown Argentina — Miami Monsters vs. Buenos Aires Gauchos (AI-generated artwork)"
+  alt: GFL Showdown Argentina — Miami Monsters vs. Buenos Aires Gauchos (AI-generated artwork)
   position: center center
 members_only: false
 ---
-
 
 After two canceled launch events in 2025, the Global Fight League is finally set to make its debut on December 18 in Lanús, Buenos Aires, Argentina. The Buenos Aires Gauchos will host the Miami Monsters in a ten-fight team competition featuring former Bellator fighters Grant Neal and Justin Gonzales alongside some interesting undefeated prospects.
 
@@ -233,15 +232,3 @@ A team could win just four fights and still take the event 22–18 if all four w
 ## Team outlook
 
 Neal is my most confident pick, but I wouldn't be surprised if some of the closer fights go the other way, particularly Martinez–Cook, Rodríguez–Allen and Artaza–Mara. Even if every fight goes to a decision, my picks would give Miami a 28–12 victory. I think the Monsters have the stronger team, but the Gauchos have several dangerous submission threats that could make things interesting.
-
-## Event notes
-
-The first three fights will be streamed free on GFL's social channels at 7 p.m. ET, followed by the remaining seven on pay-per-view at 8 p.m. ET ($14.95 in the United States).
-
-Justin Gonzales and Mariano Pupi have replaced Omar Morales and Lionel Abojer respectively. Ponce vs. Gonzales is now at 150 pounds, and Cajal vs. Diaz has moved to 155. The fights above are listed by weight rather than official running order.
-
-*Fighter portraits are AI-generated illustrations based on GFL promotional imagery.*
-
-## Sources
-
-GFL announcements and promotional materials; MMA Fighting; FightBook MMA; Sherdog; FightMatrix; Combat Night; PFL; MMARising; and promotion fight reports and footage.
