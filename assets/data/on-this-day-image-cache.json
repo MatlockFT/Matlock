@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-12T02:49:42.150Z",
+  "updatedAt": "2026-12-12T04:14:20.301Z",
   "entries": {
     "ufc:2018-09-08:ufc-228-woodley-vs-till": {
       "strategyVersion": 7,
@@ -15785,12 +15785,23 @@
     "ufc:2009-12-12:ufc-107-penn-vs-sanchez": {
       "strategyVersion": 6,
       "status": "pageimage-kept",
-      "sourceType": "wikipedia-pageimage",
-      "checkedAt": "2026-09-09T08:35:33.973Z",
+      "sourceType": "tapology-event-poster",
+      "checkedAt": "2026-12-12T04:13:06.316Z",
       "wikipediaTitle": "UFC 107",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Ufc107poster2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-      "imageAlt": "UFC 107: Penn vs. Sanchez event image",
-      "imageCredit": "Wikipedia"
+      "imageUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2009-12-12-ufc-107-penn-vs-sanchez-da83440b84d2efaa.jpg",
+      "imageAlt": "UFC 107: Penn vs. Sanchez event poster",
+      "imageCredit": "Tapology",
+      "imageStatus": "resolved",
+      "imageSourceUrl": "https://www.tapology.com/fightcenter/events/ufc-107-penn-vs-sanchez",
+      "imageSourceType": "tapology-event-poster",
+      "imageConfidence": 1,
+      "imageSubjectType": "event",
+      "imageMatchReason": "The Tapology event page matched the archive title and exact date; its event-bound poster bytes were dimension-checked, SHA-256 pinned, and mirrored to the immutable poster cache.",
+      "artworkType": "poster",
+      "tapologyPageUrl": "https://www.tapology.com/fightcenter/events/ufc-107-penn-vs-sanchez",
+      "tapologyBinding": "direct-event-page",
+      "posterSha256": "da83440b84d2efaada5b8f84a241a54307c226141a3eefa75769a990565e5e4c",
+      "posterRegistryKey": "2009-12-12::ufc 107 penn vs sanchez"
     },
     "ufc:2014-06-07:ufc-fight-night-henderson-vs-khabilov": {
       "strategyVersion": 6,
@@ -15805,17 +15816,27 @@
     "ufc:2015-12-12:ufc-194-aldo-vs-mcgregor": {
       "strategyVersion": 6,
       "status": "poster-candidate",
-      "sourceType": "wikipedia-page-artwork",
-      "artworkType": "event-photo",
-      "checkedAt": "2026-09-09T08:35:33.973Z",
+      "sourceType": "tapology-event-poster",
+      "artworkType": "poster",
+      "checkedAt": "2026-12-12T04:13:33.683Z",
       "wikipediaTitle": "UFC 194",
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Jos%C3%A9_Aldo_vs._Conor_McGregor%2C_UFC_189_World_Tour_London.jpg/1280px-Jos%C3%A9_Aldo_vs._Conor_McGregor%2C_UFC_189_World_Tour_London.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageAlt": "UFC 194: Aldo vs. McGregor event image",
-      "imageCredit": "Wikipedia",
+      "imageUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2015-12-12-ufc-194-aldo-vs-mcgregor-9b676ed9ef9d37e5.jpg",
+      "imageAlt": "UFC 194: Aldo vs. McGregor event poster",
+      "imageCredit": "Tapology",
       "imageFileTitle": "File:José Aldo vs. Conor McGregor, UFC 189 World Tour London.jpg",
       "width": 5780,
       "height": 3850,
-      "score": 107
+      "score": 107,
+      "imageStatus": "resolved",
+      "imageSourceUrl": "https://www.tapology.com/fightcenter/events/34444-ufc-195-aldo-vs-mcgregor",
+      "imageSourceType": "tapology-event-poster",
+      "imageConfidence": 1,
+      "imageSubjectType": "event",
+      "imageMatchReason": "The Tapology event page matched the archive title and exact date; its event-bound poster bytes were dimension-checked, SHA-256 pinned, and mirrored to the immutable poster cache.",
+      "tapologyPageUrl": "https://www.tapology.com/fightcenter/events/34444-ufc-195-aldo-vs-mcgregor",
+      "tapologyBinding": "direct-event-page",
+      "posterSha256": "9b676ed9ef9d37e59604307accc20aa73aa34e1fc8c02f73e3c06439f8b41e8b",
+      "posterRegistryKey": "2015-12-12::ufc 194 aldo vs mcgregor"
     },
     "ufc:2020-12-12:ufc-256-figueiredo-vs-moreno": {
       "strategyVersion": 6,

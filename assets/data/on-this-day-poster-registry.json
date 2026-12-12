@@ -3850,7 +3850,7 @@
       "credit": "Tapology",
       "confidence": 0.99,
       "alt": "Bellator 99 event poster",
-      "verifiedAt": "2026-12-12T02:50:52.054Z",
+      "verifiedAt": "2026-12-12T04:15:23.440Z",
       "manualVisualVerified": true
     },
     "2013-09-14::wsof5 arlovski vs kyle": {
@@ -3864,7 +3864,7 @@
       "credit": "Tapology",
       "confidence": 0.99,
       "alt": "WSOF5: Arlovski vs. Kyle event poster",
-      "verifiedAt": "2026-12-12T02:50:52.054Z",
+      "verifiedAt": "2026-12-12T04:15:23.440Z",
       "manualVisualVerified": true
     },
     "2013-09-21::ufc 165 jones vs gustafsson": {
@@ -4086,7 +4086,7 @@
       "credit": "Tapology",
       "confidence": 0.99,
       "alt": "WSOF13: Moraes vs. Bollinger event poster",
-      "verifiedAt": "2026-12-12T02:50:52.054Z",
+      "verifiedAt": "2026-12-12T04:15:23.440Z",
       "manualVisualVerified": true
     },
     "2014-09-20::ufc fight night hunt vs nelson": {
@@ -13170,9 +13170,63 @@
       "discovery": "tapology-search-unique-title-date",
       "transport": "tapology-via-public-reader-v1",
       "verifiedAt": "2026-12-11T04:26:56.338Z"
+    },
+    "2009-12-12::ufc 107 penn vs sanchez": {
+      "key": "2009-12-12::ufc 107 penn vs sanchez",
+      "status": "verified",
+      "sourceType": "tapology-event-poster",
+      "date": "2009-12-12",
+      "title": "UFC 107: Penn vs. Sanchez",
+      "eventTitle": "UFC 107: Penn vs. Sanchez",
+      "eventDate": "2009-12-12",
+      "dateMatch": "exact",
+      "eventUrl": "https://www.tapology.com/fightcenter/events/ufc-107-penn-vs-sanchez",
+      "sourceUrl": "https://www.tapology.com/fightcenter/events/ufc-107-penn-vs-sanchez",
+      "originPosterUrl": "https://images.tapology.com/poster_images/68/profile/UFC_107_Penn_vs_Sanchez_Poster.jpg?1301953634",
+      "posterUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2009-12-12-ufc-107-penn-vs-sanchez-da83440b84d2efaa.jpg",
+      "sha256": "da83440b84d2efaada5b8f84a241a54307c226141a3eefa75769a990565e5e4c",
+      "width": 338,
+      "height": 486,
+      "bytes": 110359,
+      "format": "jpeg",
+      "alt": "UFC 107: Penn vs. Sanchez event poster",
+      "credit": "Tapology",
+      "confidence": 1,
+      "titleScore": 100,
+      "eventIdBound": false,
+      "discovery": "tapology-search-unique-title-date",
+      "transport": "tapology-via-public-reader-v1",
+      "verifiedAt": "2026-12-12T04:13:06.316Z"
+    },
+    "2015-12-12::ufc 194 aldo vs mcgregor": {
+      "key": "2015-12-12::ufc 194 aldo vs mcgregor",
+      "status": "verified",
+      "sourceType": "tapology-event-poster",
+      "date": "2015-12-12",
+      "title": "UFC 194: Aldo vs. McGregor",
+      "eventTitle": "UFC 194: Aldo vs. McGregor",
+      "eventDate": "2015-12-12",
+      "dateMatch": "exact",
+      "eventUrl": "https://www.tapology.com/fightcenter/events/34444-ufc-195-aldo-vs-mcgregor",
+      "sourceUrl": "https://www.tapology.com/fightcenter/events/34444-ufc-195-aldo-vs-mcgregor",
+      "originPosterUrl": "https://images.tapology.com/poster_images/34444/profile/UFC_194_Aldo_vs._McGregor_Poster.jpg?1444962601",
+      "posterUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2015-12-12-ufc-194-aldo-vs-mcgregor-9b676ed9ef9d37e5.jpg",
+      "sha256": "9b676ed9ef9d37e59604307accc20aa73aa34e1fc8c02f73e3c06439f8b41e8b",
+      "width": 338,
+      "height": 452,
+      "bytes": 37644,
+      "format": "jpeg",
+      "alt": "UFC 194: Aldo vs. McGregor event poster",
+      "credit": "Tapology",
+      "confidence": 1,
+      "titleScore": 100,
+      "eventIdBound": true,
+      "discovery": "tapology-search-unique-title-date",
+      "transport": "tapology-via-public-reader-v1",
+      "verifiedAt": "2026-12-12T04:13:33.683Z"
     }
   },
-  "updatedAt": "2026-12-12T02:50:52.283Z",
+  "updatedAt": "2026-12-12T04:15:23.636Z",
   "policy": "One event-poster registry. Restore verified assignments first; new unresolved events resolve in source priority order: Tapology, Wikipedia/Wikimedia, official/archive/manual fallback.",
   "tapologyPolicy": "Exact Tapology title and date; unique search result; event-bound poster path; image bytes dimension-checked and SHA-256 pinned; verified bytes mirrored to otd-poster-cache; failures preserve last known-good records."
 }
