@@ -72,7 +72,7 @@ What interests me most about this event is that winning the most fights doesn't 
 
 According to [Sherdog's report](https://www.sherdog.com/news/news/Bellator-300-Nurmagomedov-vs-Primus-PlaybyPlay-Results-Round-Scoring-191316/amp), Neal mixed counter right hands with clinch work and takedowns against Cotton, repeatedly bringing him back to the mat in the third round. Romero's best chance is to keep this standing, but I expect Neal's wrestling to be the difference. Romero has never been submitted in seventeen professional fights, and half of Neal's wins have come by decision. Neal is my most confident pick on the card.
 
-**Prediction: Grant Neal — Decision | Gauchos 1–3 Monsters** · Winner confidence: High
+**Prediction: Grant Neal — Decision** (1–3 Gauchos–Monsters) · Confidence: High
 
 ## Franco Ríos vs. Ethan Burmingham
 
@@ -88,7 +88,7 @@ According to [Sherdog's report](https://www.sherdog.com/news/news/Bellator-300-N
 
 Ríos has shown he can finish fights late, but Burmingham has already beaten a more accomplished grappler over three rounds. If Ríos can get through the opening round, I think he can make this competitive. I'm siding with Burmingham in a matchup between two interesting undefeated prospects.
 
-**Prediction: Ethan Burmingham — Decision | Gauchos 1–3 Monsters** · Winner confidence: Moderate
+**Prediction: Ethan Burmingham — Decision** (1–3 Gauchos–Monsters) · Confidence: Moderate
 
 ## Thomas Juárez vs. David Macias
 
@@ -104,7 +104,7 @@ Ríos has shown he can finish fights late, but Burmingham has already beaten a m
 
 Juárez is dangerous in grappling exchanges, but he has also been caught in submissions. Macias has eight years on Juárez and has shown that he can win fights that go the distance. I think he'll have opportunities to catch Juárez on the ground, particularly if Juárez can't get an early finish.
 
-**Prediction: David Macias — Submission | Gauchos 0–4 Monsters** · Winner confidence: Moderate
+**Prediction: David Macias — Submission** (0–4 Gauchos–Monsters) · Confidence: Moderate
 
 ## Eduardo Cajal vs. Jacob Diaz
 
@@ -120,7 +120,7 @@ Juárez is dangerous in grappling exchanges, but he has also been caught in subm
 
 Diaz is five inches taller than Cajal, and the change from 150 to 155 pounds gives him more room to make weight. Cajal's guillotine is something to watch for given that both of Diaz's losses came by choke. Still, Diaz has been much more active and I favor him to stop Cajal with strikes.
 
-**Prediction: Jacob Diaz — TKO | Gauchos 0–4 Monsters** · Winner confidence: Moderate
+**Prediction: Jacob Diaz — TKO** (0–4 Gauchos–Monsters) · Confidence: Moderate
 
 ## Matías Ponce vs. Justin Gonzales
 
@@ -136,7 +136,7 @@ Diaz is five inches taller than Cajal, and the change from 150 to 155 pounds giv
 
 Gonzales replaces Omar Morales, who hasn't competed since March 2023, and the fight has moved from 165 to 150 pounds. Ponce is now facing a much more recently active veteran with a strong wrestling background. Gonzales has been caught coming forward against Braga and Loughnane, and Ponce is dangerous enough to capitalize on that. I still favor Gonzales to win rounds with his wrestling, though a finish is possible given Ponce's history.
 
-**Prediction: Justin Gonzales — Decision | Gauchos 1–3 Monsters** · Winner confidence: Moderate
+**Prediction: Justin Gonzales — Decision** (1–3 Gauchos–Monsters) · Confidence: Moderate
 
 ## Mariano Pupi vs. Dustin Lampros
 
@@ -152,7 +152,7 @@ Gonzales replaces Omar Morales, who hasn't competed since March 2023, and the fi
 
 Lampros usually competes at bantamweight, and Pupi has three inches of height on him. I think the way Lampros fought against Penafiel could work well here: slow Pupi down with kicks and mix in takedowns. I'm taking Lampros by decision.
 
-**Prediction: Dustin Lampros — Decision | Gauchos 1–3 Monsters** · Winner confidence: Moderate
+**Prediction: Dustin Lampros — Decision** (1–3 Gauchos–Monsters) · Confidence: Moderate
 
 ## Ryan Martinez vs. Kody Cook
 
@@ -168,7 +168,7 @@ Lampros usually competes at bantamweight, and Pupi has three inches of height on
 
 This is one of the tougher picks on the card. Cook poses a substantial grappling threat, but Martinez can attack submissions from different positions and has more experience going the distance as a professional. I'm narrowly siding with Martinez by decision, though Cook could easily make me regret that pick.
 
-**Prediction: Ryan Martinez — Decision | Gauchos 3–1 Monsters** · Winner confidence: Low
+**Prediction: Ryan Martinez — Decision** (3–1 Gauchos–Monsters) · Confidence: Low
 
 ## Nicolás Rodríguez vs. Corvan Allen
 
@@ -184,7 +184,7 @@ This is one of the tougher picks on the card. Cook poses a substantial grappling
 
 Sixteen of their combined twenty-four professional fights have gone the distance. Rodríguez is durable and has done well against submission threats, but Allen's win over Ikei is probably the best result on either fighter's record. I'm giving Allen a slight edge by decision.
 
-**Prediction: Corvan Allen — Decision | Gauchos 1–3 Monsters** · Winner confidence: Low
+**Prediction: Corvan Allen — Decision** (1–3 Gauchos–Monsters) · Confidence: Low
 
 ## Nicole Artaza vs. Pamela Mara
 
@@ -200,7 +200,7 @@ Sixteen of their combined twenty-four professional fights have gone the distance
 
 Artaza's early submission threat is what makes this interesting, especially with four points available for a finish. If Mara can get through the first round, I favor her experience and ability to win rounds. Both have been inactive for more than a year, though, and I'm not particularly confident in this pick.
 
-**Prediction: Pamela Mara — Decision | Gauchos 1–3 Monsters** · Winner confidence: Low
+**Prediction: Pamela Mara — Decision** (1–3 Gauchos–Monsters) · Confidence: Low
 
 ## Julia Pareja vs. Melissa Gomez
 
@@ -216,7 +216,7 @@ Artaza's early submission threat is what makes this interesting, especially with
 
 Gomez has fought more recently and should have the advantage at distance. Pareja's submission threat concerns me, particularly given that Gomez's only stoppage defeat came by submission against Ana Palacios. I think Gomez will be able to do enough on the feet to take a decision.
 
-**Prediction: Melissa Gomez — Decision | Gauchos 1–3 Monsters** · Winner confidence: Moderate
+**Prediction: Melissa Gomez — Decision** (1–3 Gauchos–Monsters) · Confidence: Moderate
 
 ## How the GFL works
 
