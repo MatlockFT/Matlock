@@ -28,7 +28,10 @@ created_at: 2026-11-13
 published_at: "2026-12-12T03:45:09.101Z"
 last_modified_at: "2026-12-12T03:45:09.101Z"
 permalink: /2026/11/13/gfl-showdown-argentina-miami-vs-buenos-aires.html
-image: ""
+image:
+  path: /assets/uploads/articles/2026/11/gfl-showdown-argentina-miami-vs-buenos-aires/gfl-showdown-argentina-banner.webp
+  alt: "GFL Showdown Argentina — Miami Monsters vs. Buenos Aires Gauchos (AI-generated artwork)"
+  position: center center
 members_only: false
 ---
 
