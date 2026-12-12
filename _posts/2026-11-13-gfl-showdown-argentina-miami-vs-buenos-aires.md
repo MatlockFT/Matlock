@@ -40,6 +40,24 @@ After two canceled launch events in 2025, the [Global Fight League](https://www.
 
 What interests me most about this event is that winning the most fights doesn't necessarily win you the night. A finish is worth more than a decision, and even a fighter who loses on the scorecards can contribute a point to their team.
 
+## My picks
+
+| Pick | Method | Buenos Aires | Miami |
+| --- | --- | ---: | ---: |
+| Grant Neal | Decision | 1 | 3 |
+| Ethan Burmingham | Decision | 1 | 3 |
+| David Macias | Submission | 0 | 4 |
+| Jacob Diaz | TKO | 0 | 4 |
+| Justin Gonzales | Decision | 1 | 3 |
+| Dustin Lampros | Decision | 1 | 3 |
+| Ryan Martinez | Decision | 3 | 1 |
+| Corvan Allen | Decision | 1 | 3 |
+| Pamela Mara | Decision | 1 | 3 |
+| Melissa Gomez | Decision | 1 | 3 |
+| **Projected score** | | **10** | **30** |
+
+**Team pick: Miami Monsters (30–10).**
+
 ## Dante Romero vs. Grant Neal
 
 **Middleweight — 185 lb**
@@ -212,23 +230,7 @@ Each of the ten fights contributes four points to the team competition. There is
 
 A team could win just four fights and still take the event 22–18 if all four wins come by finish and its six losses come by decision. With 40 points available, reaching 21 guarantees the win. In the event of a tie, GFL says it will look at the number of finishes, followed by finish duration. The winning team advances in the eight-team tournament.
 
-## Team predictions
-
-| Fight | Pick | Confidence | Buenos Aires | Miami |
-| --- | --- | --- | ---: | ---: |
-| Dante Romero vs. Grant Neal | Grant Neal — Decision | High | 1 | 3 |
-| Franco Ríos vs. Ethan Burmingham | Ethan Burmingham — Decision | Moderate | 1 | 3 |
-| Thomas Juárez vs. David Macias | David Macias — Submission | Moderate | 0 | 4 |
-| Eduardo Cajal vs. Jacob Diaz | Jacob Diaz — TKO | Moderate | 0 | 4 |
-| Matías Ponce vs. Justin Gonzales | Justin Gonzales — Decision | Moderate | 1 | 3 |
-| Mariano Pupi vs. Dustin Lampros | Dustin Lampros — Decision | Moderate | 1 | 3 |
-| Ryan Martinez vs. Kody Cook | Ryan Martinez — Decision | Low | 3 | 1 |
-| Nicolás Rodríguez vs. Corvan Allen | Corvan Allen — Decision | Low | 1 | 3 |
-| Nicole Artaza vs. Pamela Mara | Pamela Mara — Decision | Low | 1 | 3 |
-| Julia Pareja vs. Melissa Gomez | Melissa Gomez — Decision | Moderate | 1 | 3 |
-| **Total** | **Miami wins 9–1 in bouts** | | **10** | **30** |
-
-**Final prediction: Miami Monsters 30, Buenos Aires Gauchos 10.**
+## Team outlook
 
 Neal is my most confident pick, but I wouldn't be surprised if some of the closer fights go the other way, particularly Martinez–Cook, Rodríguez–Allen and Artaza–Mara. Even if every fight goes to a decision, my picks would give Miami a 28–12 victory. I think the Monsters have the stronger team, but the Gauchos have several dangerous submission threats that could make things interesting.
 
