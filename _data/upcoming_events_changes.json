@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T21:32:49.625Z",
+  "generated_at": "2026-12-13T03:17:39.595Z",
   "changes": [
+    {
+      "id": "2026-12-13T03:17:39.595Z|ufc-336-2027-01-30-fight-card|start_time_changed|1",
+      "at": "2026-12-13T03:17:39.595Z",
+      "type": "start_time_changed",
+      "event_id": "ufc-336-2027-01-30-fight-card",
+      "promotion": "UFC 336",
+      "event_title": "Van vs Kape",
+      "event_date": "2027-01-30",
+      "summary": "UFC 336 Van vs Kape: Main Card start time changed.",
+      "details": {
+        "section": "Main Card",
+        "from": "9:00 PM ET",
+        "to": "8:00 PM ET"
+      }
+    },
     {
       "id": "2026-12-11T21:32:49.625Z|ufc-335-2026-12-12-fight-card|bout_weight_changed|1",
       "at": "2026-12-11T21:32:49.625Z",
@@ -4665,20 +4680,6 @@
       "details": {
         "from": "Poids plume",
         "to": "Featherweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-07-fight-card|bout_weight_changed|31",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Bonfim vs Brady",
-      "event_date": "2026-11-07",
-      "summary": "Priscila Cachoeira vs Nina Milošević weight/class changed.",
-      "details": {
-        "from": "Poids coq féminins",
-        "to": "Women's Bantamweight Bout"
       }
     }
   ]
