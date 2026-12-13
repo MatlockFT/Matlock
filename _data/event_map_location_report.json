@@ -1,33 +1,25 @@
 {
   "schema_version": 1,
   "source_totals": {
-    "major": 7,
+    "major": 6,
     "regional": 91
   },
   "map_totals": {
     "mapped": 91,
-    "quarantined": 7
+    "quarantined": 6
   },
   "source_precision": {
     "venue": 0,
     "source-coordinates": 0,
     "city": 91,
     "structured": 0,
-    "unresolved": 7
+    "unresolved": 6
   },
   "mapped_precision": {
     "city": 91
   },
-  "unresolved_count": 7,
+  "unresolved_count": 6,
   "unresolved": [
-    {
-      "id": "ufc-335-2026-12-12-fight-card",
-      "title": "Oliveira vs Lopes",
-      "date": "2026-12-12",
-      "promotion": "UFC 335",
-      "venue": "Venue TBA",
-      "dataset": "major"
-    },
     {
       "id": "rizin-presents-rizin-6-2026-12-31",
       "title": "『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
@@ -80,17 +72,6 @@
   "suspicious_count": 0,
   "suspicious": [],
   "quarantined": [
-    {
-      "id": "ufc-335-2026-12-12-fight-card",
-      "title": "Oliveira vs Lopes",
-      "date": "2026-12-12",
-      "promotion": "UFC 335",
-      "venue": "Venue TBA",
-      "location": "",
-      "country": "",
-      "kind": "major",
-      "reason": "unresolved-us-location"
-    },
     {
       "id": "rizin-presents-rizin-6-2026-12-31",
       "title": "『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",

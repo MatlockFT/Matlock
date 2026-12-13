@@ -5,23 +5,6 @@
   "mode": "read-only-watchdog",
   "coverage": [
     {
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "promotion": "ufc",
-      "date": "2026-12-12",
-      "title": "Oliveira vs Lopes",
-      "status": "matched",
-      "verdict_event_id": "1971",
-      "verdict_url": "https://verdictmma.com/event/1971",
-      "verdict_date": "2026-12-12",
-      "local_fight_count": 13,
-      "verdict_fight_count": 13,
-      "local_main_count": 5,
-      "verdict_main_count": 5,
-      "local_prelim_count": 8,
-      "verdict_prelim_count": 8,
-      "confirmed_local_bouts": 13
-    },
-    {
       "event_id": "rizin-presents-rizin-6-2026-12-31",
       "promotion": "rizin",
       "date": "2026-12-31",

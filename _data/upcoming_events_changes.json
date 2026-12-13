@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T03:17:39.595Z",
+  "generated_at": "2026-12-13T18:03:56.172Z",
   "changes": [
+    {
+      "id": "2026-12-13T18:03:56.172Z|ufc-335-2026-12-12-fight-card|event_removed|1",
+      "at": "2026-12-13T18:03:56.172Z",
+      "type": "event_removed",
+      "event_id": "ufc-335-2026-12-12-fight-card",
+      "promotion": "UFC 335",
+      "event_title": "Oliveira vs Lopes",
+      "event_date": "2026-12-12",
+      "summary": "UFC 335 Oliveira vs Lopes removed from Upcoming Events.",
+      "details": {
+        "bout_count": 13,
+        "venue": "Venue TBA",
+        "date": "2026-12-12"
+      }
+    },
     {
       "id": "2026-12-13T03:17:39.595Z|ufc-336-2027-01-30-fight-card|start_time_changed|1",
       "at": "2026-12-13T03:17:39.595Z",
@@ -4663,20 +4678,6 @@
       "event_title": "Bonfim vs Brady",
       "event_date": "2026-11-07",
       "summary": "Keiichiro Nakamura vs Ollie Schmid weight/class changed.",
-      "details": {
-        "from": "Poids plume",
-        "to": "Featherweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-07-fight-card|bout_weight_changed|30",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Bonfim vs Brady",
-      "event_date": "2026-11-07",
-      "summary": "Austin Bashi vs Lucas Brennan weight/class changed.",
       "details": {
         "from": "Poids plume",
         "to": "Featherweight Bout"
