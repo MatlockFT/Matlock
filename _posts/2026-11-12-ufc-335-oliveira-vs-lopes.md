@@ -31,7 +31,7 @@ members_only: false
 created_at: "2026-11-12T23:07:52Z"
 published_at: "2026-12-07T21:17:01Z"
 permalink: /2026/11/12/ufc-335-oliveira-vs-lopes.html
-last_modified_at: "2026-12-13T04:29:47.186Z"
+last_modified_at: "2026-12-13T04:55:57.207Z"
 ---
 
 UFC 335: Oliveira vs. Lopes takes place Saturday, December 12, 2026, at T-Mobile Arena in Las Vegas. The main card begins at 9 p.m. ET on Paramount+.
@@ -82,7 +82,7 @@ Despite all of that, I'm siding with Lopes in this matchup. All three of his UFC
 
 If Lopes doesn't dust him early, I think this will be a very competitive fight. I could see him winning rounds one and two and maybe taking the last round when they're both tired. Another X-factor in this matchup is Lopes' move to lightweight. Will not having to cut as much weight benefit him? I'd think so. I guess we'll find out. Maybe not the most popular pick, but give me Lopes to edge out a decision in what should be an entertaining fight for the BMF title. I just hope, no matter the outcome, this will be the last time we see the BMF title... but we probably won't... 
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Diego%20Lopes%22%2C%22method%22%3A%22Split%20Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Diego%20Lopes%22%2C%22method%22%3A%22Split%20Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Diego%20Lopes%20-%20KO%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Diego Lopes</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Split Decision</span></div></div></aside>
 </section>
 
