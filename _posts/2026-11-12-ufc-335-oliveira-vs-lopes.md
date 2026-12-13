@@ -31,7 +31,7 @@ members_only: false
 created_at: "2026-11-12T23:07:52Z"
 published_at: "2026-12-07T21:17:01Z"
 permalink: /2026/11/12/ufc-335-oliveira-vs-lopes.html
-last_modified_at: "2026-12-12T23:11:50.445Z"
+last_modified_at: "2026-12-13T00:47:16.423Z"
 ---
 
 UFC 335: Oliveira vs. Lopes takes place Saturday, December 12, 2026, at T-Mobile Arena in Las Vegas. The main card begins at 9 p.m. ET on Paramount+.
@@ -309,7 +309,7 @@ Haddon has a two-inch reach advantage and the option of taking this fight to the
 I think Haddon would be doing himself a disservice if he spent the whole fight trying to box with Gutierrez. Mixing in his wrestling could disrupt Gutierrez's rhythm and limit his opportunities to kick. Haddon's activity could also swing some of the closer rounds in his favor.
 
 Gutierrez is a difficult guy to look good against, and I'm not entirely sold on Haddon after just two UFC appearances, but I favor the younger fighter here. Give me Haddon by unanimous decision.
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Cody%20Haddon%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Cody%20Haddon%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Cody%20Haddon%20-%20Submission%20(RNC)%20-%20R2%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Cody Haddon</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -337,7 +337,7 @@ My biggest reservation with Pasley is his inexperience. He's had barely ten minu
 
 Still, I like Pasley's options here. He doesn't need to get into a firefight with Tafa when there are such obvious opportunities to exploit his kicking defense and ground game. I wouldn't be surprised if Pasley secured his first professional submission victory, but I'll take him to finish Tafa with ground-and-pound in the first round.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Quentin%20Palsey%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Quentin%20Palsey%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22Round%201%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Junior%20Tafa%20-%20Round%201%20-%20KO%2FTKO%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Quentin Palsey</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>Round 1</span></div></div></aside>
 </section>
 
@@ -365,7 +365,7 @@ Cavalcanti is clearly the better striker of the two, but Montague doesn't need t
 
 I think Cavalcanti will stuff her fair share of takedowns, but Montague is persistent enough that she'll eventually get the fight to the ground. The question is how much time Cavalcanti will spend trying to get back up rather than putting her striking to work. I expect some competitive stretches on the feet, but give me Montague to win by decision.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Michelle%20Montague%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Michelle%20Montague%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Montague%20-%20Round%202%20TKO%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Michelle Montague</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -393,7 +393,7 @@ Given Wellmaker's issues with defensive wrestling, I think this is a good matchu
 
 I'd like to see Wellmaker put together a good performance over 15 minutes. Yannis has proven to be a durable fighter, and we still haven't seen Wellmaker win a fight beyond the first round in the UFC. I'm curious to see what improvements he's made since moving to American Top Team. I favor his punching power and the variety in his striking, but it's hard to trust either guy right now. Give me Wellmaker by decision.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Malcolm%20Wellmaker%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Malcolm%20Wellmaker%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Yannis%20-%20Split%20Decision%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Malcolm Wellmaker</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
