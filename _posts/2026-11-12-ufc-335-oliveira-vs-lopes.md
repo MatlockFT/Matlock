@@ -13,7 +13,7 @@ tags:
   - Sergei Pavlovich
 show_toc: true
 published: true
-pinned: true
+pinned: false
 listing_visibility: normal
 spoiler_warning: false
 preserve_line_breaks: true
@@ -31,7 +31,7 @@ members_only: false
 created_at: "2026-11-12T23:07:52Z"
 published_at: "2026-12-07T21:17:01Z"
 permalink: /2026/11/12/ufc-335-oliveira-vs-lopes.html
-last_modified_at: "2026-12-13T04:55:57.207Z"
+last_modified_at: "2026-12-13T22:49:31.915Z"
 ---
 
 UFC 335: Oliveira vs. Lopes takes place Saturday, December 12, 2026, at T-Mobile Arena in Las Vegas. The main card begins at 9 p.m. ET on Paramount+.
