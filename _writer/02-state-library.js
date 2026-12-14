@@ -847,7 +847,7 @@ function scheduleAutosave() {
     const fallback = path.split('/').pop().replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/i, '');
     const slug = typeof meta.members_slug === 'string' && meta.members_slug ? meta.members_slug : fallback;
     if (!/^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$/.test(slug))
-      throw new Error('The members-only article identifier is invalid.');
+      throw new Error('The members site article identifier is invalid.');
     await memberWriterFetch('/status', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -899,7 +899,7 @@ function scheduleAutosave() {
 
       renderLibrary();
       showToast(privateArticleHidden
-        ? 'Unpublished on both sites. Members can no longer read this article.'
+        ? 'Unpublished on both sites. The article is no longer public.'
         : 'Article unpublished. The public site is redeploying now.', 5000);
       loadLibrary({ hydrate: true });
     } catch (error) {
@@ -1076,7 +1076,7 @@ function scheduleAutosave() {
       if (state.membersOnly) {
         const slug = path.split('/').pop().replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/i,'');
         const privateData = await memberWriterFetch('/' + encodeURIComponent(slug));
-        if (!privateData?.post?.body_markdown) throw new Error('The private article could not be loaded.');
+        if (!privateData?.post?.body_markdown) throw new Error('The article could not be loaded from the members site.');
         state.body = privateData.post.body_markdown;
       }
       // The user may have typed or selected another article while fetching.

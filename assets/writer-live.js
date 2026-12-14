@@ -261,7 +261,7 @@
   async function pushNow({ force = false } = {}) {
     if (!active) return;
     if (membersOnlyInput?.checked) {
-      setSyncState('Live Writer is disabled for members-only articles.', 'error');
+      setSyncState('Live Writer is disabled for articles hosted on the members site.', 'error');
       return;
     }
     if (syncing) {
@@ -362,7 +362,7 @@
 
   async function startLive() {
     if (membersOnlyInput?.checked) {
-      setSyncState('Members-only articles cannot use public Live Writer.', 'error');
+      setSyncState('Articles hosted on the members site cannot use Live Writer.', 'error');
       return;
     }
     const target = currentTarget();

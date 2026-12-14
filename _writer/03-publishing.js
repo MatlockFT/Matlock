@@ -126,9 +126,9 @@
     if (!/^\d{4}-\d{2}-\d{2}-.+\.md$/i.test(fields.filename.value.trim())) throw new Error('Filename must look like YYYY-MM-DD-article-name.md.');
     const beforeWasMembersOnly = /^members_only:\s*true\s*$/m.test(originalFrontmatter);
     if (currentPath && beforeWasMembersOnly !== Boolean(fields.membersOnly?.checked))
-      throw new Error('Changing the visibility of an existing article requires a migration. Create a new members-only article instead to keep its contents out of public Git history.');
+      throw new Error('Changing where an existing article is stored requires a migration. Choose the destination before the first save.');
     if (fields.membersOnly?.checked && mode === 'schedule')
-      throw new Error('Scheduled members-only publishing is not enabled yet. Use Save draft or Publish.');
+      throw new Error('Scheduling is unavailable for the members site. Use Save draft or Publish.');
     if (fields.newsFeature?.checked) {
       const newsFeatureUntil = new Date(fields.newsFeatureUntil?.value || '');
       if (!fields.newsFeatureUntil?.value || Number.isNaN(newsFeatureUntil.getTime())) throw new Error('Choose a valid News lead end time first.');
@@ -242,9 +242,9 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
     if (fields.membersOnly?.checked) {
       const slug = membersArticleSlug();
       if (!/^[a-z0-9](?:[a-z0-9-]{1,78})[a-z0-9]$/.test(slug))
-        throw new Error('Members-only filenames must use a lowercase slug with hyphens (3–80 characters).');
-      if (!privateBody.trim()) throw new Error('Write private article text before saving.');
-      if (privateBody.length > 100000) throw new Error('The private article exceeds the 100,000-character storage limit.');
+        throw new Error('Members site filenames must use a lowercase slug with hyphens (3–80 characters).');
+      if (!privateBody.trim()) throw new Error('Write the article text before saving.');
+      if (privateBody.length > 100000) throw new Error('The article exceeds the 100,000-character storage limit.');
       await memberWriterFetch('', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ slug, title: fields.title.value.trim(),
@@ -297,7 +297,7 @@ async function saveArticle(mode = 'save', { skipConflict = false, automatic = fa
     setSaveState(newerEdits ? 'Unsaved changes • earlier revision saved' : automatic ? `Auto-saved • ${stamp}` : mode === 'publish' ? `Saved to GitHub • ${stamp}` : mode === 'schedule' ? `Scheduled • ${stamp}` : `Saved • ${stamp}`);
     if (!newerEdits) setLocalStatus(`Saved to GitHub · ${stamp}`, 'github');
     if (!automatic) showToast(newerEdits ? 'Earlier revision saved. Your newer edits still need saving.' : mode === 'publish'
-      ? (fields.membersOnly?.checked ? 'Private article saved. The locked listing will appear after the site deploys.' : 'Saved to GitHub. The public article will appear after GitHub Pages deploys successfully.')
+      ? (fields.membersOnly?.checked ? 'Published for everyone on the members site. The main site link will appear after deployment.' : 'Saved to GitHub. The public article will appear after GitHub Pages deploys successfully.')
       : mode === 'schedule'
         ? `Scheduled for ${formatDateTime(localInputToIso(savedSchedule))}. GitHub checks due posts about every 15 minutes.`
         : 'Saved to GitHub.');

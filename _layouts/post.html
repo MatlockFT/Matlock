@@ -257,10 +257,9 @@ layout: default
             >
                 {% if page.members_only %}
                 <div class="members-locked-article">
-                  <span class="members-lock-badge">🔒 Members only</span>
-                  <h2>Read the full article with a membership.</h2>
-                  <p>{{ page.description | default: "This analysis is available exclusively to MMA Matlock members." | escape }}</p>
-                  <a class="primary-button" href="https://members.mmamatlock.com/post/{{ page.members_slug | default: page.slug | escape }}">Sign in or subscribe to read</a>
+                  <h2>Read the full article</h2>
+                  <p>Free to read on MMA Matlock. No sign-in required.</p>
+                  <a class="primary-button" href="https://members.mmamatlock.com/post/{{ page.members_slug | default: page.slug | escape }}">Continue reading</a>
                 </div>
                 {% else %}
                 {{ content }}
