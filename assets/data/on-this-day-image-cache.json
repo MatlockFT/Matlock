@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-14T01:19:55.241Z",
+  "updatedAt": "2026-12-14T02:31:48.403Z",
   "entries": {
     "ufc:2018-09-08:ufc-228-woodley-vs-till": {
       "strategyVersion": 7,
@@ -21776,6 +21776,24 @@
       "tapologyBinding": "direct-event-page",
       "posterSha256": "c9265ab87d67bc53c6ede6cf742774b3414010309c9e00cdbf4a64e4e19f5812",
       "posterRegistryKey": "2026-11-07::ufc fight night cortes acosta vs walker"
+    },
+    "pfl:2026-12-11:pfl-mena-12": {
+      "checkedAt": "2026-12-14T02:31:07.683Z",
+      "imageStatus": "resolved",
+      "imageUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2026-12-11-pfl-mena-12-e747da8dd8f4d8a4.jpg",
+      "imageAlt": "PFL MENA 12 event poster",
+      "imageCredit": "Tapology",
+      "imageSourceUrl": "https://www.tapology.com/fightcenter/events/148790-pfl-mena-12-al-khobar",
+      "imageSourceType": "tapology-event-poster",
+      "imageConfidence": 1,
+      "imageSubjectType": "event",
+      "imageMatchReason": "The Tapology event page matched the archive title and exact date; its event-bound poster bytes were dimension-checked, SHA-256 pinned, and mirrored to the immutable poster cache.",
+      "artworkType": "poster",
+      "sourceType": "tapology-event-poster",
+      "tapologyPageUrl": "https://www.tapology.com/fightcenter/events/148790-pfl-mena-12-al-khobar",
+      "tapologyBinding": "direct-event-page",
+      "posterSha256": "e747da8dd8f4d8a454e5cc1480b5f4bb2cdf2867d3b6fb146cbc6379bba664a6",
+      "posterRegistryKey": "2026-12-11::pfl mena 12"
     }
   },
   "strategyVersion": 8,

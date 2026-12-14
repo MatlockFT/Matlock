@@ -3850,7 +3850,7 @@
       "credit": "Tapology",
       "confidence": 0.99,
       "alt": "Bellator 99 event poster",
-      "verifiedAt": "2026-12-14T01:21:15.681Z",
+      "verifiedAt": "2026-12-14T02:32:53.806Z",
       "manualVisualVerified": true
     },
     "2013-09-14::wsof5 arlovski vs kyle": {
@@ -3864,7 +3864,7 @@
       "credit": "Tapology",
       "confidence": 0.99,
       "alt": "WSOF5: Arlovski vs. Kyle event poster",
-      "verifiedAt": "2026-12-14T01:21:15.681Z",
+      "verifiedAt": "2026-12-14T02:32:53.806Z",
       "manualVisualVerified": true
     },
     "2013-09-21::ufc 165 jones vs gustafsson": {
@@ -4086,7 +4086,7 @@
       "credit": "Tapology",
       "confidence": 0.99,
       "alt": "WSOF13: Moraes vs. Bollinger event poster",
-      "verifiedAt": "2026-12-14T01:21:15.681Z",
+      "verifiedAt": "2026-12-14T02:32:53.806Z",
       "manualVisualVerified": true
     },
     "2014-09-20::ufc fight night hunt vs nelson": {
@@ -13224,9 +13224,36 @@
       "discovery": "tapology-search-unique-title-date",
       "transport": "tapology-via-public-reader-v1",
       "verifiedAt": "2026-12-12T04:13:33.683Z"
+    },
+    "2026-12-11::pfl mena 12": {
+      "key": "2026-12-11::pfl mena 12",
+      "status": "verified",
+      "sourceType": "tapology-event-poster",
+      "date": "2026-12-11",
+      "title": "PFL MENA 12",
+      "eventTitle": "PFL MENA 12: Al Khobar",
+      "eventDate": "2026-12-11",
+      "dateMatch": "exact",
+      "eventUrl": "https://www.tapology.com/fightcenter/events/148790-pfl-mena-12-al-khobar",
+      "sourceUrl": "https://www.tapology.com/fightcenter/events/148790-pfl-mena-12-al-khobar",
+      "originPosterUrl": "https://images.tapology.com/poster_images/148790/profile/pfl-mena-12-al-khobar-poster.jpg?1796949927",
+      "posterUrl": "https://raw.githubusercontent.com/MatlockFT/Matlock/otd-poster-cache/2026-12-11-pfl-mena-12-e747da8dd8f4d8a4.jpg",
+      "sha256": "e747da8dd8f4d8a454e5cc1480b5f4bb2cdf2867d3b6fb146cbc6379bba664a6",
+      "width": 338,
+      "height": 423,
+      "bytes": 37953,
+      "format": "jpeg",
+      "alt": "PFL MENA 12 event poster",
+      "credit": "Tapology",
+      "confidence": 1,
+      "titleScore": 96,
+      "eventIdBound": true,
+      "discovery": "tapology-search-unique-title-date",
+      "transport": "tapology-via-public-reader-v1",
+      "verifiedAt": "2026-12-14T02:31:07.683Z"
     }
   },
-  "updatedAt": "2026-12-14T01:21:15.894Z",
+  "updatedAt": "2026-12-14T02:32:53.966Z",
   "policy": "One event-poster registry. Restore verified assignments first; new unresolved events resolve in source priority order: Tapology, Wikipedia/Wikimedia, official/archive/manual fallback.",
   "tapologyPolicy": "Exact Tapology title and date; unique search result; event-bound poster path; image bytes dimension-checked and SHA-256 pinned; verified bytes mirrored to otd-poster-cache; failures preserve last known-good records."
 }
