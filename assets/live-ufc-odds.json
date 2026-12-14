@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T18:02:08.687Z",
+  "generated_at": "2026-12-14T07:44:14.532Z",
   "source": "UFC.com + BestFightOdds",
   "events": [
     {
@@ -130,6 +130,41 @@
             {
               "name": "Bo Nickal",
               "moneyline": "+200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ufc-337-2027-02-20-fight-card",
+      "date": "2027-02-20",
+      "official_url": "https://www.ufc.com/event/ufc-337",
+      "fights": [
+        {
+          "source": "BestFightOdds",
+          "provider": "BetRivers",
+          "fighters": [
+            {
+              "name": "Sean Strickland",
+              "moneyline": "-134"
+            },
+            {
+              "name": "Nassourdine Imavov",
+              "moneyline": "+108"
+            }
+          ]
+        },
+        {
+          "source": "BestFightOdds",
+          "provider": "BetRivers",
+          "fighters": [
+            {
+              "name": "Jorge Masvidal",
+              "moneyline": "+138"
+            },
+            {
+              "name": "Mike Perry",
+              "moneyline": "-175"
             }
           ]
         }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T18:03:31.152Z",
+  "generated_at": "2026-12-14T07:45:39.141Z",
   "events": [
     {
       "id": "rizin-presents-rizin-6-2026-12-31",
@@ -12,7 +12,7 @@
       "venue": "バンテリンドーム ナゴヤ",
       "broadcast": "RIZIN 100 CLUB",
       "official_url": "https://jp.rizinff.com/_ct/17870447",
-      "updated_label": "December 13, 2026",
+      "updated_label": "December 14, 2026",
       "sections": [
         {
           "kind": "main",
@@ -393,7 +393,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-      "updated_label": "December 13, 2026",
+      "updated_label": "December 14, 2026",
       "sections": [
         {
           "kind": "main",
@@ -715,7 +715,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
-      "updated_label": "December 13, 2026",
+      "updated_label": "December 14, 2026",
       "sections": [
         {
           "kind": "main",
@@ -993,7 +993,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-336",
-      "updated_label": "December 13, 2026",
+      "updated_label": "December 14, 2026",
       "sections": [
         {
           "kind": "main",
@@ -1227,7 +1227,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
-      "updated_label": "December 13, 2026",
+      "updated_label": "December 14, 2026",
       "sections": [
         {
           "kind": "main",
@@ -1369,7 +1369,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
-      "updated_label": "December 13, 2026",
+      "updated_label": "December 14, 2026",
       "sections": [
         {
           "kind": "main",
@@ -1536,6 +1536,79 @@
                   "moneyline": ""
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ufc-337-2027-02-20-fight-card",
+      "promotion_key": "ufc",
+      "promotion": "UFC 337",
+      "title": "Strickland vs Imavov",
+      "date": "2027-02-20",
+      "date_label": "Saturday · February 20, 2027",
+      "starts_at": "",
+      "expires_at": "",
+      "venue": "Venue TBA",
+      "broadcast": "Paramount+ · UFC Fight Pass",
+      "official_url": "https://www.ufc.com/event/ufc-337",
+      "updated_label": "December 14, 2026",
+      "sections": [
+        {
+          "kind": "main",
+          "title": "Main Card",
+          "time": "8:00 PM ET",
+          "bouts": [
+            {
+              "order": 1,
+              "label": "Main Event",
+              "weight_class": "Middleweight Title Bout",
+              "fighters": [
+                {
+                  "name": "Sean Strickland",
+                  "initials": "SS",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-01/STRICKLAND_SEAN_L_BELT_01-20.png?itok=4lpTjgRZ",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "-134"
+                },
+                {
+                  "name": "Nassourdine Imavov",
+                  "initials": "NI",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-09/IMAVOV_NASSOURDINE_L_09-06.png?itok=gNf34xg2",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "+108"
+                }
+              ],
+              "odds_source": "BestFightOdds",
+              "odds_provider": "BetRivers"
+            },
+            {
+              "order": 2,
+              "label": "Co-Main Event",
+              "weight_class": "Welterweight Bout",
+              "fighters": [
+                {
+                  "name": "Jorge Masvidal",
+                  "initials": "JM",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2023-06/MASVIDAL_JORGE_L_04-08.png?itok=HY-pCa7o",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "+138"
+                },
+                {
+                  "name": "Mike Perry",
+                  "initials": "MP",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2021-04/68841%252Fprofile-galery%252Ffullbodyleft-picture%252FPERRY_MIKE_L_04-10.png?itok=9s6hBQMT",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": "-175"
+                }
+              ],
+              "odds_source": "BestFightOdds",
+              "odds_provider": "BetRivers"
             }
           ]
         }

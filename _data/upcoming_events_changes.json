@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T18:03:56.172Z",
+  "generated_at": "2026-12-14T07:47:02.484Z",
   "changes": [
+    {
+      "id": "2026-12-14T07:47:02.484Z|ufc-337-2027-02-20-fight-card|event_added|1",
+      "at": "2026-12-14T07:47:02.484Z",
+      "type": "event_added",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "promotion": "UFC 337",
+      "event_title": "Strickland vs Imavov",
+      "event_date": "2027-02-20",
+      "summary": "UFC 337 Strickland vs Imavov added to Upcoming Events.",
+      "details": {
+        "bout_count": 2,
+        "venue": "Venue TBA",
+        "date": "2027-02-20"
+      }
+    },
     {
       "id": "2026-12-13T18:03:56.172Z|ufc-335-2026-12-12-fight-card|event_removed|1",
       "at": "2026-12-13T18:03:56.172Z",
@@ -4664,20 +4679,6 @@
       "event_title": "Bonfim vs Brady",
       "event_date": "2026-11-07",
       "summary": "Jose Delano vs Murtazali Magomedov weight/class changed.",
-      "details": {
-        "from": "Poids plume",
-        "to": "Featherweight Bout"
-      }
-    },
-    {
-      "id": "2026-10-28T07:35:12.824Z|ufc-fight-night-2026-11-07-fight-card|bout_weight_changed|29",
-      "at": "2026-10-28T07:35:12.824Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Bonfim vs Brady",
-      "event_date": "2026-11-07",
-      "summary": "Keiichiro Nakamura vs Ollie Schmid weight/class changed.",
       "details": {
         "from": "Poids plume",
         "to": "Featherweight Bout"

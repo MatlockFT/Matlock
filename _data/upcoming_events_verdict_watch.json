@@ -67,9 +67,9 @@
       "local_fight_count": 9,
       "verdict_fight_count": 9,
       "local_main_count": 9,
-      "verdict_main_count": 2,
+      "verdict_main_count": 5,
       "local_prelim_count": 0,
-      "verdict_prelim_count": 7,
+      "verdict_prelim_count": 4,
       "confirmed_local_bouts": 9
     },
     {
@@ -82,11 +82,11 @@
       "verdict_url": "https://verdictmma.com/event/1995",
       "verdict_date": "2027-02-06",
       "local_fight_count": 5,
-      "verdict_fight_count": 9,
+      "verdict_fight_count": 11,
       "local_main_count": 5,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
-      "verdict_prelim_count": 3,
+      "verdict_prelim_count": 5,
       "confirmed_local_bouts": 5
     },
     {
@@ -99,12 +99,29 @@
       "verdict_url": "https://verdictmma.com/event/2002",
       "verdict_date": "2027-02-13",
       "local_fight_count": 7,
-      "verdict_fight_count": null,
+      "verdict_fight_count": 7,
       "local_main_count": 7,
+      "verdict_main_count": 6,
+      "local_prelim_count": 0,
+      "verdict_prelim_count": 1,
+      "confirmed_local_bouts": 7
+    },
+    {
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "promotion": "ufc",
+      "date": "2027-02-20",
+      "title": "Strickland vs Imavov",
+      "status": "matched",
+      "verdict_event_id": "2003",
+      "verdict_url": "https://verdictmma.com/event/2003",
+      "verdict_date": "2027-02-20",
+      "local_fight_count": 2,
+      "verdict_fight_count": null,
+      "local_main_count": 2,
       "verdict_main_count": null,
       "local_prelim_count": 0,
       "verdict_prelim_count": null,
-      "confirmed_local_bouts": 1
+      "confirmed_local_bouts": 2
     }
   ],
   "discrepancies": [
@@ -233,9 +250,9 @@
       "event_id": "ufc-336-2027-01-30-fight-card",
       "verdict_event_id": "1993",
       "local_main_count": 9,
-      "verdict_main_count": 2,
+      "verdict_main_count": 5,
       "local_prelim_count": 0,
-      "verdict_prelim_count": 7
+      "verdict_prelim_count": 4
     },
     {
       "type": "section_count_mismatch",
@@ -260,7 +277,7 @@
       "event_id": "ufc-fight-night-2027-02-06-fight-card",
       "verdict_event_id": "1995",
       "local_fight_count": 5,
-      "verdict_fight_count": 9
+      "verdict_fight_count": 11
     },
     {
       "type": "section_count_mismatch",
@@ -269,67 +286,16 @@
       "local_main_count": 5,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
-      "verdict_prelim_count": 3
+      "verdict_prelim_count": 5
     },
     {
-      "type": "local_bout_not_found_on_verdict",
+      "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-02-13-fight-card",
       "verdict_event_id": "2002",
-      "order": 2,
-      "fighters": [
-        "Cody Garbrandt",
-        "Carlos Vera"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-02-13-fight-card",
-      "verdict_event_id": "2002",
-      "order": 3,
-      "fighters": [
-        "Jovan Leka",
-        "Thomas Petersen"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-02-13-fight-card",
-      "verdict_event_id": "2002",
-      "order": 4,
-      "fighters": [
-        "Taner Trembley",
-        "Manolo Zecchini"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-02-13-fight-card",
-      "verdict_event_id": "2002",
-      "order": 5,
-      "fighters": [
-        "Mitch Raposo",
-        "Alex Perez"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-02-13-fight-card",
-      "verdict_event_id": "2002",
-      "order": 6,
-      "fighters": [
-        "Sean King III",
-        "Ollie Schmid"
-      ]
-    },
-    {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-fight-night-2027-02-13-fight-card",
-      "verdict_event_id": "2002",
-      "order": 7,
-      "fighters": [
-        "Cezary Oleksiejczuk",
-        "Ryan Loder"
-      ]
+      "local_main_count": 7,
+      "verdict_main_count": 6,
+      "local_prelim_count": 0,
+      "verdict_prelim_count": 1
     }
   ]
 }
