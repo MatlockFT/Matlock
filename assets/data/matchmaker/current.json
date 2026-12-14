@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-13T17:52:12.318Z"
+      "checkedAt": "2026-12-14T07:34:24.787Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-13T17:52:53.647Z",
+      "checkedAt": "2026-12-14T07:35:04.704Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -236735,7 +236735,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -245518,7 +245522,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -296349,7 +296357,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
