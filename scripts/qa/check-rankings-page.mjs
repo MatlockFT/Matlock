@@ -7,6 +7,7 @@ const root=process.argv[2] || '_site';
 const html=fs.readFileSync(root+'/rankings/index.html','utf8');
 const redirect=fs.readFileSync(root+'/ufc-rankings/index.html','utf8');
 const standings=JSON.parse(fs.readFileSync('_data/ufc_division_rankings.json','utf8'));
+const bmfHolder=standings.divisions.flatMap(d=>[...d.ranked,...(d.unranked||[])]).find(f=>f.bmf===true)?.id;
 const titleBytes=fs.readFileSync('_data/ufc_titleholders.json');
 const titleholders=JSON.parse(titleBytes);
 if(standings.version===5&&standings.scopeProjection.mode==='ufc-first'){
@@ -71,11 +72,24 @@ for (const [scope,panel] of Object.entries(panels)) {
     const ranks=[...section.matchAll(/class="division-rankings__rank">\s*(\d+)\s*<\/td>/g)].map(m=>Number(m[1]));
     assert.deepEqual(ranks,ranked.slice(1).map((_,i)=>i+2),'Noncontiguous ranks in '+id);
     const expectedRows=[...ranked,...unranked];
-    const rendered=[...section.matchAll(/data-fight-preview-trigger="([^"]+)">\s*([\s\S]*?)(?:<\/a>|<\/span>)/g)];
+    const rendered=[...section.matchAll(/data-fight-preview-trigger="([^"]+)">([\s\S]*?)<button\b[^>]*\bdata-fight-preview-button\b/g)];
     assert.equal(rendered.length,expectedRows.length,'Incorrect fighters in '+id);
     rendered.forEach((match,i)=>{
       const fighter=expectedRows[i];
       assert.equal(match[1],fighter.id,'Incorrect fighter identity in '+id);
+      const label=fighter.id+' in '+id;
+      const bmf=fighter.id===bmfHolder&&fighter.promotion==='UFC';
+      assert.equal(fighter.bmf??false,bmf,'Inconsistent BMF holder '+label);
+      assert.equal((match[2].match(/\bdivision-rankings__belt--bmf\b/g)||[]).length,Number(bmf),'BMF badge '+label);
+      const provisional=i<ranked.length&&fighter.status==='Provisional';
+      if(i<ranked.length&&standings.scopeProjection?.globalMethodVersion){
+        assert.match(fighter.record,/^\d+-\d+-\d+$/,'Invalid division record '+label);
+        const bouts=fighter.record.split('-').reduce((n,x)=>n+Number(x),0);
+        const champion=fighter.id===champions[0];
+        assert(champion||bouts>0,'Ranked without a scored division result '+label);
+        assert.equal(provisional,!champion&&bouts===1,'Incorrect provisional status '+label);
+      }
+      assert.equal((match[2].match(/\bdivision-rankings__provisional\b/g)||[]).length,Number(provisional),'Provisional badge '+label);
       if(fighter.memberId){
         const href=match[2].match(/href="([^"]+)"/)?.[1];
         assert(href,'Missing direct profile link for '+fighter.name);
@@ -100,4 +114,4 @@ for (const [scope,panel] of Object.entries(panels)) {
   assert.equal([...panel.matchAll(/data-movement-date="/g)].length,expectedMovement,'Movement marker count differs from verified projection');
 }
 assert.equal(new Set([...html.matchAll(/\bid="((?:global-)?[a-z-]+-title)"/g)].map(m=>m[1])).size,[...html.matchAll(/\bid="((?:global-)?[a-z-]+-title)"/g)].length,'Duplicate division heading IDs');
-console.log('Built rankings route, redirect, both scopes, rank positions, undisputed champions, fighter counts and movement markers verified.');
+console.log('Verified rankings route, redirect, both scopes, rank positions, champions, BMF and provisional badges, fighter counts and movement markers.');

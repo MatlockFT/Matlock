@@ -1,7 +1,7 @@
 // Presentation-only contract for the single generated standings snapshot.
 // Version 4 is the existing legacy Global order with a filtered UFC view.
 // Version 5 supports independent projections and the phased UFC-first release.
-// UFC-first preserves the legacy Global board and movement compatibility.
+// UFC-first kept the legacy Global board until its first explicit method version.
 export function scopeCompatibility(snapshot, scope) {
   if (!['ufc','global'].includes(scope)) throw new Error('Unknown ranking scope');
   if (snapshot.version === 4) return 'legacy-v4';
@@ -17,6 +17,7 @@ export function scopeCompatibility(snapshot, scope) {
   if (p.mode === 'ufc-first') {
     const c=p.coverage;
     if (p.globalMode!=='legacy'||!c||
+        (p.globalMethodVersion!==undefined && (typeof p.globalMethodVersion!=='string'||!p.globalMethodVersion.trim()))||
         !['ranked','priorRanked','held','originalUnranked'].every(k=>Number.isInteger(c[k])&&c[k]>=0)||
         c.ranked+c.held!==c.priorRanked||c.ranked!==snapshot.ufcDivisions.reduce((n,d)=>n+d.ranked.length,0)||
         c.held+c.originalUnranked!==snapshot.ufcDivisions.reduce((n,d)=>n+(d.unranked||[]).length,0)||
@@ -25,7 +26,8 @@ export function scopeCompatibility(snapshot, scope) {
         !/^[a-f0-9]{40}$/.test(p.resultsBlob||'')||!/^[a-f0-9]{40}$/.test(p.rosterBlob||'')) {
       throw new Error('Invalid phased ranking coverage or provenance');
     }
-    return scope==='global'?'legacy-v4':'ufc-first-v5:'+p.methodVersion;
+    if (scope==='global') return p.globalMethodVersion ? 'global-v5:'+p.globalMethodVersion : 'legacy-v4';
+    return 'ufc-first-v5:'+p.methodVersion;
   }
   return 'independent-v5:' + p.methodVersion;
 }
