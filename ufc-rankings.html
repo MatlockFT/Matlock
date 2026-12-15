@@ -37,10 +37,23 @@ page_scripts:
             <button type="button" data-ranking-scope-button="global" aria-pressed="true" aria-controls="rankings-global">Global</button>
             <button type="button" data-ranking-scope-button="ufc" aria-pressed="false" aria-controls="rankings-ufc">UFC</button>
         </div>
-        {% if rankings.scopeProjection.globalMethodVersion %}
+        {% if rankings.scopeProjection.methodVersion == "shared-ufc-filter-v1" %}
+        <p class="division-rankings__legend"><strong>Global</strong> includes all covered promotions. <strong>UFC</strong> keeps the same order and shows only UFC fighters.</p>
+        {% elsif rankings.scopeProjection.globalMethodVersion %}
         <p class="division-rankings__legend">Fighters can rank in every division where they stay active. With just one scored bout in a division, a fighter’s rank is <strong>provisional</strong> and carries a confidence penalty. The <strong>BMF</strong> belt gives no ranking bonus.</p>
         {% endif %}
     </div>
+    {% if rankings.scopeProjection.methodVersion == "shared-ufc-filter-v1" %}
+    <details class="division-rankings__method">
+        <summary>How the rankings work</summary>
+        <div>
+            <p><strong>One ranking per division.</strong> A fighter ranked fifth in our UFC view ranks eighth globally if three fighters from other promotions are ahead of them. Both views use the same results and the same divisional record.</p>
+            <p><strong>Moving up or down.</strong> Opponent strength and recent results matter. Fighters bring their track record with them when they change weight. Each fight in the new division gives us more evidence of how they perform there. A first scored bout gives a provisional rank. The model makes one adjustment for uncertainty.</p>
+            <p><strong>Activity and titles.</strong> Fighters can rank in every division where they have a scored bout within 540 days. The undisputed UFC champion leads the division. The BMF belt is honorary and adds no points.</p>
+            <p><strong>Coverage.</strong> We track UFC, PFL, RIZIN and MVP results, plus historical Bellator fights. Records count covered bouts in that weight class. No contests, catchweights and openweight fights do not count toward the ratings.</p>
+        </div>
+    </details>
+    {% endif %}
     {% for scope in scopes %}
     <div class="division-rankings__grid" id="rankings-{{ scope }}" data-ranking-scope="{{ scope }}"{% if scope == "ufc" %} hidden{% endif %}>
         {% assign scoped_divisions = rankings.divisions %}

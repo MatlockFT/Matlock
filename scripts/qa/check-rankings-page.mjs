@@ -7,6 +7,8 @@ const root=process.argv[2] || '_site';
 const html=fs.readFileSync(root+'/rankings/index.html','utf8');
 const redirect=fs.readFileSync(root+'/ufc-rankings/index.html','utf8');
 const standings=JSON.parse(fs.readFileSync('_data/ufc_division_rankings.json','utf8'));
+// Validate the materialized shared filter before checking the rendered order.
+const boards={global:scopeDivisions(standings,'global'),ufc:scopeDivisions(standings,'ufc')};
 const bmfHolder=standings.divisions.flatMap(d=>[...d.ranked,...(d.unranked||[])]).find(f=>f.bmf===true)?.id;
 const titleBytes=fs.readFileSync('_data/ufc_titleholders.json');
 const titleholders=JSON.parse(titleBytes);
@@ -22,7 +24,7 @@ assert.doesNotMatch(html,/UFC · RIZIN · PFL\/MVP/);
 if(standings.version===5&&standings.scopeProjection.mode==='ufc-first'){
   assert.doesNotMatch(html,/class="division-rankings__scope-note"|awaiting qualification or inactive/);
   for(const d of standings.divisions){
-    const u=scopeDivisions(standings,'ufc').find(x=>x.slug===d.slug);
+    const u=boards.ufc.find(x=>x.slug===d.slug);
     assert(u,'Missing projected division');
     const original=[...d.ranked,...(d.unranked||[])].filter(f=>f.promotion==='UFC');
     const projected=[...u.ranked,...(u.unranked||[])];
@@ -50,7 +52,7 @@ assert.doesNotMatch(panels.ufc,/division-rankings__promotion--(?!ufc\b)[a-z]+/i)
 for (const [scope,panel] of Object.entries(panels)) {
   const sections=[...panel.matchAll(/<section class="division-rankings__board" id="([^"]+)"[\s\S]*?<\/section>/g)];
   let expected=0, expectedMovement=0;
-  for (const d of scopeDivisions(standings,scope)) {
+  for (const d of boards[scope]) {
     const ranked=d.ranked, unranked=d.unranked||[];
     const champions=Object.entries(titleholders.divisions[d.slug]||{}).filter(([,status])=>status==='champion').map(([id])=>id);
     assert(champions.length<=1,'Conflicting undisputed champions '+d.slug);

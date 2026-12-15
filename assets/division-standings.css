@@ -93,6 +93,23 @@
 }
 .division-rankings__legend strong { color: var(--v3-ink); }
 
+.division-rankings__method { margin-top: .35rem; font-size: .85rem; line-height: 1.5; }
+.division-rankings__method summary {
+    width: fit-content;
+    padding: .25rem 0;
+    cursor: pointer;
+    font-weight: 700;
+}
+.division-rankings__method > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr));
+    gap: .8rem 1.5rem;
+    padding: .75rem 0;
+    border-block: 1px solid var(--v3-rule);
+}
+.division-rankings__method p { margin: 0; color: var(--v3-muted); }
+.division-rankings__method strong { color: var(--v3-ink); }
+
 .division-rankings__board {
     min-width: 0;
     scroll-margin-top: 5rem;
