@@ -20,6 +20,7 @@ const movement=JSON.parse(fs.readFileSync('_data/matlock_rank_movement.json','ut
 assert.match(redirect,/\/rankings\//,'Old URL must redirect to the new one');
 assert.match(html,/data-ranking-scope-button="ufc" aria-pressed="false"/);
 assert.match(html,/data-ranking-scope-button="global" aria-pressed="true"/);
+assert.doesNotMatch(html,/division-rankings__(?:legend|method)\b|How the rankings work/i);
 assert.doesNotMatch(html,/UFC · RIZIN · PFL\/MVP/);
 if(standings.version===5&&standings.scopeProjection.mode==='ufc-first'){
   assert.doesNotMatch(html,/class="division-rankings__scope-note"|awaiting qualification or inactive/);
