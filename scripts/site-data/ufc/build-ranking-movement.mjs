@@ -11,9 +11,8 @@ const DAY = 86400000;
 const WINDOW = 7 * DAY;
 const dateLabel = value => new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', timeZone:'UTC'}).format(new Date(value));
 
-function scopeRows(snapshot, slug, scope) {
-  const division=scopeDivisions(snapshot,scope).find(d=>d.slug===slug);
-  return new Map((division?.ranked||[]).map(f=>[f.id,f]));
+function scopeBoards(snapshot, scope) {
+  return new Map(scopeDivisions(snapshot,scope).map(d=>[d.slug,new Map(d.ranked.map(f=>[f.id,f]))]));
 }
 
 function buildMovement(snapshots, current, revision, history, now) {
@@ -37,11 +36,12 @@ function buildMovement(snapshots, current, revision, history, now) {
     const incompatible=window.findLastIndex(x=>[1,2,3].includes(x.snapshot.version) ||
       scopeCompatibility(x.snapshot,scope)!==compatibility);
     const series=window.slice(incompatible+1);
+    // Check every eligible projection once, including a new method's first publication.
+    const boardsByDate=series.map(x=>scopeBoards(x.snapshot,scope));
     if(series.length<2)continue;
-    for (const division of scopeDivisions(current,scope)) {
-      const slug=division.slug;
-      if (!scopeDivisions(series[0].snapshot,scope).some(d=>d.slug===slug)) continue;
-      const boards = series.map(x => scopeRows(x.snapshot, slug, scope));
+    for (const slug of boardsByDate.at(-1).keys()) {
+      if (!boardsByDate[0].has(slug)) continue;
+      const boards=boardsByDate.map(day=>day.get(slug)??new Map());
       const before = boards[0], after = boards.at(-1);
       const changes = {};
       for (const [id, fighter] of after) {
@@ -138,11 +138,44 @@ function selfTest() {
   assert.equal(scopeCompatibility(globalOnly,'ufc'),scopeCompatibility(followup,'ufc'));
   globalOnly.scopeProjection.globalMethodVersion=' ';
   assert.throws(()=>scopeCompatibility(globalOnly,'global'),/provenance/);
+  const shared=(date,top,bottom,method='shared-division-v1')=>{
+    const global=snapshot(date,[row(top,'UFC',1),row('c','PFL',2),row(bottom,'UFC',3)]);
+    const s=phased(global,[row(top,'UFC',1),row(bottom,'UFC',2)],'shared-ufc-filter-v1');
+    s.scopeProjection.globalMethodVersion=method;
+    s.divisions[0].unranked=[{id:'y',promotion:'UFC'},{id:'z',promotion:'PFL'},{id:'w',promotion:'UFC'}];
+    s.ufcDivisions[0].unranked=[{id:'y',promotion:'UFC'},{id:'w',promotion:'UFC'}];
+    s.scopeProjection.coverage.originalUnranked=2;
+    return s;
+  };
+  const initial=shared('2026-12-11','a','b');
+  assert.deepEqual(movementAt(initial),{ufc:{},global:{}},'Independent to shared resets both views');
+  const swapped=structuredClone(initial);
+  swapped.ufcDivisions[0].ranked=[row('b','UFC',1),row('a','UFC',2)];
+  assert.throws(()=>buildMovement([{publishedAt:swapped.asOf,snapshot:swapped}],swapped,'revision',h,
+    Date.parse(swapped.asOf)),/exactly filter/,'Even the first shared snapshot must preserve Global order');
+  const altered=structuredClone(initial);
+  altered.ufcDivisions[0].unranked.reverse();
+  assert.throws(()=>scopeDivisions(altered,'ufc'),/exactly filter/);
+  altered.ufcDivisions[0].unranked.reverse();
+  altered.ufcDivisions[0].ranked[1].rank=3;
+  assert.throws(()=>scopeDivisions(altered,'ufc'),/exactly filter/);
+  altered.ufcDivisions[0].ranked[1]={...row('b','UFC',2),bmf:true};
+  assert.throws(()=>scopeDivisions(altered,'ufc'),/exactly filter/);
+  const changes=movementAt(shared('2026-12-12','b','a'));
+  assert.equal(changes.global.welterweight.b.delta,2);
+  assert.equal(changes.ufc.welterweight.b.delta,1);
+  const revision=shared('2026-12-13','a','b','shared-division-v2');
+  assert.deepEqual(movementAt(revision),{ufc:{},global:{}},'Global method change resets shared UFC movement too');
+  const filterOnly=shared('2026-12-14','b','a','shared-division-v2');
+  filterOnly.scopeProjection.methodVersion='shared-ufc-filter-v2';
+  const afterFilter=movementAt(filterOnly);
+  assert.deepEqual(afterFilter.ufc,{});
+  assert.equal(afterFilter.global.welterweight.b.delta,2,'Filter changes preserve same-method Global movement');
   assert.throws(()=>scopeDivisions({...c,version:5},'ufc'),/provenance/);
   assert.throws(()=>scopeDivisions(phased(c,[row('a','UFC',1),row('c','PFL',2)]),'ufc'),/Non-UFC/);
   assert.throws(()=>scopeDivisions(phased(c,[row('a','UFC',2),row('b','UFC',3)]),'ufc'),/identities\/order/);
   assert.throws(()=>scopeDivisions(phased(c,[row('a','UFC',1),row('a','UFC',2)]),'ufc'),/identities\/order/);
-  console.log('Seven-day movement, division and scope isolation, method boundaries, attribution and expiration checks passed.');
+  console.log('Shared UFC filtering, seven-day movement, division and scope isolation, method boundaries, attribution and expiration checks passed.');
 }
 
 function readJSON(path) { return JSON.parse(fs.readFileSync(path,'utf8')); }
