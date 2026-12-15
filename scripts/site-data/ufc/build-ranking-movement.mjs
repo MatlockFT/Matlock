@@ -64,7 +64,7 @@ function buildMovement(snapshots, current, revision, history, now) {
         else if (bout && bout.opponent && bout.result === 'L') reason += ' Lost to ' + bout.opponent + ' on ' + dateLabel(bout.date) + '.';
         else if (bout && bout.opponent && bout.result === 'D') reason += ' Drew with ' + bout.opponent + ' on ' + dateLabel(bout.date) + '.';
         else if (bout && bout.opponent && bout.result === 'NC') reason += ' No contest with ' + bout.opponent + ' on ' + dateLabel(bout.date) + '.';
-        else reason += ' Standings updated; no new recorded bout in this period.';
+        else reason += ' No new recorded bout in this division during the period.';
         changes[id] = {delta, changedOn, reason};
       }
       if (Object.keys(changes).length) result.scopes[scope][slug] = changes;
@@ -88,7 +88,7 @@ function selfTest() {
   assert.equal(r.scopes.global.welterweight.b,undefined);
   assert.equal(r.scopes.global.welterweight.x.delta,'new');
   assert.equal(r.scopes.ufc.welterweight.x,undefined);
-  assert.match(r.scopes.global.welterweight.a.reason,/no new recorded bout/);
+  assert.match(r.scopes.global.welterweight.a.reason,/No new recorded bout in this division/);
   assert.deepEqual(buildMovement(snapshots,c,'revision',h,Date.parse('2026-12-15T12:00:00Z')).scopes,{ufc:{},global:{}});
   const phased=(s,rows,methodVersion='test-v1')=>({...s,version:5,ufcDivisions:[{slug:'welterweight',ranked:rows,unranked:[]}],
     scopeProjection:{mode:'ufc-first',globalMode:'legacy',generation:1,sourceSha256:'a'.repeat(64),
@@ -111,11 +111,38 @@ function selfTest() {
   const next=phased({...c,asOf:'2026-12-08'},[row('b','UFC',1,'2026-12-05'),row('a','UFC',2)]);
   const published=[{publishedAt:c.asOf+'T12:00:00Z',snapshot:first},{publishedAt:next.asOf+'T12:00:00Z',snapshot:next}];
   assert.equal(buildMovement(published,next,'revision',h,Date.parse('2026-12-08T15:00:00Z')).scopes.ufc.welterweight.b.delta,1);
+  // The same fighter may have different positions and movement in two divisions.
+  const multi=(asOf,rows)=>{
+    const s=phased(snapshot(asOf,rows),rows,'test-v2');
+    s.scopeProjection.globalMethodVersion='global-test-v1';
+    s.scopeProjection.coverage.ranked=s.scopeProjection.coverage.priorRanked=4;
+    const second={slug:'lightweight',ranked:[row('a','UFC',1),{...row('b','UFC',2),status:'Provisional',record:'1-0-0'}]};
+    s.divisions.push(second);
+    s.ufcDivisions.push(second);
+    return s;
+  };
+  const launch=multi('2026-12-09',[row('a','UFC',1),row('b','UFC',2)]);
+  const followup=multi('2026-12-10',[row('b','UFC',1),row('a','UFC',2)]);
+  const movementAt=s=>{
+    published.push({publishedAt:s.asOf+'T12:00:00Z',snapshot:s});
+    return buildMovement(published,s,'revision',h,Date.parse(s.asOf+'T15:00:00Z')).scopes;
+  };
+  assert.deepEqual(movementAt(launch),{ufc:{},global:{}},'Both scope methods changed');
+  for(const scope of Object.values(movementAt(followup))){
+    assert.equal(scope.welterweight.b.delta,1);
+    assert.equal(scope.lightweight,undefined,'No spillover between divisions');
+  }
+  const globalOnly=multi('2026-12-11',[row('a','UFC',1),row('b','UFC',2)]);
+  globalOnly.scopeProjection.globalMethodVersion='global-test-v2';
+  assert.notEqual(scopeCompatibility(globalOnly,'global'),scopeCompatibility(followup,'global'));
+  assert.equal(scopeCompatibility(globalOnly,'ufc'),scopeCompatibility(followup,'ufc'));
+  globalOnly.scopeProjection.globalMethodVersion=' ';
+  assert.throws(()=>scopeCompatibility(globalOnly,'global'),/provenance/);
   assert.throws(()=>scopeDivisions({...c,version:5},'ufc'),/provenance/);
   assert.throws(()=>scopeDivisions(phased(c,[row('a','UFC',1),row('c','PFL',2)]),'ufc'),/Non-UFC/);
   assert.throws(()=>scopeDivisions(phased(c,[row('a','UFC',2),row('b','UFC',3)]),'ufc'),/identities\/order/);
   assert.throws(()=>scopeDivisions(phased(c,[row('a','UFC',1),row('a','UFC',2)]),'ufc'),/identities\/order/);
-  console.log('Seven-day movement, scope isolation, Global continuity, UFC method boundary, attribution and expiration checks passed.');
+  console.log('Seven-day movement, division and scope isolation, method boundaries, attribution and expiration checks passed.');
 }
 
 function readJSON(path) { return JSON.parse(fs.readFileSync(path,'utf8')); }

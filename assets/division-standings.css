@@ -76,12 +76,22 @@
     margin-top: .8rem;
 }
 
-.division-rankings__scope-note {
-    grid-column: 1 / -1;
+.division-rankings__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem 1rem;
+    margin-top: .8rem;
+}
+
+.division-rankings__legend {
+    flex: 1 1 32rem;
     margin: 0;
     font-size: .82rem;
+    line-height: 1.45;
     color: var(--v3-muted);
 }
+.division-rankings__legend strong { color: var(--v3-ink); }
 
 .division-rankings__board {
     min-width: 0;
@@ -212,6 +222,27 @@ a.division-rankings__name:hover { color: inherit; text-decoration: underline; te
     height: .62rem;
     background: currentColor;
     clip-path: polygon(0 32%, 24% 32%, 36% 0, 64% 0, 76% 32%, 100% 32%, 100% 68%, 76% 68%, 64% 100%, 36% 100%, 24% 68%, 0 68%);
+}
+
+.division-rankings__belt--bmf {
+    border: 1px solid #929ba6;
+    background: linear-gradient(145deg, #101114, #363b42 45%, #111318 78%);
+    color: #f1f4f8;
+    letter-spacing: .05em;
+}
+.division-rankings__belt--bmf > span {
+    background: linear-gradient(115deg, #a5afbc, #fff 45%, #9da6b1 75%, #eef1f4);
+}
+.division-rankings__provisional {
+    padding: .12rem .3rem;
+    border: 1px dashed #8e7953;
+    border-radius: .23rem;
+    background: #fff3d9;
+    color: #63491d;
+    font-size: .68rem;
+    font-weight: 750;
+    line-height: 1.1;
+    white-space: nowrap;
 }
 
 .division-rankings table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
@@ -407,7 +438,6 @@ a.division-rankings__name:hover { color: inherit; text-decoration: underline; te
 
 .division-rankings__scope {
     display: inline-flex;
-    margin-top: .8rem;
     border: 1px solid var(--v3-rule);
     border-radius: .4rem;
     padding: .18rem;

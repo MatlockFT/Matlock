@@ -16,6 +16,12 @@
         {% if title_status == 'interim' %}Interim champion{% else %}Champion{% endif %}
     </span>
     {% endif %}
+    {% if listed_fighter.bmf %}
+    <span class="division-rankings__belt division-rankings__belt--bmf" role="img"
+        aria-label="BMF belt holder" title="The honorary BMF belt has no effect on rank">
+        <span aria-hidden="true"></span>BMF
+    </span>
+    {% endif %}
     {% if listed_fighter.promotion %}
         {% unless listed_fighter.championships contains listed_fighter.promotion %}
         <span class="division-rankings__promotion division-rankings__promotion--{{ listed_fighter.promotion | downcase | escape }}">{{ listed_fighter.promotion | escape }}</span>
@@ -25,6 +31,9 @@
     <span class="division-rankings__belt division-rankings__belt--promotion">
         <span aria-hidden="true"></span>{{ listed_fighter.championships | join: "/" | escape }} champion
     </span>
+    {% endif %}
+    {% if listed_fighter.rank and listed_fighter.status == 'Provisional' %}
+    <span class="division-rankings__provisional" title="One scored bout in this division">Provisional</span>
     {% endif %}
     {% if listed_fighter.rank and rank_move %}
         {% if rank_move == 'new' %}

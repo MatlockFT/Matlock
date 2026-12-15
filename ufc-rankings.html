@@ -32,9 +32,14 @@ page_scripts:
         <p>Rankings through <time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time>{% if record_results_through != rankings.latestResultDate %} · UFC records through <time datetime="{{ record_results_through }}">{{ record_results_through | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time>{% endif %}</p>
     </header>
 
-    <div class="division-rankings__scope" role="group" aria-label="Ranking scope" hidden>
-        <button type="button" data-ranking-scope-button="global" aria-pressed="true" aria-controls="rankings-global">Global</button>
-        <button type="button" data-ranking-scope-button="ufc" aria-pressed="false" aria-controls="rankings-ufc">UFC</button>
+    <div class="division-rankings__controls">
+        <div class="division-rankings__scope" role="group" aria-label="Ranking scope" hidden>
+            <button type="button" data-ranking-scope-button="global" aria-pressed="true" aria-controls="rankings-global">Global</button>
+            <button type="button" data-ranking-scope-button="ufc" aria-pressed="false" aria-controls="rankings-ufc">UFC</button>
+        </div>
+        {% if rankings.scopeProjection.globalMethodVersion %}
+        <p class="division-rankings__legend">Fighters can rank in every division where they stay active. With just one scored bout in a division, a fighter’s rank is <strong>provisional</strong> and carries a confidence penalty. The <strong>BMF</strong> belt gives no ranking bonus.</p>
+        {% endif %}
     </div>
     {% for scope in scopes %}
     <div class="division-rankings__grid" id="rankings-{{ scope }}" data-ranking-scope="{{ scope }}"{% if scope == "ufc" %} hidden{% endif %}>
