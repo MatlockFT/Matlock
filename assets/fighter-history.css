@@ -77,3 +77,10 @@ html[data-theme="dark"] .fighter-history-popover,.dark-mode .fighter-history-pop
 @media(max-height:520px) and (min-width:721px){.fighter-history-popover{height:calc(100dvh - 24px)}.fighter-history-popover-head{min-height:76px;padding-block:12px}}
 @keyframes fighterHistoryOpen{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.fighter-history-popover,.fighter-history-popover *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.fighter-history-open{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;vertical-align:middle;cursor:pointer;border:0;padding:0;color:inherit;background:transparent;opacity:.78}
+.fighter-history-open:hover,.fighter-history-open:focus-visible{opacity:1;color:var(--accent,#bf974b)}
+.fighter-history-open:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.fighter-history-popover [data-fighter-history-name]{color:inherit;text-decoration:none}
+.fighter-history-popover [data-fighter-history-name]:hover{text-decoration:underline}
+@media(pointer:coarse){.fighter-history-open{width:32px;height:32px}}
