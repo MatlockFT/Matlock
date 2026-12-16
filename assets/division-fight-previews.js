@@ -27,6 +27,9 @@
     const scopeControls = page.querySelector('.division-rankings__scope');
     const scopeButtons = [...page.querySelectorAll('[data-ranking-scope-button]')];
     const scopePanels = [...page.querySelectorAll('[data-ranking-scope]')];
+    const standings = [...page.querySelectorAll('[data-ranking-more], [data-ranking-unranked]')];
+    const hashTarget = () => document.getElementById(location.hash.slice(1));
+
     function selectScope(scope) {
         if (!scopePanels.some(panel => panel.dataset.rankingScope === scope)) return;
         close();
@@ -34,13 +37,99 @@
         scopeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.rankingScopeButton === scope)));
         scopePanels.forEach(panel => { panel.hidden = panel.dataset.rankingScope !== scope; });
     }
+    function saveStandings(extra = {}) {
+        const rankingOpen = standings.filter(details => details.open).map(details => details.id);
+        history.replaceState({...history.state, rankingOpen, ...extra}, '');
+    }
+
+    function restoreStandings() {
+        // Existing links use #featherweight for UFC and #global-featherweight for Global.
+        const targetScope = hashTarget()?.closest('[data-ranking-scope]')?.dataset.rankingScope;
+        const requested = new URLSearchParams(location.search).get('scope');
+        selectScope(targetScope || (requested === 'ufc' ? 'ufc' : 'global'));
+        const openIds = new Set(history.state?.rankingOpen);
+        standings.forEach(details => {
+            const open = openIds.has(details.id);
+            if (details.open !== open) details.open = open;
+        });
+    }
+
+    // History traversal can fire both pageshow and popstate. Wait until the browser has
+    // applied its own scroll restoration and the requested scope is in the layout.
+    let restoreFrame;
+    function restorePosition() {
+        cancelAnimationFrame(restoreFrame);
+        restoreFrame = requestAnimationFrame(() => {
+            const {rankingReturn, ...state} = history.state || {};
+            if (rankingReturn) {
+                history.replaceState(state, '');
+                close();
+                const board = document.getElementById(rankingReturn.board);
+                const trigger = board?.querySelector(`[data-fight-preview-trigger="${CSS.escape(rankingReturn.fighter)}"]`);
+                if (trigger?.getClientRects().length) {
+                    const top = trigger.getBoundingClientRect().top - rankingReturn.top;
+                    window.scrollBy({top, behavior: 'instant'});
+                    return;
+                }
+            }
+            const board = hashTarget()?.closest('[data-ranking-board]');
+            if (!board) return;
+            // Keep a reader's place in a long expanded table when reloading or going Back.
+            const expanded = board.querySelector('details[open]')?.getBoundingClientRect();
+            if (expanded && expanded.top < document.documentElement.clientHeight && expanded.bottom > 0) return;
+            board.scrollIntoView({block: 'start', behavior: 'instant'});
+        });
+    }
+
     if (scopeControls) {
         scopeControls.hidden = false;
-        scopeButtons.forEach(button => button.addEventListener('click', () => selectScope(button.dataset.rankingScopeButton)));
-        const target = document.getElementById(location.hash.slice(1));
-        const targetScope = target?.closest('[data-ranking-scope]')?.dataset.rankingScope;
-        if (targetScope) selectScope(targetScope);
-        else selectScope('global');
+        scopeButtons.forEach(button => button.addEventListener('click', () => {
+            const scope = button.dataset.rankingScopeButton;
+            if (scope === page.dataset.activeRankingScope) return;
+            const url = new URL(location.href);
+            const target = hashTarget();
+            let nextBoard;
+            if (target?.closest('[data-ranking-scope]')) {
+                const board = target.closest('[data-ranking-board]');
+                if (board) {
+                    const slug = board.id.replace(/^global-/, '');
+                    nextBoard = document.getElementById((scope === 'global' ? 'global-' : '') + slug);
+                }
+                url.hash = nextBoard?.id || '';
+            }
+            if (scope === 'ufc' && !nextBoard) url.searchParams.set('scope', 'ufc');
+            else url.searchParams.delete('scope');
+            saveStandings();
+            history.pushState(history.state, '', url);
+            selectScope(scope);
+            // pushState updates the link without performing normal fragment navigation.
+            if (nextBoard) {
+                nextBoard.focus({preventScroll: true});
+                nextBoard.scrollIntoView({block: 'start', behavior: 'instant'});
+            }
+        }));
+        // Expand before the browser restores the previous scroll position on Back or reload.
+        restoreStandings();
+        window.addEventListener('pageshow', restorePosition);
+        window.addEventListener('popstate', () => {
+            restoreStandings();
+            restorePosition();
+        });
+        page.addEventListener('toggle', () => saveStandings(), true);
+
+        // One fighter can appear in several divisions. Remember the row, not just the page offset.
+        page.addEventListener('click', (event) => {
+            if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const link = event.target.closest('a.division-rankings__name, a[data-preview-members]');
+            if (!link) return;
+            const trigger = link === membersLink ? current?.trigger : link.closest('[data-fight-preview-trigger]');
+            if (!trigger) return;
+            saveStandings({rankingReturn: {
+                board: trigger.closest('[data-ranking-board]').id,
+                fighter: trigger.dataset.fightPreviewTrigger,
+                top: trigger.getBoundingClientRect().top,
+            }});
+        });
     }
     // A cached page must never keep a stale movement visible indefinitely.
     page.querySelectorAll('[data-movement-date]').forEach(marker => {
@@ -71,6 +160,7 @@
         clearTimeout(hoverTimer);
         clearTimeout(dismissTimer);
         if (!current) return;
+        if (panel.contains(document.activeElement)) current.button.focus({preventScroll: true});
         current.button.setAttribute('aria-expanded', 'false');
         panel.setAttribute('aria-hidden', 'true');
         membersLink.hidden = true;
@@ -113,7 +203,7 @@
             return;
         }
 
-        const title = `Last ${fights.length} fight${fights.length === 1 ? '' : 's'}`;
+        const title = 'Recent fights across divisions';
         status.textContent = title;
         const items = fights.map((fight) => {
             const item = document.createElement('li');
@@ -225,10 +315,17 @@
         if (current && !current.trigger.contains(event.target) && !panel.contains(event.target)) close();
     });
     document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
-        const restore = current && panel.contains(document.activeElement) ? current.button : null;
-        close();
-        restore?.focus({preventScroll: true});
+        if (event.key === 'Escape') return close();
+        if (event.key !== 'Tab' || !current?.pinned || membersLink.hidden) return;
+        // The shared preview is after both grids in the DOM. Keep its link in the row's tab order.
+        if (event.target === current.button && !event.shiftKey) {
+            event.preventDefault();
+            membersLink.focus();
+        } else if (event.target === membersLink) {
+            current.button.focus({preventScroll: true});
+            if (event.shiftKey) event.preventDefault();
+            else close(); // The default Tab now advances from the row's history button.
+        }
     });
     window.addEventListener('scroll', position, {passive: true});
     window.addEventListener('resize', position);

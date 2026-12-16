@@ -6,7 +6,7 @@
             <th scope="col">Fighter</th>
             {% if include.unranked %}<th scope="col">Status</th>{% endif %}
             <th scope="col"><abbr title="Division wins, losses, and draws">W–L–D</abbr></th>
-            <th scope="col">Last bout</th>
+            <th scope="col">Last in division</th>
         </tr>
     </thead>
     <tbody>
@@ -16,7 +16,7 @@
         <tr>
             {% unless include.unranked %}<td class="division-rankings__rank">{{ forloop.index | plus: include.rank_offset }}</td>{% endunless %}
             <th scope="row">{% include matlock-ranking-fighter.html fighter=athlete titleholders=standings_titleholders movement=standings_movement %}</th>
-            {% if include.unranked %}<td>{{ athlete.status }}</td>{% endif %}
+            {% if include.unranked %}<td class="division-rankings__status">{{ athlete.status }}</td>{% endif %}
             <td>{{ athlete.record }}</td>
             <td class="division-rankings__last">
                 {% if athlete.lastBout %}

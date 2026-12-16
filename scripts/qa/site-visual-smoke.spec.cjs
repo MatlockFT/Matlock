@@ -177,6 +177,88 @@ for (const viewport of viewports) {
 
 
 
+test.describe('Divisional rankings', () => {
+  test('scope changes preserve the division in existing deep links', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const expectHeadingInView = async id => {
+      await expect.poll(() => page.locator('#' + id + ' h2').evaluate(heading => {
+        const rect = heading.getBoundingClientRect();
+        const header = document.querySelector('[data-v3-sticky-shell]').getBoundingClientRect();
+        return rect.top >= header.bottom && rect.bottom < window.innerHeight;
+      })).toBe(true);
+    };
+    await page.goto(targetUrl('/rankings/#featherweight'));
+    const ufc = page.locator('[data-ranking-scope-button="ufc"]');
+    await expect(ufc).toHaveAttribute('aria-pressed', 'true');
+    await expectHeadingInView('featherweight');
+    await page.locator('[data-ranking-scope-button="global"]').click();
+    await expect(page).toHaveURL(/#global-featherweight$/);
+    await expectHeadingInView('global-featherweight');
+    await page.reload();
+    await expectHeadingInView('global-featherweight');
+    await ufc.click();
+    await expect(page).toHaveURL(/#featherweight$/);
+    await expectHeadingInView('featherweight');
+    await page.reload();
+    await expectHeadingInView('featherweight');
+    await page.goBack();
+    await expect(ufc).toHaveAttribute('aria-pressed', 'false');
+    await expectHeadingInView('global-featherweight');
+  });
+
+  test('UFC standings and the selected fighter survive Back and reload', async ({ page }) => {
+    await page.route(/^https:\/\/members\.mmamatlock\.com\/referee-report\?/, route =>
+      route.fulfill({ contentType: 'text/html', body: '<h1>Fighter profile</h1>' }));
+    await page.goto(targetUrl('/rankings/'));
+    await page.locator('[data-ranking-scope-button="ufc"]').click();
+    await page.locator('#heavyweight-more > summary').click();
+    const profile = page.locator('#heavyweight-more > table a.division-rankings__name').first();
+    await profile.click();
+    await expect(page.getByRole('heading', { name: 'Fighter profile' })).toBeVisible();
+    await page.goBack();
+    await expect(profile).toBeInViewport();
+    await page.reload();
+    await expect(profile).toBeVisible();
+    await expect(page.locator('[data-ranking-results="PFL"]')).toBeHidden();
+  });
+
+  test('a pinned preview links to Members in the fighter’s tab order', async ({ page }) => {
+    await page.goto(targetUrl('/rankings/?scope=ufc'));
+    const fighter = page.locator('#heavyweight [data-fight-preview-trigger]:has(a)').first();
+    const button = fighter.locator('[data-fight-preview-button]');
+    const members = page.locator('[data-preview-members]');
+    await button.press('Enter');
+    await page.keyboard.press('Tab');
+    await expect(members).toBeFocused();
+    await expect(members).toHaveAttribute('href', await fighter.locator('a').getAttribute('href'));
+    await page.keyboard.press('Shift+Tab');
+    await expect(button).toBeFocused();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Escape');
+    await expect(button).toBeFocused();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test.describe('narrow touch layout', () => {
+    test.use({ viewport: { width: 320, height: 700 }, isMobile: true, hasTouch: true });
+    test('dates fit and recent fights open without hover', async ({ page }) => {
+      await page.goto(targetUrl('/rankings/#global-featherweight'));
+      await page.evaluate(() => document.fonts.ready);
+      const table = page.locator('#global-featherweight > table');
+      // The shell clips overflow, so document.scrollWidth alone misses clipped years.
+      const clipped = await table.evaluate(element =>
+        [element, ...element.querySelectorAll('.division-rankings__date-short')]
+          .some(node => node.getBoundingClientRect().right > document.documentElement.clientWidth));
+      expect(clipped).toBe(false);
+      const button = table.locator('[data-fight-preview-button]').first();
+      await expect(button).not.toHaveCSS('opacity', '0');
+      await button.tap();
+      await expect(button).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.locator('[data-preview-status]')).toHaveText('Recent fights across divisions');
+    });
+  });
+});
+
 test.describe('Editorial top spacing consistency', () => {
   test.use({ viewport: { width: 1365, height: 900 }, isMobile: false, hasTouch: false });
 

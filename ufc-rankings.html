@@ -29,7 +29,23 @@ page_scripts:
             <h1>Matlock’s <span>Divisional Rankings</span></h1>
 
         </div>
+        {% if rankings.resultsThrough %}
+        <div>
+            <p>Rankings as of <time datetime="{{ rankings.asOf }}">{{ rankings.asOf | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time></p>
+            <p class="division-rankings__coverage">
+                <span>Latest results</span>
+                {% for result in rankings.resultsThrough %}
+                    {% assign promotion = result[0] %}
+                    {% assign through = result[1] %}
+                    {% if through %}
+                    <span data-ranking-results="{{ promotion }}">{{ promotion }} <time datetime="{{ through }}">{{ through | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time></span>
+                    {% endif %}
+                {% endfor %}
+            </p>
+        </div>
+        {% else %}
         <p>Rankings through <time datetime="{{ rankings.latestResultDate }}">{{ rankings.latestResultDate | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time>{% if record_results_through != rankings.latestResultDate %} · UFC records through <time datetime="{{ record_results_through }}">{{ record_results_through | append: "T12:00:00Z" | date: "%b %-d, %Y" }}</time>{% endif %}</p>
+        {% endif %}
     </header>
 
     <div class="division-rankings__controls">
@@ -90,19 +106,22 @@ page_scripts:
                 {% include matlock-ranking-table.html rows=top_rows division=division titleholders=titleholders movement=division_changes caption="contenders" rank_offset=1 %}
             {% endif %}
 
-            {% if scope_ranked.size > 10 or scope_unranked.size > 0 %}
-            <details class="division-rankings__more" data-ranking-more>
+            {% if scope_ranked.size == 0 %}
+                <p class="division-rankings__empty">No ranked fighters in this division.</p>
+            {% endif %}
+            {% if scope_ranked.size > 10 %}
+            <details id="{{ board_id }}-more" class="division-rankings__more" data-ranking-more>
                 <summary>Full division standings <span>{{ scope_ranked.size }} ranked</span></summary>
-                {% if scope_ranked.size > 10 %}
-                    {% assign remaining = scope_ranked | slice: 10, scope_ranked.size %}
-                    {% include matlock-ranking-table.html rows=remaining division=division titleholders=titleholders movement=division_changes caption="ranks 11 and lower" rank_offset=10 %}
-                {% endif %}
-                {% if scope_unranked.size > 0 %}
-                <details class="division-rankings__unranked" data-ranking-unranked>
+                {% assign remaining = scope_ranked | slice: 10, scope_ranked.size %}
+                {% include matlock-ranking-table.html rows=remaining division=division titleholders=titleholders movement=division_changes caption="ranks 11 and lower" rank_offset=10 %}
+            {% endif %}
+            {% if scope_unranked.size > 0 %}
+                <details id="{{ board_id }}-unranked" class="division-rankings__more division-rankings__unranked" data-ranking-unranked>
                     <summary>Unranked fighters <span>{{ scope_unranked.size }}</span></summary>
                     {% include matlock-ranking-table.html rows=scope_unranked division=division titleholders=titleholders caption="unranked fighters" unranked=true %}
                 </details>
-                {% endif %}
+            {% endif %}
+            {% if scope_ranked.size > 10 %}
             </details>
             {% endif %}
         </section>
