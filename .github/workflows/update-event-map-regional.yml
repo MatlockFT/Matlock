@@ -26,6 +26,8 @@ on:
       - "scripts/site-data/events/validate-event-map-regional.mjs"
       - "scripts/site-data/events/report-event-map-coverage.mjs"
       - "scripts/site-data/events/camo-calendar.mjs"
+      - "scripts/site-data/events/event-map-identity.mjs"
+      - "scripts/site-data/events/report-event-map-external.mjs"
   schedule:
     - cron: "23 */6 * * *"
 
@@ -72,6 +74,9 @@ jobs:
 
       - name: Check trusted-location parser regressions
         run: node scripts/site-data/events/build-event-map-us.mjs --self-test
+
+      - name: Check event identity regressions
+        run: node scripts/site-data/events/event-map-identity.mjs --self-test
 
       - name: Snapshot current regional data
         run: cp _data/event_map_regional.json /tmp/event-map-regional-before.json

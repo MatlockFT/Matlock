@@ -1,3 +1,4 @@
+import { eventIdentityMatch } from './event-map-identity.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { loadSherdog } from './update-event-map-regional-more.mjs';
@@ -15,6 +16,8 @@ function classify(row,map){
   const sameDay=map.filter(e=>e.date===row.date);
   const exact=sameDay.filter(e=>norm(e.title)===norm(row.title)&&norm(e.location)===norm(row.location));
   if(exact.length===1)return {status:'matched_exact',source:brief(row),matches:exact.map(brief)};
+  const aliases=sameDay.filter(e=>eventIdentityMatch(e,row)==='numbered_alias');
+  if(!exact.length&&aliases.length===1)return {status:'matched_numbered_alias',source:brief(row),matches:aliases.map(brief)};
   const samePlace=sameDay.filter(e=>norm(e.location)===norm(row.location));
   const plausible=sameDay.filter(e=>promotion(row.promotion)&&promotion(e.promotion)===promotion(row.promotion));
   const review=[...new Map([...exact,...samePlace,...plausible].map(e=>[e.id,e])).values()];
@@ -24,7 +27,7 @@ export function compare(rows,map,from,to){
   const inWindow=rows.filter(e=>e.date>=from&&e.date<=to);
   const dedup=[...new Map(inWindow.map(e=>[e.official_url||e.url||[e.date,norm(e.title),norm(e.location)].join('|'),e])).values()];
   const results=dedup.map(e=>classify(e,map));
-  const counts={matched_exact:0,review_possible_match:0,unmatched_candidate:0,excluded_scope:0};
+  const counts={matched_exact:0,matched_numbered_alias:0,review_possible_match:0,unmatched_candidate:0,excluded_scope:0};
   for(const e of results)counts[e.status]++;
   return {observed:results.length,counts,results};
 }
@@ -97,7 +100,7 @@ else{
   catch(error){sources.push({source:'Sherdog',status:'unavailable',error:error.message,observed:null,counts:null});}
   try{const t=await tapology();sources.push({source:'Tapology',status:t.status,url:t.url,observed_links:t.observed_links,unresolved:t.unresolved,...compare(t.rows,map,from,to)});}
   catch(error){sources.push({source:'Tapology',status:'unavailable',error:error.message,observed:null,counts:null});}
-  const report={schema_version:1,from,to,scope:'U.S. regional MMA, source-observed comparison only',regional_map_events_in_window:map.filter(e=>e.date>=from&&e.date<=to).length,sources,limitations:['No completeness percentage: sources may be partial or inaccessible.','Unmatched candidates are not confirmed missing events. Review against official schedules.','Exact matching uses title, date and location; aliases or location variants require review.','Tapology currently probes the public first page only; unclassified cards remain diagnostics.','Sherdog extraction uses existing U.S. parser; pre-merge records are compared independently.'],auto_import:false};
+  const report={schema_version:1,from,to,scope:'U.S. regional MMA, source-observed comparison only',regional_map_events_in_window:map.filter(e=>e.date>=from&&e.date<=to).length,sources,limitations:['No completeness percentage: sources may be partial or inaccessible.','Unmatched candidates are not confirmed missing events. Review against official schedules.','Exact or explicit numbered promotion aliases require matching date and city/state; other potential matches require review.','Tapology currently probes the public first page only; unclassified cards remain diagnostics.','Sherdog extraction uses existing U.S. parser; pre-merge records are compared independently.'],auto_import:false};
   await fs.writeFile(output,JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify({from,to,sources:sources.map(({source,status,observed,counts,error})=>({source,status,observed,counts,error}))}));
 }
