@@ -1,7 +1,230 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T00:18:56.123Z",
+  "generated_at": "2026-12-16T11:50:21.172Z",
   "changes": [
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-01-16-fight-card|bout_moved|1",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-16-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Rodriguez vs Garcia",
+      "event_date": "2027-01-16",
+      "summary": "Chidi Njokuani vs Ignacio Bahamondes moved on Rodriguez vs Garcia.",
+      "details": {
+        "from_order": 4,
+        "to_order": 3,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-01-16-fight-card|bout_moved|2",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-16-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Rodriguez vs Garcia",
+      "event_date": "2027-01-16",
+      "summary": "Geoff Neal vs Chris Curtis moved on Rodriguez vs Garcia.",
+      "details": {
+        "from_order": 3,
+        "to_order": 4,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-01-16-fight-card|bout_moved|3",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-16-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Rodriguez vs Garcia",
+      "event_date": "2027-01-16",
+      "summary": "Steven Asplund vs Gokhan Saricam moved on Rodriguez vs Garcia.",
+      "details": {
+        "from_order": 12,
+        "to_order": 7,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-01-16-fight-card|bout_moved|4",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-16-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Rodriguez vs Garcia",
+      "event_date": "2027-01-16",
+      "summary": "Gilbert Urbina vs Robert Valentin moved on Rodriguez vs Garcia.",
+      "details": {
+        "from_order": 9,
+        "to_order": 8,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-01-16-fight-card|bout_moved|5",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-16-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Rodriguez vs Garcia",
+      "event_date": "2027-01-16",
+      "summary": "Ryan Spann vs Louie Sutherland moved on Rodriguez vs Garcia.",
+      "details": {
+        "from_order": 7,
+        "to_order": 9,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-01-16-fight-card|bout_moved|6",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-16-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Rodriguez vs Garcia",
+      "event_date": "2027-01-16",
+      "summary": "Kennedy Nzechukwu vs Elisha Ellison moved on Rodriguez vs Garcia.",
+      "details": {
+        "from_order": 8,
+        "to_order": 11,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-01-16-fight-card|bout_moved|7",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-16-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Rodriguez vs Garcia",
+      "event_date": "2027-01-16",
+      "summary": "Sam Hughes vs Karolina Kowalkiewicz moved on Rodriguez vs Garcia.",
+      "details": {
+        "from_order": 13,
+        "to_order": 12,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-01-16-fight-card|bout_moved|8",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-16-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Rodriguez vs Garcia",
+      "event_date": "2027-01-16",
+      "summary": "John Garza vs Toshiomi Kazama moved on Rodriguez vs Garcia.",
+      "details": {
+        "from_order": 11,
+        "to_order": 13,
+        "from_section": "Prelims",
+        "to_section": "Prelims"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-02-13-fight-card|bout_moved|9",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Jovan Leka vs Thomas Petersen moved on Pyfer vs Nickal.",
+      "details": {
+        "from_order": 3,
+        "to_order": 4,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-02-13-fight-card|bout_moved|10",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Taner Trembley vs Manolo Zecchini moved on Pyfer vs Nickal.",
+      "details": {
+        "from_order": 4,
+        "to_order": 5,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-02-13-fight-card|bout_moved|11",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Mitch Raposo vs Alex Perez moved on Pyfer vs Nickal.",
+      "details": {
+        "from_order": 5,
+        "to_order": 6,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-02-13-fight-card|bout_moved|12",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Sean King III vs Ollie Schmid moved on Pyfer vs Nickal.",
+      "details": {
+        "from_order": 6,
+        "to_order": 7,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-02-13-fight-card|bout_moved|13",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Cezary Oleksiejczuk vs Ryan Loder moved on Pyfer vs Nickal.",
+      "details": {
+        "from_order": 7,
+        "to_order": 8,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-16T11:50:21.172Z|ufc-fight-night-2027-02-13-fight-card|bout_added|14",
+      "at": "2026-12-16T11:50:21.172Z",
+      "type": "bout_added",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Pyfer vs Nickal",
+      "event_date": "2027-02-13",
+      "summary": "Manon Fiorot vs Wang Cong added to Pyfer vs Nickal.",
+      "details": {
+        "order": 3,
+        "section": "Main Card",
+        "weight_class": "Women's Flyweight Bout"
+      }
+    },
     {
       "id": "2026-12-16T00:18:56.123Z|rizin-presents-rizin-6-2026-12-31|broadcast_changed|1",
       "at": "2026-12-16T00:18:56.123Z",
@@ -4495,238 +4718,6 @@
         "to_order": 8,
         "from_section": "Prelims",
         "to_section": "Prelims"
-      }
-    },
-    {
-      "id": "2026-11-04T02:43:58.928Z|ufc-fight-night-2026-11-07-fight-card|bout_moved|6",
-      "at": "2026-11-04T02:43:58.928Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Acosta vs Walker",
-      "event_date": "2026-11-07",
-      "summary": "Karine Silva vs Gabriella Fernandes moved on Acosta vs Walker.",
-      "details": {
-        "from_order": 8,
-        "to_order": 9,
-        "from_section": "Prelims",
-        "to_section": "Prelims"
-      }
-    },
-    {
-      "id": "2026-11-04T02:43:58.928Z|ufc-fight-night-2026-11-07-fight-card|bout_moved|7",
-      "at": "2026-11-04T02:43:58.928Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Acosta vs Walker",
-      "event_date": "2026-11-07",
-      "summary": "Austin Bashi vs Lucas Brennan moved on Acosta vs Walker.",
-      "details": {
-        "from_order": 12,
-        "to_order": 11,
-        "from_section": "Prelims",
-        "to_section": "Prelims"
-      }
-    },
-    {
-      "id": "2026-11-04T02:43:58.928Z|ufc-fight-night-2026-11-07-fight-card|bout_moved|8",
-      "at": "2026-11-04T02:43:58.928Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Acosta vs Walker",
-      "event_date": "2026-11-07",
-      "summary": "Mantas Kondratavičius vs Andre Petroski moved on Acosta vs Walker.",
-      "details": {
-        "from_order": 6,
-        "to_order": 12,
-        "from_section": "Main Card",
-        "to_section": "Prelims"
-      }
-    },
-    {
-      "id": "2026-11-04T02:43:58.928Z|ufc-fight-night-2026-11-07-fight-card|bout_moved|9",
-      "at": "2026-11-04T02:43:58.928Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Acosta vs Walker",
-      "event_date": "2026-11-07",
-      "summary": "Seokhyeon Ko vs Wellington Turman moved on Acosta vs Walker.",
-      "details": {
-        "from_order": 4,
-        "to_order": 13,
-        "from_section": "Main Card",
-        "to_section": "Prelims"
-      }
-    },
-    {
-      "id": "2026-11-03T22:38:24.892Z|ufc-335-2026-12-12-fight-card|bout_weight_changed|1",
-      "at": "2026-11-03T22:38:24.892Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "promotion": "UFC 335",
-      "event_title": "Oliveira vs Lopes",
-      "event_date": "2026-12-12",
-      "summary": "Alex Pereira vs Sergei Pavlovich weight/class changed.",
-      "details": {
-        "from": "Weight class TBA",
-        "to": "Heavyweight Bout"
-      }
-    },
-    {
-      "id": "2026-11-03T17:47:54.682Z|rizin-rizin-6-2026-12-31|event_added|1",
-      "at": "2026-11-03T17:47:54.682Z",
-      "type": "event_added",
-      "event_id": "rizin-rizin-6-2026-12-31",
-      "promotion": "RIZIN",
-      "event_title": "『超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
-      "event_date": "2026-12-31",
-      "summary": "RIZIN 『超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット added to Upcoming Events.",
-      "details": {
-        "bout_count": 10,
-        "venue": "バンテリンドーム ナゴヤ",
-        "date": "2026-12-31"
-      }
-    },
-    {
-      "id": "2026-11-03T02:29:40.745Z|ufc-335-2026-12-12-fight-card|bout_weight_changed|1",
-      "at": "2026-11-03T02:29:40.745Z",
-      "type": "bout_weight_changed",
-      "event_id": "ufc-335-2026-12-12-fight-card",
-      "promotion": "UFC 335",
-      "event_title": "Oliveira vs Lopes",
-      "event_date": "2026-12-12",
-      "summary": "Alex Pereira vs Sergei Pavlovich weight/class changed.",
-      "details": {
-        "from": "Heavyweight Bout",
-        "to": "Weight class TBA"
-      }
-    },
-    {
-      "id": "2026-11-02T20:19:03.731Z|ufc-fight-night-2027-02-06-fight-card|event_added|1",
-      "at": "2026-11-02T20:19:03.731Z",
-      "type": "event_added",
-      "event_id": "ufc-fight-night-2027-02-06-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Salkilld vs Saint Denis",
-      "event_date": "2027-02-06",
-      "summary": "UFC Fight Night Salkilld vs Saint Denis added to Upcoming Events.",
-      "details": {
-        "bout_count": 2,
-        "venue": "Venue TBA",
-        "date": "2027-02-06"
-      }
-    },
-    {
-      "id": "2026-11-01T08:06:35.877Z|ufc-fight-night-2026-10-31-fight-card|event_removed|1",
-      "at": "2026-11-01T08:06:35.877Z",
-      "type": "event_removed",
-      "event_id": "ufc-fight-night-2026-10-31-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Moicano vs Nolan",
-      "event_date": "2026-10-31",
-      "summary": "UFC Fight Night Moicano vs Nolan removed from Upcoming Events.",
-      "details": {
-        "bout_count": 12,
-        "venue": "Venue TBA",
-        "date": "2026-10-31"
-      }
-    },
-    {
-      "id": "2026-10-30T23:13:12.191Z|ufc-fight-night-2026-11-07-fight-card|title_changed|1",
-      "at": "2026-10-30T23:13:12.191Z",
-      "type": "title_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Acosta vs Walker",
-      "event_date": "2026-11-07",
-      "summary": "UFC Fight Night Acosta vs Walker: title changed.",
-      "details": {
-        "from": "Bonfim vs Brady",
-        "to": "Acosta vs Walker"
-      }
-    },
-    {
-      "id": "2026-10-30T23:13:12.191Z|ufc-fight-night-2026-11-07-fight-card|bout_changed|2",
-      "at": "2026-10-30T23:13:12.191Z",
-      "type": "bout_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Acosta vs Walker",
-      "event_date": "2026-11-07",
-      "summary": "Gabriel Bonfim vs Sean Brady changed to Waldo Cortes Acosta vs Johnny Walker on Acosta vs Walker.",
-      "details": {
-        "order": 1,
-        "section": "Main Card",
-        "from": [
-          "Gabriel Bonfim",
-          "Sean Brady"
-        ],
-        "to": [
-          "Waldo Cortes Acosta",
-          "Johnny Walker"
-        ]
-      }
-    },
-    {
-      "id": "2026-10-30T23:13:12.191Z|ufc-fight-night-2026-11-07-fight-card|bout_changed|3",
-      "at": "2026-10-30T23:13:12.191Z",
-      "type": "bout_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Acosta vs Walker",
-      "event_date": "2026-11-07",
-      "summary": "Gabriel Lorenco vs Alvin Hines changed to Gabriel Lorenco vs Thomas Petersen on Acosta vs Walker.",
-      "details": {
-        "order": 7,
-        "section": "Prelims",
-        "from": [
-          "Gabriel Lorenco",
-          "Alvin Hines"
-        ],
-        "to": [
-          "Gabriel Lorenco",
-          "Thomas Petersen"
-        ]
-      }
-    },
-    {
-      "id": "2026-10-29T16:29:45.849Z|rizin-abc-presents-rizin-55-2026-11-08|bout_changed|1",
-      "at": "2026-10-29T16:29:45.849Z",
-      "type": "bout_changed",
-      "event_id": "rizin-abc-presents-rizin-55-2026-11-08",
-      "promotion": "RIZIN",
-      "event_title": "『abc presents RIZIN.55』",
-      "event_date": "2026-11-08",
-      "summary": "Jake Wilkins vs YAJURO YAMASAKI changed to OPENING FIGHT ジェイク・ウィルキンス vs YAJURO YAMASAKI on 『abc presents RIZIN.55』.",
-      "details": {
-        "order": 15,
-        "section": "Fight Card",
-        "from": [
-          "Jake Wilkins",
-          "YAJURO YAMASAKI"
-        ],
-        "to": [
-          "OPENING FIGHT ジェイク・ウィルキンス",
-          "YAJURO YAMASAKI"
-        ]
-      }
-    },
-    {
-      "id": "2026-10-29T09:51:38.396Z|rizin-abc-presents-rizin-55-2026-11-08|bout_added|1",
-      "at": "2026-10-29T09:51:38.396Z",
-      "type": "bout_added",
-      "event_id": "rizin-abc-presents-rizin-55-2026-11-08",
-      "promotion": "RIZIN",
-      "event_title": "『abc presents RIZIN.55』",
-      "event_date": "2026-11-08",
-      "summary": "Jake Wilkins vs YAJURO YAMASAKI added to 『abc presents RIZIN.55』.",
-      "details": {
-        "order": 15,
-        "section": "Fight Card",
-        "weight_class": "71.0 kg"
       }
     }
   ]

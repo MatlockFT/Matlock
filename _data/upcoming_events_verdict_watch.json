@@ -98,13 +98,13 @@
       "verdict_event_id": "2002",
       "verdict_url": "https://verdictmma.com/event/2002",
       "verdict_date": "2027-02-13",
-      "local_fight_count": 7,
+      "local_fight_count": 8,
       "verdict_fight_count": 8,
-      "local_main_count": 7,
+      "local_main_count": 8,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
       "verdict_prelim_count": 2,
-      "confirmed_local_bouts": 7
+      "confirmed_local_bouts": 8
     },
     {
       "event_id": "ufc-337-2027-02-20-fight-card",
@@ -121,7 +121,7 @@
       "verdict_main_count": null,
       "local_prelim_count": 0,
       "verdict_prelim_count": null,
-      "confirmed_local_bouts": 2
+      "confirmed_local_bouts": 3
     }
   ],
   "discrepancies": [
@@ -285,16 +285,6 @@
       "verdict_prelim_count": 4
     },
     {
-      "type": "local_bout_not_found_on_verdict",
-      "event_id": "ufc-337-2027-02-20-fight-card",
-      "verdict_event_id": "2003",
-      "order": 3,
-      "fighters": [
-        "Charles Jourdain",
-        "Rob Font"
-      ]
-    },
-    {
       "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-01-16-fight-card",
       "verdict_event_id": "1994",
@@ -329,17 +319,10 @@
       "verdict_prelim_count": 5
     },
     {
-      "type": "bout_count_mismatch",
-      "event_id": "ufc-fight-night-2027-02-13-fight-card",
-      "verdict_event_id": "2002",
-      "local_fight_count": 7,
-      "verdict_fight_count": 8
-    },
-    {
       "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-02-13-fight-card",
       "verdict_event_id": "2002",
-      "local_main_count": 7,
+      "local_main_count": 8,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
       "verdict_prelim_count": 2
