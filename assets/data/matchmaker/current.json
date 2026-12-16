@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-16T00:11:21.564Z"
+      "checkedAt": "2026-12-16T11:46:24.256Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-16T00:12:00.974Z",
+      "checkedAt": "2026-12-16T11:46:51.408Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -54496,9 +54496,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Rob Font",
+        "opponentId": "rob-font"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -179759,9 +179761,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Rodriguez vs Garcia",
         "date": "2027-01-16",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
+        "opponent": "Sam Hughes",
+        "opponentId": "sam-hughes"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -210953,7 +210957,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -281428,9 +281436,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Charles Jourdain",
+        "opponentId": "charles-jourdain"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -291399,9 +291409,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Rodriguez vs Garcia",
         "date": "2027-01-16",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
+        "opponent": "Karolina Kowalkiewicz",
+        "opponentId": "karolina-kowalkiewicz"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -334867,7 +334879,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-13",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
