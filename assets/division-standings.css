@@ -61,12 +61,17 @@
 .division-rankings__hero p { margin: 0; color: #e2ceba; font-size: .85rem; }
 .division-rankings__hero time { color: var(--ranking-cream); font-weight: 750; }
 .division-rankings__hero .division-rankings__coverage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem .85rem;
+    max-width: 21rem;
     margin-top: .3rem;
     color: var(--ranking-gold);
     font-size: .75rem;
     font-weight: 750;
-    letter-spacing: .09em;
 }
+.division-rankings__coverage > :first-child { flex-basis: 100%; }
+.division-rankings[data-active-ranking-scope="ufc"] [data-ranking-results]:not([data-ranking-results="UFC"]) { display: none; }
 
 .division-rankings__grid {
     display: grid;
@@ -78,9 +83,13 @@
 
 .division-rankings__controls { margin-top: .8rem; }
 
+.division-rankings__board,
+.division-rankings__more {
+    scroll-margin-top: calc(var(--v3-fixed-rail-height, 90px) + .6rem);
+}
+
 .division-rankings__board {
     min-width: 0;
-    scroll-margin-top: 5rem;
     border: 1px solid var(--v3-rule);
     border-radius: .5rem;
     background: var(--v3-paper);
@@ -241,6 +250,7 @@ a.division-rankings__name:hover { color: inherit; text-decoration: underline; te
 .division-rankings__date-short { display: none; }
 .division-rankings__rank { color: var(--v3-muted); font-weight: 750; }
 .division-rankings tbody tr:hover { background: var(--v3-paper-deep); }
+.division-rankings__empty { margin: 0; padding: .56rem .65rem; color: var(--v3-muted); font-size: .84rem; }
 .division-rankings__more summary { padding: .56rem .65rem; cursor: pointer; font-size: .84rem; font-weight: 750; }
 .division-rankings__more summary span { margin-left: .2rem; color: var(--v3-muted); font-weight: 500; }
 .division-rankings__unranked { border-top: 1px solid var(--v3-rule); }
@@ -396,8 +406,13 @@ a.division-rankings__name:hover { color: inherit; text-decoration: underline; te
     .division-rankings__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (pointer: coarse) {
-    .division-rankings__history-button { min-width: 1.9rem; height: 1.9rem; }
+@media (hover: none), (any-pointer: coarse), (max-width: 480px) {
+    .division-rankings__history-button {
+        min-width: 2rem;
+        height: 2rem;
+        opacity: .8;
+        pointer-events: auto;
+    }
 }
 
 @media (max-width: 480px) {
@@ -406,6 +421,11 @@ a.division-rankings__name:hover { color: inherit; text-decoration: underline; te
     .division-rankings__date-full { display: none; }
     .division-rankings__date-short { display: inline; }
     .division-rankings th[scope="row"] { width: auto; }
+    .division-rankings th abbr { white-space: nowrap; }
+    .division-rankings td.division-rankings__status,
+    .division-rankings__belt,
+    .division-rankings__provisional { white-space: normal; }
+    .division-rankings__belt > span { flex-shrink: 0; }
     .division-rankings td,
     .division-rankings th { padding-inline: .36rem; }
     .division-rankings__leader { padding-right: 2.5rem; }
@@ -414,6 +434,12 @@ a.division-rankings__name:hover { color: inherit; text-decoration: underline; te
         top: .45rem;
         right: .45rem;
     }
+}
+
+@media (max-width: 360px) {
+    .division-rankings { width: 100%; }
+    .division-rankings td,
+    .division-rankings th { padding-inline: .23rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
