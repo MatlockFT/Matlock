@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-16T11:46:24.256Z"
+      "checkedAt": "2026-12-16T20:26:23.011Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-16T11:46:51.408Z",
+      "checkedAt": "2026-12-16T20:27:11.192Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -1825,7 +1825,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -15567,7 +15571,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -25582,7 +25590,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -33686,7 +33698,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-06",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -35855,7 +35871,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -43627,7 +43647,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -46645,7 +46669,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -48627,7 +48655,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -74358,7 +74390,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-01-23",
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -105847,7 +105883,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-01-23",
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -108636,13 +108676,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": {
-        "event": "Van vs Kape",
-        "date": "2027-01-30",
-        "source": "https://www.ufc.com/event/ufc-336",
-        "opponent": "Terrance Chatman",
-        "opponentId": "terrance-chatman"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -117150,7 +117184,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -148577,7 +148615,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -149859,7 +149901,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-06",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -168526,7 +168572,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-06",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -204914,7 +204964,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -210958,9 +211012,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Wang Cong",
+        "opponentId": "wang-cong"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -226350,7 +226406,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -234553,7 +234613,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -235412,7 +235476,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -239600,7 +239668,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-06",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -255352,7 +255424,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-06",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -265654,7 +265730,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC Fight Night",
+        "date": "2027-02-06",
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -278629,7 +278709,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -288768,7 +288852,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -315340,13 +315428,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": {
-        "event": "Van vs Kape",
-        "date": "2027-01-30",
-        "source": "https://www.ufc.com/event/ufc-336",
-        "opponent": "Gable Steveson",
-        "opponentId": "gable-steveson"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -328070,7 +328152,11 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "UFC 337",
+        "date": "2027-02-20",
+        "source": "https://www.ufc.com/event/ufc-337"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -334880,9 +334966,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Pyfer vs Nickal",
         "date": "2027-02-13",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+        "opponent": "Manon Fiorot",
+        "opponentId": "manon-fiorot"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
