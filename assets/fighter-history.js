@@ -1,5 +1,9 @@
 (() => {
-  const DATA_URL = '/assets/data/fighter-histories.json';
+  const MEMBERS = 'https://members.mmamatlock.com';
+  const DATA_URL = MEMBERS + '/api/public/career-timelines';
+  const validId = id => /^master-(?:FTR-\d+|JUDGEFTR-[a-f0-9]{20})$/.test(id);
+  const report = (view,id) => MEMBERS + '/referee-report?view=' + view + '&id=' + encodeURIComponent(id)
+    + (view === 'fighter' ? '#ob-fighter-timeline' : '');
   const ROOT_SELECTORS = ['#article-content', '[data-preview-content]'];
   const enhanced = new WeakSet();
   const DATA_CACHE_MS = 60 * 1000;
@@ -33,34 +37,28 @@
       if (!entry || typeof entry !== 'object') return;
       [key, entry.name, entry.slug].forEach(value => {
         const alias = fighterKey(value);
-        if (alias && !index.has(alias)) index.set(alias, entry);
+        if (!alias) return;
+        if (!index.has(alias)) index.set(alias,entry);
+        else if (index.get(alias)?.id !== entry.id) index.set(alias,null);
       });
     });
     return index;
   }
 
-  // Refresh the large shared timeline file periodically. Do not pin the first
-  // response for the lifetime of an open Writer tab, since histories are edited
-  // on GitHub while the editor may remain open for hours.
+  // Reuse the last verified response while an open article or Writer tab refreshes.
   function loadData() {
     if (!dataPromise || Date.now() - dataFetchedAt >= DATA_CACHE_MS) {
       dataFetchedAt = Date.now();
-      dataPromise = fetch(DATA_URL + '?updated=' + dataFetchedAt, {
-        cache: 'no-store',
-        headers: { Accept: 'application/json' }
-      })
+      dataPromise = fetch(DATA_URL, {credentials:'omit', headers:{Accept:'application/json'}})
         .then(response => {
-          if (!response.ok) throw new Error('Fighter history data unavailable.');
+          if (!response.ok) throw Error('Timeline unavailable');
           return response.json();
-        })
-        .then(payload => {
-          if (!payload?.fighters || typeof payload.fighters !== 'object') {
-            throw new Error('Invalid fighter history data.');
-          }
-          latestFighters = payload.fighters;
+        }).then(({fighters}) => {
+          if (!fighters || !Object.values(fighters).some(entry=>validId(entry?.id))) throw Error('Empty feed');
+          latestFighters = Object.fromEntries(Object.entries(fighters).filter(([,entry])=>
+            validId(entry?.id) && Array.isArray(entry.items) && entry.items.length));
           return latestFighters;
-        })
-        .catch(() => latestFighters);
+        }).catch(() => latestFighters);
     }
     return dataPromise;
   }
@@ -77,7 +75,7 @@
       '<div class="fighter-history-popover-head">',
         '<div>',
           '<span class="fighter-history-kicker">CAREER TIMELINE</span>',
-          '<strong data-fighter-history-name></strong>',
+          '<strong><a data-fighter-history-name></a></strong>',
           '<small data-fighter-history-record></small>',
         '</div>',
         '<button type="button" class="fighter-history-close" data-fighter-history-close aria-label="Close career timeline">×</button>',
@@ -89,7 +87,7 @@
           '<h4 data-fighter-history-detail-title>Career detail</h4>',
           '<p data-fighter-history-detail-copy>Hover or tap a timeline item to read more.</p>',
           '<a class="fighter-history-source" data-fighter-history-source hidden target="_blank" rel="noopener noreferrer">',
-            '<span class="fighter-history-source-copy"><span class="fighter-history-source-kicker">Read source</span><span class="fighter-history-source-title" data-fighter-history-source-title></span></span>',
+            '<span class="fighter-history-source-copy"><span class="fighter-history-source-kicker">Referee Report</span><span class="fighter-history-source-title" data-fighter-history-source-title></span></span>',
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3l-10 10M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg>',
           '</a>',
         '</section>',
@@ -100,6 +98,7 @@
 
     panel.addEventListener('mouseenter', cancelClose);
     panel.addEventListener('mouseleave', scheduleClose);
+    panel.addEventListener('focusout',e=>{if(!panel.contains(e.relatedTarget))scheduleClose();});
     panel.querySelector('[data-fighter-history-close]')?.addEventListener('click', closePanel);
 
     panel.addEventListener('pointerover', event => {
@@ -125,31 +124,9 @@
     return panel;
   }
 
-  function timelineSortKey(item, index) {
-    const raw = String(item?.date || '').trim();
-    const lower = raw.toLowerCase();
-    if (/current camp|current camps/.test(lower)) return 90000000 + index;
-    if (item?.kind === 'upcoming' || /upcoming/.test(lower)) return 99000000 + index;
-    const year = raw.match(/(?:19|20)\d{2}/);
-    if (year) {
-      const y = Number(year[0]);
-      const months = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
-      const monthToken = raw.toLowerCase().match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)/)?.[1] || '';
-      const month = months[monthToken] || 0;
-      const day = Number(raw.match(/\b(\d{1,2})(?:,|\s+\d{4})/)?.[1] || 0);
-      return y * 10000 + month * 100 + day;
-    }
-    if (/childhood|youth|age\s+\d+|amateur|early career|pre-pro|professional career|regional career|grappling career|training partnership/.test(lower)) {
-      return 1000 + index;
-    }
-    if (/pre-ufc/.test(lower)) return 1500 + index;
-    return 2000 + index;
-  }
-
   function orderedItems(entry) {
-    return (entry.items || []).map((item, index) => ({ item, index }))
-      .sort((a, b) => timelineSortKey(a.item, a.index) - timelineSortKey(b.item, b.index))
-      .map(({ item }) => item);
+    // The shared reader already orders approximate dates and completed bookings.
+    return entry.items || [];
   }
 
   function renderPanel(entry) {
@@ -157,6 +134,7 @@
     const sortedEntry = { ...entry, items: orderedItems(entry) };
     currentEntry = sortedEntry;
 
+    shell.querySelector('[data-fighter-history-name]').href = report('fighter', entry.id);
     shell.querySelector('[data-fighter-history-name]').textContent = entry.name || '';
     shell.querySelector('[data-fighter-history-record]').textContent = entry.record ? entry.record + ' professional record' : '';
 
@@ -174,7 +152,8 @@
       '</li>';
     }).join('');
 
-    selectItem(0);
+    selectItem(Math.max(0, sortedEntry.items.length - 1));
+    list.scrollTop = list.scrollHeight;
   }
 
   function selectItem(index) {
@@ -195,15 +174,12 @@
     panel.querySelector('[data-fighter-history-detail-copy]').textContent = item.detail || '';
 
     const source = panel.querySelector('[data-fighter-history-source]');
-    if (item.source) {
-      source.href = item.source;
-      source.querySelector('[data-fighter-history-source-title]').textContent = item.sourceLabel || 'Original source';
-      source.setAttribute('aria-label', 'Read source: ' + (item.sourceLabel || 'Original source') + ' (opens in a new tab)');
-      source.hidden = false;
-    } else {
-      source.hidden = true;
-      source.removeAttribute('href');
-    }
+    const linked = /^master-BOUT-\d+$/.test(item.boutId);
+    source.href = linked ? report('bout', item.boutId) : report('fighter', currentEntry.id);
+    const text = linked ? 'View fight' : 'Full career timeline';
+    source.querySelector('[data-fighter-history-source-title]').textContent = text;
+    source.setAttribute('aria-label',text + ' (opens in a new tab)');
+    source.hidden = false;
 
     detail.scrollTop = 0;
   }
@@ -246,22 +222,26 @@
 
   function openPanel(trigger, entry) {
     cancelClose();
+    if(activeTrigger && activeTrigger!==trigger)activeTrigger.setAttribute('aria-expanded','false');
     activeTrigger = trigger;
     // Buttons created before a timeline update should show the newest loaded
     // entry, not the older object originally captured by their event handlers.
-    const current = latestFighters[entry.name] || entry;
+    const current = Object.values(latestFighters).find(f=>f.id===entry.id) || entry;
     renderPanel(current);
+
     const previewFrame = trigger.closest('[data-preview-frame]');
     panel.classList.toggle('is-preview-dark', previewFrame?.dataset.previewTheme === 'dark');
     panel.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
+    const timelineList = panel.querySelector('[data-fighter-history-list]');
+    timelineList.scrollTop = timelineList.scrollHeight;
     requestAnimationFrame(() => positionPanel(trigger));
 
     // Refresh when the cache is due. Replace the panel only if the source data
     // changed, so an ordinary mouse-over doesn't reset the selected milestone.
     loadData().then(fighters => {
       if (activeTrigger !== trigger || panel?.hidden) return;
-      const fresh = fighters[entry.name] || buildFighterIndex(fighters).get(fighterKey(entry.name));
+      const fresh = Object.values(fighters).find(f=>f.id===entry.id);
       if (!fresh) return;
       const changed = fresh.record !== currentEntry?.record ||
         JSON.stringify(orderedItems(fresh)) !== JSON.stringify(currentEntry?.items);
@@ -280,32 +260,35 @@
     if (panel) panel.hidden = true;
   }
 
-  function makeTrigger(strong, entry) {
+  function makeTrigger(node, entry) {
+    const link = node.matches('a') ? node : document.createElement('a');
+    if (node !== link) {
+      link.textContent = node.textContent;
+      node.replaceWith(link);
+    }
+    link.href = report('fighter',entry.id);
+    link.classList.add('fighter-history-trigger');
+    enhanced.add(link);
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'fighter-history-trigger';
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-label', (entry.name || strong.textContent.trim()) + ' career timeline');
-    button.innerHTML = strong.innerHTML;
-
-    strong.replaceWith(button);
-    enhanced.add(button);
-
-    const supportsHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    button.addEventListener('mouseenter', () => {
-      if (supportsHover()) openPanel(button, entry);
-    });
-    button.addEventListener('mouseleave', scheduleClose);
-    button.addEventListener('focus', () => {
-      if (supportsHover() && button.matches(':focus-visible')) openPanel(button, entry);
-    });
-    button.addEventListener('blur', scheduleClose);
-    button.addEventListener('click', event => {
+    button.className = 'fighter-history-open';
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-label',entry.name+' career timeline');
+    button.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2v12M6 3h8M6 8h6M6 13h8"/><circle cx="3" cy="8" r="1.5" fill="currentColor"/></svg>';
+    link.after(button);
+    const hover = () => {
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) openPanel(button,entry);
+    };
+    link.addEventListener('mouseenter',hover);
+    link.addEventListener('mouseleave',scheduleClose);
+    button.addEventListener('mouseenter',cancelClose);
+    button.addEventListener('mouseleave',scheduleClose);
+    button.addEventListener('click',event=>{
       event.preventDefault();
       event.stopPropagation();
-      if (!panel?.hidden && activeTrigger === button) closePanel();
-      else openPanel(button, entry);
+      openPanel(button,entry);
+      panel.querySelector('[data-fighter-history-close]').focus({preventScroll:true});
     });
   }
 
@@ -313,14 +296,21 @@
     if (!root?.isConnected) return;
     const fighters = await loadData();
     if (!root?.isConnected) return;
-    const fighterIndex = buildFighterIndex(fighters);
-
-    root.querySelectorAll('p > strong, p strong').forEach(strong => {
-      if (strong.closest('.fighter-history-trigger') || enhanced.has(strong)) return;
-      const name = strong.textContent.trim();
-      const entry = fighters[name] || fighterIndex.get(fighterKey(name));
-      if (!entry) return;
-      makeTrigger(strong, entry);
+    const byId = new Map(Object.values(fighters).map(f => [f.id,f]));
+    const index = buildFighterIndex(fighters);
+    root.querySelectorAll('p strong, a[href*="referee-report"]').forEach(node=>{
+      if (enhanced.has(node) || node.closest('.fighter-history-trigger,button,[contenteditable=true]')) return;
+      if (!node.matches('a') && (node.closest('a') || node.querySelector('a'))) return;
+      let entry;
+      if (node.matches('a')) {
+        let url;
+        try {url = new URL(node.href);}catch{return;}
+        if (url.origin!==MEMBERS || url.pathname!=='/referee-report' || url.searchParams.get('view')!=='fighter') return;
+        entry=byId.get(url.searchParams.get('id'));
+      } else {
+        entry=index.get(fighterKey(node.textContent));
+      }
+      if (entry) makeTrigger(node,entry);
     });
   }
 
@@ -348,7 +338,7 @@
     if (activeTrigger && panel && !panel.hidden) positionPanel(activeTrigger);
   }, true);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closePanel();
+    if (event.key === 'Escape' && activeTrigger) { activeTrigger.focus({preventScroll:true}); closePanel(); }
   });
   document.addEventListener('click', event => {
     if (panel?.hidden) return;

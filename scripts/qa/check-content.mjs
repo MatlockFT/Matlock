@@ -166,6 +166,28 @@ for (const filename of readdirSync(postsDirectory).filter(
         (published === 'true' ? failures : warnings).push(
             `${filename}: featured image is missing its path`
         );
+    } else if (/^https:\/\//i.test(imagePath)) {
+        // Official hosted artwork has no local responsive-image manifest.
+        // Verify the image itself without following redirects or reading its body.
+        try {
+            const asset = new URL(imagePath);
+            const origins = new Set(['https://d1uzk9o9cg136f.cloudfront.net', 'https://www.ufc.com']);
+            if (!origins.has(asset.origin) || asset.username || asset.password) {
+                throw new Error('unapproved image origin');
+            }
+            const response = await fetch(asset, {
+                headers: { Accept: 'image/*', Range: 'bytes=0-511' },
+                redirect: 'error', signal: AbortSignal.timeout(12000)
+            });
+            await response.body?.cancel();
+            if (!response.ok || !/^image\//i.test(response.headers.get('content-type') || '')) {
+                throw new Error('expected an image, received HTTP ' + response.status);
+            }
+        } catch (error) {
+            (published === 'true' ? failures : warnings).push(
+                `${filename}: featured image unavailable: ${error.message}`
+            );
+        }
     } else {
         const localImage = join(root, imagePath.replace(/^\//, ''));
 
