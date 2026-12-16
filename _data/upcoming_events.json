@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T11:49:39.599Z",
+  "generated_at": "2026-12-16T20:27:46.618Z",
   "events": [
     {
       "id": "rizin-presents-rizin-6-2026-12-31",
@@ -453,7 +453,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-04/RODRIGUEZ_YAIR_L_04-12.png?itok=MbCovx1T",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "-130"
+                  "moneyline": "-108"
                 },
                 {
                   "name": "Steve Garcia",
@@ -461,9 +461,11 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-06/GARCIA_STEVE_R_06-14.png?itok=Xi8Pxast",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "+110"
+                  "moneyline": "-124"
                 }
-              ]
+              ],
+              "odds_source": "BestFightOdds",
+              "odds_provider": "BetRivers"
             },
             {
               "order": 2,
@@ -891,6 +893,29 @@
             {
               "order": 6,
               "label": "",
+              "weight_class": "Light Heavyweight Bout",
+              "fighters": [
+                {
+                  "name": "Damian Piwowarczyk",
+                  "initials": "DP",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-09/PIWOWARCZYK_DAMIAN_R_09-22.png?itok=d4C1HnH-",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Felipe Franco",
+                  "initials": "FF",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-03/FRANCO_FELIPE_R_03-21.png?itok=B1SXaZg8",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 7,
+              "label": "",
               "weight_class": "Middleweight Bout",
               "fighters": [
                 {
@@ -912,7 +937,7 @@
               ]
             },
             {
-              "order": 7,
+              "order": 8,
               "label": "",
               "weight_class": "Featherweight Bout",
               "fighters": [
@@ -935,7 +960,7 @@
               ]
             },
             {
-              "order": 8,
+              "order": 9,
               "label": "",
               "weight_class": "Featherweight Bout",
               "fighters": [
@@ -958,7 +983,7 @@
               ]
             },
             {
-              "order": 9,
+              "order": 10,
               "label": "",
               "weight_class": "Women's Strawweight Bout",
               "fighters": [
@@ -981,7 +1006,7 @@
               ]
             },
             {
-              "order": 10,
+              "order": 11,
               "label": "",
               "weight_class": "Welterweight Bout",
               "fighters": [
@@ -1004,7 +1029,7 @@
               ]
             },
             {
-              "order": 11,
+              "order": 12,
               "label": "",
               "weight_class": "Women's Bantamweight Bout",
               "fighters": [
@@ -1336,6 +1361,75 @@
             {
               "order": 3,
               "label": "",
+              "weight_class": "Light Heavyweight Bout",
+              "fighters": [
+                {
+                  "name": "Modestas Bukauskas",
+                  "initials": "MB",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-05/BUKAUSKAS_MODESTAS_L_05-16.png?itok=J4AuKXWf",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Jimmy Crute",
+                  "initials": "JC",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-09/CRUTE_JIMMY_L_09-27.png?itok=CdMjAI4j",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "label": "",
+              "weight_class": "Women's Bantamweight Bout",
+              "fighters": [
+                {
+                  "name": "Nina Milošević",
+                  "initials": "NM",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/MILOSEVIC_NINA_L_08-01.png?itok=6zq_3wtV",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Josiane Nunes",
+                  "initials": "JN",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-03/NUNES_JOSIANE_L_03-15.png?itok=hGtuMMWY",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "label": "",
+              "weight_class": "Middleweight Bout",
+              "fighters": [
+                {
+                  "name": "Ben Johnston",
+                  "initials": "BJ",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-04/JOHNSTON_BEN_L_05-02.png?itok=dSuEYe94",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Preston La Grange",
+                  "initials": "PLG",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-10/LA_GRANGE_PRESTON_L.png?itok=NemXkxlG",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 6,
+              "label": "",
               "weight_class": "Welterweight Bout",
               "fighters": [
                 {
@@ -1357,7 +1451,7 @@
               ]
             },
             {
-              "order": 4,
+              "order": 7,
               "label": "",
               "weight_class": "Featherweight Bout",
               "fighters": [
@@ -1380,7 +1474,7 @@
               ]
             },
             {
-              "order": 5,
+              "order": 8,
               "label": "",
               "weight_class": "Featherweight Bout",
               "fighters": [
@@ -1643,7 +1737,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-01/STRICKLAND_SEAN_L_BELT_01-20.png?itok=4lpTjgRZ",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "-134"
+                  "moneyline": "-137"
                 },
                 {
                   "name": "Nassourdine Imavov",
@@ -1651,7 +1745,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-09/IMAVOV_NASSOURDINE_L_09-06.png?itok=gNf34xg2",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "+108"
+                  "moneyline": "+112"
                 }
               ],
               "odds_source": "BestFightOdds",
@@ -1668,7 +1762,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2023-06/MASVIDAL_JORGE_L_04-08.png?itok=HY-pCa7o",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "+138"
+                  "moneyline": "+150"
                 },
                 {
                   "name": "Mike Perry",
@@ -1676,7 +1770,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2021-04/68841%252Fprofile-galery%252Ffullbodyleft-picture%252FPERRY_MIKE_L_04-10.png?itok=9s6hBQMT",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "-175"
+                  "moneyline": "-190"
                 }
               ],
               "odds_source": "BestFightOdds",
@@ -1684,6 +1778,52 @@
             },
             {
               "order": 3,
+              "label": "",
+              "weight_class": "Middleweight Bout",
+              "fighters": [
+                {
+                  "name": "Caio Borralho",
+                  "initials": "CB",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-03/BORRALHO_CAIO_L_03-07.png?itok=uKHF4K2U",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Gregory Rodrigues",
+                  "initials": "GR",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-03/RODRIGUES_GREGORY_L_03-07.png?itok=klxiW8-p",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "label": "",
+              "weight_class": "Heavyweight Bout",
+              "fighters": [
+                {
+                  "name": "Anthony Wint",
+                  "initials": "AW",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/WINT_ANTHONY_L_08-22.png?itok=IYWOKGSa",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Allen Frye Jr.",
+                  "initials": "AFJ",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-12/FRYE_ALLEN_L_12-13.png?itok=JTD8nXM0",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 5,
               "label": "",
               "weight_class": "Bantamweight Bout",
               "fighters": [
@@ -1699,6 +1839,144 @@
                   "name": "Rob Font",
                   "initials": "RF",
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-03/FONT_ROB_L_03-07.png?itok=1MgNWkzy",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 6,
+              "label": "",
+              "weight_class": "Women's Flyweight Bout",
+              "fighters": [
+                {
+                  "name": "Maycee Barber",
+                  "initials": "MB",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-12/BARBER_MAYCEE_L_12-06.png?itok=QdNfHNom",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Carli Judice",
+                  "initials": "CJ",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/JUDICE_CARLI_L_08-22.png?itok=SGeZ9rwl",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 7,
+              "label": "",
+              "weight_class": "Middleweight Bout",
+              "fighters": [
+                {
+                  "name": "Ryan Gandra",
+                  "initials": "RG",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/GANDRA_RYAN_L_07-11.png?itok=NXosHWEP",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Brunno Ferreira",
+                  "initials": "BF",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-07/FERREIRA_BRUNNO_L_07-19.png?itok=rQPmgZMB",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 8,
+              "label": "",
+              "weight_class": "Women's Strawweight Bout",
+              "fighters": [
+                {
+                  "name": "Jéssica Andrade",
+                  "initials": "JA",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-08/ANDRADE_JESSICA_L_08-16.png?itok=EG1JyXfD",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Tina Black",
+                  "initials": "TB",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2021-10/71799%252Fprofile-galery%252Ffullbodyright-picture%252FMACHADO_VALESCA_R.png?itok=VJN-8B59",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 9,
+              "label": "",
+              "weight_class": "Middleweight Bout",
+              "fighters": [
+                {
+                  "name": "Luis Hernandez",
+                  "initials": "LH",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-09/HERNANDEZ_LUIS_L_09-15.png?itok=6xYGQztr",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Mickey Gall",
+                  "initials": "MG",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-11/GALL_MICKEY_L_11-16.png?itok=tlDNrYh3",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 10,
+              "label": "",
+              "weight_class": "Lightweight Bout",
+              "fighters": [
+                {
+                  "name": "Billy Quarantillo",
+                  "initials": "BQ",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-12/QUARANTILLO_BILLY_L_03-23.png?itok=H9dNSRIx",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Adam Livingston",
+                  "initials": "AL",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-09/LIVINGSTON_ADAM_R_09-01.png?itok=jdzeWBC8",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 11,
+              "label": "",
+              "weight_class": "Lightweight Bout",
+              "fighters": [
+                {
+                  "name": "Mike Davis",
+                  "initials": "MD",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-05/DAVIS_MIKE_L_03-16.png?itok=7e1Vgn5K",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Richie Miranda",
+                  "initials": "RM",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/MIRANDA_RICHIE_R_08-08.png?itok=pQretnvg",
                   "image_source": "ufc",
                   "image_framing": "safe",
                   "moneyline": ""

@@ -47,9 +47,9 @@
       "verdict_event_id": "2001",
       "verdict_url": "https://verdictmma.com/event/2001",
       "verdict_date": "2027-01-23",
-      "local_fight_count": 11,
+      "local_fight_count": 12,
       "verdict_fight_count": 11,
-      "local_main_count": 11,
+      "local_main_count": 12,
       "verdict_main_count": 5,
       "local_prelim_count": 0,
       "verdict_prelim_count": 6,
@@ -81,13 +81,13 @@
       "verdict_event_id": "1995",
       "verdict_url": "https://verdictmma.com/event/1995",
       "verdict_date": "2027-02-06",
-      "local_fight_count": 5,
+      "local_fight_count": 8,
       "verdict_fight_count": 11,
-      "local_main_count": 5,
+      "local_main_count": 8,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
       "verdict_prelim_count": 5,
-      "confirmed_local_bouts": 5
+      "confirmed_local_bouts": 7
     },
     {
       "event_id": "ufc-fight-night-2027-02-13-fight-card",
@@ -115,9 +115,9 @@
       "verdict_event_id": "2003",
       "verdict_url": "https://verdictmma.com/event/2003",
       "verdict_date": "2027-02-20",
-      "local_fight_count": 3,
+      "local_fight_count": 11,
       "verdict_fight_count": null,
-      "local_main_count": 3,
+      "local_main_count": 11,
       "verdict_main_count": null,
       "local_prelim_count": 0,
       "verdict_prelim_count": null,
@@ -285,6 +285,86 @@
       "verdict_prelim_count": 4
     },
     {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "verdict_event_id": "2003",
+      "order": 10,
+      "fighters": [
+        "Billy Quarantillo",
+        "Adam Livingston"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "verdict_event_id": "2003",
+      "order": 11,
+      "fighters": [
+        "Mike Davis",
+        "Richie Miranda"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "verdict_event_id": "2003",
+      "order": 3,
+      "fighters": [
+        "Caio Borralho",
+        "Gregory Rodrigues"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "verdict_event_id": "2003",
+      "order": 4,
+      "fighters": [
+        "Anthony Wint",
+        "Allen Frye Jr."
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "verdict_event_id": "2003",
+      "order": 6,
+      "fighters": [
+        "Maycee Barber",
+        "Carli Judice"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "verdict_event_id": "2003",
+      "order": 7,
+      "fighters": [
+        "Ryan Gandra",
+        "Brunno Ferreira"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "verdict_event_id": "2003",
+      "order": 8,
+      "fighters": [
+        "Jéssica Andrade",
+        "Tina Black"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "verdict_event_id": "2003",
+      "order": 9,
+      "fighters": [
+        "Luis Hernandez",
+        "Mickey Gall"
+      ]
+    },
+    {
       "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-01-16-fight-card",
       "verdict_event_id": "1994",
@@ -294,10 +374,27 @@
       "verdict_prelim_count": 8
     },
     {
+      "type": "bout_count_mismatch",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "verdict_event_id": "2001",
+      "local_fight_count": 12,
+      "verdict_fight_count": 11
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "verdict_event_id": "2001",
+      "order": 6,
+      "fighters": [
+        "Damian Piwowarczyk",
+        "Felipe Franco"
+      ]
+    },
+    {
       "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-01-23-fight-card",
       "verdict_event_id": "2001",
-      "local_main_count": 11,
+      "local_main_count": 12,
       "verdict_main_count": 5,
       "local_prelim_count": 0,
       "verdict_prelim_count": 6
@@ -306,14 +403,24 @@
       "type": "bout_count_mismatch",
       "event_id": "ufc-fight-night-2027-02-06-fight-card",
       "verdict_event_id": "1995",
-      "local_fight_count": 5,
+      "local_fight_count": 8,
       "verdict_fight_count": 11
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-fight-night-2027-02-06-fight-card",
+      "verdict_event_id": "1995",
+      "order": 5,
+      "fighters": [
+        "Ben Johnston",
+        "Preston La Grange"
+      ]
     },
     {
       "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-02-06-fight-card",
       "verdict_event_id": "1995",
-      "local_main_count": 5,
+      "local_main_count": 8,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
       "verdict_prelim_count": 5
