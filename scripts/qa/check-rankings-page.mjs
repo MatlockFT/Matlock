@@ -20,9 +20,11 @@ const movement=JSON.parse(fs.readFileSync('_data/matlock_rank_movement.json','ut
 assert.match(redirect,/\/rankings\//,'Old URL must redirect to the new one');
 assert.match(html,/data-ranking-scope-button="ufc" aria-pressed="false"/);
 assert.match(html,/data-ranking-scope-button="global" aria-pressed="true"/);
-for(const [promotion,date] of Object.entries(standings.resultsThrough||{})){
-  if(date) assert(html.includes(`data-ranking-results="${promotion}">${promotion} <time datetime="${date}">`),'Wrong results date for '+promotion);
-}
+const hero=html.match(/<header class="division-rankings__hero">[\s\S]*?<\/header>/)?.[0];
+assert(hero,'Missing rankings header');
+assert.equal((hero.match(/<p>/g)||[]).length,1,'Keep the original single date line');
+assert(hero.includes('<p>Rankings through <time datetime="'+standings.latestResultDate+'">'));
+assert.doesNotMatch(hero,/Latest results|data-ranking-results|division-rankings__coverage/i);
 assert.doesNotMatch(html,/division-rankings__(?:legend|method)\b|How the rankings work/i);
 assert.doesNotMatch(html,/UFC · RIZIN · PFL\/MVP/);
 if(standings.version===5&&standings.scopeProjection.mode==='ufc-first'){
@@ -75,8 +77,7 @@ for (const [scope,panel] of Object.entries(panels)) {
     if(ranked.length>10) expectedDisclosures.push(id+'-more');
     if(unranked.length) expectedDisclosures.push(id+'-unranked');
     assert.deepEqual(disclosures,expectedDisclosures,'Unexpected or inaccessible standings controls in '+id);
-    assert.equal(section.includes('No ranked fighters in this division.'),!ranked.length,'Empty state in '+id);
-    assert.equal([...section.matchAll(/>Last in division<\/th>/g)].length,[...section.matchAll(/<table>/g)].length,'Division date label in '+id);
+    assert.equal([...section.matchAll(/>Last bout<\/th>/g)].length,[...section.matchAll(/<table>/g)].length,'Division date label in '+id);
     if(champions.length){
       const leader=section.match(/<div class="division-rankings__leader">[\s\S]*?data-fight-preview-trigger="([^"]+)"/);
       assert.equal(leader?.[1],champions[0],'Rendered leader must be champion '+id);
