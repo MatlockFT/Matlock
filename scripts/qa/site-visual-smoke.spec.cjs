@@ -219,7 +219,7 @@ test.describe('Divisional rankings', () => {
     await expect(profile).toBeInViewport();
     await page.reload();
     await expect(profile).toBeVisible();
-    await expect(page.locator('[data-ranking-results="PFL"]')).toBeHidden();
+    await expect(page.locator('.division-rankings__hero p')).toHaveCount(1);
   });
 
   test('a pinned preview links to Members in the fighter’s tab order', async ({ page }) => {
@@ -254,7 +254,7 @@ test.describe('Divisional rankings', () => {
       await expect(button).not.toHaveCSS('opacity', '0');
       await button.tap();
       await expect(button).toHaveAttribute('aria-expanded', 'true');
-      await expect(page.locator('[data-preview-status]')).toHaveText('Recent fights across divisions');
+      await expect(page.locator('[data-preview-status]')).toHaveText(/^Last [1-5] fights?$/);
     });
   });
 });

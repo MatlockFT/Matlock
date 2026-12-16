@@ -203,7 +203,7 @@
             return;
         }
 
-        const title = 'Recent fights across divisions';
+        const title = `Last ${fights.length} fight${fights.length === 1 ? '' : 's'}`;
         status.textContent = title;
         const items = fights.map((fight) => {
             const item = document.createElement('li');
