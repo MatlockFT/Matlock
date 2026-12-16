@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T04:07:34.976Z",
+  "generated_at": "2026-12-16T00:18:10.844Z",
   "events": [
     {
       "id": "rizin-presents-rizin-6-2026-12-31",
@@ -10,9 +10,9 @@
       "date": "2026-12-31",
       "date_label": "Thursday · December 31, 2026",
       "venue": "バンテリンドーム ナゴヤ",
-      "broadcast": "RIZIN 100 CLUB",
+      "broadcast": "RIZIN 100 CLUB · RIZIN LIVE · ABEMA · Sky PerfecTV",
       "official_url": "https://jp.rizinff.com/_ct/17870447",
-      "updated_label": "December 14, 2026",
+      "updated_label": "December 15, 2026",
       "sections": [
         {
           "kind": "main",
@@ -46,11 +46,11 @@
               "weight_class": "71.0 kg",
               "fighters": [
                 {
-                  "name": "Luiz Gustavo",
-                  "initials": "LG",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/05/18/4f54d052ed237447a0ef46ad29606963b41d66cf_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
+                  "name": "RIZINライト級タイトルマッチ／ルイス・グスタボ",
+                  "initials": "R",
+                  "image": "",
+                  "image_source": "",
+                  "image_framing": ""
                 },
                 {
                   "name": "Mikuru Asakura",
@@ -172,6 +172,27 @@
               "weight_class": "66.0 kg",
               "fighters": [
                 {
+                  "name": "下剋上マッチ／ヴガール・ケラモフ",
+                  "initials": "下",
+                  "image": "",
+                  "image_source": "",
+                  "image_framing": ""
+                },
+                {
+                  "name": "Shunki Mitsui",
+                  "initials": "SM",
+                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/12/15/7e923ab0a078d5d6185fe3207de895fb8c745a03_xlarge.jpg",
+                  "image_source": "rizin",
+                  "image_framing": "safe"
+                }
+              ]
+            },
+            {
+              "order": 9,
+              "label": "",
+              "weight_class": "66.0 kg",
+              "fighters": [
+                {
                   "name": "下剋上マッチ2／クレベル・コイケ",
                   "initials": "下",
                   "image": "",
@@ -188,7 +209,7 @@
               ]
             },
             {
-              "order": 9,
+              "order": 10,
               "label": "",
               "weight_class": "57.0 kg",
               "fighters": [
@@ -209,7 +230,7 @@
               ]
             },
             {
-              "order": 10,
+              "order": 11,
               "label": "",
               "weight_class": "57.0 kg",
               "fighters": [
@@ -230,7 +251,7 @@
               ]
             },
             {
-              "order": 11,
+              "order": 12,
               "label": "",
               "weight_class": "57.0 kg",
               "fighters": [
@@ -251,7 +272,7 @@
               ]
             },
             {
-              "order": 12,
+              "order": 13,
               "label": "",
               "weight_class": "57.0 kg",
               "fighters": [
@@ -272,7 +293,7 @@
               ]
             },
             {
-              "order": 13,
+              "order": 14,
               "label": "",
               "weight_class": "59.0 kg",
               "fighters": [
@@ -293,7 +314,28 @@
               ]
             },
             {
-              "order": 14,
+              "order": 15,
+              "label": "",
+              "weight_class": "61.0 kg",
+              "fighters": [
+                {
+                  "name": "Genji Umeno",
+                  "initials": "GU",
+                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2022/03/02/f2b1ac95eb4a5e991249ebfde91b4e5f92219153_large.jpg",
+                  "image_source": "rizin",
+                  "image_framing": "safe"
+                },
+                {
+                  "name": "Ryotaro Ihara",
+                  "initials": "RI",
+                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/12/15/176064189403d19f9fa977ee8c23cb52b358f82a_xlarge.jpg",
+                  "image_source": "rizin",
+                  "image_framing": "safe"
+                }
+              ]
+            },
+            {
+              "order": 16,
               "label": "",
               "weight_class": "61.0 kg",
               "fighters": [
@@ -314,7 +356,7 @@
               ]
             },
             {
-              "order": 15,
+              "order": 17,
               "label": "",
               "weight_class": "57.0 kg",
               "fighters": [
@@ -335,7 +377,7 @@
               ]
             },
             {
-              "order": 16,
+              "order": 18,
               "label": "",
               "weight_class": "120.0 kg",
               "fighters": [
@@ -356,7 +398,7 @@
               ]
             },
             {
-              "order": 17,
+              "order": 19,
               "label": "",
               "weight_class": "61.0 kg",
               "fighters": [
@@ -393,7 +435,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-      "updated_label": "December 14, 2026",
+      "updated_label": "December 15, 2026",
       "sections": [
         {
           "kind": "main",
@@ -682,6 +724,29 @@
                   "moneyline": ""
                 }
               ]
+            },
+            {
+              "order": 13,
+              "label": "",
+              "weight_class": "Women's Strawweight Bout",
+              "fighters": [
+                {
+                  "name": "Sam Hughes",
+                  "initials": "SH",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-02/HUGHES_SAM_L_02-24.png?itok=g_WvjE_Z",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Karolina Kowalkiewicz",
+                  "initials": "KK",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-11/KOWALKIEWICZ_KAROLINA_L_11-09.png?itok=JK5FHctD",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
             }
           ]
         }
@@ -699,7 +764,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
-      "updated_label": "December 14, 2026",
+      "updated_label": "December 15, 2026",
       "sections": [
         {
           "kind": "main",
@@ -977,7 +1042,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-336",
-      "updated_label": "December 14, 2026",
+      "updated_label": "December 15, 2026",
       "sections": [
         {
           "kind": "main",
@@ -1037,6 +1102,29 @@
             {
               "order": 3,
               "label": "",
+              "weight_class": "Heavyweight Bout",
+              "fighters": [
+                {
+                  "name": "Gable Steveson",
+                  "initials": "GS",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/STEVESON_GABLE_L_07-11.png?itok=wI4aCMq-",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Terrance Chatman",
+                  "initials": "TC",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/CHATMAN_TERRANCE_R_08-22.png?itok=j31v5o4v",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "label": "",
               "weight_class": "Lightweight Bout",
               "fighters": [
                 {
@@ -1051,29 +1139,6 @@
                   "name": "Michael Johnson",
                   "initials": "MJ",
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-01/JOHNSON_MICHAEL_L_01-24.png?itok=fCCyiIzI",
-                  "image_source": "ufc",
-                  "image_framing": "safe",
-                  "moneyline": ""
-                }
-              ]
-            },
-            {
-              "order": 4,
-              "label": "",
-              "weight_class": "Heavyweight Bout",
-              "fighters": [
-                {
-                  "name": "Tanner Boser",
-                  "initials": "TB",
-                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-04/BOSER_TANNER_L_04-18.png?itok=_lraVPHf",
-                  "image_source": "ufc",
-                  "image_framing": "safe",
-                  "moneyline": ""
-                },
-                {
-                  "name": "José Montanha",
-                  "initials": "JM",
-                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/MONTANHA_JOSE_R_08-08.png?itok=0ZSiaJnB",
                   "image_source": "ufc",
                   "image_framing": "safe",
                   "moneyline": ""
@@ -1106,29 +1171,6 @@
             {
               "order": 6,
               "label": "",
-              "weight_class": "Heavyweight Bout",
-              "fighters": [
-                {
-                  "name": "Gable Steveson",
-                  "initials": "GS",
-                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/STEVESON_GABLE_L_07-11.png?itok=wI4aCMq-",
-                  "image_source": "ufc",
-                  "image_framing": "safe",
-                  "moneyline": ""
-                },
-                {
-                  "name": "Terrance Chatman",
-                  "initials": "TC",
-                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/CHATMAN_TERRANCE_R_08-22.png?itok=j31v5o4v",
-                  "image_source": "ufc",
-                  "image_framing": "safe",
-                  "moneyline": ""
-                }
-              ]
-            },
-            {
-              "order": 7,
-              "label": "",
               "weight_class": "Bantamweight Bout",
               "fighters": [
                 {
@@ -1143,6 +1185,29 @@
                   "name": "Louis Lee Scott",
                   "initials": "LLS",
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-08/SCOTT_LOUIS_LEE_R_08-19.png?itok=LI80Ph-5",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 7,
+              "label": "",
+              "weight_class": "Heavyweight Bout",
+              "fighters": [
+                {
+                  "name": "Tanner Boser",
+                  "initials": "TB",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-04/BOSER_TANNER_L_04-18.png?itok=_lraVPHf",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "José Montanha",
+                  "initials": "JM",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/MONTANHA_JOSE_R_08-08.png?itok=0ZSiaJnB",
                   "image_source": "ufc",
                   "image_framing": "safe",
                   "moneyline": ""
@@ -1211,7 +1276,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
-      "updated_label": "December 14, 2026",
+      "updated_label": "December 15, 2026",
       "sections": [
         {
           "kind": "main",
@@ -1353,7 +1418,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
-      "updated_label": "December 14, 2026",
+      "updated_label": "December 15, 2026",
       "sections": [
         {
           "kind": "main",
@@ -1537,7 +1602,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-337",
-      "updated_label": "December 14, 2026",
+      "updated_label": "December 15, 2026",
       "sections": [
         {
           "kind": "main",
@@ -1593,6 +1658,29 @@
               ],
               "odds_source": "BestFightOdds",
               "odds_provider": "BetRivers"
+            },
+            {
+              "order": 3,
+              "label": "",
+              "weight_class": "Bantamweight Bout",
+              "fighters": [
+                {
+                  "name": "Charles Jourdain",
+                  "initials": "CJ",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-10/JOURDAIN_CHARLES_L_10-18.png?itok=lbnIm7ba",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Rob Font",
+                  "initials": "RF",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-03/FONT_ROB_L_03-07.png?itok=1MgNWkzy",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
             }
           ]
         }

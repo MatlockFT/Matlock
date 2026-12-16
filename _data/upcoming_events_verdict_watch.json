@@ -13,13 +13,13 @@
       "verdict_event_id": "1976",
       "verdict_url": "https://verdictmma.com/event/1976",
       "verdict_date": "2026-12-31",
-      "local_fight_count": 17,
+      "local_fight_count": 19,
       "verdict_fight_count": null,
-      "local_main_count": 17,
+      "local_main_count": 19,
       "verdict_main_count": null,
       "local_prelim_count": 0,
       "verdict_prelim_count": null,
-      "confirmed_local_bouts": 5
+      "confirmed_local_bouts": 4
     },
     {
       "event_id": "ufc-fight-night-2027-01-16-fight-card",
@@ -30,13 +30,13 @@
       "verdict_event_id": "1994",
       "verdict_url": "https://verdictmma.com/event/1994",
       "verdict_date": "2027-01-16",
-      "local_fight_count": 12,
+      "local_fight_count": 13,
       "verdict_fight_count": 13,
       "local_main_count": 6,
       "verdict_main_count": 5,
-      "local_prelim_count": 6,
+      "local_prelim_count": 7,
       "verdict_prelim_count": 8,
-      "confirmed_local_bouts": 12
+      "confirmed_local_bouts": 13
     },
     {
       "event_id": "ufc-fight-night-2027-01-23-fight-card",
@@ -99,11 +99,11 @@
       "verdict_url": "https://verdictmma.com/event/2002",
       "verdict_date": "2027-02-13",
       "local_fight_count": 7,
-      "verdict_fight_count": 7,
+      "verdict_fight_count": 8,
       "local_main_count": 7,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
-      "verdict_prelim_count": 1,
+      "verdict_prelim_count": 2,
       "confirmed_local_bouts": 7
     },
     {
@@ -115,9 +115,9 @@
       "verdict_event_id": "2003",
       "verdict_url": "https://verdictmma.com/event/2003",
       "verdict_date": "2027-02-20",
-      "local_fight_count": 2,
+      "local_fight_count": 3,
       "verdict_fight_count": null,
-      "local_main_count": 2,
+      "local_main_count": 3,
       "verdict_main_count": null,
       "local_prelim_count": 0,
       "verdict_prelim_count": null,
@@ -139,7 +139,17 @@
       "type": "local_bout_not_found_on_verdict",
       "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
-      "order": 11,
+      "order": 10,
+      "fighters": [
+        "下剋上マッチ1／ホセ・トーレス",
+        "Enzo Massami Iamazato"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
+      "verdict_event_id": "1976",
+      "order": 12,
       "fighters": [
         "Hinotori",
         "Tatsuki Shinotsuka"
@@ -149,7 +159,7 @@
       "type": "local_bout_not_found_on_verdict",
       "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
-      "order": 13,
+      "order": 14,
       "fighters": [
         "Daichi Tomizawa",
         "Don't mind Kawabata"
@@ -159,7 +169,17 @@
       "type": "local_bout_not_found_on_verdict",
       "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
-      "order": 14,
+      "order": 15,
+      "fighters": [
+        "Genji Umeno",
+        "Ryotaro Ihara"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
+      "verdict_event_id": "1976",
+      "order": 16,
       "fighters": [
         "狼煙三番勝負 其の参／アラン“ヒロ”ヤマニハ",
         "Arihito Yamamoto"
@@ -169,7 +189,7 @@
       "type": "local_bout_not_found_on_verdict",
       "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
-      "order": 15,
+      "order": 17,
       "fighters": [
         "狼煙三番勝負 其の弍／濱口奏琉",
         "Daisuke Kobayashi"
@@ -179,7 +199,7 @@
       "type": "local_bout_not_found_on_verdict",
       "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
-      "order": 16,
+      "order": 18,
       "fighters": [
         "狼煙三番勝負 其の壱／稲田将",
         "Kosuke Kindaichi"
@@ -189,10 +209,20 @@
       "type": "local_bout_not_found_on_verdict",
       "event_id": "rizin-presents-rizin-6-2026-12-31",
       "verdict_event_id": "1976",
-      "order": 17,
+      "order": 19,
       "fighters": [
         "DELiGHTWORKS presents RIZIN甲子園 2026 決勝戦／松尾クリスチャンアキラ",
         "Sora Kaneko"
+      ]
+    },
+    {
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
+      "verdict_event_id": "1976",
+      "order": 2,
+      "fighters": [
+        "RIZINライト級タイトルマッチ／ルイス・グスタボ",
+        "Mikuru Asakura"
       ]
     },
     {
@@ -231,8 +261,8 @@
       "verdict_event_id": "1976",
       "order": 8,
       "fighters": [
-        "下剋上マッチ2／クレベル・コイケ",
-        "Hyuma Yasui"
+        "下剋上マッチ／ヴガール・ケラモフ",
+        "Shunki Mitsui"
       ]
     },
     {
@@ -241,8 +271,8 @@
       "verdict_event_id": "1976",
       "order": 9,
       "fighters": [
-        "下剋上マッチ1／ホセ・トーレス",
-        "Enzo Massami Iamazato"
+        "下剋上マッチ2／クレベル・コイケ",
+        "Hyuma Yasui"
       ]
     },
     {
@@ -255,11 +285,14 @@
       "verdict_prelim_count": 4
     },
     {
-      "type": "bout_count_mismatch",
-      "event_id": "ufc-fight-night-2027-01-16-fight-card",
-      "verdict_event_id": "1994",
-      "local_fight_count": 12,
-      "verdict_fight_count": 13
+      "type": "local_bout_not_found_on_verdict",
+      "event_id": "ufc-337-2027-02-20-fight-card",
+      "verdict_event_id": "2003",
+      "order": 3,
+      "fighters": [
+        "Charles Jourdain",
+        "Rob Font"
+      ]
     },
     {
       "type": "section_count_mismatch",
@@ -267,7 +300,7 @@
       "verdict_event_id": "1994",
       "local_main_count": 6,
       "verdict_main_count": 5,
-      "local_prelim_count": 6,
+      "local_prelim_count": 7,
       "verdict_prelim_count": 8
     },
     {
@@ -296,13 +329,20 @@
       "verdict_prelim_count": 5
     },
     {
+      "type": "bout_count_mismatch",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "verdict_event_id": "2002",
+      "local_fight_count": 7,
+      "verdict_fight_count": 8
+    },
+    {
       "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-02-13-fight-card",
       "verdict_event_id": "2002",
       "local_main_count": 7,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
-      "verdict_prelim_count": 1
+      "verdict_prelim_count": 2
     }
   ]
 }
