@@ -1,7 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T20:28:47.836Z",
+  "generated_at": "2026-12-17T01:36:33.535Z",
   "changes": [
+    {
+      "id": "2026-12-17T01:36:33.535Z|ufc-336-2027-01-28-fight-card|date_changed|1",
+      "at": "2026-12-17T01:36:33.535Z",
+      "type": "date_changed",
+      "event_id": "ufc-336-2027-01-28-fight-card",
+      "promotion": "UFC 336",
+      "event_title": "Van vs Kape",
+      "event_date": "2027-01-28",
+      "summary": "UFC 336 Van vs Kape: date changed.",
+      "details": {
+        "from": "2027-01-30",
+        "to": "2027-01-28"
+      }
+    },
     {
       "id": "2026-12-16T20:28:47.836Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|1",
       "at": "2026-12-16T20:28:47.836Z",
@@ -4693,22 +4707,6 @@
       "details": {
         "from_order": 7,
         "to_order": 6,
-        "from_section": "Fight Card",
-        "to_section": "Fight Card"
-      }
-    },
-    {
-      "id": "2026-11-04T17:59:33.547Z|rizin-abc-presents-rizin-55-2026-11-08|bout_moved|2",
-      "at": "2026-11-04T17:59:33.547Z",
-      "type": "bout_moved",
-      "event_id": "rizin-abc-presents-rizin-55-2026-11-08",
-      "promotion": "RIZIN",
-      "event_title": "『abc presents RIZIN.55』",
-      "event_date": "2026-11-08",
-      "summary": "Kyung Pyo Kim vs Nurkhan Zhumagazy moved on 『abc presents RIZIN.55』.",
-      "details": {
-        "from_order": 8,
-        "to_order": 7,
         "from_section": "Fight Card",
         "to_section": "Fight Card"
       }

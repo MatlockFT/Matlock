@@ -56,21 +56,14 @@
       "confirmed_local_bouts": 11
     },
     {
-      "event_id": "ufc-336-2027-01-30-fight-card",
+      "event_id": "ufc-336-2027-01-28-fight-card",
       "promotion": "ufc",
-      "date": "2027-01-30",
+      "date": "2027-01-28",
       "title": "Van vs Kape",
-      "status": "matched",
-      "verdict_event_id": "1993",
-      "verdict_url": "https://verdictmma.com/event/1993",
-      "verdict_date": "2027-01-30",
+      "status": "coverage_gap",
       "local_fight_count": 9,
-      "verdict_fight_count": 9,
       "local_main_count": 9,
-      "verdict_main_count": 5,
-      "local_prelim_count": 0,
-      "verdict_prelim_count": 4,
-      "confirmed_local_bouts": 9
+      "local_prelim_count": 0
     },
     {
       "event_id": "ufc-fight-night-2027-02-06-fight-card",
@@ -274,15 +267,6 @@
         "下剋上マッチ2／クレベル・コイケ",
         "Hyuma Yasui"
       ]
-    },
-    {
-      "type": "section_count_mismatch",
-      "event_id": "ufc-336-2027-01-30-fight-card",
-      "verdict_event_id": "1993",
-      "local_main_count": 9,
-      "verdict_main_count": 5,
-      "local_prelim_count": 0,
-      "verdict_prelim_count": 4
     },
     {
       "type": "local_bout_not_found_on_verdict",
