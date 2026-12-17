@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T14:41:38.446Z",
+  "generated_at": "2026-12-17T19:26:04.959Z",
   "events": [
     {
       "id": "rizin-presents-rizin-6-2026-12-31",
@@ -615,6 +615,29 @@
             {
               "order": 8,
               "label": "",
+              "weight_class": "Middleweight Bout",
+              "fighters": [
+                {
+                  "name": "Gilbert Urbina",
+                  "initials": "GU",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-02/URBINA_GILBERT_L_02-03.png?itok=rua26OyB",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Robert Valentin",
+                  "initials": "RV",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-08/VALENTIN_ROBERT_L_08-24.png?itok=pA6Xe881",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 9,
+              "label": "",
               "weight_class": "Heavyweight Bout",
               "fighters": [
                 {
@@ -636,7 +659,7 @@
               ]
             },
             {
-              "order": 9,
+              "order": 10,
               "label": "",
               "weight_class": "Flyweight Bout",
               "fighters": [
@@ -659,7 +682,7 @@
               ]
             },
             {
-              "order": 10,
+              "order": 11,
               "label": "",
               "weight_class": "Heavyweight Bout",
               "fighters": [
@@ -682,7 +705,30 @@
               ]
             },
             {
-              "order": 11,
+              "order": 12,
+              "label": "",
+              "weight_class": "Women's Strawweight Bout",
+              "fighters": [
+                {
+                  "name": "Sam Hughes",
+                  "initials": "SH",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-02/HUGHES_SAM_L_02-24.png?itok=g_WvjE_Z",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Karolina Kowalkiewicz",
+                  "initials": "KK",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-11/KOWALKIEWICZ_KAROLINA_L_11-09.png?itok=JK5FHctD",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 13,
               "label": "",
               "weight_class": "Bantamweight Bout",
               "fighters": [
