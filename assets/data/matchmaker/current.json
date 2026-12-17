@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-17T07:43:25.945Z"
+      "checkedAt": "2026-12-17T14:39:36.298Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-17T07:44:05.918Z",
+      "checkedAt": "2026-12-17T14:40:08.805Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -114089,13 +114089,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": {
-        "event": "Rodriguez vs Garcia",
-        "date": "2027-01-16",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-        "opponent": "Robert Valentin",
-        "opponentId": null
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -179840,13 +179834,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": {
-        "event": "Rodriguez vs Garcia",
-        "date": "2027-01-16",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-        "opponent": "Sam Hughes",
-        "opponentId": "sam-hughes"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -282706,11 +282694,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": {
-        "event": "UFC Fight Night",
-        "date": "2027-01-16",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -291544,13 +291528,7 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": {
-        "event": "Rodriguez vs Garcia",
-        "date": "2027-01-16",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-        "opponent": "Karolina Kowalkiewicz",
-        "opponentId": "karolina-kowalkiewicz"
-      },
+      "booking": null,
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
