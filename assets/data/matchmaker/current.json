@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-16T20:26:23.011Z"
+      "checkedAt": "2026-12-17T01:33:35.960Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-16T20:27:11.192Z",
+      "checkedAt": "2026-12-17T01:34:25.405Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -1826,9 +1826,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Billy Quarantillo",
+        "opponentId": "billy-quarantillo"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -15572,9 +15574,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Anthony Wint",
+        "opponentId": "anthony-wint"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -25591,9 +25595,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Allen Frye Jr.",
+        "opponentId": "allen-frye-jr"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -35872,9 +35878,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Adam Livingston",
+        "opponentId": "adam-livingston"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -43648,9 +43656,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Ryan Gandra",
+        "opponentId": "ryan-gandra"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -46670,9 +46680,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Gregory Rodrigues",
+        "opponentId": "gregory-rodrigues"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -48656,9 +48668,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Maycee Barber",
+        "opponentId": "maycee-barber"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -74391,9 +74405,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Brady vs Bonfim",
         "date": "2027-01-23",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
+        "opponent": "Felipe Franco",
+        "opponentId": "felipe-franco"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -105884,9 +105900,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Brady vs Bonfim",
         "date": "2027-01-23",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
+        "opponent": "Damian Piwowarczyk",
+        "opponentId": "damian-piwowarczyk"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -108676,7 +108694,13 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "Van vs Kape",
+        "date": "2027-01-30",
+        "source": "https://www.ufc.com/event/ufc-336",
+        "opponent": "Terrance Chatman",
+        "opponentId": "terrance-chatman"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
@@ -117185,9 +117209,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Caio Borralho",
+        "opponentId": "caio-borralho"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -148616,9 +148642,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Tina Black",
+        "opponentId": null
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -168573,9 +168601,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Salkilld vs Saint Denis",
         "date": "2027-02-06",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
+        "opponent": "Nina Milošević",
+        "opponentId": "nina-milosevic"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -204965,9 +204995,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Mickey Gall",
+        "opponentId": "mickey-gall"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -226407,9 +226439,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Carli Judice",
+        "opponentId": "carli-judice"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -234614,9 +234648,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Luis Hernandez",
+        "opponentId": "luis-hernandez"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -235477,9 +235513,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Richie Miranda",
+        "opponentId": "richie-miranda"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -239669,9 +239707,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Salkilld vs Saint Denis",
         "date": "2027-02-06",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
+        "opponent": "Jimmy Crute",
+        "opponentId": null
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -255425,9 +255465,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Salkilld vs Saint Denis",
         "date": "2027-02-06",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
+        "opponent": "Josiane Nunes",
+        "opponentId": "josiane-nunes"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -265731,9 +265773,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Salkilld vs Saint Denis",
         "date": "2027-02-06",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
+        "opponent": "Ben Johnston",
+        "opponentId": null
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -278710,9 +278754,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Mike Davis",
+        "opponentId": "mike-davis"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -288853,9 +288899,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC 337",
+        "event": "Strickland vs Imavov",
         "date": "2027-02-20",
-        "source": "https://www.ufc.com/event/ufc-337"
+        "source": "https://www.ufc.com/event/ufc-337",
+        "opponent": "Brunno Ferreira",
+        "opponentId": "brunno-ferreira"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -315428,7 +315476,13 @@
         "mirrorThrough": "2026-11-21",
         "officialThrough": "2026-12-05"
       },
-      "booking": null,
+      "booking": {
+        "event": "Van vs Kape",
+        "date": "2027-01-30",
+        "source": "https://www.ufc.com/event/ufc-336",
+        "opponent": "Gable Steveson",
+        "opponentId": "gable-steveson"
+      },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
         "source": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
