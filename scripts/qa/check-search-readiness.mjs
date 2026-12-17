@@ -60,6 +60,10 @@ const sitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : ''
 const sitemapUrls = new Set();
 for (const match of sitemap.matchAll(new RegExp('<loc>(https://mmamatlock\\.com[^<]*)</loc>', 'g'))) {
   sitemapUrls.add(match[1]);
+  const path = new URL(match[1]).pathname;
+  if (/^\/(?:docs|assets\/data\/autocorrect|DESIGN-OVERHAUL(?:\.html)?)(?:\/|$)/i.test(path)) {
+    failures.push(path + ': internal documentation must not appear in the sitemap');
+  }
 }
 
 const robotsText = existsSync(join(root, 'robots.txt')) ? readFileSync(join(root, 'robots.txt'), 'utf8') : '';
@@ -91,7 +95,12 @@ for (const file of walk(root)) {
   }
 
   indexableCount += 1;
-  if (/^\/\d{4}\/\d{2}\/\d{2}\//.test(path)) postLikeCount += 1;
+  if (/^\/\d{4}\/\d{2}\/\d{2}\//.test(path)) {
+    postLikeCount += 1;
+    if (/["'\x60]\/(?:shorts|embed)\/["'\x60]/.test(html)) {
+      failures.push(path + ': bare YouTube path may be mistaken for a local URL');
+    }
+  }
 
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.replace(/\s+/g, ' ').trim() || '';
   const desc = description(html);

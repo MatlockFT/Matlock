@@ -808,24 +808,11 @@ layout: default
                     youtubeId =
                         url.searchParams.get("v");
 
-                    if (
-                        !youtubeId &&
-                        url.pathname.startsWith("/embed/")
-                    ) {
-                        youtubeId =
-                            url.pathname
-                                .split("/embed/")[1]
-                                .split("/")[0];
-                    }
-
-                    if (
-                        !youtubeId &&
-                        url.pathname.startsWith("/shorts/")
-                    ) {
-                        youtubeId =
-                            url.pathname
-                                .split("/shorts/")[1]
-                                .split("/")[0];
+                    if (!youtubeId) {
+                        const [, kind, id] = url.pathname.split("/");
+                        if (kind === "embed" || kind === "shorts") {
+                            youtubeId = id || null;
+                        }
                     }
                 }
 
