@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-17T19:23:44.754Z"
+      "checkedAt": "2026-12-17T22:59:20.545Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-17T19:24:32.056Z",
+      "checkedAt": "2026-12-17T23:00:05.035Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -114078,9 +114078,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Rodriguez vs Garcia",
         "date": "2027-01-16",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
+        "opponent": "Robert Valentin",
+        "opponentId": null
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -179827,9 +179829,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Rodriguez vs Garcia",
         "date": "2027-01-16",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
+        "opponent": "Sam Hughes",
+        "opponentId": "sam-hughes"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -291529,9 +291533,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Rodriguez vs Garcia",
         "date": "2027-01-16",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
+        "opponent": "Karolina Kowalkiewicz",
+        "opponentId": "karolina-kowalkiewicz"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
