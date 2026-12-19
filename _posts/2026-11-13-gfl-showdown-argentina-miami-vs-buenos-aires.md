@@ -16,15 +16,15 @@ published: true
 pinned: false
 listing_visibility: normal
 spoiler_warning: true
-spoiler_message: "The team projection includes the result of the opening fight."
+spoiler_message: "My Picks includes the result of the opening fight."
 preserve_line_breaks: true
 editorial_notes: >-
   December 18 fight order and advertised weights from the GFL graphic supplied to FightBook MMA.
-  Opener verified on the GFL broadcast and excluded from the picks. Records reflect each matchup.
+  Gonzales over Benítez was confirmed by Matlock and added after the opener. Records reflect each matchup.
   Replacement records checked against Tapology and Sherdog. Five profile photos from Tapology.
 created_at: 2026-11-13
 published_at: "2026-12-12T03:45:09.101Z"
-last_modified_at: "2026-12-18T18:36:02.765-06:00"
+last_modified_at: "2026-12-18T18:41:51.290-06:00"
 permalink: /2026/11/13/gfl-showdown-argentina-miami-vs-buenos-aires.html
 image:
   path: /assets/uploads/articles/2026/11/gfl-showdown-argentina-miami-vs-buenos-aires/gfl-showdown-argentina-banner.webp
@@ -39,9 +39,9 @@ After two canceled launch events in 2025, the Global Fight League makes its debu
 
 ## Projected team score
 
-I didn't have a pick posted for Benítez vs. Gonzales before they fought. The four points Miami earned in the opener count toward the team score. My picks record covers the other nine fights.
+I picked Gonzales over Benítez in the opener. His first-round TKO gave Miami the full four points.
 
-| Team | Opener | Nine picks | Total |
+| Team | Opener | Other 9 fights | Total |
 | --- | ---: | ---: | ---: |
 | Miami Monsters | 4 | 25 | **29** |
 | Buenos Aires Gauchos | 0 | 11 | **11** |
@@ -58,9 +58,11 @@ I have Miami winning 29–11 if Gonzales returns to face Arias. Without that fig
 
 Roberto Benítez came in off four straight first-round losses. Cleverson Silva and Lucas Araújo both caught him in rear-naked chokes before Alexey Lyapunov and Salomão Albuquerque stopped him with strikes.
 
-Gonzales put Benítez on his back against the fence. When Benítez turned to his stomach, Gonzales flattened him out and landed punches until the referee stepped in. Miami took a 4–0 lead, and Gonzales spent less than two minutes in the cage with a possible second fight ahead of him.
+Gonzales put Benítez on his back against the fence. When Benítez turned to his stomach, Gonzales flattened him out and landed punches until the referee stepped in at 1:52 of the first round. That left Gonzales with less than two minutes of cage time ahead of a possible second fight.
 
-**Result: Justin Gonzales — TKO (punches), Round 1, 1:52** (0–4 Gauchos–Monsters)
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Justin%20Gonzales%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%200%20%E2%80%93%20Monsters%204%22%2C%22officialResult%22%3A%22Justin%20Gonzales%20def.%20Roberto%20Ben%C3%ADtez%20by%20TKO%20(punches)%2C%20Round%201%2C%201%3A52%22%2C%22outcome%22%3A%22correct%22%7D">
+<aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Justin Gonzales</strong></div><div class="codec-pick-note">Gauchos 0 – Monsters 4</div></aside>
+</section>
 
 ## Eduardo Cajal vs. Jacob Diaz
 
