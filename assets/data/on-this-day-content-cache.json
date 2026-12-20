@@ -1,7 +1,7 @@
 {
   "version": 1,
   "strategyVersion": 2,
-  "updatedAt": "2026-12-13T01:32:42.456Z",
+  "updatedAt": "2026-12-20T15:26:08.383Z",
   "entries": {
     "pancrase:2013-04-21:pancrase-sakaguchi-dojo-vs-pancrase": {
       "strategyVersion": 2,
@@ -15504,6 +15504,23 @@
       "status": "no-main-event",
       "sourceType": "wikipedia-structured",
       "wikipediaTitle": "PFL Africa 4 (2026)"
+    },
+    "pfl:2026-12-19:pfl-lyon-lapilus-vs-mckee": {
+      "strategyVersion": 1,
+      "checkedAt": "2026-12-20T15:26:08.021Z",
+      "status": "main-event-found",
+      "sourceType": "event-title",
+      "wikipediaTitle": "PFL Lyon: Lapilus vs. McKee",
+      "mainEvent": "Lapilus vs. McKee"
+    },
+    "pancrase:2026-12-20:pancrase-369": {
+      "strategyVersion": 2,
+      "checkedAt": "2026-12-20T15:26:08.383Z",
+      "status": "main-event-found",
+      "sourceType": "pancrase-official",
+      "wikipediaTitle": "List of Pancrase events",
+      "sourceUrl": "https://www.pancrase.co.jp/data/result/2026/1220.html",
+      "mainEvent": "栁川唯人 vs. オタベク・ラジャボフ"
     }
   }
 }

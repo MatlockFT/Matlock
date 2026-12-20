@@ -1,7 +1,7 @@
 {
   "version": 2,
   "strategyVersion": 1,
-  "updatedAt": "2026-11-08T16:17:52.026Z",
+  "updatedAt": "2026-12-20T15:26:08.383Z",
   "fighters": {
     "船木誠勝": {
       "checkedAt": "2026-09-08T07:03:33.069Z",
@@ -10219,6 +10219,28 @@
         "checkedAt": "2026-11-08T16:17:52.026Z",
         "status": "no-headliner-image"
       }
+    },
+    "pancrase:2026-12-20:pancrase-369": {
+      "content": {
+        "strategyVersion": 1,
+        "checkedAt": "2026-12-20T15:26:08.383Z",
+        "status": "main-event-found",
+        "sourceUrl": "https://www.pancrase.co.jp/data/result/2026/1220.html",
+        "rawNames": [
+          "栁川唯人",
+          "オタベク・ラジャボフ"
+        ],
+        "englishNames": [
+          "栁川唯人",
+          "オタベク・ラジャボフ"
+        ],
+        "mainEvent": "栁川唯人 vs. オタベク・ラジャボフ"
+      },
+      "image": {
+        "strategyVersion": 1,
+        "checkedAt": "2026-12-20T15:26:08.383Z",
+        "status": "no-headliner-image"
+      }
     }
   },
   "posters": {
@@ -12785,8 +12807,16 @@
       "sourceUrl": "https://www.pancrase.co.jp/data/result/2026/1108.html",
       "imageUrl": "https://www.pancrase.co.jp/data/result/2026/img/pancrase368.jpg",
       "imageAlt": "PANCRASE 368"
+    },
+    "pancrase:2026-12-20:pancrase-369": {
+      "strategyVersion": 3,
+      "checkedAt": "2026-12-20T15:27:35.655Z",
+      "status": "resolved",
+      "sourceUrl": "https://www.pancrase.co.jp/data/result/2026/1220.html",
+      "imageUrl": "https://www.pancrase.co.jp/data/result/2026/img/pancrase369.jpg",
+      "imageAlt": "PANCRASE 369"
     }
   },
   "posterStrategyVersion": 3,
-  "posterUpdatedAt": "2026-11-08T16:19:40.273Z"
+  "posterUpdatedAt": "2026-12-20T15:27:35.655Z"
 }
