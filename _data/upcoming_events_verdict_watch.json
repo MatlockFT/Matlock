@@ -92,11 +92,11 @@
       "verdict_url": "https://verdictmma.com/event/2002",
       "verdict_date": "2027-02-13",
       "local_fight_count": 8,
-      "verdict_fight_count": 8,
+      "verdict_fight_count": 9,
       "local_main_count": 8,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
-      "verdict_prelim_count": 2,
+      "verdict_prelim_count": 3,
       "confirmed_local_bouts": 8
     },
     {
@@ -312,13 +312,20 @@
       "verdict_prelim_count": 7
     },
     {
+      "type": "bout_count_mismatch",
+      "event_id": "ufc-fight-night-2027-02-13-fight-card",
+      "verdict_event_id": "2002",
+      "local_fight_count": 8,
+      "verdict_fight_count": 9
+    },
+    {
       "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-02-13-fight-card",
       "verdict_event_id": "2002",
       "local_main_count": 8,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
-      "verdict_prelim_count": 2
+      "verdict_prelim_count": 3
     }
   ]
 }
