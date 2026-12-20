@@ -4,7 +4,7 @@ title: "GFL: Global Failure League?"
 description: What the happened to the next logical evolution of MMA?
 date: 2026-12-20
 created_at: 2026-12-20
-last_modified_at: "2026-12-20T19:56:31.699Z"
+last_modified_at: "2026-12-20T22:40:02.169Z"
 permalink: /2026/12/20/gfl-global-failure-league.html
 category: Opinion
 author: Matlock
@@ -21,33 +21,106 @@ preserve_line_breaks: true
 published: false
 ---
 
-The Global Fight League wrapped up their inaugural event on December 18th, 2026 and... wow. Comparing what was previewed in 2025 to what we saw in December was quite the fall from grace. I'm not sure one can watch that event and surmise it was the "future of MMA". Considering there has been MMA promotions who have attempted the team aspect before, most notably the International Fight League (IFL), it was a tough sell for many of us to accept that the GFL would be the future let alone successful. The money they were promising and names they were signing was also a huge red flag. 
+# Who Is the Global Fight League For?
 
-The Global Fight League shares striking similarities with the IFL, which operated from 2006 to 2008. Both adopted city-based teams, recruited recognizable MMA figures, emphasized fighter welfare and sought investment as publicly traded companies. While the IFL directly operated its teams, the GFL aims to establish independently owned franchises. The IFL, however, delivered fighter salaries, health insurance, national television programming and 22 events before financial losses forced it to cease operations. Nearly two decades later, the GFL is attempting to make a similar concept commercially viable, with many of its original promises still unproven.
+The Global Fight League finally held its inaugural event on Friday, December 18, 2026, in Buenos Aires, Argentina, and … wow.
 
-In its 2007 annual SEC filing, the IFL explained that many teams had never competed in the cities they represented and consequently struggled to establish recognition among MMA fans.
+Go back and look at what the GFL was promoting in 2025 and compare it to what we saw Friday night. Quite the fall from grace for the “future of MMA.”
 
-By 2008, it abandoned the city-based team format in favor of competitions between established MMA training camps.
+[EMBED X](https://x.com/MMAMATLOCK/status/2134077229709562035)
 
-The GFL faces that same challenge today: convincing fans to support a team based on its geographical identity, rather than the individual fighters competing for it.
+I had my doubts we’d ever get to this point. The money they were promising and the sheer number of big names they were signing raised all sorts of red flags for me. I actually think scaling back and putting on a much smaller show was one of the smarter decisions they’ve made.
 
-My opinion, it's not going to work. Prize fighting is about spectacle between two contestants who have something to offer because at the end of the day it is those two who are going to compete under the lights and in the cage on their own. Gyms have team aspect and mentality of course but it is to sharpen the fighter to compete. Assigning a mascot and region to the fighter is silly. What people want to see is fighters with something to offer. Whether its as trivial as Jake Paul, a crossover in James Toney, Brock Lesnar, or CM Punk, a celebrity deathmatch the likes of a Joe Rogan and Wesley Snipes or Elon Musk and Mark Zuckerberg, or what the UFC promises which the best fighting the best for undisputed gold. What the GFL offers is seemingly a team aspect that the fans can become apart of to have a team to root for, some different betting opportunities, and maybe some fantasy drafts. Maybe if you've got some extra cash to spend, one could also invest in their company. But in reality, most fight fans aren't really into that. It's already tough enough to convert a normal person into even a casual fan and even less likely to get that casual to become a hardcore. Now they're going to make it more complicated with teams and points that they have keep track over the course of... I don't even know? 
+I had a much bigger issue with the premise. City-based teams were going to be the future of MMA? That was a tough sell for those of us who remember the International Fight League.
 
-What GFL truly feels like is the same thing PFL felt like- a sports technology startup looking for commercial partners. From its SmartCage, Cagenomics and proprietary fighter ratings to NFTs, cryptocurrency, artificial intelligence and metaverse initiatives, the company has repeatedly attempted to commercialize elements of MMA beyond the fights themselves. Founder Donn Davis even described PFL in 2020 as a made-for-TV global media company. While there is nothing inherently wrong with diversifying revenue streams, the emphasis has sometimes made the PFL's presentation feel more like a pitch to investors, broadcasters and sponsors than an effort to cultivate a loyal MMA fanbase.
+## The IFL already tried this
 
-We are only one event in but GFL's pitch has felt like that exact same thing. In addition,
-I don't think GFL is executing their team-based philosophy even half as well as the IFL. All their marketing and promotion is AI and still image posts on X and Instagram. At least IFL had Ken Shamrock cutting promos and had interviews with the fighters. GFL didn't cut together one highlight package of literally anything leading up to their inaugural event.
+The similarities between the two promotions are pretty striking. Both recruited recognizable names in MMA, emphasized fighter welfare, built teams around cities and sought investment as publicly traded companies. The IFL ran its own teams, whereas the GFL wants independently owned franchises.
 
-Let's talk about the GFL's event. For complete transparency, I must say I did not spend $20 for the PPV. I did not watch the entire event. I watched the three fights they offered for free on YouTube. I did message GFL and asked for a promo code to which they did not reply. The event took place on my birthday and although very tempting, I did not choose to spend it watching the Global Fight League. 
+From 2006 to 2008, the IFL paid its fighters a salary, provided health insurance, secured national television coverage and put on 22 events before financial losses forced the promotion to fold.
 
-I'll start with the good:
-1. The event happened. They were able to execute in an entirely different location and venue than initially offered and at half the capacity but it still happened. Tough to say how many in attendance but maybe 500? Again, it happened.
-2. The production was executed successfully from beginning to end! The lighting was terrible, as in, it was just gymnasium lights but they had several cameras including a jib, working internet, an audible commentary team with a good choice in Sean Wheelock, and although they were remote- it still worked out. As I said, I didn't watch the entire event but people I trust in the space reported it was a clear stream with good quality cameras. I can confirm the quality was good for the environment they were in but the gym lights were horrendous and good production relies heavily on excellent lighting. Lighting wasn't good.
-3. The fights happened. The matchmaking was terrible, the level of competition was horrible, the refereeing was amateur, but the fights did take place and the fighters were able to compete and record a professional fight for their record which is ultimately the entire point of hosting a competition. 
-4. The last thing I'll throw in here as a positive is that it seems they have certainly adjusted to much more realistic expectations as a company and hosted an event that was more realistic than what was offered before. The hard part is they already promised the future of MMA to the fans with every single major name in the MMA ecosystem and delivered less 0% of that. I think some fans are mature enough to recognize this and adjust their expectations but for everyone else?
+In its 2007 annual report to the SEC, the IFL acknowledged that many of its teams had never competed in the cities they represented and consequently struggled to establish name recognition among MMA fans.
 
-No.
+By 2008, the IFL had done away with the city-based format in favor of competition between established MMA training camps.
 
-I've already sprinkled in the bad in the bullets above but let me just dump some comma separated of why this event was complete shit.
+I don’t imagine you’d have much difficulty getting a crowd in Buenos Aires to rally behind a local fighter competing against an American. You could accomplish that on just about any regional show in Argentina.
 
-Spanish-speaking in ring announcer and reporter but speaking English for the obvious mostly English speaking audience, a mostly empty brightly lit venue left the vibes extremely cheap and almost remeniscant of early WSOF days, nothing unique or different from a production standpoint: cheap lights and stage for fighter walkouts, blue walks out to their song, red walks out to their song, stand in the cage until their intros are done then they fight for three 5-minute rounds, absolutely nothing different to offer and no creativity - they're doing the Temu of the Temu diet UFC production as best they can with barely any resources, there were maybe two or three solid fighters fighting a level of competition not worthy of being in the octagon in the first place, these guys were complaining about all sorts of fouls, milking it for their ego like a child barely hurt on a playground but want attention from their parents so they cry about every tiny thing happens then they get over it when their boo boo is kissed. It was tremendously embarrassing and at times confusing for the commentary team, the graphics package (back to the production) was shit and extremely basic, I'm shocked the pulled it off, the three fights I watched were boring, their card hiearchy was confusing as I think some of their top draws were fighting on the free portion? Why was Grant Neal one of the free fights? It took place on a Friday and they charged money for the PPV. The social media was real big on making Ai graphics leading up to the event making sure we know it is going down every single hour before, they offered some highlights on social for the free portion of the event and then went completely silent for the rest of the night. No updates, dont' know who won, nothing.
+What I’d be curious to know is how many people in Miami got together Friday night to watch *Miami*.
+
+There’s obviously a team aspect to MMA. An entire gym can have a hand in preparing one guy for a fight. But ultimately, he and his opponent are the ones competing under the lights, in the cage, on their own. Assigning either of them a mascot and a geographical region seems silly to me.
+
+A large part of the appeal of prizefighting is the spectacle of seeing two specific people fight one another. Sometimes it’s as trivial as wanting to see Jake Paul get punched in the face. People tuned in out of curiosity to see how James Toney, Brock Lesnar and CM Punk would fare in MMA. You could’ve sold a celebrity deathmatch between Joe Rogan and Wesley Snipes or Elon Musk and Mark Zuckerberg.
+
+And if the UFC delivers on what they’ve been promising us for years, we get to see the best fight the best for undisputed gold.
+
+I understand the appeal of every one of those fights. What I don’t understand is how my interest in watching one guy fight is supposed to translate into an interest in how the rest of his team does.
+
+It’s tough enough getting the average person interested in MMA, let alone converting a casual fan into a hardcore fan. Now you’re asking them to follow an entire roster and keep track of points accumulated over the course of … I don’t even know how long.
+
+My opinion? It’s not going to work.
+
+## What exactly are they selling?
+
+The PFL always struck me as a sports technology startup looking for commercial partners. Between the SmartCage, Cagenomics, proprietary fighter ratings, NFTs, cryptocurrency, artificial intelligence and the metaverse, it always felt like they were trying to sell somebody something. Founder Donn Davis even described the PFL in 2020 as a made-for-TV global media company.
+
+There’s nothing inherently wrong with diversifying your revenue streams. I just got the impression the PFL put considerably more effort into pitching broadcasters, sponsors and investors than they did into developing a loyal MMA fanbase.
+
+We’re only one event in, but the GFL gives me that same impression. I can see where the team format might lend itself to some interesting betting opportunities or fantasy drafts. If you’ve got some extra cash to spend, you could even invest in the company.
+
+I don’t think the GFL has done half as good a job promoting the teams as the IFL did. At least the IFL had Ken Shamrock cutting promos. They interviewed the fighters. Leading up to Friday, I couldn’t find a single highlight package the GFL put together introducing us to the guys representing either city.
+
+## Miami vs. Buenos Aires
+
+For the sake of full transparency, I didn’t spend $20 on the pay-per-view. I watched the three fights the GFL offered for free on YouTube. I did message the GFL asking for a promo code. They didn’t respond.
+
+December 18 also happened to be my birthday and, as tempting as it was, I decided against spending the remainder of it watching the Global Fight League.
+
+I can’t speak to the quality of the fights on the pay-per-view. I can tell you how effective the three free fights were in selling me the rest of the card.
+
+I’ll start with the good. The event happened. In an entirely different country, in a venue with roughly half the capacity of the one originally announced, but it happened. The fighters got to compete and add a professional bout to their records, which is ultimately the point of putting on a show.
+
+The stream was clear. They had several good cameras, including a jib, and I thought Sean Wheelock was a good choice on commentary. Even with the commentary team working remotely, the audio was fine. People I trust who watched the pay-per-view told me the quality held up throughout the broadcast.
+
+The lighting was horrendous. They were essentially using the gymnasium lights, so you got as good a look at all the empty seats as you did the fighters. Between that, the cheap stage and the extremely basic graphics package, the whole thing reminded me of some of those early World Series of Fighting events.
+
+You’d think a promotion so heavily invested in the team concept might get a little creative with the presentation.
+
+The guy in the blue corner walks out to his song. The guy in the red corner walks out to his. They stand around in the cage waiting to be introduced and we’re scheduled for three five-minute rounds.
+
+At no point during any of that did I get the impression I was watching Miami compete against Buenos Aires. I was watching the Temu version of an already watered-down UFC broadcast.
+
+I thought two or three of the guys I watched were pretty solid. I can’t say much for the level of competition they were up against. The matchmaking was terrible, the refereeing was amateurish and all three fights bored the shit out of me.
+
+The way some of these guys carried on over fouls reminded me of a kid falling down on the playground and looking around to see if his parents are watching before deciding how badly he’s hurt. It was embarrassing and, at times, even the commentary team seemed confused as to what the complaint was.
+
+Why was Grant Neal on the free portion of the card? I understand putting a recognizable name on the prelims to draw people in, but on a card this thin, he was arguably one of their bigger draws. Once I’d seen Neal fight, which matchup was supposed to sell me the pay-per-view?
+
+The GFL had no problem churning out AI slop on X and Instagram, reminding us seemingly every hour on the hour that the event was happening Friday night. They posted a few highlights from the free portion of the card and then went completely silent for the rest of the evening.
+
+No updates. No highlights. Not even a picture of somebody celebrating a win with “BUY THE PPV NOW!” plastered across it.
+
+You finally have footage of your own fighters competing for your organization and *now* you quit promoting the event?
+
+At 8:05 the following morning, the GFL posted a highlight of Justin Gonzales, who fought twice Friday night.
+
+[EMBED X](https://x.com/mmagfl/status/2134289026849071465)
+
+One comment reads, “Where?”
+
+Another reads, “Final results??”
+
+## Who is the GFL for?
+
+Listen, I want to see a healthy, competitive MMA scene where fighters have options. Very few people who pursue this sport professionally ever have much to show for it. The more opportunities fighters have to compete and make a name for themselves, the better their chances of finding out what they’re worth, making a decent living and maybe getting a shot at glory.
+
+I can adjust my expectations. I can get over the gymnasium lights, the cheap graphics and the in-cage announcer wearing a suit three sizes too big. What I’m having a hard time with is how little effort went into promoting the fighters they actually had.
+
+What would it have cost to sit down with one of the guys fighting out of Buenos Aires and let him tell us a little about himself? Or to put together a highlight reel? For that matter, what does it cost to get on X and tell the people following your team-based MMA promotion which team won?
+
+If I’m a business owner, I wouldn’t want my company associated with what I saw Friday. If I’m a fighter, sure, I’m interested. I’d be skeptical about the pay and what I’d have to sign, especially when there are plenty of other organizations I could compete for without the added headache of the team structure.
+
+As a fan, I followed this card closely enough to write a breakdown and make picks right here on this website. When the matchups changed, I went back and updated the article.
+
+You’d think I’d be a pretty easy sell.
+
+Outside of the amusement of finally seeing what became of the “future of MMA,” I can say with some certainty the Global Fight League isn’t for me.
