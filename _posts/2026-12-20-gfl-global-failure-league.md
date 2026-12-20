@@ -4,11 +4,14 @@ title: "GFL: Global Failure League?"
 description: What the happened to the next logical evolution of MMA?
 date: 2026-12-20
 created_at: 2026-12-20
-last_modified_at: "2026-12-20T22:43:16.673Z"
+last_modified_at: "2026-12-20T22:43:46.687Z"
 permalink: /2026/12/20/gfl-global-failure-league.html
 category: Opinion
 author: Matlock
-image: ""
+image:
+  path: /assets/uploads/articles/2026/12/gfl-global-failure-league/GFL-Future-of-MMA-mxwfn74w-8f2b586b.webp
+  alt: "GFL: Global Failure League?"
+  position: center center
 tags:
   - GFL
   - Global Fight League
