@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "GFL Showdown Argentina: Miami Monsters vs. Buenos Aires Gauchos"
-description: "GFL Showdown Argentina fight order, matchup breakdowns and team predictions for the Miami Monsters vs. Buenos Aires Gauchos, including both Justin Gonzales matchups."
+description: "GFL Showdown Argentina matchup breakdowns, fight results and graded picks for the Miami Monsters vs. Buenos Aires Gauchos."
 date: "2026-12-12T03:45:09.101Z"
 category: Breakdown
 author: Matlock
@@ -16,15 +16,16 @@ published: true
 pinned: false
 listing_visibility: normal
 spoiler_warning: true
-spoiler_message: "My Picks includes the result of the opening fight."
+spoiler_message: "My Picks includes the results of the event."
 preserve_line_breaks: true
 editorial_notes: >-
   December 18 fight order and advertised weights from the GFL graphic supplied to FightBook MMA.
   Gonzales over Benítez was confirmed by Matlock and added after the opener. Records reflect each matchup.
   Replacement records checked against Tapology and Sherdog. Five profile photos from Tapology.
+  December 20 results cross-checked against MMA Fighting and Sherdog; all ten team bouts were graded by winning fighter, not method. Conflicting stoppage times and the Artaza decision subtype are omitted from the new result labels.
 created_at: 2026-11-13
 published_at: "2026-12-12T03:45:09.101Z"
-last_modified_at: "2026-12-18T18:41:51.290-06:00"
+last_modified_at: "2026-12-20T12:00:00-06:00"
 permalink: /2026/11/13/gfl-showdown-argentina-miami-vs-buenos-aires.html
 image:
   path: /assets/uploads/articles/2026/11/gfl-showdown-argentina-miami-vs-buenos-aires/gfl-showdown-argentina-banner.webp
@@ -33,20 +34,20 @@ image:
 members_only: false
 ---
 
-After two canceled launch events in 2025, the Global Fight League makes its debut on December 18 in Lanús, Argentina. The Buenos Aires Gauchos host the Miami Monsters in a team competition where a finish is worth four points and even a loss on the scorecards earns a point.
+After two canceled launch events in 2025, the Global Fight League made its debut on December 18 in Lanús, Argentina. The Miami Monsters beat the Buenos Aires Gauchos 33–7, winning eight of the ten team bouts. A finish earns four points, while a loss on the scorecards earns a point.
 
-[Justin Gonzales](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-4416) fought Roberto Benítez in the opener and could be back against Leonardo Arias in the eighth bout if he's cleared to compete again. [Ryan Martinez](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9257) and unbeaten [Kody Cook](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9258) close out the card at bantamweight.
+[Justin Gonzales](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-4416) stopped Roberto Benítez in the first team bout and returned later in the night to knock out Leonardo Arias. [Ryan Martinez](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9257) and unbeaten [Kody Cook](https://members.mmamatlock.com/referee-report?view=fighter&id=master-FTR-9258) closed out the card at bantamweight, with Cook winning by first-round submission.
 
-## Projected team score
+## Team result
 
-I picked Gonzales over Benítez in the opener. His first-round TKO gave Miami the full four points.
+My team pick was Miami, with a projected score of 29–11 if Gonzales fought twice. Both of his fights went ahead, and Miami won 33–7.
 
-| Team | Opener | Other 9 fights | Total |
-| --- | ---: | ---: | ---: |
-| Miami Monsters | 4 | 25 | **29** |
-| Buenos Aires Gauchos | 0 | 11 | **11** |
+| Team | Projected | Final |
+| --- | ---: | ---: |
+| Miami Monsters | 29 | **33** |
+| Buenos Aires Gauchos | 11 | **7** |
 
-I have Miami winning 29–11 if Gonzales returns to face Arias. Without that fight, I have Miami ahead 26–10.
+**Picks: 6–4 (60%).** Correct picks are graded on the winning fighter, regardless of the predicted method. The breakdowns and original predictions below are preserved.
 
 ## Roberto Benítez vs. Justin Gonzales
 
@@ -58,9 +59,9 @@ I have Miami winning 29–11 if Gonzales returns to face Arias. Without that fig
 
 Roberto Benítez came in off four straight first-round losses. Cleverson Silva and Lucas Araújo both caught him in rear-naked chokes before Alexey Lyapunov and Salomão Albuquerque stopped him with strikes.
 
-Gonzales put Benítez on his back against the fence. When Benítez turned to his stomach, Gonzales flattened him out and landed punches until the referee stepped in at 1:52 of the first round. That left Gonzales with less than two minutes of cage time ahead of a possible second fight.
+Gonzales put Benítez on his back against the fence. When Benítez turned to his stomach, Gonzales flattened him out and landed punches until the referee stepped in at 1:52 of the first round. That left Gonzales with less than two minutes of cage time before his second fight.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Justin%20Gonzales%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%200%20%E2%80%93%20Monsters%204%22%2C%22officialResult%22%3A%22Justin%20Gonzales%20def.%20Roberto%20Ben%C3%ADtez%20by%20TKO%20(punches)%2C%20Round%201%2C%201%3A52%22%2C%22outcome%22%3A%22correct%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Justin%20Gonzales%22%2C%22method%22%3A%22%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%200%20%E2%80%93%20Monsters%204%22%2C%22officialResult%22%3A%22Justin%20Gonzales%20def.%20Roberto%20Ben%C3%ADtez%20by%20KO%2FTKO%2C%20Round%201%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Justin Gonzales</strong></div><div class="codec-pick-note">Gauchos 0 – Monsters 4</div></aside>
 </section>
 
@@ -78,7 +79,7 @@ Gonzales put Benítez on his back against the fence. When Benítez turned to his
 
 Diaz is five inches taller and has been much more active. Both of his losses came by choke, so I'd be wary of shooting in on Cajal and giving him a chance to grab that guillotine. At 165 pounds, I still like Diaz to keep this on the feet and stop Cajal with strikes.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Jacob%20Diaz%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22TKO%20%C2%B7%20Gauchos%200%20%E2%80%93%20Monsters%204%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Jacob%20Diaz%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22TKO%20%C2%B7%20Gauchos%200%20%E2%80%93%20Monsters%204%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22Jacob%20Diaz%20def.%20Eduardo%20Cajal%20by%20TKO%2C%20Round%201%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Jacob Diaz</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span></div></div><div class="codec-pick-note">TKO · Gauchos 0 – Monsters 4 · Moderate confidence</div></aside>
 </section>
 
@@ -96,7 +97,7 @@ Hernán González is 42 and has been competing professionally since 2014. Five o
 
 González is accustomed to fighting bigger men, but Neal has experience at light heavyweight himself and should have a considerable advantage in the wrestling exchanges. Four of González's six losses came by strikes, including two via ground and pound. I expect Neal to put him on his back and eventually stop him there.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Grant%20Neal%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22TKO%20%C2%B7%20Gauchos%200%20%E2%80%93%20Monsters%204%20%C2%B7%20High%20confidence%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Grant%20Neal%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22TKO%20%C2%B7%20Gauchos%200%20%E2%80%93%20Monsters%204%20%C2%B7%20High%20confidence%22%2C%22officialResult%22%3A%22Grant%20Neal%20def.%20Hern%C3%A1n%20Gonz%C3%A1lez%20by%20TKO%2C%20Round%201%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Grant Neal</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span></div></div><div class="codec-pick-note">TKO · Gauchos 0 – Monsters 4 · High confidence</div></aside>
 </section>
 
@@ -114,7 +115,7 @@ Gabriel Moyano has fought 15 times as a professional and has yet to see a scorec
 
 Picking a decision in a fight involving Moyano feels a little ridiculous. But six of his nine losses have come by submission, and Allen has only submitted one opponent. I think Moyano's best chance is to catch Allen early. The longer this goes, the more I like Allen.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Corvan%20Allen%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%201%20%E2%80%93%20Monsters%203%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Corvan%20Allen%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%201%20%E2%80%93%20Monsters%203%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22Corvan%20Allen%20def.%20Gabriel%20Moyano%20by%20submission%20(rear-naked%20choke)%2C%20Round%201%2C%202%3A23%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Corvan Allen</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div><div class="codec-pick-note">Gauchos 1 – Monsters 3 · Moderate confidence</div></aside>
 </section>
 
@@ -132,7 +133,7 @@ Picking a decision in a fight involving Moyano feels a little ridiculous. But si
 
 Artaza's early submission threat is what makes this interesting, especially with four points available for a finish. If Mara can get through the first round, I favor her experience and ability to win rounds. Both have been inactive for more than a year, though, and I'm not particularly confident in this pick.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Pamela%20Mara%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%201%20%E2%80%93%20Monsters%203%20%C2%B7%20Low%20confidence%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Pamela%20Mara%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%201%20%E2%80%93%20Monsters%203%20%C2%B7%20Low%20confidence%22%2C%22officialResult%22%3A%22Nicole%20Artaza%20def.%20Pamela%20Mara%20by%20decision%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Pamela Mara</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div><div class="codec-pick-note">Gauchos 1 – Monsters 3 · Low confidence</div></aside>
 </section>
 
@@ -150,7 +151,7 @@ Pérez had won consecutive decisions over César Cardozo and Italo Salazar going
 
 It's hard to take much away from a fight that lasted 25 seconds. What stands out to me is that all three of Pérez's stoppage losses have come by submission. He'd already been caught in an armbar and a triangle before he fought Ponce. I like Ponce to find his neck again.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Mat%C3%ADas%20Ponce%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%204%20%E2%80%93%20Monsters%200%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Mat%C3%ADas%20Ponce%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%204%20%E2%80%93%20Monsters%200%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22Mat%C3%ADas%20P%C3%A9rez%20def.%20Mat%C3%ADas%20Ponce%20by%20KO%2FTKO%2C%20Round%201%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Matías Ponce</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Submission</span></div></div><div class="codec-pick-note">Gauchos 4 – Monsters 0 · Moderate confidence</div></aside>
 </section>
 
@@ -168,13 +169,13 @@ It's hard to take much away from a fight that lasted 25 seconds. What stands out
 
 Gomez has fought more recently and should have the advantage at distance. Pareja's submission threat concerns me, particularly given that Gomez's only stoppage defeat came by submission against Ana Palacios. I think Gomez will be able to do enough on the feet to take a decision.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Melissa%20Gomez%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%201%20%E2%80%93%20Monsters%203%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Melissa%20Gomez%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%201%20%E2%80%93%20Monsters%203%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22Julia%20Pareja%20def.%20Melissa%20Gomez%20by%20unanimous%20decision%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Melissa Gomez</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div><div class="codec-pick-note">Gauchos 1 – Monsters 3 · Moderate confidence</div></aside>
 </section>
 
 ## Leonardo Arias vs. Justin Gonzales
 
-**Catchweight — 150 lb** · Conditional second fight for Gonzales
+**Catchweight — 150 lb** · Second fight for Gonzales
 
 <section class="article-html-visual" data-writer-block="tale" data-writer-config="%7B%22version%22%3A6%2C%22a%22%3A%7B%22name%22%3A%22Leonardo%20Arias%22%2C%22division%22%3A%22150-pound%20catchweight%22%2C%22rank%22%3A%22%22%2C%22odds%22%3A%22%22%2C%22last5%22%3A%221-4%22%2C%22image%22%3A%22https%3A%2F%2Fimages.tapology.com%2Fletterbox_images%2F219884%2Fdefault%2Farias1.jpg%3F1707641080%22%2C%22portrait%22%3A%7B%22x%22%3A26%2C%22y%22%3A53%2C%22zoom%22%3A248%7D%2C%22recent%22%3A%5B%5D%2C%22opponentsRecord%22%3A%22%22%2C%22opponentsPct%22%3A%22%22%2C%22source%22%3A%7B%22fighterId%22%3Anull%2C%22ufcStatsId%22%3Anull%2C%22mode%22%3A%22verified-external-record%22%2C%22fetchedAt%22%3A%222026-12-18%22%2C%22latestBoutDate%22%3A%222025-11-26%22%2C%22bookingDate%22%3A%222026-12-18%22%2C%22sourceUrl%22%3A%22https%3A%2F%2Fwww.tapology.com%2Ffightcenter%2Ffighters%2F219884-leonardo-arias%22%7D%7D%2C%22b%22%3A%7B%22name%22%3A%22Justin%20Gonzales%22%2C%22division%22%3A%22150-pound%20catchweight%22%2C%22rank%22%3A%22%22%2C%22odds%22%3A%22%22%2C%22last5%22%3A%223-2%22%2C%22image%22%3A%22%2Fassets%2Fuploads%2Farticles%2F2026%2F11%2Fgfl-showdown-argentina-miami-vs-buenos-aires%2Fjustin-gonzales.webp%22%2C%22portrait%22%3A%7B%22x%22%3A50%2C%22y%22%3A50%2C%22zoom%22%3A100%7D%2C%22recent%22%3A%5B%5D%2C%22opponentsRecord%22%3A%22%22%2C%22opponentsPct%22%3A%22%22%2C%22source%22%3A%7B%22fighterId%22%3A%22master-FTR-4416%22%2C%22ufcStatsId%22%3Anull%2C%22mode%22%3A%22verified-external-record%22%2C%22fetchedAt%22%3A%222026-12-18%22%2C%22latestBoutDate%22%3A%222026-12-18%22%2C%22bookingDate%22%3A%222026-12-18%22%2C%22sourceUrl%22%3A%22https%3A%2F%2Fmembers.mmamatlock.com%2Freferee-report%3Fview%3Dfighter%26id%3Dmaster-FTR-4416%22%7D%7D%2C%22rows%22%3A%5B%7B%22label%22%3A%22Record%22%2C%22a%22%3A%224-5%22%2C%22b%22%3A%2217-6%22%7D%2C%7B%22label%22%3A%22KO%2FTKO%20wins%22%2C%22a%22%3A%222%22%2C%22b%22%3A%226%22%7D%2C%7B%22label%22%3A%22Submission%20wins%22%2C%22a%22%3A%221%22%2C%22b%22%3A%221%22%7D%2C%7B%22label%22%3A%22Decision%20wins%22%2C%22a%22%3A%221%22%2C%22b%22%3A%2210%22%7D%2C%7B%22label%22%3A%22Professional%20debut%22%2C%22a%22%3A%222022%22%2C%22b%22%3A%222016%22%7D%2C%7B%22label%22%3A%22Age%22%2C%22a%22%3A%2232%22%2C%22b%22%3A%2235%22%7D%2C%7B%22label%22%3A%22Listed%20height%22%2C%22a%22%3A%225%E2%80%B210%E2%80%B3%22%2C%22b%22%3A%225%E2%80%B29%E2%80%B3%E2%80%935%E2%80%B210%E2%80%B3%22%7D%2C%7B%22label%22%3A%22Last%20fight%22%2C%22a%22%3A%22Nov%202025%22%2C%22b%22%3A%22Dec%202026%22%7D%2C%7B%22label%22%3A%22Stoppage%20losses%22%2C%22a%22%3A%223%22%2C%22b%22%3A%223%22%7D%2C%7B%22label%22%3A%22Wins%20by%20finish%22%2C%22a%22%3A%223%2F4%20(75%25)%22%2C%22b%22%3A%227%2F17%20(41%25)%22%7D%5D%2C%22eventDate%22%3A%222026-12-18%22%7D">
 <div class="codec-comparison codec-tale" role="group" aria-label="Tale of the Tape" data-live-odds-matchup data-live-odds-fighter-a="Leonardo Arias" data-live-odds-fighter-b="Justin Gonzales" data-live-odds-event-date="2026-12-18"><div class="codec-title">Tale of the Tape</div><div class="codec-identities"><div class="codec-identity codec-side-a"><div class="codec-portrait" data-portrait-side="a"><img data-portrait-source src="https://images.tapology.com/letterbox_images/219884/default/arias1.jpg?1707641080" alt="Portrait of Leonardo Arias" data-portrait-x="26" data-portrait-y="53" data-portrait-zoom="248"></div><div class="codec-identity-text"><strong class="codec-name">Leonardo Arias</strong><small class="codec-division">150-pound catchweight</small></div></div><div class="codec-identity codec-side-b"><div class="codec-portrait" data-portrait-side="b"><img data-portrait-source src="/assets/uploads/articles/2026/11/gfl-showdown-argentina-miami-vs-buenos-aires/justin-gonzales.webp" alt="AI-illustrated portrait of Justin Gonzales" data-portrait-x="50" data-portrait-y="50" data-portrait-zoom="100"></div><div class="codec-identity-text"><strong class="codec-name">Justin Gonzales</strong><small class="codec-division">150-pound catchweight</small></div></div></div><div class="codec-quick"><div class="codec-row codec-quick-row"><div class="codec-reading codec-side-a"><div class="codec-quick-reading" data-live-odds-side="a" data-live-odds-fighter="Leonardo Arias" data-live-odds-state="pending"><strong data-live-odds-value>—</strong></div></div><span class="codec-metric">Moneyline</span><div class="codec-reading codec-side-b"><div class="codec-quick-reading" data-live-odds-side="b" data-live-odds-fighter="Justin Gonzales" data-live-odds-state="pending"><strong data-live-odds-value>—</strong></div></div></div><div class="codec-row codec-quick-row"><div class="codec-reading codec-side-a"><div class="codec-quick-reading"><strong data-last-five-record>1-4</strong></div></div><span class="codec-metric">Last 5</span><div class="codec-reading codec-side-b"><div class="codec-quick-reading"><strong data-last-five-record>3-2</strong></div></div></div></div><div class="codec-data"><div class="codec-row"><div class="codec-reading codec-side-a"><strong>4-5</strong></div><span class="codec-metric">Record</span><div class="codec-reading codec-side-b"><strong>17-6</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>2</strong></div><span class="codec-metric">KO/TKO wins</span><div class="codec-reading codec-side-b"><strong>6</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>1</strong></div><span class="codec-metric">Submission wins</span><div class="codec-reading codec-side-b"><strong>1</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>1</strong></div><span class="codec-metric">Decision wins</span><div class="codec-reading codec-side-b"><strong>10</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>2022</strong></div><span class="codec-metric">Professional debut</span><div class="codec-reading codec-side-b"><strong>2016</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>32</strong></div><span class="codec-metric">Age</span><div class="codec-reading codec-side-b"><strong>35</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>5′10″</strong></div><span class="codec-metric">Listed height</span><div class="codec-reading codec-side-b"><strong>5′9″–5′10″</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>Nov 2025</strong></div><span class="codec-metric">Last fight</span><div class="codec-reading codec-side-b"><strong>Dec 2026</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>3</strong></div><span class="codec-metric">Stoppage losses</span><div class="codec-reading codec-side-b"><strong>3</strong></div></div><div class="codec-row"><div class="codec-reading codec-side-a"><strong>3/4 (75%)</strong></div><span class="codec-metric">Wins by finish</span><div class="codec-reading codec-side-b"><strong>7/17 (41%)</strong></div></div></div><!-- codec-opponent-context:start --><!-- codec-opponent-context:end --></div>
@@ -186,7 +187,7 @@ Gonzales came into the night with ten decision wins. The former LFA featherweigh
 
 I'd have a tough time picking Gonzales here if he'd just gone three hard rounds with Benítez. He spent less than two minutes in there. Arias is dangerous early, but if Gonzales gets the go-ahead, I think he can put Arias on his back often enough to win a decision.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Justin%20Gonzales%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22If%20cleared%20to%20face%20Arias%20%C2%B7%20Gauchos%201%20%E2%80%93%20Monsters%203%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Justin%20Gonzales%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22If%20cleared%20to%20face%20Arias%20%C2%B7%20Gauchos%201%20%E2%80%93%20Monsters%203%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22Justin%20Gonzales%20def.%20Leonardo%20Arias%20by%20KO%2C%20Round%201%2C%201%3A13%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Justin Gonzales</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div><div class="codec-pick-note">If cleared to face Arias · Gauchos 1 – Monsters 3 · Moderate confidence</div></aside>
 </section>
 
@@ -204,7 +205,7 @@ I'd have a tough time picking Gonzales here if he'd just gone three hard rounds 
 
 Juárez is dangerous in grappling exchanges, but he has also been caught in submissions. Macias has eight years on Juárez and has shown that he can win fights that go the distance. I think he'll have opportunities to catch Juárez on the ground, particularly if Juárez can't get an early finish.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22David%20Macias%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%200%20%E2%80%93%20Monsters%204%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22David%20Macias%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%200%20%E2%80%93%20Monsters%204%20%C2%B7%20Moderate%20confidence%22%2C%22officialResult%22%3A%22David%20Macias%20def.%20Thomas%20Ju%C3%A1rez%20by%20split%20decision%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>David Macias</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Submission</span></div></div><div class="codec-pick-note">Gauchos 0 – Monsters 4 · Moderate confidence</div></aside>
 </section>
 
@@ -222,7 +223,7 @@ Kody Cook is the unbeaten Combat Night bantamweight champion. Four of his six pr
 
 This is one of the tougher picks on the card. Cook poses a substantial grappling threat, but Martinez can attack submissions from different positions and has more experience going the distance as a professional. I'm narrowly siding with Martinez by decision, though Cook could easily make me regret that pick.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Ryan%20Martinez%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%203%20%E2%80%93%20Monsters%201%20%C2%B7%20Low%20confidence%22%2C%22officialResult%22%3A%22%22%2C%22outcome%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22fighter%22%3A%22Ryan%20Martinez%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22Gauchos%203%20%E2%80%93%20Monsters%201%20%C2%B7%20Low%20confidence%22%2C%22officialResult%22%3A%22Kody%20Cook%20def.%20Ryan%20Martinez%20by%20technical%20submission%20(D'Arce%20choke)%2C%20Round%201%2C%204%3A49%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Ryan Martinez</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div><div class="codec-pick-note">Gauchos 3 – Monsters 1 · Low confidence</div></aside>
 </section>
 
