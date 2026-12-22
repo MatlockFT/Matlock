@@ -1,8 +1,8 @@
 {
   "version": 5,
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "latestResultDate": "2026-12-19",
-  "rankedCount": 1572,
+  "rankedCount": 1578,
   "divisions": [
     {
       "name": "Flyweight",
@@ -1175,6 +1175,15 @@
           "memberId": "master-FTR-4470"
         },
         {
+          "name": "Lazaro Dayron",
+          "id": "mma-lazarodayron",
+          "record": "3-0-1",
+          "promotion": "PFL",
+          "lastBout": "2026-07-31",
+          "rank": 10,
+          "memberId": "master-FTR-4484"
+        },
+        {
           "name": "Danny Sabatello",
           "id": "mma-dannysabatello",
           "record": "6-3-1",
@@ -1183,7 +1192,7 @@
             "RIZIN"
           ],
           "lastBout": "2026-07-18",
-          "rank": 10
+          "rank": 11
         },
         {
           "name": "Payton Talbott",
@@ -1191,7 +1200,7 @@
           "record": "6-1-0",
           "promotion": "UFC",
           "lastBout": "2026-10-03",
-          "rank": 11,
+          "rank": 12,
           "memberId": "master-FTR-1769"
         },
         {
@@ -1200,17 +1209,8 @@
           "record": "8-2-0",
           "promotion": "UFC",
           "lastBout": "2026-08-29",
-          "rank": 12,
-          "memberId": "master-FTR-0660"
-        },
-        {
-          "name": "Lazaro Dayron",
-          "id": "mma-lazarodayron",
-          "record": "3-0-1",
-          "promotion": "PFL",
-          "lastBout": "2026-07-31",
           "rank": 13,
-          "memberId": "master-FTR-4484"
+          "memberId": "master-FTR-0660"
         },
         {
           "name": "David Martinez",
@@ -1321,12 +1321,20 @@
           "memberId": "master-FTR-1676"
         },
         {
+          "name": "Bryce Meredith",
+          "id": "mma-brycemeredith",
+          "record": "6-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "rank": 26
+        },
+        {
           "name": "Sarvarjon Khamidov",
           "id": "mma-sarvarjonkhamidov",
           "record": "4-0-0",
           "promotion": "PFL",
           "lastBout": "2026-10-16",
-          "rank": 26
+          "rank": 27
         },
         {
           "name": "Raul Lemberanskij",
@@ -1334,14 +1342,6 @@
           "record": "3-0-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-26",
-          "rank": 27
-        },
-        {
-          "name": "Lewis McGrillen",
-          "id": "mma-lewismcgrillen",
-          "record": "6-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-11-14",
           "rank": 28
         },
         {
@@ -1354,12 +1354,20 @@
           "memberId": "master-FTR-4832"
         },
         {
+          "name": "Lewis McGrillen",
+          "id": "mma-lewismcgrillen",
+          "record": "6-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-11-14",
+          "rank": 30
+        },
+        {
           "name": "Karim Henniene",
           "id": "mma-karimhenniene",
           "record": "3-0-0",
           "promotion": "PFL",
           "lastBout": "2026-06-13",
-          "rank": 30
+          "rank": 31
         },
         {
           "name": "Aiemann Zahabi",
@@ -1367,7 +1375,7 @@
           "record": "7-3-0",
           "promotion": "UFC",
           "lastBout": "2026-06-14",
-          "rank": 31,
+          "rank": 32,
           "memberId": "master-FTR-2018"
         },
         {
@@ -1376,7 +1384,7 @@
           "record": "10-5-0",
           "promotion": "UFC",
           "lastBout": "2026-09-26",
-          "rank": 32,
+          "rank": 33,
           "memberId": "master-FTR-0501"
         },
         {
@@ -1385,7 +1393,7 @@
           "record": "6-1-0",
           "promotion": "PFL",
           "lastBout": "2026-08-22",
-          "rank": 33,
+          "rank": 34,
           "memberId": "master-FTR-0526"
         },
         {
@@ -1394,7 +1402,7 @@
           "record": "9-2-0",
           "promotion": "UFC",
           "lastBout": "2026-08-29",
-          "rank": 34,
+          "rank": 35,
           "memberId": "master-FTR-0688"
         },
         {
@@ -1404,7 +1412,7 @@
           "promotion": "UFC",
           "lastBout": "2026-12-05",
           "status": "Provisional",
-          "rank": 35,
+          "rank": 36,
           "memberId": "master-FTR-1768"
         },
         {
@@ -1413,16 +1421,8 @@
           "record": "4-1-0",
           "promotion": "UFC",
           "lastBout": "2026-06-27",
-          "rank": 36,
+          "rank": 37,
           "memberId": "master-FTR-0524"
-        },
-        {
-          "name": "Baris Adiguzel",
-          "id": "mma-barisadiguzel",
-          "record": "3-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-12-19",
-          "rank": 37
         },
         {
           "name": "Montel Jackson",
@@ -1434,12 +1434,20 @@
           "memberId": "master-FTR-0602"
         },
         {
+          "name": "Baris Adiguzel",
+          "id": "mma-barisadiguzel",
+          "record": "3-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "rank": 39
+        },
+        {
           "name": "Juan Diaz",
           "id": "juan-diaz",
           "record": "2-0-0",
           "promotion": "UFC",
           "lastBout": "2026-11-14",
-          "rank": 39,
+          "rank": 40,
           "memberId": "master-FTR-0917"
         },
         {
@@ -1448,16 +1456,8 @@
           "record": "2-0-0",
           "promotion": "UFC",
           "lastBout": "2026-02-07",
-          "rank": 40,
+          "rank": 41,
           "memberId": "master-FTR-3258"
-        },
-        {
-          "name": "Bryce Meredith",
-          "id": "mma-brycemeredith",
-          "record": "5-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-07-25",
-          "rank": 41
         },
         {
           "name": "Brady Hiestand",
@@ -1671,12 +1671,21 @@
           "memberId": "master-FTR-0527"
         },
         {
+          "name": "Mauricio Partida",
+          "id": "mma-mauriciopartida",
+          "record": "1-0-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "status": "Provisional",
+          "rank": 66
+        },
+        {
           "name": "Marcirley Alves",
           "id": "mma-marcirleyalves",
           "record": "4-3-0",
           "promotion": "PFL",
           "lastBout": "2026-08-22",
-          "rank": 66,
+          "rank": 67,
           "memberId": "master-FTR-4447"
         },
         {
@@ -1686,7 +1695,7 @@
           "promotion": "UFC",
           "lastBout": "2026-08-29",
           "status": "Provisional",
-          "rank": 67
+          "rank": 68
         },
         {
           "name": "Ricky Simon",
@@ -1694,7 +1703,7 @@
           "record": "9-7-1",
           "promotion": "UFC",
           "lastBout": "2026-09-26",
-          "rank": 68,
+          "rank": 69,
           "memberId": "master-FTR-0502"
         },
         {
@@ -1703,7 +1712,7 @@
           "record": "3-1-0",
           "promotion": "PFL",
           "lastBout": "2026-12-12",
-          "rank": 69
+          "rank": 70
         },
         {
           "name": "Damon Blackshear",
@@ -1711,7 +1720,7 @@
           "record": "5-4-1",
           "promotion": "UFC",
           "lastBout": "2025-07-26",
-          "rank": 70,
+          "rank": 71,
           "memberId": "master-FTR-0621"
         },
         {
@@ -1721,14 +1730,6 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-11-07",
           "status": "Provisional",
-          "rank": 71
-        },
-        {
-          "name": "Rafael do Nascimento",
-          "id": "mma-rafaeldonascimento",
-          "record": "1-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-10-16",
           "rank": 72
         },
         {
@@ -1741,12 +1742,20 @@
           "rank": 73
         },
         {
+          "name": "Rafael do Nascimento",
+          "id": "mma-rafaeldonascimento",
+          "record": "1-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-10-16",
+          "rank": 74
+        },
+        {
           "name": "Ali Taleb",
           "id": "mma-alitaleb",
           "record": "3-2-0",
           "promotion": "PFL",
           "lastBout": "2025-07-05",
-          "rank": 74
+          "rank": 75
         },
         {
           "name": "Chris Gutierrez",
@@ -1754,8 +1763,17 @@
           "record": "7-5-1",
           "promotion": "UFC",
           "lastBout": "2026-12-12",
-          "rank": 75,
+          "rank": 76,
           "memberId": "master-FTR-0511"
+        },
+        {
+          "name": "Raufeon Stots",
+          "id": "mma-raufeonstots",
+          "record": "4-3-0",
+          "promotion": "PFL",
+          "lastBout": "2026-07-31",
+          "rank": 77,
+          "memberId": "master-FTR-4349"
         },
         {
           "name": "Rayan Balbali",
@@ -1764,24 +1782,7 @@
           "promotion": "PFL",
           "lastBout": "2025-12-13",
           "status": "Provisional",
-          "rank": 76
-        },
-        {
-          "name": "Dean Garnett",
-          "id": "mma-deangarnett",
-          "record": "3-2-0",
-          "promotion": "PFL",
-          "lastBout": "2026-04-16",
-          "rank": 77
-        },
-        {
-          "name": "Raufeon Stots",
-          "id": "mma-raufeonstots",
-          "record": "4-3-0",
-          "promotion": "PFL",
-          "lastBout": "2026-07-31",
-          "rank": 78,
-          "memberId": "master-FTR-4349"
+          "rank": 78
         },
         {
           "name": "Hyuga Miyagawa",
@@ -1827,21 +1828,12 @@
           "rank": 83
         },
         {
-          "name": "Gocha Shainidze",
-          "id": "mma-gochashainidze",
-          "record": "1-0-0",
-          "promotion": "PFL",
-          "lastBout": "2026-12-19",
-          "status": "Provisional",
-          "rank": 84
-        },
-        {
           "name": "Said Nurmagomedov",
           "id": "said-nurmagomedov",
           "record": "6-4-0",
           "promotion": "UFC",
           "lastBout": "2025-07-26",
-          "rank": 85,
+          "rank": 84,
           "memberId": "master-FTR-0611"
         },
         {
@@ -1850,6 +1842,15 @@
           "record": "1-1-0",
           "promotion": "RIZIN",
           "lastBout": "2026-08-11",
+          "rank": 85
+        },
+        {
+          "name": "Gocha Shainidze",
+          "id": "mma-gochashainidze",
+          "record": "1-0-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "status": "Provisional",
           "rank": 86
         },
         {
@@ -1953,8 +1954,8 @@
           "rank": 97
         },
         {
-          "name": "Luciano Pereira",
-          "id": "mma-lucianopereira",
+          "name": "Mattia Giordano",
+          "id": "mma-mattiagiordano",
           "record": "1-0-0",
           "promotion": "PFL",
           "lastBout": "2026-03-20",
@@ -1962,21 +1963,12 @@
           "rank": 98
         },
         {
-          "name": "Mattia Giordano",
-          "id": "mma-mattiagiordano",
-          "record": "1-0-0",
-          "promotion": "PFL",
-          "lastBout": "2026-03-20",
-          "status": "Provisional",
-          "rank": 99
-        },
-        {
           "name": "Nawras Abzakh",
           "id": "mma-nawrasabzakh",
           "record": "3-2-0",
           "promotion": "PFL",
           "lastBout": "2026-11-14",
-          "rank": 100
+          "rank": 99
         },
         {
           "name": "Khurshed Kakhorov",
@@ -1984,7 +1976,7 @@
           "record": "2-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-03-07",
-          "rank": 101
+          "rank": 100
         },
         {
           "name": "Tatsuya Ando",
@@ -1992,7 +1984,7 @@
           "record": "2-1-0",
           "promotion": "RIZIN",
           "lastBout": "2025-12-31",
-          "rank": 102
+          "rank": 101
         },
         {
           "name": "Rob Font",
@@ -2000,7 +1992,7 @@
           "record": "11-8-0",
           "promotion": "UFC",
           "lastBout": "2026-03-07",
-          "rank": 103,
+          "rank": 102,
           "memberId": "master-FTR-0523"
         },
         {
@@ -2010,7 +2002,7 @@
           "promotion": "UFC",
           "lastBout": "2026-09-26",
           "status": "Provisional",
-          "rank": 104,
+          "rank": 103,
           "memberId": "master-FTR-0043"
         },
         {
@@ -2019,7 +2011,7 @@
           "record": "6-4-0",
           "promotion": "UFC",
           "lastBout": "2025-11-08",
-          "rank": 105,
+          "rank": 104,
           "memberId": "master-FTR-1722"
         },
         {
@@ -2029,7 +2021,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 106
+          "rank": 105
         },
         {
           "name": "Roman Paulus",
@@ -2037,12 +2029,20 @@
           "record": "2-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-26",
-          "rank": 107
+          "rank": 106
         },
         {
           "name": "Jack Cartwright",
           "id": "mma-jackcartwright",
           "record": "3-2-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "rank": 107
+        },
+        {
+          "name": "Dean Garnett",
+          "id": "mma-deangarnett",
+          "record": "3-3-0",
           "promotion": "PFL",
           "lastBout": "2026-12-19",
           "rank": 108
@@ -2302,19 +2302,19 @@
           "memberId": "master-FTR-4634"
         },
         {
+          "name": "Luciano Pereira",
+          "id": "mma-lucianopereira",
+          "record": "1-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "rank": 138
+        },
+        {
           "name": "Levi Batchelor",
           "id": "mma-levibatchelor",
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2025-12-13",
-          "rank": 138
-        },
-        {
-          "name": "Jan Cieplowski",
-          "id": "mma-jancieplowski",
-          "record": "1-1-0",
-          "promotion": "PFL",
-          "lastBout": "2025-09-26",
           "rank": 139
         },
         {
@@ -2344,12 +2344,20 @@
           "memberId": "master-FTR-1369"
         },
         {
+          "name": "Jan Cieplowski",
+          "id": "mma-jancieplowski",
+          "record": "1-1-0",
+          "promotion": "PFL",
+          "lastBout": "2025-09-26",
+          "rank": 143
+        },
+        {
           "name": "Islam Youssef",
           "id": "mma-islamyoussef",
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2025-12-05",
-          "rank": 143
+          "rank": 144
         },
         {
           "name": "Ali Gündüz",
@@ -2357,7 +2365,7 @@
           "record": "1-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-12-05",
-          "rank": 144
+          "rank": 145
         },
         {
           "name": "Frans Mlambo",
@@ -2365,7 +2373,7 @@
           "record": "2-1-0",
           "promotion": "PFL",
           "lastBout": "2025-07-19",
-          "rank": 145
+          "rank": 146
         },
         {
           "name": "Šimon Bruknar",
@@ -2373,7 +2381,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-12",
-          "rank": 146
+          "rank": 147
         },
         {
           "name": "John Castaneda",
@@ -2381,16 +2389,8 @@
           "record": "3-3-0",
           "promotion": "UFC",
           "lastBout": "2026-09-26",
-          "rank": 147,
+          "rank": 148,
           "memberId": "master-FTR-0512"
-        },
-        {
-          "name": "Matiss Zaharovs",
-          "id": "mma-matisszaharovs",
-          "record": "1-2-0",
-          "promotion": "PFL",
-          "lastBout": "2025-07-05",
-          "rank": 148
         },
         {
           "name": "Jake Hadley",
@@ -2402,12 +2402,20 @@
           "memberId": "master-FTR-0953"
         },
         {
+          "name": "Matiss Zaharovs",
+          "id": "mma-matisszaharovs",
+          "record": "1-2-0",
+          "promotion": "PFL",
+          "lastBout": "2025-07-05",
+          "rank": 150
+        },
+        {
           "name": "Kim Soo-chul",
           "id": "mma-kimsoochul",
           "record": "2-4-0",
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
-          "rank": 150
+          "rank": 151
         },
         {
           "name": "Kasum Kasumov",
@@ -2415,7 +2423,7 @@
           "record": "1-2-0",
           "promotion": "PFL",
           "lastBout": "2026-02-07",
-          "rank": 151,
+          "rank": 152,
           "memberId": "master-FTR-4369"
         },
         {
@@ -2424,7 +2432,7 @@
           "record": "2-3-0",
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
-          "rank": 152
+          "rank": 153
         },
         {
           "name": "Wanderley Junior",
@@ -2433,7 +2441,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-01-31",
           "status": "Provisional",
-          "rank": 153
+          "rank": 154
         },
         {
           "name": "Malcolm Wellmaker",
@@ -2441,7 +2449,7 @@
           "record": "2-2-0",
           "promotion": "UFC",
           "lastBout": "2026-10-10",
-          "rank": 154,
+          "rank": 155,
           "memberId": "master-FTR-0497"
         },
         {
@@ -2450,7 +2458,7 @@
           "record": "1-2-0",
           "promotion": "RIZIN",
           "lastBout": "2025-07-27",
-          "rank": 155
+          "rank": 156
         },
         {
           "name": "John Garza",
@@ -2459,7 +2467,7 @@
           "promotion": "UFC",
           "lastBout": "2026-07-11",
           "status": "Provisional",
-          "rank": 156,
+          "rank": 157,
           "memberId": "master-FTR-0679"
         },
         {
@@ -2469,7 +2477,7 @@
           "promotion": "PFL",
           "lastBout": "2026-04-10",
           "status": "Provisional",
-          "rank": 157
+          "rank": 158
         },
         {
           "name": "Anas Azizoun",
@@ -2478,7 +2486,7 @@
           "promotion": "PFL",
           "lastBout": "2025-07-05",
           "status": "Provisional",
-          "rank": 158
+          "rank": 159
         },
         {
           "name": "Vilson Ndregjoni",
@@ -2487,7 +2495,7 @@
           "promotion": "PFL",
           "lastBout": "2025-08-15",
           "status": "Provisional",
-          "rank": 159
+          "rank": 160
         },
         {
           "name": "Jacob Thrall",
@@ -2496,7 +2504,7 @@
           "promotion": "PFL",
           "lastBout": "2026-03-28",
           "status": "Provisional",
-          "rank": 160,
+          "rank": 161,
           "memberId": "master-FTR-4485"
         },
         {
@@ -2506,7 +2514,7 @@
           "promotion": "PFL",
           "lastBout": "2026-02-07",
           "status": "Provisional",
-          "rank": 161
+          "rank": 162
         },
         {
           "name": "Toshiomi Kazama",
@@ -2514,7 +2522,7 @@
           "record": "1-3-0",
           "promotion": "UFC",
           "lastBout": "2025-08-09",
-          "rank": 162,
+          "rank": 163,
           "memberId": "master-FTR-0627"
         },
         {
@@ -2524,7 +2532,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2025-09-20",
           "status": "Provisional",
-          "rank": 163
+          "rank": 164
         },
         {
           "name": "Luis Gurule",
@@ -2533,7 +2541,7 @@
           "promotion": "UFC",
           "lastBout": "2026-05-30",
           "status": "Provisional",
-          "rank": 164,
+          "rank": 165,
           "memberId": "master-FTR-0691"
         },
         {
@@ -2543,7 +2551,16 @@
           "promotion": "PFL",
           "lastBout": "2026-06-13",
           "status": "Provisional",
-          "rank": 165
+          "rank": 166
+        },
+        {
+          "name": "Michael Cyr",
+          "id": "mma-michaelcyr",
+          "record": "0-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-07-25",
+          "status": "Provisional",
+          "rank": 167
         },
         {
           "name": "Mohammed Walid",
@@ -2552,7 +2569,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-11-07",
           "status": "Provisional",
-          "rank": 166
+          "rank": 168
         },
         {
           "name": "Alain Majorique",
@@ -2560,23 +2577,6 @@
           "record": "0-1-0",
           "promotion": "PFL",
           "lastBout": "2026-06-13",
-          "status": "Provisional",
-          "rank": 167
-        },
-        {
-          "name": "Ciarán Clarke",
-          "id": "mma-ciaranclarke",
-          "record": "1-2-0",
-          "promotion": "PFL",
-          "lastBout": "2026-12-19",
-          "rank": 168
-        },
-        {
-          "name": "Brandon Lewis",
-          "id": "mma-brandonlewis",
-          "record": "0-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-08-07",
           "status": "Provisional",
           "rank": 169
         },
@@ -2590,13 +2590,30 @@
           "rank": 170
         },
         {
+          "name": "Brandon Lewis",
+          "id": "mma-brandonlewis",
+          "record": "0-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-08-07",
+          "status": "Provisional",
+          "rank": 171
+        },
+        {
           "name": "Isaac Omeda",
           "id": "mma-isaacomeda",
           "record": "0-1-0",
           "promotion": "PFL",
           "lastBout": "2026-12-12",
           "status": "Provisional",
-          "rank": 171
+          "rank": 172
+        },
+        {
+          "name": "Ciarán Clarke",
+          "id": "mma-ciaranclarke",
+          "record": "1-2-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "rank": 173
         },
         {
           "name": "Daniel Bzdigian",
@@ -2605,17 +2622,8 @@
           "promotion": "PFL",
           "lastBout": "2026-06-27",
           "status": "Provisional",
-          "rank": 172,
+          "rank": 174,
           "memberId": "master-FTR-4499"
-        },
-        {
-          "name": "Michael Cyr",
-          "id": "mma-michaelcyr",
-          "record": "0-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-07-25",
-          "status": "Provisional",
-          "rank": 173
         },
         {
           "name": "Edson Machavane",
@@ -2624,7 +2632,7 @@
           "promotion": "PFL",
           "lastBout": "2026-06-13",
           "status": "Provisional",
-          "rank": 174
+          "rank": 175
         },
         {
           "name": "John Sweeney",
@@ -2633,7 +2641,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-03-07",
           "status": "Provisional",
-          "rank": 175
+          "rank": 176
         },
         {
           "name": "Rosario Romero",
@@ -2642,7 +2650,7 @@
           "promotion": "PFL",
           "lastBout": "2026-10-16",
           "status": "Provisional",
-          "rank": 176
+          "rank": 177
         },
         {
           "name": "Wilker Nsamo",
@@ -2651,7 +2659,7 @@
           "promotion": "PFL",
           "lastBout": "2025-08-09",
           "status": "Provisional",
-          "rank": 177
+          "rank": 178
         },
         {
           "name": "Cody Chovancek",
@@ -2660,7 +2668,7 @@
           "promotion": "UFC",
           "lastBout": "2026-10-17",
           "status": "Provisional",
-          "rank": 178,
+          "rank": 179,
           "memberId": "master-FTR-4533"
         },
         {
@@ -2670,7 +2678,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 179
+          "rank": 180
         },
         {
           "name": "Shinsuke Matsubara",
@@ -2679,7 +2687,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-11-03",
           "status": "Provisional",
-          "rank": 180
+          "rank": 181
         },
         {
           "name": "Yuto Hokamura",
@@ -2687,14 +2695,6 @@
           "record": "3-8-0",
           "promotion": "RIZIN",
           "lastBout": "2026-05-10",
-          "rank": 181
-        },
-        {
-          "name": "Julien Pierre Lopez",
-          "id": "mma-julienpierrelopez",
-          "record": "1-3-0",
-          "promotion": "PFL",
-          "lastBout": "2025-09-26",
           "rank": 182
         },
         {
@@ -2715,31 +2715,13 @@
           "rank": 184
         },
         {
-          "name": "Kevin Cordero Lopez",
-          "id": "mma-kevincorderolopez",
-          "record": "0-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-03-20",
-          "status": "Provisional",
-          "rank": 185
-        },
-        {
-          "name": "Ali Yazbeck",
-          "id": "mma-aliyazbeck",
-          "record": "0-1-0",
-          "promotion": "PFL",
-          "lastBout": "2025-07-04",
-          "status": "Provisional",
-          "rank": 186
-        },
-        {
           "name": "Kodai Yamasaki",
           "id": "mma-kodaiyamasaki",
           "record": "0-1-0",
           "promotion": "RIZIN",
           "lastBout": "2026-04-12",
           "status": "Provisional",
-          "rank": 187
+          "rank": 185
         },
         {
           "name": "Juan Martinetti",
@@ -2748,7 +2730,7 @@
           "promotion": "UFC",
           "lastBout": "2026-04-25",
           "status": "Provisional",
-          "rank": 188,
+          "rank": 186,
           "memberId": "master-FTR-4670"
         },
         {
@@ -2758,6 +2740,23 @@
           "promotion": "PFL",
           "lastBout": "2026-04-16",
           "status": "Provisional",
+          "rank": 187
+        },
+        {
+          "name": "Ali Yazbeck",
+          "id": "mma-aliyazbeck",
+          "record": "0-1-0",
+          "promotion": "PFL",
+          "lastBout": "2025-07-04",
+          "status": "Provisional",
+          "rank": 188
+        },
+        {
+          "name": "Julien Pierre Lopez",
+          "id": "mma-julienpierrelopez",
+          "record": "1-3-0",
+          "promotion": "PFL",
+          "lastBout": "2025-09-26",
           "rank": 189
         },
         {
@@ -2862,22 +2861,23 @@
           "rank": 200
         },
         {
+          "name": "Kevin Cordero Lopez",
+          "id": "mma-kevincorderolopez",
+          "record": "0-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-03-20",
+          "status": "Provisional",
+          "rank": 201
+        },
+        {
           "name": "Louis Jourdain",
           "id": "louis-jourdain",
           "record": "0-1-0",
           "promotion": "UFC",
           "lastBout": "2026-10-17",
           "status": "Provisional",
-          "rank": 201,
+          "rank": 202,
           "memberId": "master-FTR-3948"
-        },
-        {
-          "name": "Tuomas Grönvall",
-          "id": "mma-tuomasgronvall",
-          "record": "0-2-0",
-          "promotion": "PFL",
-          "lastBout": "2025-07-05",
-          "rank": 202
         },
         {
           "name": "Ridouan Errami",
@@ -2916,22 +2916,30 @@
           "memberId": "master-JUDGEFTR-ef802c61380d1cc4e6c6"
         },
         {
-          "name": "Mahammadali Osmanli",
-          "id": "mahammadali-osmanli",
-          "record": "0-2-0",
-          "promotion": "UFC",
-          "lastBout": "2026-12-05",
-          "rank": 207,
-          "memberId": "master-FTR-4621"
-        },
-        {
           "name": "Chad Anheliger",
           "id": "chad-anheliger",
           "record": "2-4-0",
           "promotion": "UFC",
           "lastBout": "2026-10-17",
-          "rank": 208,
+          "rank": 207,
           "memberId": "master-FTR-1212"
+        },
+        {
+          "name": "Mahammadali Osmanli",
+          "id": "mahammadali-osmanli",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 208,
+          "memberId": "master-FTR-4621"
+        },
+        {
+          "name": "Tuomas Grönvall",
+          "id": "mma-tuomasgronvall",
+          "record": "0-2-0",
+          "promotion": "PFL",
+          "lastBout": "2025-07-05",
+          "rank": 209
         },
         {
           "name": "Angel Pacheco",
@@ -2939,7 +2947,7 @@
           "record": "0-2-0",
           "promotion": "UFC",
           "lastBout": "2026-02-28",
-          "rank": 209,
+          "rank": 210,
           "memberId": "master-FTR-4673"
         },
         {
@@ -2949,7 +2957,7 @@
           "promotion": "UFC",
           "lastBout": "2026-02-07",
           "status": "Provisional",
-          "rank": 210,
+          "rank": 211,
           "memberId": "master-FTR-1390"
         },
         {
@@ -2959,7 +2967,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-09-12",
           "status": "Provisional",
-          "rank": 211
+          "rank": 212
         },
         {
           "name": "Josias Musasa",
@@ -2967,7 +2975,7 @@
           "record": "0-2-0",
           "promotion": "UFC",
           "lastBout": "2025-09-27",
-          "rank": 212,
+          "rank": 213,
           "memberId": "master-FTR-1556"
         },
         {
@@ -2977,7 +2985,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0228",
           "lastBout": "2026-08-29",
-          "rank": 213
+          "rank": 214
         },
         {
           "name": "Allan Begosso",
@@ -2985,7 +2993,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-07-31",
-          "rank": 214
+          "rank": 215
         },
         {
           "name": "Seigo Yamamoto",
@@ -2993,7 +3001,7 @@
           "record": "0-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-10-03",
-          "rank": 215
+          "rank": 216
         },
         {
           "name": "Alan Philpott",
@@ -3001,7 +3009,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-04-16",
-          "rank": 216
+          "rank": 217
         },
         {
           "name": "Xavier Alaoui",
@@ -3009,7 +3017,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2025-09-27",
-          "rank": 217
+          "rank": 218
         },
         {
           "name": "Shannon Van Tonder",
@@ -3017,7 +3025,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-04-10",
-          "rank": 218
+          "rank": 219
         },
         {
           "name": "Moktar Benkaci",
@@ -3025,7 +3033,7 @@
           "record": "0-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-06-06",
-          "rank": 219
+          "rank": 220
         },
         {
           "name": "Saimon Oliveira",
@@ -3033,7 +3041,7 @@
           "record": "0-4-0",
           "promotion": "UFC",
           "lastBout": "2025-10-11",
-          "rank": 220,
+          "rank": 221,
           "memberId": "master-FTR-0754"
         },
         {
@@ -3042,7 +3050,7 @@
           "record": "0-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-06-06",
-          "rank": 221
+          "rank": 222
         },
         {
           "name": "Nathan Haywood",
@@ -3050,7 +3058,7 @@
           "record": "0-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-12",
-          "rank": 222
+          "rank": 223
         }
       ],
       "unranked": [
@@ -4079,13 +4087,22 @@
           "rank": 88
         },
         {
+          "name": "Zakaria Hamou",
+          "id": "mma-zakariahamou",
+          "record": "1-0-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "status": "Provisional",
+          "rank": 89
+        },
+        {
           "name": "Masachika Takahashi",
           "id": "mma-masachikatakahashi",
           "record": "1-0-0",
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
           "status": "Provisional",
-          "rank": 89
+          "rank": 90
         },
         {
           "name": "Saw Thwee Waw Thaunt",
@@ -4094,7 +4111,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
           "status": "Provisional",
-          "rank": 90
+          "rank": 91
         },
         {
           "name": "Islam Djabrailov",
@@ -4103,7 +4120,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-11-07",
           "status": "Provisional",
-          "rank": 91
+          "rank": 92
         },
         {
           "name": "Sean King III",
@@ -4112,7 +4129,7 @@
           "promotion": "UFC",
           "lastBout": "2026-09-12",
           "status": "Provisional",
-          "rank": 92,
+          "rank": 93,
           "memberId": "master-FTR-4625"
         },
         {
@@ -4121,7 +4138,7 @@
           "record": "5-3-0",
           "promotion": "PFL",
           "lastBout": "2026-07-18",
-          "rank": 93,
+          "rank": 94,
           "memberId": "master-FTR-0954"
         },
         {
@@ -4130,7 +4147,7 @@
           "record": "2-1-0",
           "promotion": "PFL",
           "lastBout": "2026-03-28",
-          "rank": 94
+          "rank": 95
         },
         {
           "name": "Jackson Glass",
@@ -4139,7 +4156,7 @@
           "promotion": "PFL",
           "lastBout": "2026-07-18",
           "status": "Provisional",
-          "rank": 95
+          "rank": 96
         },
         {
           "name": "Ezra Elliot",
@@ -4148,7 +4165,7 @@
           "promotion": "UFC",
           "lastBout": "2026-07-18",
           "status": "Provisional",
-          "rank": 96,
+          "rank": 97,
           "memberId": "master-FTR-4656"
         },
         {
@@ -4157,7 +4174,7 @@
           "record": "4-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
-          "rank": 97
+          "rank": 98
         },
         {
           "name": "Dan Ige",
@@ -4165,7 +4182,7 @@
           "record": "11-9-0",
           "promotion": "UFC",
           "lastBout": "2026-02-21",
-          "rank": 98,
+          "rank": 99,
           "memberId": "master-FTR-1273"
         },
         {
@@ -4175,7 +4192,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-06-06",
           "status": "Provisional",
-          "rank": 99
+          "rank": 100
         },
         {
           "name": "Christian Rodriguez",
@@ -4183,7 +4200,7 @@
           "record": "3-4-0",
           "promotion": "UFC",
           "lastBout": "2026-06-20",
-          "rank": 100,
+          "rank": 101,
           "memberId": "master-FTR-0608"
         },
         {
@@ -4193,7 +4210,7 @@
           "promotion": "UFC",
           "lastBout": "2026-05-30",
           "status": "Provisional",
-          "rank": 101,
+          "rank": 102,
           "memberId": "master-FTR-4665"
         },
         {
@@ -4202,7 +4219,7 @@
           "record": "3-1-0",
           "promotion": "UFC",
           "lastBout": "2026-06-20",
-          "rank": 102,
+          "rank": 103,
           "memberId": "master-FTR-1382"
         },
         {
@@ -4211,7 +4228,7 @@
           "record": "4-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-10-17",
-          "rank": 103
+          "rank": 104
         },
         {
           "name": "David Mgoyan",
@@ -4220,7 +4237,7 @@
           "promotion": "MVP",
           "lastBout": "2026-05-16",
           "status": "Provisional",
-          "rank": 104,
+          "rank": 105,
           "memberId": "master-FTR-4460"
         },
         {
@@ -4229,7 +4246,7 @@
           "record": "5-5-0",
           "promotion": "RIZIN",
           "lastBout": "2026-09-10",
-          "rank": 105
+          "rank": 106
         },
         {
           "name": "Takahiro Okuyama",
@@ -4238,7 +4255,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 106
+          "rank": 107
         },
         {
           "name": "Yuhei Tsuda",
@@ -4247,7 +4264,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 107
+          "rank": 108
         },
         {
           "name": "Gabriel Santos",
@@ -4255,7 +4272,7 @@
           "record": "2-3-0",
           "promotion": "UFC",
           "lastBout": "2026-12-05",
-          "rank": 108,
+          "rank": 109,
           "memberId": "master-FTR-0589"
         },
         {
@@ -4265,7 +4282,7 @@
           "promotion": "PFL",
           "lastBout": "2025-08-15",
           "status": "Provisional",
-          "rank": 109
+          "rank": 110
         },
         {
           "name": "Tom Pagliarulo",
@@ -4274,7 +4291,7 @@
           "promotion": "PFL",
           "lastBout": "2025-08-01",
           "status": "Provisional",
-          "rank": 110
+          "rank": 111
         },
         {
           "name": "Adam Meskini",
@@ -4282,7 +4299,7 @@
           "record": "3-2-0",
           "promotion": "PFL",
           "lastBout": "2026-12-19",
-          "rank": 111
+          "rank": 112
         },
         {
           "name": "SangWon Kim",
@@ -4291,7 +4308,7 @@
           "promotion": "PFL",
           "lastBout": "2026-05-02",
           "status": "Provisional",
-          "rank": 112
+          "rank": 113
         },
         {
           "name": "Yanis Ghemmouri",
@@ -4299,7 +4316,7 @@
           "record": "2-2-0",
           "promotion": "PFL",
           "lastBout": "2026-10-10",
-          "rank": 113,
+          "rank": 114,
           "memberId": "master-FTR-4713"
         },
         {
@@ -4309,7 +4326,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0059",
           "lastBout": "2026-03-14",
-          "rank": 114
+          "rank": 115
         },
         {
           "name": "Daniel Santos",
@@ -4318,7 +4335,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0205",
           "lastBout": "2026-10-24",
-          "rank": 115
+          "rank": 116
         },
         {
           "name": "Dakota Hope",
@@ -4327,7 +4344,7 @@
           "promotion": "UFC",
           "lastBout": "2026-10-31",
           "status": "Provisional",
-          "rank": 116,
+          "rank": 117,
           "memberId": "master-FTR-0480"
         },
         {
@@ -4336,7 +4353,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-08-08",
-          "rank": 117,
+          "rank": 118,
           "memberId": "master-FTR-1722"
         },
         {
@@ -4345,7 +4362,7 @@
           "record": "6-7-0",
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
-          "rank": 118
+          "rank": 119
         },
         {
           "name": "Abderrahman Errachidy",
@@ -4354,7 +4371,7 @@
           "promotion": "PFL",
           "lastBout": "2025-08-09",
           "status": "Provisional",
-          "rank": 119
+          "rank": 120
         },
         {
           "name": "Abdul Razac Sankara",
@@ -4362,7 +4379,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2025-10-18",
-          "rank": 120
+          "rank": 121
         },
         {
           "name": "Masanori Kanehara",
@@ -4370,7 +4387,7 @@
           "record": "4-2-0",
           "promotion": "RIZIN",
           "lastBout": "2025-07-27",
-          "rank": 121
+          "rank": 122
         },
         {
           "name": "Khasan Magomedsharipov",
@@ -4378,7 +4395,7 @@
           "record": "2-1-0",
           "promotion": "PFL",
           "lastBout": "2026-11-14",
-          "rank": 122,
+          "rank": 123,
           "memberId": "master-FTR-6108"
         },
         {
@@ -4387,7 +4404,7 @@
           "record": "2-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-26",
-          "rank": 123
+          "rank": 124
         },
         {
           "name": "Austin Bashi",
@@ -4395,7 +4412,7 @@
           "record": "2-2-0",
           "promotion": "UFC",
           "lastBout": "2026-11-07",
-          "rank": 124,
+          "rank": 125,
           "memberId": "master-FTR-1145"
         },
         {
@@ -4404,7 +4421,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-08-22",
-          "rank": 125,
+          "rank": 126,
           "memberId": "master-FTR-4522"
         },
         {
@@ -4413,7 +4430,7 @@
           "record": "2-4-0",
           "promotion": "UFC",
           "lastBout": "2026-10-31",
-          "rank": 126,
+          "rank": 127,
           "memberId": "master-FTR-0539"
         },
         {
@@ -4422,7 +4439,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2025-08-01",
-          "rank": 127
+          "rank": 128
         },
         {
           "name": "Firas Daud",
@@ -4430,7 +4447,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-08-01",
-          "rank": 128
+          "rank": 129
         },
         {
           "name": "Alberto Montes",
@@ -4438,7 +4455,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-07-18",
-          "rank": 129,
+          "rank": 130,
           "memberId": "master-FTR-4655"
         },
         {
@@ -4447,7 +4464,7 @@
           "record": "2-2-0",
           "promotion": "UFC",
           "lastBout": "2026-08-01",
-          "rank": 130,
+          "rank": 131,
           "memberId": "master-FTR-0717"
         },
         {
@@ -4456,7 +4473,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-11-07",
-          "rank": 131,
+          "rank": 132,
           "memberId": "master-JUDGEFTR-a1762a3a3b5eae0ec8bd"
         },
         {
@@ -4465,7 +4482,7 @@
           "record": "3-4-0",
           "promotion": "UFC",
           "lastBout": "2026-09-05",
-          "rank": 132,
+          "rank": 133,
           "memberId": "master-FTR-0552"
         },
         {
@@ -4475,7 +4492,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0195",
           "lastBout": "2026-10-10",
-          "rank": 133
+          "rank": 134
         },
         {
           "name": "Jack Jenkins",
@@ -4483,7 +4500,7 @@
           "record": "4-3-0",
           "promotion": "UFC",
           "lastBout": "2026-08-29",
-          "rank": 134,
+          "rank": 135,
           "memberId": "master-FTR-0663"
         },
         {
@@ -4492,7 +4509,7 @@
           "record": "4-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-11-01",
-          "rank": 135
+          "rank": 136
         },
         {
           "name": "John Yannis",
@@ -4500,7 +4517,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-12-12",
-          "rank": 136,
+          "rank": 137,
           "memberId": "master-FTR-4497"
         },
         {
@@ -4509,7 +4526,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-08-07",
-          "rank": 137
+          "rank": 138
         },
         {
           "name": "Kazumasa Majima",
@@ -4517,7 +4534,7 @@
           "record": "4-6-0",
           "promotion": "RIZIN",
           "lastBout": "2026-08-11",
-          "rank": 138
+          "rank": 139
         },
         {
           "name": "Hyder Amil",
@@ -4525,7 +4542,7 @@
           "record": "3-3-0",
           "promotion": "UFC",
           "lastBout": "2026-06-20",
-          "rank": 139,
+          "rank": 140,
           "memberId": "master-FTR-0745"
         },
         {
@@ -4534,7 +4551,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-10-02",
-          "rank": 140
+          "rank": 141
         },
         {
           "name": "Kurtis Campbell",
@@ -4542,7 +4559,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-09-05",
-          "rank": 141,
+          "rank": 142,
           "memberId": "master-FTR-1618"
         },
         {
@@ -4551,7 +4568,7 @@
           "record": "7-8-0",
           "promotion": "UFC",
           "lastBout": "2025-07-12",
-          "rank": 142,
+          "rank": 143,
           "memberId": "master-FTR-1200"
         },
         {
@@ -4560,7 +4577,7 @@
           "record": "2-2-0",
           "promotion": "UFC",
           "lastBout": "2026-09-19",
-          "rank": 143,
+          "rank": 144,
           "memberId": "master-FTR-1699"
         },
         {
@@ -4569,7 +4586,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-05-16",
-          "rank": 144
+          "rank": 145
         },
         {
           "name": "Gaetano Pirrello",
@@ -4578,7 +4595,7 @@
           "promotion": "PFL",
           "lastBout": "2025-07-05",
           "status": "Provisional",
-          "rank": 145,
+          "rank": 146,
           "memberId": "master-FTR-4754"
         },
         {
@@ -4588,7 +4605,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-07-18",
           "status": "Provisional",
-          "rank": 146
+          "rank": 147
         },
         {
           "name": "Javier Reyes",
@@ -4596,7 +4613,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-06-27",
-          "rank": 147,
+          "rank": 148,
           "memberId": "master-FTR-1465"
         },
         {
@@ -4605,7 +4622,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-12-11",
-          "rank": 148
+          "rank": 149
         },
         {
           "name": "Patchy Mix",
@@ -4614,7 +4631,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-03-07",
           "status": "Provisional",
-          "rank": 149,
+          "rank": 150,
           "memberId": "master-FTR-0507"
         },
         {
@@ -4624,7 +4641,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0295",
           "lastBout": "2026-11-07",
-          "rank": 150
+          "rank": 151
         },
         {
           "name": "Kyohei Hagiwara",
@@ -4632,7 +4649,7 @@
           "record": "7-8-0",
           "promotion": "RIZIN",
           "lastBout": "2026-07-18",
-          "rank": 151
+          "rank": 152
         },
         {
           "name": "Corey Fry",
@@ -4640,7 +4657,7 @@
           "record": "1-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-11-01",
-          "rank": 152
+          "rank": 153
         },
         {
           "name": "Melsik Baghdasaryan",
@@ -4648,7 +4665,7 @@
           "record": "3-3-0",
           "promotion": "UFC",
           "lastBout": "2026-06-20",
-          "rank": 153,
+          "rank": 154,
           "memberId": "master-FTR-4660"
         },
         {
@@ -4658,7 +4675,7 @@
           "promotion": "UFC",
           "lastBout": "2026-06-20",
           "status": "Provisional",
-          "rank": 154,
+          "rank": 155,
           "memberId": "master-FTR-0642"
         },
         {
@@ -4667,7 +4684,7 @@
           "record": "1-1-0",
           "promotion": "RIZIN",
           "lastBout": "2026-10-03",
-          "rank": 155
+          "rank": 156
         },
         {
           "name": "Wanderley Junior",
@@ -4675,7 +4692,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-09-13",
-          "rank": 156
+          "rank": 157
         },
         {
           "name": "Shadrick Dju Yemba",
@@ -4683,7 +4700,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-04-10",
-          "rank": 157
+          "rank": 158
         },
         {
           "name": "Samuel Bark",
@@ -4691,7 +4708,7 @@
           "record": "2-4-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-11-07",
-          "rank": 158
+          "rank": 159
         },
         {
           "name": "Daniel Schordje",
@@ -4699,7 +4716,7 @@
           "record": "0-1-1",
           "promotion": "OKTAGON",
           "lastBout": "2026-10-31",
-          "rank": 159
+          "rank": 160
         },
         {
           "name": "Haci Akseker",
@@ -4707,7 +4724,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-11-07",
-          "rank": 160
+          "rank": 161
         },
         {
           "name": "Taha Bendaoud",
@@ -4715,7 +4732,7 @@
           "record": "2-3-0",
           "promotion": "PFL",
           "lastBout": "2026-10-10",
-          "rank": 161
+          "rank": 162
         },
         {
           "name": "Jakub Tichota",
@@ -4723,7 +4740,7 @@
           "record": "5-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-08-01",
-          "rank": 162
+          "rank": 163
         },
         {
           "name": "James Opio",
@@ -4732,7 +4749,7 @@
           "promotion": "PFL",
           "lastBout": "2025-10-18",
           "status": "Provisional",
-          "rank": 163
+          "rank": 164
         },
         {
           "name": "Nate Landwehr",
@@ -4740,7 +4757,7 @@
           "record": "5-6-0",
           "promotion": "UFC",
           "lastBout": "2026-04-11",
-          "rank": 164,
+          "rank": 165,
           "memberId": "master-FTR-0555"
         },
         {
@@ -4749,7 +4766,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-11-07",
-          "rank": 165,
+          "rank": 166,
           "memberId": "master-JUDGEFTR-287734de245853e0b414"
         },
         {
@@ -4758,7 +4775,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-10-04",
-          "rank": 166
+          "rank": 167
         },
         {
           "name": "Eugen Black-Dell",
@@ -4766,7 +4783,7 @@
           "record": "1-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-02-14",
-          "rank": 167
+          "rank": 168
         },
         {
           "name": "Steven Nguyen",
@@ -4774,7 +4791,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2025-07-26",
-          "rank": 168,
+          "rank": 169,
           "memberId": "master-FTR-4111"
         },
         {
@@ -4783,7 +4800,7 @@
           "record": "2-3-0",
           "promotion": "PFL",
           "lastBout": "2025-08-01",
-          "rank": 169,
+          "rank": 170,
           "memberId": "master-FTR-5981"
         },
         {
@@ -4792,7 +4809,7 @@
           "record": "1-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-05-16",
-          "rank": 170
+          "rank": 171
         },
         {
           "name": "Nikolaos Serbezis",
@@ -4800,7 +4817,7 @@
           "record": "1-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-09-13",
-          "rank": 171
+          "rank": 172
         },
         {
           "name": "Alain Majorique",
@@ -4808,7 +4825,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2025-12-20",
-          "rank": 172
+          "rank": 173
         },
         {
           "name": "Joosang Yoo",
@@ -4816,7 +4833,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-09-19",
-          "rank": 173,
+          "rank": 174,
           "memberId": "master-FTR-0504"
         },
         {
@@ -4825,7 +4842,7 @@
           "record": "1-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
-          "rank": 174
+          "rank": 175
         },
         {
           "name": "Isaac Omeda",
@@ -4834,7 +4851,7 @@
           "promotion": "PFL",
           "lastBout": "2025-10-18",
           "status": "Provisional",
-          "rank": 175
+          "rank": 176
         },
         {
           "name": "Caolán Loughran",
@@ -4843,7 +4860,7 @@
           "promotion": "PFL",
           "lastBout": "2026-07-18",
           "status": "Provisional",
-          "rank": 176,
+          "rank": 177,
           "memberId": "master-JUDGEFTR-e201793d248adf8ecc9a"
         },
         {
@@ -4852,7 +4869,7 @@
           "record": "1-3-0",
           "promotion": "UFC",
           "lastBout": "2026-01-31",
-          "rank": 177,
+          "rank": 178,
           "memberId": "master-FTR-1990"
         },
         {
@@ -4862,7 +4879,7 @@
           "promotion": "UFC",
           "lastBout": "2025-12-13",
           "status": "Provisional",
-          "rank": 178,
+          "rank": 179,
           "memberId": "master-FTR-4679"
         },
         {
@@ -4873,7 +4890,7 @@
           "memberId": "master-FTR-0289",
           "lastBout": "2026-10-24",
           "status": "Provisional",
-          "rank": 179
+          "rank": 180
         },
         {
           "name": "Jeongyeong Lee",
@@ -4881,7 +4898,7 @@
           "record": "2-3-0",
           "promotion": "UFC",
           "lastBout": "2026-10-31",
-          "rank": 180,
+          "rank": 181,
           "memberId": "master-FTR-0750"
         },
         {
@@ -4890,7 +4907,7 @@
           "record": "2-6-0",
           "promotion": "RIZIN",
           "lastBout": "2025-12-31",
-          "rank": 181,
+          "rank": 182,
           "memberId": "master-FTR-4439"
         },
         {
@@ -4900,7 +4917,7 @@
           "promotion": "UFC",
           "lastBout": "2026-10-03",
           "status": "Provisional",
-          "rank": 182,
+          "rank": 183,
           "memberId": "master-FTR-1121"
         },
         {
@@ -4910,7 +4927,7 @@
           "promotion": "PFL",
           "lastBout": "2026-07-18",
           "status": "Provisional",
-          "rank": 183
+          "rank": 184
         },
         {
           "name": "Richie Smullen",
@@ -4918,7 +4935,7 @@
           "record": "2-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-06-20",
-          "rank": 184
+          "rank": 185
         },
         {
           "name": "Jacob Pais",
@@ -4927,7 +4944,7 @@
           "promotion": "PFL",
           "lastBout": "2026-07-25",
           "status": "Provisional",
-          "rank": 185
+          "rank": 186
         },
         {
           "name": "Shuya Kimura",
@@ -4935,7 +4952,7 @@
           "record": "1-3-0",
           "promotion": "RIZIN",
           "lastBout": "2026-03-07",
-          "rank": 186
+          "rank": 187
         },
         {
           "name": "Caden Cox",
@@ -4944,7 +4961,7 @@
           "promotion": "PFL",
           "lastBout": "2026-10-16",
           "status": "Provisional",
-          "rank": 187
+          "rank": 188
         },
         {
           "name": "James Gallagher",
@@ -4952,7 +4969,7 @@
           "record": "0-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-04-12",
-          "rank": 188,
+          "rank": 189,
           "memberId": "master-FTR-3136"
         },
         {
@@ -4962,7 +4979,7 @@
           "promotion": "UFC",
           "lastBout": "2026-08-22",
           "status": "Provisional",
-          "rank": 189,
+          "rank": 190,
           "memberId": "master-FTR-4523"
         },
         {
@@ -4972,7 +4989,7 @@
           "promotion": "PFL",
           "lastBout": "2025-08-01",
           "status": "Provisional",
-          "rank": 190
+          "rank": 191
         },
         {
           "name": "Isaiah Diggs",
@@ -4981,7 +4998,7 @@
           "promotion": "PFL",
           "lastBout": "2025-08-15",
           "status": "Provisional",
-          "rank": 191
+          "rank": 192
         },
         {
           "name": "Jin Wakita",
@@ -4990,7 +5007,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 192
+          "rank": 193
         },
         {
           "name": "Tetsuya Yamato",
@@ -4999,7 +5016,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 193
+          "rank": 194
         },
         {
           "name": "Kisa Miyake",
@@ -5008,7 +5025,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 194
+          "rank": 195
         },
         {
           "name": "Sayed Murtaza Sadat",
@@ -5017,7 +5034,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-11-21",
           "status": "Provisional",
-          "rank": 195
+          "rank": 196
         },
         {
           "name": "Elbert Lukas Steyn",
@@ -5026,7 +5043,7 @@
           "promotion": "PFL",
           "lastBout": "2025-08-09",
           "status": "Provisional",
-          "rank": 196
+          "rank": 197
         },
         {
           "name": "Zhu Kangjie",
@@ -5035,7 +5052,7 @@
           "promotion": "UFC",
           "lastBout": "2026-05-30",
           "status": "Provisional",
-          "rank": 197,
+          "rank": 198,
           "memberId": "master-FTR-4664"
         },
         {
@@ -5045,7 +5062,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-06-06",
           "status": "Provisional",
-          "rank": 198
+          "rank": 199
         },
         {
           "name": "Tiziano Ferranti",
@@ -5054,7 +5071,7 @@
           "promotion": "PFL",
           "lastBout": "2025-07-05",
           "status": "Provisional",
-          "rank": 199
+          "rank": 200
         },
         {
           "name": "Damien Anderson",
@@ -5063,7 +5080,7 @@
           "promotion": "UFC",
           "lastBout": "2026-07-18",
           "status": "Provisional",
-          "rank": 200
+          "rank": 201
         },
         {
           "name": "Zak Flessas",
@@ -5072,7 +5089,7 @@
           "promotion": "PFL",
           "lastBout": "2026-07-18",
           "status": "Provisional",
-          "rank": 201
+          "rank": 202
         },
         {
           "name": "Karol Kutyła",
@@ -5080,7 +5097,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-11-01",
-          "rank": 202
+          "rank": 203
         },
         {
           "name": "Izzeddine Al Derbani",
@@ -5089,7 +5106,7 @@
           "promotion": "PFL",
           "lastBout": "2025-09-27",
           "status": "Provisional",
-          "rank": 203
+          "rank": 204
         },
         {
           "name": "Kenji Bortoluzzi",
@@ -5098,7 +5115,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-11-07",
           "status": "Provisional",
-          "rank": 204
+          "rank": 205
         },
         {
           "name": "Naohiro Matsumoto",
@@ -5107,7 +5124,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
           "status": "Provisional",
-          "rank": 205
+          "rank": 206
         },
         {
           "name": "Shunya Inoue",
@@ -5116,7 +5133,16 @@
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
           "status": "Provisional",
-          "rank": 206
+          "rank": 207
+        },
+        {
+          "name": "Amin Bouazza",
+          "id": "mma-aminbouazza",
+          "record": "0-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "status": "Provisional",
+          "rank": 208
         },
         {
           "name": "Albert Morales",
@@ -5125,7 +5151,7 @@
           "promotion": "MVP",
           "lastBout": "2026-05-16",
           "status": "Provisional",
-          "rank": 207,
+          "rank": 209,
           "memberId": "master-FTR-2988"
         },
         {
@@ -5134,7 +5160,7 @@
           "record": "0-2-0",
           "promotion": "UFC",
           "lastBout": "2026-12-12",
-          "rank": 208,
+          "rank": 210,
           "memberId": "master-FTR-0497"
         },
         {
@@ -5144,7 +5170,7 @@
           "promotion": "PFL",
           "lastBout": "2025-07-05",
           "status": "Provisional",
-          "rank": 209
+          "rank": 211
         },
         {
           "name": "Mathys Duragrin",
@@ -5152,7 +5178,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-03-20",
-          "rank": 210
+          "rank": 212
         },
         {
           "name": "Keisuke Sasu",
@@ -5160,7 +5186,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-05-23",
-          "rank": 211
+          "rank": 213
         },
         {
           "name": "Huang Yuele",
@@ -5169,7 +5195,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 212
+          "rank": 214
         },
         {
           "name": "Manolo Zecchini",
@@ -5177,7 +5203,7 @@
           "record": "0-2-0",
           "promotion": "UFC",
           "lastBout": "2026-04-04",
-          "rank": 213,
+          "rank": 215,
           "memberId": "master-FTR-1665"
         },
         {
@@ -5187,7 +5213,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-05-16",
           "status": "Provisional",
-          "rank": 214
+          "rank": 216
         },
         {
           "name": "Ren Sugiyama",
@@ -5196,7 +5222,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-09-10",
           "status": "Provisional",
-          "rank": 215
+          "rank": 217
         },
         {
           "name": "Ramon Taveras",
@@ -5205,7 +5231,7 @@
           "promotion": "UFC",
           "lastBout": "2025-09-27",
           "status": "Provisional",
-          "rank": 216,
+          "rank": 218,
           "memberId": "master-FTR-0529"
         },
         {
@@ -5215,7 +5241,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-10-17",
           "status": "Provisional",
-          "rank": 217
+          "rank": 219
         },
         {
           "name": "Trevor Peek",
@@ -5224,7 +5250,7 @@
           "promotion": "UFC",
           "lastBout": "2026-09-05",
           "status": "Provisional",
-          "rank": 218,
+          "rank": 220,
           "memberId": "master-FTR-0550"
         },
         {
@@ -5234,7 +5260,7 @@
           "promotion": "PFL",
           "lastBout": "2026-08-07",
           "status": "Provisional",
-          "rank": 219
+          "rank": 221
         },
         {
           "name": "Carlos Calderon",
@@ -5243,7 +5269,7 @@
           "promotion": "UFC",
           "lastBout": "2026-11-07",
           "status": "Provisional",
-          "rank": 220,
+          "rank": 222,
           "memberId": "master-FTR-1204"
         },
         {
@@ -5252,7 +5278,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-03-28",
-          "rank": 221
+          "rank": 223
         },
         {
           "name": "Humberto Bandenay",
@@ -5260,7 +5286,7 @@
           "record": "1-4-0",
           "promotion": "PFL",
           "lastBout": "2026-05-02",
-          "rank": 222,
+          "rank": 224,
           "memberId": "master-FTR-4802"
         },
         {
@@ -5270,7 +5296,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2025-08-09",
           "status": "Provisional",
-          "rank": 223
+          "rank": 225
         },
         {
           "name": "Joshua Weems",
@@ -5279,7 +5305,7 @@
           "promotion": "PFL",
           "lastBout": "2026-06-27",
           "status": "Provisional",
-          "rank": 224,
+          "rank": 226,
           "memberId": "master-FTR-4736"
         },
         {
@@ -5288,7 +5314,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-08-01",
-          "rank": 225
+          "rank": 227
         },
         {
           "name": "Jake Wilkins",
@@ -5297,7 +5323,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-05-10",
           "status": "Provisional",
-          "rank": 226
+          "rank": 228
         },
         {
           "name": "Ahmed Tarek",
@@ -5305,7 +5331,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-07-10",
-          "rank": 227
+          "rank": 229
         },
         {
           "name": "Harry Hardwick",
@@ -5314,7 +5340,7 @@
           "promotion": "UFC",
           "lastBout": "2026-03-14",
           "status": "Provisional",
-          "rank": 228,
+          "rank": 230,
           "memberId": "master-FTR-1409"
         },
         {
@@ -5324,7 +5350,7 @@
           "promotion": "UFC",
           "lastBout": "2026-08-08",
           "status": "Provisional",
-          "rank": 229,
+          "rank": 231,
           "memberId": "master-FTR-1390"
         },
         {
@@ -5333,7 +5359,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2025-10-18",
-          "rank": 230
+          "rank": 232
         },
         {
           "name": "Edgar Jimenez",
@@ -5341,7 +5367,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-09-13",
-          "rank": 231
+          "rank": 233
         },
         {
           "name": "Robert Ruchala",
@@ -5350,7 +5376,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0294",
           "lastBout": "2026-04-04",
-          "rank": 232
+          "rank": 234
         },
         {
           "name": "Arata Mizuno",
@@ -5359,7 +5385,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-08-11",
           "status": "Provisional",
-          "rank": 233
+          "rank": 235
         },
         {
           "name": "Keweny Lopes",
@@ -5368,7 +5394,7 @@
           "promotion": "PFL",
           "lastBout": "2026-05-23",
           "status": "Provisional",
-          "rank": 234
+          "rank": 236
         },
         {
           "name": "Jean-Jacques Lubaya",
@@ -5376,7 +5402,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-04-10",
-          "rank": 235
+          "rank": 237
         },
         {
           "name": "Jonatan Kujawa",
@@ -5384,7 +5410,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-11-07",
-          "rank": 236
+          "rank": 238
         },
         {
           "name": "Eemil Kurhela",
@@ -5392,7 +5418,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-11-22",
-          "rank": 237
+          "rank": 239
         },
         {
           "name": "Koyomi Matsushima",
@@ -5400,7 +5426,7 @@
           "record": "0-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-10-03",
-          "rank": 238
+          "rank": 240
         },
         {
           "name": "Hussein Salem",
@@ -5408,7 +5434,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-07-10",
-          "rank": 239
+          "rank": 241
         },
         {
           "name": "Mohammad Yahya",
@@ -5416,7 +5442,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-05-24",
-          "rank": 240,
+          "rank": 242,
           "memberId": "master-FTR-4449"
         }
       ],
@@ -6537,13 +6563,22 @@
           "memberId": "master-FTR-1061"
         },
         {
+          "name": "Stiven Shehu",
+          "id": "mma-stivenshehu",
+          "record": "1-0-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "status": "Provisional",
+          "rank": 90
+        },
+        {
           "name": "Alex Hutyra",
           "id": "mma-oktagon-956",
           "record": "1-0-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-04-25",
           "status": "Provisional",
-          "rank": 90
+          "rank": 91
         },
         {
           "name": "Terrance McKinney",
@@ -6551,7 +6586,7 @@
           "record": "9-6-0",
           "promotion": "UFC",
           "lastBout": "2026-11-14",
-          "rank": 91,
+          "rank": 92,
           "memberId": "master-FTR-0586"
         },
         {
@@ -6561,7 +6596,7 @@
           "promotion": "UFC",
           "lastBout": "2026-10-17",
           "status": "Provisional",
-          "rank": 92,
+          "rank": 93,
           "memberId": "master-FTR-4516"
         },
         {
@@ -6570,7 +6605,7 @@
           "record": "11-7-0",
           "promotion": "UFC",
           "lastBout": "2026-08-08",
-          "rank": 93,
+          "rank": 94,
           "memberId": "master-FTR-0952"
         },
         {
@@ -6579,7 +6614,7 @@
           "record": "3-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-06-06",
-          "rank": 94
+          "rank": 95
         },
         {
           "name": "Drew Dober",
@@ -6588,7 +6623,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0219",
           "lastBout": "2026-11-14",
-          "rank": 95
+          "rank": 96
         },
         {
           "name": "Takeshi Izumi",
@@ -6596,7 +6631,7 @@
           "record": "2-1-0",
           "promotion": "PFL",
           "lastBout": "2025-10-03",
-          "rank": 96
+          "rank": 97
         },
         {
           "name": "Kim Kyung-pyo",
@@ -6604,7 +6639,7 @@
           "record": "4-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
-          "rank": 97
+          "rank": 98
         },
         {
           "name": "Yoshinori Horie",
@@ -6612,7 +6647,7 @@
           "record": "3-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-04-12",
-          "rank": 98
+          "rank": 99
         },
         {
           "name": "Biaggio Ali Walsh",
@@ -6620,7 +6655,7 @@
           "record": "4-2-0",
           "promotion": "PFL",
           "lastBout": "2026-07-18",
-          "rank": 99
+          "rank": 100
         },
         {
           "name": "Dom Mar Fan",
@@ -6628,7 +6663,7 @@
           "record": "2-1-0",
           "promotion": "UFC",
           "lastBout": "2026-11-21",
-          "rank": 100,
+          "rank": 101,
           "memberId": "master-FTR-1059"
         },
         {
@@ -6637,7 +6672,7 @@
           "record": "3-2-0",
           "promotion": "PFL",
           "lastBout": "2025-09-26",
-          "rank": 101
+          "rank": 102
         },
         {
           "name": "Ozan Aslaner",
@@ -6645,7 +6680,7 @@
           "record": "3-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-04-25",
-          "rank": 102
+          "rank": 103
         },
         {
           "name": "Alexei Pergande",
@@ -6654,7 +6689,7 @@
           "promotion": "PFL",
           "lastBout": "2026-11-14",
           "status": "Provisional",
-          "rank": 103
+          "rank": 104
         },
         {
           "name": "Yusuke Yachi",
@@ -6662,7 +6697,7 @@
           "record": "8-7-0",
           "promotion": "RIZIN",
           "lastBout": "2026-06-06",
-          "rank": 104,
+          "rank": 105,
           "memberId": "master-FTR-2837"
         },
         {
@@ -6672,7 +6707,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-10-31",
           "status": "Provisional",
-          "rank": 105
+          "rank": 106
         },
         {
           "name": "Francis Marshall",
@@ -6680,7 +6715,7 @@
           "record": "2-0-0",
           "promotion": "UFC",
           "lastBout": "2026-04-25",
-          "rank": 106,
+          "rank": 107,
           "memberId": "master-FTR-0539"
         },
         {
@@ -6690,7 +6725,7 @@
           "promotion": "UFC",
           "lastBout": "2026-07-25",
           "status": "Provisional",
-          "rank": 107,
+          "rank": 108,
           "memberId": "master-FTR-0671"
         },
         {
@@ -6700,7 +6735,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-07-18",
           "status": "Provisional",
-          "rank": 108
+          "rank": 109
         },
         {
           "name": "Arijan Topallaj",
@@ -6708,7 +6743,7 @@
           "record": "2-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-06-20",
-          "rank": 109
+          "rank": 110
         },
         {
           "name": "Elves Brener",
@@ -6716,7 +6751,7 @@
           "record": "4-3-0",
           "promotion": "UFC",
           "lastBout": "2026-12-05",
-          "rank": 110,
+          "rank": 111,
           "memberId": "master-FTR-1346"
         },
         {
@@ -6725,7 +6760,7 @@
           "record": "2-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-03-07",
-          "rank": 111,
+          "rank": 112,
           "memberId": "master-FTR-4440"
         },
         {
@@ -6734,7 +6769,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-12-12",
-          "rank": 112
+          "rank": 113
         },
         {
           "name": "Ahmad Halimson",
@@ -6742,7 +6777,7 @@
           "record": "2-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-06-20",
-          "rank": 113
+          "rank": 114
         },
         {
           "name": "Yajuro Yamasaki",
@@ -6751,7 +6786,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
           "status": "Provisional",
-          "rank": 114
+          "rank": 115
         },
         {
           "name": "Nazim Sadykhov",
@@ -6759,7 +6794,7 @@
           "record": "4-2-1",
           "promotion": "UFC",
           "lastBout": "2026-06-27",
-          "rank": 115,
+          "rank": 116,
           "memberId": "master-FTR-0574"
         },
         {
@@ -6769,7 +6804,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 116
+          "rank": 117
         },
         {
           "name": "Landry Ward",
@@ -6778,7 +6813,7 @@
           "promotion": "PFL",
           "lastBout": "2026-08-07",
           "status": "Provisional",
-          "rank": 117
+          "rank": 118
         },
         {
           "name": "Joaquim Silva",
@@ -6786,16 +6821,8 @@
           "record": "7-5-0",
           "promotion": "UFC",
           "lastBout": "2025-09-13",
-          "rank": 118,
+          "rank": 119,
           "memberId": "master-FTR-0591"
-        },
-        {
-          "name": "František Fodor",
-          "id": "mma-oktagon-19",
-          "record": "4-4-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2026-02-14",
-          "rank": 119
         },
         {
           "name": "Kyle Driscoll",
@@ -6807,12 +6834,20 @@
           "rank": 120
         },
         {
+          "name": "František Fodor",
+          "id": "mma-oktagon-19",
+          "record": "4-4-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2026-02-14",
+          "rank": 121
+        },
+        {
           "name": "Gökhan Aksu",
           "id": "mma-oktagon-694",
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-06-20",
-          "rank": 121
+          "rank": 122
         },
         {
           "name": "Catalin Safta",
@@ -6821,7 +6856,7 @@
           "promotion": "PFL",
           "lastBout": "2025-07-05",
           "status": "Provisional",
-          "rank": 122
+          "rank": 123
         },
         {
           "name": "Mike Davis",
@@ -6829,7 +6864,7 @@
           "record": "5-3-0",
           "promotion": "UFC",
           "lastBout": "2026-07-25",
-          "rank": 123,
+          "rank": 124,
           "memberId": "master-FTR-4012"
         },
         {
@@ -6838,7 +6873,7 @@
           "record": "2-2-0",
           "promotion": "PFL",
           "lastBout": "2026-08-22",
-          "rank": 124,
+          "rank": 125,
           "memberId": "master-FTR-1265"
         },
         {
@@ -6847,7 +6882,7 @@
           "record": "4-3-0",
           "promotion": "RIZIN",
           "lastBout": "2026-05-10",
-          "rank": 125
+          "rank": 126
         },
         {
           "name": "Kai Kamaka III",
@@ -6857,7 +6892,7 @@
           "memberId": "master-FTR-0195",
           "lastBout": "2026-04-04",
           "status": "Provisional",
-          "rank": 126
+          "rank": 127
         },
         {
           "name": "Demba Seck",
@@ -6866,7 +6901,7 @@
           "promotion": "PFL",
           "lastBout": "2026-10-10",
           "status": "Provisional",
-          "rank": 127
+          "rank": 128
         },
         {
           "name": "Ivan Klevets",
@@ -6874,7 +6909,7 @@
           "record": "2-0-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-08-01",
-          "rank": 128
+          "rank": 129
         },
         {
           "name": "Johnny Case",
@@ -6882,7 +6917,7 @@
           "record": "6-4-1",
           "promotion": "RIZIN",
           "lastBout": "2026-07-18",
-          "rank": 129
+          "rank": 130
         },
         {
           "name": "Basel Shalaan",
@@ -6891,7 +6926,7 @@
           "promotion": "PFL",
           "lastBout": "2026-05-24",
           "status": "Provisional",
-          "rank": 130
+          "rank": 131
         },
         {
           "name": "Jim Miller",
@@ -6900,7 +6935,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0053",
           "lastBout": "2026-11-14",
-          "rank": 131
+          "rank": 132
         },
         {
           "name": "Jared Gordon",
@@ -6909,7 +6944,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0278",
           "lastBout": "2026-11-14",
-          "rank": 132
+          "rank": 133
         },
         {
           "name": "Denis Frimpong",
@@ -6917,7 +6952,7 @@
           "record": "4-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-06-20",
-          "rank": 133
+          "rank": 134
         },
         {
           "name": "Matheus Camilo",
@@ -6925,7 +6960,7 @@
           "record": "2-2-0",
           "promotion": "UFC",
           "lastBout": "2026-10-10",
-          "rank": 134,
+          "rank": 135,
           "memberId": "master-FTR-0495"
         },
         {
@@ -6934,7 +6969,7 @@
           "record": "2-1-0",
           "promotion": "UFC",
           "lastBout": "2025-09-27",
-          "rank": 135,
+          "rank": 136,
           "memberId": "master-FTR-0549"
         },
         {
@@ -6943,7 +6978,7 @@
           "record": "3-0-0",
           "promotion": "PFL",
           "lastBout": "2026-04-16",
-          "rank": 136,
+          "rank": 137,
           "memberId": "master-FTR-3362"
         },
         {
@@ -6952,7 +6987,7 @@
           "record": "2-2-0",
           "promotion": "UFC",
           "lastBout": "2026-08-22",
-          "rank": 137,
+          "rank": 138,
           "memberId": "master-FTR-1383"
         },
         {
@@ -6961,7 +6996,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-11-21",
-          "rank": 138
+          "rank": 139
         },
         {
           "name": "Michael Johnson",
@@ -6969,7 +7004,7 @@
           "record": "14-14-0",
           "promotion": "UFC",
           "lastBout": "2026-03-07",
-          "rank": 139,
+          "rank": 140,
           "memberId": "master-FTR-0629"
         },
         {
@@ -6978,7 +7013,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-12-05",
-          "rank": 140
+          "rank": 141
         },
         {
           "name": "Abderrahman Errachidy",
@@ -6986,7 +7021,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-10-10",
-          "rank": 141
+          "rank": 142
         },
         {
           "name": "Kaue Fernandes",
@@ -6994,7 +7029,7 @@
           "record": "3-2-0",
           "promotion": "UFC",
           "lastBout": "2026-08-15",
-          "rank": 142,
+          "rank": 143,
           "memberId": "master-JUDGEFTR-09a34298b0c037ede29e"
         },
         {
@@ -7003,7 +7038,7 @@
           "record": "1-1-0",
           "promotion": "RIZIN",
           "lastBout": "2025-11-03",
-          "rank": 143
+          "rank": 144
         },
         {
           "name": "Cornel Thompson",
@@ -7011,7 +7046,7 @@
           "record": "2-2-0",
           "promotion": "PFL",
           "lastBout": "2026-12-12",
-          "rank": 144
+          "rank": 145
         },
         {
           "name": "Jakub Dohnal",
@@ -7019,7 +7054,7 @@
           "record": "4-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-12",
-          "rank": 145
+          "rank": 146
         },
         {
           "name": "Michael Chandler",
@@ -7028,7 +7063,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0201",
           "lastBout": "2026-06-14",
-          "rank": 146
+          "rank": 147
         },
         {
           "name": "Marc Diakiese",
@@ -7036,7 +7071,7 @@
           "record": "9-9-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-26",
-          "rank": 147,
+          "rank": 148,
           "memberId": "master-FTR-0967"
         },
         {
@@ -7045,7 +7080,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-03-21",
-          "rank": 148,
+          "rank": 149,
           "memberId": "master-FTR-4478"
         },
         {
@@ -7054,7 +7089,7 @@
           "record": "2-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-11-22",
-          "rank": 149
+          "rank": 150
         },
         {
           "name": "Angel Alvarez",
@@ -7062,7 +7097,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-07-31",
-          "rank": 150,
+          "rank": 151,
           "memberId": "master-FTR-4488"
         },
         {
@@ -7071,7 +7106,7 @@
           "record": "2-2-0",
           "promotion": "PFL",
           "lastBout": "2026-10-02",
-          "rank": 151
+          "rank": 152
         },
         {
           "name": "Claudio Puelles",
@@ -7079,7 +7114,7 @@
           "record": "5-4-0",
           "promotion": "UFC",
           "lastBout": "2025-09-13",
-          "rank": 152,
+          "rank": 153,
           "memberId": "master-FTR-1244"
         },
         {
@@ -7088,7 +7123,7 @@
           "record": "2-4-0",
           "promotion": "PFL",
           "lastBout": "2025-08-15",
-          "rank": 153,
+          "rank": 154,
           "memberId": "master-FTR-4231"
         },
         {
@@ -7097,7 +7132,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-02-07",
-          "rank": 154
+          "rank": 155
         },
         {
           "name": "Daniel Weichel",
@@ -7105,7 +7140,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-09-20",
-          "rank": 155
+          "rank": 156
         },
         {
           "name": "Brian Ortega",
@@ -7114,7 +7149,7 @@
           "promotion": "UFC",
           "lastBout": "2026-11-21",
           "status": "Provisional",
-          "rank": 156,
+          "rank": 157,
           "memberId": "master-FTR-1054"
         },
         {
@@ -7123,7 +7158,7 @@
           "record": "3-4-0",
           "promotion": "UFC",
           "lastBout": "2026-11-21",
-          "rank": 157,
+          "rank": 158,
           "memberId": "master-FTR-1058"
         },
         {
@@ -7133,7 +7168,7 @@
           "promotion": "UFC",
           "lastBout": "2026-04-04",
           "status": "Provisional",
-          "rank": 158,
+          "rank": 159,
           "memberId": "master-FTR-0480"
         },
         {
@@ -7142,7 +7177,7 @@
           "record": "2-3-0",
           "promotion": "PFL",
           "lastBout": "2026-03-20",
-          "rank": 159
+          "rank": 160
         },
         {
           "name": "Kyle Nelson",
@@ -7151,7 +7186,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0070",
           "lastBout": "2026-10-17",
-          "rank": 160
+          "rank": 161
         },
         {
           "name": "Noah Gugnon",
@@ -7159,8 +7194,16 @@
           "record": "1-2-0",
           "promotion": "UFC",
           "lastBout": "2026-10-24",
-          "rank": 161,
+          "rank": 162,
           "memberId": "master-FTR-4500"
+        },
+        {
+          "name": "Lorenzo Parente",
+          "id": "mma-lorenzoparente",
+          "record": "1-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "rank": 163
         },
         {
           "name": "Milos Janicic",
@@ -7168,7 +7211,7 @@
           "record": "2-1-0",
           "promotion": "UFC",
           "lastBout": "2026-08-01",
-          "rank": 162,
+          "rank": 164,
           "memberId": "master-FTR-4501"
         },
         {
@@ -7178,7 +7221,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0076",
           "lastBout": "2025-10-18",
-          "rank": 163
+          "rank": 165
         },
         {
           "name": "Mateusz Rebecki",
@@ -7186,7 +7229,7 @@
           "record": "4-5-0",
           "promotion": "UFC",
           "lastBout": "2026-12-05",
-          "rank": 164,
+          "rank": 166,
           "memberId": "master-FTR-0723"
         },
         {
@@ -7195,7 +7238,7 @@
           "record": "2-3-0",
           "promotion": "UFC",
           "lastBout": "2026-10-17",
-          "rank": 165,
+          "rank": 167,
           "memberId": "master-FTR-4458"
         },
         {
@@ -7204,7 +7247,7 @@
           "record": "2-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-08-01",
-          "rank": 166
+          "rank": 168
         },
         {
           "name": "Assem Ghanem",
@@ -7213,7 +7256,7 @@
           "promotion": "PFL",
           "lastBout": "2026-10-02",
           "status": "Provisional",
-          "rank": 167
+          "rank": 169
         },
         {
           "name": "Souhil Tairi",
@@ -7221,7 +7264,7 @@
           "record": "2-3-0",
           "promotion": "PFL",
           "lastBout": "2025-09-27",
-          "rank": 168
+          "rank": 170
         },
         {
           "name": "Vladimír Lengál",
@@ -7229,7 +7272,7 @@
           "record": "2-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-12",
-          "rank": 169
+          "rank": 171
         },
         {
           "name": "Peter Gabal",
@@ -7237,7 +7280,7 @@
           "record": "2-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-09-20",
-          "rank": 170
+          "rank": 172
         },
         {
           "name": "Sergio Cossio",
@@ -7245,7 +7288,7 @@
           "record": "2-2-0",
           "promotion": "PFL",
           "lastBout": "2026-04-16",
-          "rank": 171,
+          "rank": 173,
           "memberId": "master-FTR-3363"
         },
         {
@@ -7254,7 +7297,7 @@
           "record": "2-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-12-05",
-          "rank": 172
+          "rank": 174
         },
         {
           "name": "Bolaji Oki",
@@ -7263,7 +7306,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0289",
           "lastBout": "2026-03-14",
-          "rank": 173
+          "rank": 175
         },
         {
           "name": "Rafael Dos Anjos",
@@ -7271,7 +7314,7 @@
           "record": "15-10-0",
           "promotion": "UFC",
           "lastBout": "2026-10-03",
-          "rank": 174,
+          "rank": 176,
           "memberId": "master-FTR-1781"
         },
         {
@@ -7281,7 +7324,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0028",
           "lastBout": "2026-02-28",
-          "rank": 175
+          "rank": 177
         },
         {
           "name": "Octave Ayinda",
@@ -7290,7 +7333,7 @@
           "promotion": "PFL",
           "lastBout": "2026-06-13",
           "status": "Provisional",
-          "rank": 176
+          "rank": 178
         },
         {
           "name": "Darrius Flowers",
@@ -7298,7 +7341,7 @@
           "record": "1-1-0",
           "promotion": "UFC",
           "lastBout": "2026-04-04",
-          "rank": 177,
+          "rank": 179,
           "memberId": "master-FTR-1295"
         },
         {
@@ -7307,7 +7350,7 @@
           "record": "2-4-0",
           "promotion": "PFL",
           "lastBout": "2026-08-22",
-          "rank": 178
+          "rank": 180
         },
         {
           "name": "Vinicius Cenci",
@@ -7315,7 +7358,7 @@
           "record": "1-2-0",
           "promotion": "PFL",
           "lastBout": "2025-10-03",
-          "rank": 179
+          "rank": 181
         },
         {
           "name": "Patricky Pitbull",
@@ -7323,7 +7366,7 @@
           "record": "5-6-0",
           "promotion": "RIZIN",
           "lastBout": "2026-04-12",
-          "rank": 180
+          "rank": 182
         },
         {
           "name": "Lucas Brennan",
@@ -7332,7 +7375,7 @@
           "promotion": "UFC",
           "lastBout": "2026-04-25",
           "status": "Provisional",
-          "rank": 181,
+          "rank": 183,
           "memberId": "master-FTR-4102"
         },
         {
@@ -7341,7 +7384,7 @@
           "record": "2-2-0",
           "promotion": "UFC",
           "lastBout": "2026-10-10",
-          "rank": 182,
+          "rank": 184,
           "memberId": "master-FTR-0693"
         },
         {
@@ -7350,7 +7393,7 @@
           "record": "2-3-0",
           "promotion": "PFL",
           "lastBout": "2026-11-14",
-          "rank": 183,
+          "rank": 185,
           "memberId": "master-FTR-4479"
         },
         {
@@ -7360,7 +7403,7 @@
           "promotion": "UFC",
           "lastBout": "2026-08-08",
           "status": "Provisional",
-          "rank": 184,
+          "rank": 186,
           "memberId": "master-FTR-0606"
         },
         {
@@ -7370,7 +7413,7 @@
           "promotion": "PFL",
           "lastBout": "2026-08-22",
           "status": "Provisional",
-          "rank": 185
+          "rank": 187
         },
         {
           "name": "Petru Buzdugan",
@@ -7379,7 +7422,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2025-09-20",
           "status": "Provisional",
-          "rank": 186
+          "rank": 188
         },
         {
           "name": "Artur Minev",
@@ -7388,7 +7431,7 @@
           "promotion": "UFC",
           "lastBout": "2026-05-16",
           "status": "Provisional",
-          "rank": 187,
+          "rank": 189,
           "memberId": "master-FTR-4666"
         },
         {
@@ -7397,7 +7440,7 @@
           "record": "2-4-0",
           "promotion": "UFC",
           "lastBout": "2025-08-23",
-          "rank": 188,
+          "rank": 190,
           "memberId": "master-FTR-1658"
         },
         {
@@ -7406,7 +7449,7 @@
           "record": "1-4-0",
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
-          "rank": 189
+          "rank": 191
         },
         {
           "name": "Akbar Abdullaev",
@@ -7415,7 +7458,7 @@
           "promotion": "UFC",
           "lastBout": "2026-12-05",
           "status": "Provisional",
-          "rank": 190,
+          "rank": 192,
           "memberId": "master-FTR-4525"
         },
         {
@@ -7425,7 +7468,7 @@
           "promotion": "PFL",
           "lastBout": "2026-02-07",
           "status": "Provisional",
-          "rank": 191,
+          "rank": 193,
           "memberId": "master-FTR-3348"
         },
         {
@@ -7435,7 +7478,7 @@
           "promotion": "PFL",
           "lastBout": "2025-10-03",
           "status": "Provisional",
-          "rank": 192
+          "rank": 194
         },
         {
           "name": "Vojto Barborík",
@@ -7444,7 +7487,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-09-12",
           "status": "Provisional",
-          "rank": 193
+          "rank": 195
         },
         {
           "name": "Ginji Arai",
@@ -7453,7 +7496,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-04-12",
           "status": "Provisional",
-          "rank": 194
+          "rank": 196
         },
         {
           "name": "Bakhtiyar Abdulaev",
@@ -7462,7 +7505,7 @@
           "promotion": "PFL",
           "lastBout": "2025-09-26",
           "status": "Provisional",
-          "rank": 195
+          "rank": 197
         },
         {
           "name": "Chamy Delva",
@@ -7471,7 +7514,7 @@
           "promotion": "PFL",
           "lastBout": "2026-07-31",
           "status": "Provisional",
-          "rank": 196
+          "rank": 198
         },
         {
           "name": "Brock Hamer",
@@ -7480,7 +7523,7 @@
           "promotion": "PFL",
           "lastBout": "2026-10-16",
           "status": "Provisional",
-          "rank": 197
+          "rank": 199
         },
         {
           "name": "Daisuke Okumiya",
@@ -7489,7 +7532,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-10-03",
           "status": "Provisional",
-          "rank": 198
+          "rank": 200
         },
         {
           "name": "Nate Landwehr",
@@ -7498,7 +7541,7 @@
           "promotion": "UFC",
           "lastBout": "2026-10-17",
           "status": "Provisional",
-          "rank": 199,
+          "rank": 201,
           "memberId": "master-FTR-0555"
         },
         {
@@ -7508,7 +7551,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-04-25",
           "status": "Provisional",
-          "rank": 200
+          "rank": 202
         },
         {
           "name": "Nicolas Di Franco",
@@ -7517,7 +7560,7 @@
           "promotion": "PFL",
           "lastBout": "2025-07-05",
           "status": "Provisional",
-          "rank": 201
+          "rank": 203
         },
         {
           "name": "Łukasz Rajewski",
@@ -7525,7 +7568,7 @@
           "record": "1-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-04-11",
-          "rank": 202
+          "rank": 204
         },
         {
           "name": "Richie Miranda",
@@ -7534,7 +7577,7 @@
           "promotion": "UFC",
           "lastBout": "2026-08-08",
           "status": "Provisional",
-          "rank": 203,
+          "rank": 205,
           "memberId": "master-FTR-4502"
         },
         {
@@ -7544,7 +7587,7 @@
           "promotion": "PFL",
           "lastBout": "2026-10-16",
           "status": "Provisional",
-          "rank": 204
+          "rank": 206
         },
         {
           "name": "Shogo Ota",
@@ -7553,7 +7596,7 @@
           "promotion": "RIZIN",
           "lastBout": "2025-09-28",
           "status": "Provisional",
-          "rank": 205
+          "rank": 207
         },
         {
           "name": "Shinya Aoki",
@@ -7562,7 +7605,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-09-10",
           "status": "Provisional",
-          "rank": 206
+          "rank": 208
         },
         {
           "name": "Adryan Grundy",
@@ -7571,7 +7614,7 @@
           "promotion": "PFL",
           "lastBout": "2025-08-15",
           "status": "Provisional",
-          "rank": 207
+          "rank": 209
         },
         {
           "name": "Jeremy Stephens",
@@ -7580,7 +7623,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0052",
           "lastBout": "2026-05-09",
-          "rank": 208
+          "rank": 210
         },
         {
           "name": "Marco Elpidio",
@@ -7589,7 +7632,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2025-11-22",
           "status": "Provisional",
-          "rank": 209
+          "rank": 211
         },
         {
           "name": "Samuel Sanches",
@@ -7598,7 +7641,7 @@
           "promotion": "UFC",
           "lastBout": "2026-11-14",
           "status": "Provisional",
-          "rank": 210,
+          "rank": 212,
           "memberId": "master-FTR-0916"
         },
         {
@@ -7608,7 +7651,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-07-18",
           "status": "Provisional",
-          "rank": 211
+          "rank": 213
         },
         {
           "name": "Damian Rzepecki",
@@ -7617,7 +7660,7 @@
           "promotion": "UFC",
           "lastBout": "2026-07-25",
           "status": "Provisional",
-          "rank": 212,
+          "rank": 214,
           "memberId": "master-FTR-0672"
         },
         {
@@ -7627,7 +7670,7 @@
           "promotion": "UFC",
           "lastBout": "2026-11-21",
           "status": "Provisional",
-          "rank": 213,
+          "rank": 215,
           "memberId": "master-FTR-1060"
         },
         {
@@ -7637,7 +7680,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-10-31",
           "status": "Provisional",
-          "rank": 214
+          "rank": 216
         },
         {
           "name": "Dash Harris",
@@ -7646,7 +7689,7 @@
           "promotion": "PFL",
           "lastBout": "2026-04-11",
           "status": "Provisional",
-          "rank": 215
+          "rank": 217
         },
         {
           "name": "Kenneth Cross",
@@ -7654,7 +7697,7 @@
           "record": "0-2-0",
           "promotion": "MVP",
           "lastBout": "2026-05-16",
-          "rank": 216,
+          "rank": 218,
           "memberId": "master-FTR-4496"
         },
         {
@@ -7664,7 +7707,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2025-12-28",
           "status": "Provisional",
-          "rank": 217
+          "rank": 219
         },
         {
           "name": "Richie Smullen",
@@ -7672,15 +7715,7 @@
           "record": "0-3-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-10-04",
-          "rank": 218
-        },
-        {
-          "name": "Jan Široký",
-          "id": "mma-oktagon-42",
-          "record": "3-6-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2026-02-14",
-          "rank": 219
+          "rank": 220
         },
         {
           "name": "Joseph Donkor",
@@ -7689,7 +7724,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-06-20",
           "status": "Provisional",
-          "rank": 220
+          "rank": 221
         },
         {
           "name": "Shutaro Debana",
@@ -7698,7 +7733,15 @@
           "promotion": "RIZIN",
           "lastBout": "2025-11-03",
           "status": "Provisional",
-          "rank": 221
+          "rank": 222
+        },
+        {
+          "name": "Jan Široký",
+          "id": "mma-oktagon-42",
+          "record": "3-6-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2026-02-14",
+          "rank": 223
         },
         {
           "name": "Isao Kobayashi",
@@ -7707,7 +7750,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-06-06",
           "status": "Provisional",
-          "rank": 222
+          "rank": 224
         },
         {
           "name": "Morquez Forest",
@@ -7716,7 +7759,7 @@
           "promotion": "PFL",
           "lastBout": "2026-08-22",
           "status": "Provisional",
-          "rank": 223
+          "rank": 225
         },
         {
           "name": "David Crol",
@@ -7725,7 +7768,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2025-09-20",
           "status": "Provisional",
-          "rank": 224
+          "rank": 226
         },
         {
           "name": "Oussama El Idrissi",
@@ -7734,7 +7777,7 @@
           "promotion": "PFL",
           "lastBout": "2026-10-10",
           "status": "Provisional",
-          "rank": 225
+          "rank": 227
         },
         {
           "name": "Aureo Cruz",
@@ -7743,7 +7786,7 @@
           "promotion": "PFL",
           "lastBout": "2026-06-13",
           "status": "Provisional",
-          "rank": 226
+          "rank": 228
         },
         {
           "name": "Harda Karim",
@@ -7752,7 +7795,7 @@
           "promotion": "PFL",
           "lastBout": "2026-05-24",
           "status": "Provisional",
-          "rank": 227
+          "rank": 229
         },
         {
           "name": "Josiah Harrell",
@@ -7761,7 +7804,7 @@
           "promotion": "UFC",
           "lastBout": "2026-09-26",
           "status": "Provisional",
-          "rank": 228,
+          "rank": 230,
           "memberId": "master-FTR-1555"
         },
         {
@@ -7770,7 +7813,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-05-02",
-          "rank": 229,
+          "rank": 231,
           "memberId": "master-FTR-4489"
         },
         {
@@ -7779,7 +7822,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-09-20",
-          "rank": 230
+          "rank": 232
         },
         {
           "name": "Michael Boylan",
@@ -7787,7 +7830,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-10-16",
-          "rank": 231
+          "rank": 233
         },
         {
           "name": "Tenya Yoshimura",
@@ -7795,7 +7838,7 @@
           "record": "0-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-07-18",
-          "rank": 232
+          "rank": 234
         },
         {
           "name": "Adrian Hamerski",
@@ -7804,7 +7847,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-11-21",
           "status": "Provisional",
-          "rank": 233
+          "rank": 235
         },
         {
           "name": "Jake Wilkins",
@@ -7813,7 +7856,7 @@
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
           "status": "Provisional",
-          "rank": 234
+          "rank": 236
         },
         {
           "name": "Harry Hardwick",
@@ -7822,7 +7865,7 @@
           "promotion": "UFC",
           "lastBout": "2025-09-06",
           "status": "Provisional",
-          "rank": 235,
+          "rank": 237,
           "memberId": "master-FTR-1409"
         },
         {
@@ -7831,7 +7874,7 @@
           "record": "0-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-06-06",
-          "rank": 236
+          "rank": 238
         },
         {
           "name": "Sebastien Di Franco",
@@ -7839,7 +7882,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2025-09-26",
-          "rank": 237
+          "rank": 239
         },
         {
           "name": "Keweny Lopes",
@@ -7848,7 +7891,7 @@
           "promotion": "PFL",
           "lastBout": "2025-09-26",
           "status": "Provisional",
-          "rank": 238
+          "rank": 240
         },
         {
           "name": "Kevin Enz",
@@ -7857,7 +7900,7 @@
           "promotion": "OKTAGON",
           "lastBout": "2026-08-01",
           "status": "Provisional",
-          "rank": 239
+          "rank": 241
         },
         {
           "name": "Jean Do Santos",
@@ -7865,7 +7908,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-06-13",
-          "rank": 240
+          "rank": 242
         },
         {
           "name": "Ognjen Dimić",
@@ -7873,7 +7916,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-11-01",
-          "rank": 241
+          "rank": 243
         },
         {
           "name": "Abdullah Saleem",
@@ -7881,7 +7924,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-05-24",
-          "rank": 242
+          "rank": 244
         },
         {
           "name": "Maurice Adorf",
@@ -7889,7 +7932,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-12",
-          "rank": 243
+          "rank": 245
         },
         {
           "name": "Mitch Ramirez",
@@ -7897,7 +7940,7 @@
           "record": "0-3-0",
           "promotion": "UFC",
           "lastBout": "2026-07-18",
-          "rank": 244,
+          "rank": 246,
           "memberId": "master-FTR-4374"
         },
         {
@@ -7906,7 +7949,7 @@
           "record": "0-5-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-01-31",
-          "rank": 245
+          "rank": 247
         },
         {
           "name": "Abbas Khan",
@@ -7914,7 +7957,7 @@
           "record": "0-3-0",
           "promotion": "PFL",
           "lastBout": "2025-12-05",
-          "rank": 246
+          "rank": 248
         },
         {
           "name": "Daigo Kuramoto",
@@ -7922,7 +7965,7 @@
           "record": "0-2-0",
           "promotion": "RIZIN",
           "lastBout": "2026-11-08",
-          "rank": 247
+          "rank": 249
         },
         {
           "name": "Kyle Prepolec",
@@ -7930,7 +7973,7 @@
           "record": "0-4-0",
           "promotion": "UFC",
           "lastBout": "2026-08-01",
-          "rank": 248,
+          "rank": 250,
           "memberId": "master-FTR-4650"
         }
       ],
@@ -8150,14 +8193,6 @@
           "record": "2-0-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-02-01",
-          "status": "Long layoff"
-        },
-        {
-          "name": "Lorenzo Parente",
-          "id": "mma-lorenzoparente",
-          "record": "1-0-0",
-          "promotion": "PFL",
-          "lastBout": "2024-09-28",
           "status": "Long layoff"
         },
         {
@@ -8770,13 +8805,21 @@
           "memberId": "master-FTR-3358"
         },
         {
+          "name": "Ion Surdu",
+          "id": "mma-oktagon-514",
+          "record": "5-3-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2026-04-11",
+          "rank": 51
+        },
+        {
           "name": "Joaquin Buckley",
           "id": "joaquin-buckley",
           "record": "6-4-0",
           "promotion": "UFC",
           "memberId": "master-FTR-0224",
           "lastBout": "2026-10-17",
-          "rank": 51
+          "rank": 52
         },
         {
           "name": "Nicolas Dalby",
@@ -8784,16 +8827,8 @@
           "record": "8-5-1",
           "promotion": "UFC",
           "lastBout": "2025-11-22",
-          "rank": 52,
+          "rank": 53,
           "memberId": "master-FTR-0510"
-        },
-        {
-          "name": "Ion Surdu",
-          "id": "mma-oktagon-514",
-          "record": "5-3-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2026-04-11",
-          "rank": 53
         },
         {
           "name": "Daniel Rodriguez",
@@ -8814,19 +8849,19 @@
           "memberId": "master-JUDGEFTR-5ed85fe08403cd92445c"
         },
         {
-          "name": "Tamerlan Dulatov",
-          "id": "mma-oktagon-814",
-          "record": "2-0-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2026-09-26",
-          "rank": 56
-        },
-        {
           "name": "David Kozma",
           "id": "mma-oktagon-1",
           "record": "14-4-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-08-01",
+          "rank": 56
+        },
+        {
+          "name": "Tamerlan Dulatov",
+          "id": "mma-oktagon-814",
+          "record": "2-0-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2026-09-26",
           "rank": 57
         },
         {
@@ -8857,12 +8892,13 @@
           "memberId": "master-FTR-1056"
         },
         {
-          "name": "Marek Bartl",
-          "id": "mma-oktagon-111",
-          "record": "4-1-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2026-06-06",
-          "rank": 61
+          "name": "Ernesto Rodriguez",
+          "id": "mma-ernestorodriguez",
+          "record": "2-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-11-14",
+          "rank": 61,
+          "memberId": "master-FTR-7424"
         },
         {
           "name": "Axel Sola",
@@ -8875,13 +8911,12 @@
           "memberId": "master-FTR-0669"
         },
         {
-          "name": "Ernesto Rodriguez",
-          "id": "mma-ernestorodriguez",
-          "record": "2-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-11-14",
-          "rank": 63,
-          "memberId": "master-FTR-7424"
+          "name": "Marek Bartl",
+          "id": "mma-oktagon-111",
+          "record": "4-1-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2026-06-06",
+          "rank": 63
         },
         {
           "name": "Ty Miller",
@@ -9317,13 +9352,21 @@
           "rank": 112
         },
         {
+          "name": "Alex Lohoré",
+          "id": "mma-alexlohore",
+          "record": "4-3-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "rank": 113
+        },
+        {
           "name": "Mike Perry",
           "id": "mike-perry",
           "record": "8-8-0",
           "promotion": "MVP",
           "memberId": "master-FTR-0085",
           "lastBout": "2026-05-16",
-          "rank": 113
+          "rank": 114
         },
         {
           "name": "Jack Hermansson",
@@ -9333,7 +9376,7 @@
           "memberId": "master-FTR-0045",
           "lastBout": "2025-11-22",
           "status": "Provisional",
-          "rank": 114
+          "rank": 115
         },
         {
           "name": "Gilbert Urbina",
@@ -9341,7 +9384,7 @@
           "record": "1-2-0",
           "promotion": "UFC",
           "lastBout": "2025-08-09",
-          "rank": 115,
+          "rank": 116,
           "memberId": "master-FTR-0664"
         },
         {
@@ -9350,7 +9393,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-10-10",
-          "rank": 116
+          "rank": 117
         },
         {
           "name": "Christian Jungwirth",
@@ -9358,7 +9401,7 @@
           "record": "8-8-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-26",
-          "rank": 117
+          "rank": 118
         },
         {
           "name": "Islam Dulatov",
@@ -9366,7 +9409,7 @@
           "record": "2-1-0",
           "promotion": "UFC",
           "lastBout": "2026-12-05",
-          "rank": 118,
+          "rank": 119,
           "memberId": "master-FTR-4690"
         },
         {
@@ -9375,7 +9418,7 @@
           "record": "3-3-0",
           "promotion": "UFC",
           "lastBout": "2026-08-01",
-          "rank": 119,
+          "rank": 120,
           "memberId": "master-FTR-0707"
         },
         {
@@ -9384,7 +9427,7 @@
           "record": "2-1-0",
           "promotion": "PFL",
           "lastBout": "2026-05-23",
-          "rank": 120,
+          "rank": 121,
           "memberId": "master-FTR-1156"
         },
         {
@@ -9393,7 +9436,7 @@
           "record": "4-4-0",
           "promotion": "UFC",
           "lastBout": "2026-05-02",
-          "rank": 121,
+          "rank": 122,
           "memberId": "master-FTR-1916"
         },
         {
@@ -9402,14 +9445,6 @@
           "record": "2-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-09-13",
-          "rank": 122
-        },
-        {
-          "name": "Chequina Noso Pedro",
-          "id": "mma-chequinanosopedro",
-          "record": "1-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-04-16",
           "rank": 123
         },
         {
@@ -9421,12 +9456,20 @@
           "rank": 124
         },
         {
+          "name": "Chequina Noso Pedro",
+          "id": "mma-chequinanosopedro",
+          "record": "1-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-04-16",
+          "rank": 125
+        },
+        {
           "name": "Kevin Jousset",
           "id": "stats:kevinjousset",
           "record": "2-3-0",
           "promotion": "PFL",
           "lastBout": "2025-12-13",
-          "rank": 125,
+          "rank": 126,
           "memberId": "master-FTR-1598"
         },
         {
@@ -9435,7 +9478,7 @@
           "record": "5-5-0",
           "promotion": "UFC",
           "lastBout": "2026-08-15",
-          "rank": 126,
+          "rank": 127,
           "memberId": "master-FTR-2013"
         },
         {
@@ -9444,7 +9487,7 @@
           "record": "1-2-0",
           "promotion": "PFL",
           "lastBout": "2026-11-14",
-          "rank": 127,
+          "rank": 128,
           "memberId": "master-FTR-1852"
         },
         {
@@ -9453,7 +9496,7 @@
           "record": "1-1-0",
           "promotion": "MVP",
           "lastBout": "2026-05-16",
-          "rank": 128
+          "rank": 129
         },
         {
           "name": "Masayuki Kikuiri",
@@ -9462,7 +9505,7 @@
           "promotion": "PFL",
           "memberId": "master-FTR-0287",
           "lastBout": "2026-03-28",
-          "rank": 129
+          "rank": 130
         },
         {
           "name": "Rayan Atmani",
@@ -9470,7 +9513,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-07-10",
-          "rank": 130
+          "rank": 131
         },
         {
           "name": "Conor McGregor",
@@ -9479,7 +9522,7 @@
           "promotion": "UFC",
           "memberId": "master-FTR-0180",
           "lastBout": "2026-07-11",
-          "rank": 131
+          "rank": 132
         },
         {
           "name": "Santiago Ponzinibbio",
@@ -9487,7 +9530,7 @@
           "record": "11-9-0",
           "promotion": "UFC",
           "lastBout": "2026-07-25",
-          "rank": 132,
+          "rank": 133,
           "memberId": "master-FTR-1849"
         },
         {
@@ -9496,7 +9539,7 @@
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-12-05",
-          "rank": 133
+          "rank": 134
         },
         {
           "name": "Chris Mixan",
@@ -9504,7 +9547,7 @@
           "record": "1-2-0",
           "promotion": "PFL",
           "lastBout": "2026-07-25",
-          "rank": 134,
+          "rank": 135,
           "memberId": "master-FTR-3359"
         },
         {
@@ -9513,7 +9556,7 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2026-05-23",
-          "rank": 135
+          "rank": 136
         },
         {
           "name": "Octave Ayinda",
@@ -9521,14 +9564,6 @@
           "record": "1-1-0",
           "promotion": "PFL",
           "lastBout": "2025-10-18",
-          "rank": 136
-        },
-        {
-          "name": "Alex Lohoré",
-          "id": "mma-alexlohore",
-          "record": "3-3-0",
-          "promotion": "PFL",
-          "lastBout": "2026-04-16",
           "rank": 137
         },
         {
@@ -9609,12 +9644,21 @@
           "rank": 146
         },
         {
+          "name": "Rhys McKee",
+          "id": "stats:rhysmckee",
+          "record": "2-6-0",
+          "promotion": "PFL",
+          "lastBout": "2026-11-14",
+          "rank": 147,
+          "memberId": "master-FTR-0553"
+        },
+        {
           "name": "Omar Hussein",
           "id": "mma-omarhussein",
           "record": "1-2-0",
           "promotion": "PFL",
           "lastBout": "2026-10-02",
-          "rank": 147
+          "rank": 148
         },
         {
           "name": "Nate Diaz",
@@ -9623,7 +9667,7 @@
           "promotion": "MVP",
           "memberId": "master-FTR-0087",
           "lastBout": "2026-05-16",
-          "rank": 148
+          "rank": 149
         },
         {
           "name": "Hassan Shaaban",
@@ -9631,16 +9675,7 @@
           "record": "1-2-0",
           "promotion": "PFL",
           "lastBout": "2026-07-10",
-          "rank": 149
-        },
-        {
-          "name": "Rhys McKee",
-          "id": "stats:rhysmckee",
-          "record": "2-6-0",
-          "promotion": "PFL",
-          "lastBout": "2026-11-14",
-          "rank": 150,
-          "memberId": "master-FTR-0553"
+          "rank": 150
         },
         {
           "name": "Petr Bartoněk",
@@ -10043,13 +10078,22 @@
           "rank": 195
         },
         {
+          "name": "Oualy Tandia",
+          "id": "mma-oualytandia",
+          "record": "0-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
+          "status": "Provisional",
+          "rank": 196
+        },
+        {
           "name": "Osvaldo Benedito",
           "id": "mma-osvaldobenedito",
           "record": "0-1-0",
           "promotion": "PFL",
           "lastBout": "2025-08-09",
           "status": "Provisional",
-          "rank": 196
+          "rank": 197
         },
         {
           "name": "Francisco Prado",
@@ -10057,7 +10101,7 @@
           "record": "0-3-0",
           "promotion": "UFC",
           "lastBout": "2026-04-11",
-          "rank": 197,
+          "rank": 198,
           "memberId": "master-FTR-0693"
         },
         {
@@ -10066,7 +10110,7 @@
           "record": "0-2-0",
           "promotion": "UFC",
           "lastBout": "2026-10-31",
-          "rank": 198,
+          "rank": 199,
           "memberId": "master-FTR-1917"
         },
         {
@@ -10075,7 +10119,7 @@
           "record": "0-2-0",
           "promotion": "UFC",
           "lastBout": "2026-08-29",
-          "rank": 199,
+          "rank": 200,
           "memberId": "master-FTR-4636"
         },
         {
@@ -10084,7 +10128,7 @@
           "record": "0-3-0",
           "promotion": "PFL",
           "lastBout": "2025-07-04",
-          "rank": 200,
+          "rank": 201,
           "memberId": "master-FTR-4796"
         },
         {
@@ -10093,7 +10137,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2025-08-09",
-          "rank": 201
+          "rank": 202
         },
         {
           "name": "Luca Poclit",
@@ -10101,7 +10145,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-05-23",
-          "rank": 202
+          "rank": 203
         },
         {
           "name": "Ahmad Abdelbast Darwish",
@@ -10109,7 +10153,7 @@
           "record": "0-2-0",
           "promotion": "PFL",
           "lastBout": "2026-07-10",
-          "rank": 203
+          "rank": 204
         },
         {
           "name": "Daniel Frunza",
@@ -10117,7 +10161,7 @@
           "record": "0-2-0",
           "promotion": "UFC",
           "lastBout": "2025-11-01",
-          "rank": 204,
+          "rank": 205,
           "memberId": "master-FTR-1277"
         },
         {
@@ -10126,7 +10170,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2025-12-28",
-          "rank": 205
+          "rank": 206
         },
         {
           "name": "Giannis Bachar",
@@ -10135,7 +10179,7 @@
           "promotion": "PFL",
           "memberId": "master-FTR-0288",
           "lastBout": "2026-04-16",
-          "rank": 206
+          "rank": 207
         },
         {
           "name": "Daniel Makin",
@@ -10143,7 +10187,7 @@
           "record": "0-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-11-07",
-          "rank": 207
+          "rank": 208
         },
         {
           "name": "Leon Shahbazyan",
@@ -10151,7 +10195,7 @@
           "record": "0-2-0",
           "promotion": "UFC",
           "lastBout": "2026-10-10",
-          "rank": 208,
+          "rank": 209,
           "memberId": "master-FTR-1624"
         }
       ],
@@ -10879,12 +10923,20 @@
           "rank": 46
         },
         {
+          "name": "Matúš Juráček",
+          "id": "mma-oktagon-293",
+          "record": "2-0-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2026-10-17",
+          "rank": 47
+        },
+        {
           "name": "Jordan Newman",
           "id": "mma-jordannewman",
           "record": "2-0-0",
           "promotion": "PFL",
           "lastBout": "2025-08-01",
-          "rank": 47,
+          "rank": 48,
           "memberId": "master-FTR-4360"
         },
         {
@@ -10893,16 +10945,8 @@
           "record": "6-4-0",
           "promotion": "UFC",
           "lastBout": "2026-10-24",
-          "rank": 48,
+          "rank": 49,
           "memberId": "master-JUDGEFTR-b0388ec46e0144429b30"
-        },
-        {
-          "name": "Matúš Juráček",
-          "id": "mma-oktagon-293",
-          "record": "2-0-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2026-10-17",
-          "rank": 49
         },
         {
           "name": "Jared Cannonier",
@@ -10983,22 +11027,22 @@
           "memberId": "master-FTR-4678"
         },
         {
+          "name": "Piotr Wawrzyniak",
+          "id": "mma-oktagon-677",
+          "record": "3-2-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2025-08-09",
+          "rank": 59
+        },
+        {
           "name": "Anvarbek Daniyalbekov",
           "id": "anvarbek-daniyalbekov",
           "record": "1-0-0",
           "promotion": "UFC",
           "lastBout": "2026-12-05",
           "status": "Provisional",
-          "rank": 59,
+          "rank": 60,
           "memberId": "master-FTR-8877"
-        },
-        {
-          "name": "Piotr Wawrzyniak",
-          "id": "mma-oktagon-677",
-          "record": "3-2-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2025-08-09",
-          "rank": 60
         },
         {
           "name": "Andre Petroski",
@@ -11246,19 +11290,19 @@
           "rank": 88
         },
         {
-          "name": "Daniel Schwindt",
-          "id": "mma-oktagon-851",
-          "record": "2-2-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2026-08-01",
-          "rank": 89
-        },
-        {
           "name": "Robert Pukač",
           "id": "mma-oktagon-109",
           "record": "1-2-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-26",
+          "rank": 89
+        },
+        {
+          "name": "Daniel Schwindt",
+          "id": "mma-oktagon-851",
+          "record": "2-2-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2026-08-01",
           "rank": 90
         },
         {
@@ -12522,21 +12566,21 @@
           "memberId": "master-FTR-1631"
         },
         {
-          "name": "Rodolfo Bellato",
-          "id": "rodolfo-bellato",
-          "record": "2-2-1",
-          "promotion": "UFC",
-          "lastBout": "2026-09-26",
-          "rank": 66,
-          "memberId": "master-FTR-0760"
-        },
-        {
           "name": "Vojtěch Garba",
           "id": "mma-oktagon-991",
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-12",
-          "rank": 67
+          "rank": 66
+        },
+        {
+          "name": "Rodolfo Bellato",
+          "id": "rodolfo-bellato",
+          "record": "2-2-1",
+          "promotion": "UFC",
+          "lastBout": "2026-09-26",
+          "rank": 67,
+          "memberId": "master-FTR-0760"
         },
         {
           "name": "Oumar Sy",
@@ -12575,19 +12619,19 @@
           "rank": 71
         },
         {
-          "name": "Coby Bradford",
-          "id": "mma-cobybradford",
-          "record": "1-1-0",
-          "promotion": "PFL",
-          "lastBout": "2026-12-19",
-          "rank": 72
-        },
-        {
           "name": "Zdeněk Polívka",
           "id": "mma-oktagon-229",
           "record": "1-1-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-10-17",
+          "rank": 72
+        },
+        {
+          "name": "Coby Bradford",
+          "id": "mma-cobybradford",
+          "record": "1-1-0",
+          "promotion": "PFL",
+          "lastBout": "2026-12-19",
           "rank": 73
         },
         {
@@ -17396,22 +17440,22 @@
           "memberId": "master-JUDGEFTR-ef802c61380d1cc4e6c6"
         },
         {
-          "name": "Mahammadali Osmanli",
-          "id": "mahammadali-osmanli",
-          "record": "0-2-0",
-          "promotion": "UFC",
-          "lastBout": "2026-12-05",
-          "rank": 78,
-          "memberId": "master-FTR-4621"
-        },
-        {
           "name": "Chad Anheliger",
           "id": "chad-anheliger",
           "record": "2-4-0",
           "promotion": "UFC",
           "lastBout": "2026-10-17",
-          "rank": 79,
+          "rank": 78,
           "memberId": "master-FTR-1212"
+        },
+        {
+          "name": "Mahammadali Osmanli",
+          "id": "mahammadali-osmanli",
+          "record": "0-2-0",
+          "promotion": "UFC",
+          "lastBout": "2026-12-05",
+          "rank": 79,
+          "memberId": "master-FTR-4621"
         },
         {
           "name": "Angel Pacheco",
@@ -23479,7 +23523,7 @@
     "generation": 147,
     "sourceSha256": "f493ec767948d9770619aab0d945078490528a59ebf0dbd30296e5020417011b",
     "sourceModifiedAt": "2026-12-17T06:53:10.007Z",
-    "rosterBlob": "83c6ee478b2147a6a106a694fbcd3c2850fd21ad",
+    "rosterBlob": "7dbb0229b108c5c64784b21b8f0daf3cb7b23b95",
     "resultsBlob": "2fc681900c5ecc469cc4f15c869e6e79bd4b04a0",
     "titleholdersBlob": "c6ddd9532693b31c06a20eb92af38b8ab6c0c03e"
   }
