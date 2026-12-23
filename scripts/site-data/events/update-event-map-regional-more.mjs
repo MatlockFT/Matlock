@@ -1,5 +1,5 @@
 import { pathToFileURL } from 'node:url';
-import { sameCamoEvent } from './camo-calendar.mjs';
+import { sameRegionalEvent as sameEvent } from './event-map-identity.mjs';
 import fs from 'node:fs/promises';
 
 const DATA_PATH = '_data/event_map_regional.json';
@@ -120,15 +120,6 @@ function sourcePriority(event) {
   if (event.source_key === 'spectation') return 70;
   if (/commission|camomma/i.test(event.source_key || '')) return 45;
   return 100;
-}
-function sameEvent(a, b) {
-  if (a.source_key==='camomma'||b.source_key==='camomma') return sameCamoEvent(a,b);
-  if (a.date !== b.date) return false;
-  const pa = canonicalPromotion(a.promotion || a.title), pb = canonicalPromotion(b.promotion || b.title);
-  if (pa && pb && pa === pb) return true;
-  const na = eventNumber(a.title), nb = eventNumber(b.title);
-  const aCity = norm(a.location).split(' ').slice(0, 3).join(' '), bCity = norm(b.location).split(' ').slice(0, 3).join(' ');
-  return Boolean(na && nb && na === nb && aCity && aCity === bCity);
 }
 function mergeEvents(existing, incoming) {
   const incomingWins = sourcePriority(incoming) >= sourcePriority(existing);

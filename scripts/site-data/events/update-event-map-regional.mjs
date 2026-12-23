@@ -1,3 +1,4 @@
+import { sameRegionalEvent } from './event-map-identity.mjs';
 import fs from 'node:fs/promises';
 
 const DATA_PATH = '_data/event_map_regional.json';
@@ -407,28 +408,14 @@ function eventNumber(title) {
 }
 
 function dedupe(events) {
-  const map = new Map();
-  for (const event of events.filter(Boolean)) {
-    const number = eventNumber(event.title);
-    const key = number
-      ? `${event.source_key}|${event.date}|#${number}`
-      : `${event.source_key}|${event.date}|${norm(event.title)}|${norm(event.location)}`;
-    const previous = map.get(key);
-    if (!previous) {
-      map.set(key, event);
-      continue;
-    }
-    const title = event.title.length > previous.title.length ? event.title : previous.title;
-    map.set(key, {
-      ...previous,
-      ...event,
-      title,
-      venue: event.venue || previous.venue,
-      broadcast: event.broadcast || previous.broadcast,
-      official_url: event.official_url || previous.official_url
-    });
+  const out=[];
+  for(const event of events.filter(Boolean)){
+    const index=out.findIndex(previous=>previous.source_key===event.source_key&&sameRegionalEvent(previous,event));
+    if(index<0){out.push(event);continue;}
+    const previous=out[index];
+    out[index]={...previous,...event,title:event.title.length>previous.title.length?event.title:previous.title,venue:event.venue||previous.venue,broadcast:event.broadcast||previous.broadcast,official_url:event.official_url||previous.official_url};
   }
-  return [...map.values()];
+  return out;
 }
 
 function majorFingerprint(event) {
