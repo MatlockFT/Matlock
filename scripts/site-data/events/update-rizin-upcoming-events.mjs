@@ -91,11 +91,22 @@ async function resolveFighter(cardHtml,jpName,previous,cache){
   const url=profileUrl(cardHtml,jpName);if(url)try{const page=await get(url),name=englishName(page,jpName),known=portraitFor(name,previous,cache);if(known.image)return fighter(name,known);const image=profileImage(page,jpName);if(image)return fighter(name,{image,image_source:'rizin',image_framing:'safe'});return fighter(name,known);}catch{}
   return fighter(jpName,portraitFor(jpName,previous,cache));
 }
+// Match headings can prepend championship or special-match labels separated by a slash.
+const fighterNameFromHeading = value => text(value).split(/[／/]/).pop().trim().normalize('NFC');
+for (const [heading, expected] of [
+  ['RIZINフェザー級タイトルマッチ／ラジャブアリ・シェイドゥラエフ','ラジャブアリ・シェイドゥラエフ'],
+  ['下剋上マッチ1／ホセ・トーレス','ホセ・トーレス'],
+  ['狼煙三番勝負 其の参／アラン“ヒロ”ヤマニハ','アラン“ヒロ”ヤマニハ'],
+  ['秋元強真','秋元強真']
+]) {
+  if (fighterNameFromHeading(heading) !== expected) throw new Error('RIZIN heading name regression: '+heading);
+}
+
 function fights(cardHtml){
   const numbered=[...cardHtml.matchAll(/<h2\b[^>]*>\s*第(\d+)試合[／/]\s*([^<]+?)\s+vs\.?\s+([^<]+?)\s*<\/h2>/gi)];
-  if(numbered.length)return numbered.map((m,i)=>{const chunk=cardHtml.slice(m.index,numbered[i+1]?.index??cardHtml.length),kg=(text(chunk).match(/（\s*([0-9.]+)kg\s*）/)||[])[1]||'';return{fightNo:+m[1],jp1:text(m[2]),jp2:text(m[3]),weight:kg?`${kg} kg`:'RIZIN MMA'};}).sort((a,b)=>b.fightNo-a.fightNo);
+  if(numbered.length)return numbered.map((m,i)=>{const chunk=cardHtml.slice(m.index,numbered[i+1]?.index??cardHtml.length),kg=(text(chunk).match(/（\s*([0-9.]+)kg\s*）/)||[])[1]||'';return{fightNo:+m[1],jp1:fighterNameFromHeading(m[2]),jp2:fighterNameFromHeading(m[3]),weight:kg?`${kg} kg`:'RIZIN MMA'};}).sort((a,b)=>b.fightNo-a.fightNo);
   const plain=[...cardHtml.matchAll(/<h2\b[^>]*>\s*([^<]{1,100}?)\s+vs\.?\s+([^<]{1,100}?)\s*<\/h2>/gi)];
-  return plain.map((m,i)=>{const chunk=cardHtml.slice(m.index,plain[i+1]?.index??cardHtml.length),kg=(text(chunk).match(/（\s*([0-9.]+)kg\s*）/)||[])[1]||'';return{fightNo:i+1,jp1:text(m[1]),jp2:text(m[2]),weight:kg?`${kg} kg`:'RIZIN MMA'};});
+  return plain.map((m,i)=>{const chunk=cardHtml.slice(m.index,plain[i+1]?.index??cardHtml.length),kg=(text(chunk).match(/（\s*([0-9.]+)kg\s*）/)||[])[1]||'';return{fightNo:i+1,jp1:fighterNameFromHeading(m[1]),jp2:fighterNameFromHeading(m[2]),weight:kg?`${kg} kg`:'RIZIN MMA'};});
 }
 
 const data=await loadData(),cache=await loadPortraitCache(),previous=data.events.filter(e=>e.promotion_key==='rizin');
