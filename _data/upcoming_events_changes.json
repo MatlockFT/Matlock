@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T19:26:58.578Z",
+  "generated_at": "2026-12-25T14:46:13.780Z",
   "changes": [
+    {
+      "id": "2026-12-25T14:46:13.780Z|pfl-tampa-2027-08-22|event_added|1",
+      "at": "2026-12-25T14:46:13.780Z",
+      "type": "event_added",
+      "event_id": "pfl-tampa-2027-08-22",
+      "promotion": "PFL",
+      "event_title": "Tampa",
+      "event_date": "2027-08-22",
+      "summary": "PFL Tampa added to Upcoming Events.",
+      "details": {
+        "bout_count": 12,
+        "venue": "Benchmark International Arena, Tampa, FL",
+        "date": "2027-08-22"
+      }
+    },
     {
       "id": "2026-12-17T19:26:58.578Z|ufc-fight-night-2027-01-16-fight-card|bout_moved|1",
       "at": "2026-12-17T19:26:58.578Z",
@@ -4692,22 +4707,6 @@
           "Austin Bashi",
           "Carlos Calderon"
         ]
-      }
-    },
-    {
-      "id": "2026-11-04T23:39:43.839Z|ufc-2026-11-14-polymarket-ufc-334|bout_moved|2",
-      "at": "2026-11-04T23:39:43.839Z",
-      "type": "bout_moved",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Uroš Medić vs Kevin Holland moved on Polymarket UFC 334.",
-      "details": {
-        "from_order": 3,
-        "to_order": 4,
-        "from_section": "Main Card",
-        "to_section": "Main Card"
       }
     }
   ]

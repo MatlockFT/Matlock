@@ -1,22 +1,23 @@
 {
   "schema_version": 1,
   "source_totals": {
-    "major": 7,
+    "major": 8,
     "regional": 91
   },
   "map_totals": {
-    "mapped": 91,
+    "mapped": 92,
     "quarantined": 7
   },
   "source_precision": {
     "venue": 0,
     "source-coordinates": 0,
     "city": 91,
-    "structured": 0,
+    "structured": 1,
     "unresolved": 7
   },
   "mapped_precision": {
-    "city": 91
+    "city": 91,
+    "structured": 1
   },
   "unresolved_count": 7,
   "unresolved": [
