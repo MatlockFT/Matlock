@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T20:16:55.081Z",
+  "generated_at": "2026-12-26T13:28:15.187Z",
   "source": "UFC.com + BestFightOdds",
   "events": [
     {
@@ -9,15 +9,15 @@
       "fights": [
         {
           "source": "BestFightOdds",
-          "provider": "Caesars",
+          "provider": "FanDuel",
           "fighters": [
             {
               "name": "Yair Rodriguez",
-              "moneyline": "+105"
+              "moneyline": "+110"
             },
             {
               "name": "Steve Garcia",
-              "moneyline": "-135"
+              "moneyline": "-140"
             }
           ]
         }
@@ -142,29 +142,29 @@
       "fights": [
         {
           "source": "BestFightOdds",
-          "provider": "Caesars",
+          "provider": "FanDuel",
           "fighters": [
             {
               "name": "Sean Strickland",
-              "moneyline": "-135"
+              "moneyline": "-120"
             },
             {
               "name": "Nassourdine Imavov",
-              "moneyline": "+105"
+              "moneyline": "-106"
             }
           ]
         },
         {
           "source": "BestFightOdds",
-          "provider": "Caesars",
+          "provider": "FanDuel",
           "fighters": [
             {
               "name": "Jorge Masvidal",
-              "moneyline": "+135"
+              "moneyline": "+148"
             },
             {
               "name": "Mike Perry",
-              "moneyline": "-175"
+              "moneyline": "-192"
             }
           ]
         }
