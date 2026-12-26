@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_major_generated_at": "2026-12-26T18:21:53.113Z",
+  "source_major_generated_at": "2026-12-26T22:11:23.056Z",
   "source_regional_updated_at": null,
   "major_total": 8,
   "major_mapped": 1,
@@ -2690,18 +2690,16 @@
           ]
         }
       ],
-      "city": "Tampa",
+      "city": "Tampa, Florida",
+      "location_precision": "structured",
+      "location_source": "official-jsonld",
       "state": "FL",
       "state_code": "FL",
       "country": "US",
-      "location": "Tampa, FL",
-      "latitude": 27.9506,
-      "longitude": -82.4572,
-      "location_source": "venue-text",
-      "location_precision": "city",
-      "map_location_source": "venue-text",
-      "map_location_precision": "city",
-      "map_location_confidence": "city",
+      "location": "Tampa, Florida, FL",
+      "map_location_source": "official-jsonld",
+      "map_location_precision": "structured",
+      "map_location_confidence": "structured",
       "map_dataset": "major"
     },
     {

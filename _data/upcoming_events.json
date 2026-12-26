@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T18:21:53.113Z",
+  "generated_at": "2026-12-26T22:11:23.056Z",
   "events": [
     {
       "id": "rizin-presents-rizin-6-2026-12-31",
@@ -2266,15 +2266,13 @@
           ]
         }
       ],
-      "city": "Tampa",
+      "city": "Tampa, Florida",
+      "location_precision": "structured",
+      "location_source": "official-jsonld",
       "state": "FL",
       "state_code": "FL",
       "country": "US",
-      "location": "Tampa, FL",
-      "latitude": 27.9506,
-      "longitude": -82.4572,
-      "location_source": "venue-text",
-      "location_precision": "city"
+      "location": "Tampa, Florida, FL"
     }
   ]
 }
