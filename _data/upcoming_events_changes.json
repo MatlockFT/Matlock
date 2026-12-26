@@ -1,7 +1,39 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T14:46:13.780Z",
+  "generated_at": "2026-12-26T18:23:00.079Z",
   "changes": [
+    {
+      "id": "2026-12-26T18:23:00.079Z|pfl-tampa-2027-08-22|location_changed|1",
+      "at": "2026-12-26T18:23:00.079Z",
+      "type": "location_changed",
+      "event_id": "pfl-tampa-2027-08-22",
+      "promotion": "PFL",
+      "event_title": "Tampa",
+      "event_date": "2027-08-22",
+      "summary": "PFL Tampa: event location metadata changed.",
+      "details": {
+        "from": {
+          "location": "Tampa, Florida, FL",
+          "city": "Tampa, Florida",
+          "state": "FL",
+          "country": "US",
+          "latitude": null,
+          "longitude": null,
+          "source": "official-jsonld",
+          "precision": "structured"
+        },
+        "to": {
+          "location": "Tampa, FL",
+          "city": "Tampa",
+          "state": "FL",
+          "country": "US",
+          "latitude": 27.9506,
+          "longitude": -82.4572,
+          "source": "venue-text",
+          "precision": "city"
+        }
+      }
+    },
     {
       "id": "2026-12-25T14:46:13.780Z|pfl-tampa-2027-08-22|event_added|1",
       "at": "2026-12-25T14:46:13.780Z",
@@ -4684,28 +4716,6 @@
         "to": [
           "Christian Akira Matsuo",
           "Sora Kaneko"
-        ]
-      }
-    },
-    {
-      "id": "2026-11-04T23:39:43.839Z|ufc-fight-night-2026-11-07-fight-card|bout_changed|1",
-      "at": "2026-11-04T23:39:43.839Z",
-      "type": "bout_changed",
-      "event_id": "ufc-fight-night-2026-11-07-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Acosta vs Walker",
-      "event_date": "2026-11-07",
-      "summary": "Austin Bashi vs Lucas Brennan changed to Austin Bashi vs Carlos Calderon on Acosta vs Walker.",
-      "details": {
-        "order": 11,
-        "section": "Prelims",
-        "from": [
-          "Austin Bashi",
-          "Lucas Brennan"
-        ],
-        "to": [
-          "Austin Bashi",
-          "Carlos Calderon"
         ]
       }
     }
