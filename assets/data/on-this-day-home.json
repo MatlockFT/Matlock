@@ -1,7 +1,25 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-26T15:54:58.464Z",
+  "generatedAt": "2026-12-27T16:38:42.871Z",
   "timeZone": "America/Chicago",
-  "key": "12-26",
-  "entry": null
+  "key": "12-27",
+  "entry": {
+    "date": "2008-12-27",
+    "kind": "event",
+    "promotion": "UFC",
+    "title": "UFC 92: The Ultimate 2008",
+    "detail": "Held at MGM Grand Garden Arena in Las Vegas, Nevada, U.S.",
+    "source": "Tapology",
+    "sourceUrl": "https://www.tapology.com/search?term=UFC%2092%3A%20The%20Ultimate%202008",
+    "weight": 52,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/78/Ultimate2008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "imageAlt": "UFC 92: The Ultimate 2008 event image",
+    "imageCredit": "Wikipedia",
+    "imageSourceUrl": "https://www.tapology.com/search?term=UFC%2092%3A%20The%20Ultimate%202008",
+    "imageSourceType": "tapology-event-page",
+    "imageConfidence": 0.7,
+    "imageSubjectType": "event",
+    "imageMatchReason": "Existing relevant image retained with normalized provenance metadata.",
+    "imageStatus": "resolved"
+  }
 }
