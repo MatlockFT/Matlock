@@ -20,7 +20,7 @@ preserve_line_breaks: true
 hide_picks_summary: true
 members_only: false
 created_at: 2026-12-11
-last_modified_at: "2026-12-27T03:40:08.528Z"
+last_modified_at: "2026-12-27T03:45:22.000Z"
 published_at: "2026-12-12T06:21:29.411Z"
 permalink: /2026/12/11/super-rizin-6-breakdown-predictions.html
 image:
@@ -53,7 +53,7 @@ How ridiculous does it sound to say a guy who just beat Patchy Mix and Kleber Ko
 
 Well, that's pretty much where I'm at with Kyoma Akimoto.
 
-Akimoto was a day shy of his 20th birthday when he put a beating on Mix. Every time Mix stuck that right jab out there, it seemed like Akimoto was coming back with a straight left. Early in the second round he followed the one-two with a right uppercut, dropped Mix and finished him with a soccer kick.
+Akimoto was a day shy of his 20th birthday when he put a beating on Mix. They're both southpaws, and it seemed like every time Mix stuck his jab out there, Akimoto came back with a straight left. Early in the second round he followed the one-two with a right uppercut, dropped Mix and finished him with a soccer kick.
 
 I was probably more impressed with how he fought Koike. At one point in the first round, Koike got behind him in the corner. Akimoto put his head against the turnbuckle, worked his way back around to face Koike and got out of there. Back to the jab. For as good as Koike is on the ground, he spent the better part of 15 minutes trying to get Akimoto there.
 
