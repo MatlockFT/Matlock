@@ -12,7 +12,7 @@
       "status": "matched",
       "verdict_event_id": "1976",
       "verdict_url": "https://verdictmma.com/event/1976",
-      "verdict_date": "2026-12-31",
+      "verdict_date": "2026-12-30",
       "local_fight_count": 19,
       "verdict_fight_count": null,
       "local_main_count": 19,
@@ -47,13 +47,13 @@
       "verdict_event_id": "2001",
       "verdict_url": "https://verdictmma.com/event/2001",
       "verdict_date": "2027-01-23",
-      "local_fight_count": 12,
+      "local_fight_count": 13,
       "verdict_fight_count": 13,
-      "local_main_count": 12,
+      "local_main_count": 13,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
       "verdict_prelim_count": 7,
-      "confirmed_local_bouts": 12
+      "confirmed_local_bouts": 13
     },
     {
       "event_id": "ufc-336-2027-01-28-fight-card",
@@ -117,6 +117,23 @@
       "confirmed_local_bouts": 11
     },
     {
+      "event_id": "ufc-fight-night-2027-02-27-fight-card",
+      "promotion": "ufc",
+      "date": "2027-02-27",
+      "title": "Fiziev vs Ribovics",
+      "status": "matched",
+      "verdict_event_id": "2012",
+      "verdict_url": "https://verdictmma.com/event/2012",
+      "verdict_date": "2027-02-27",
+      "local_fight_count": 1,
+      "verdict_fight_count": null,
+      "local_main_count": 1,
+      "verdict_main_count": null,
+      "local_prelim_count": 0,
+      "verdict_prelim_count": null,
+      "confirmed_local_bouts": 1
+    },
+    {
       "event_id": "pfl-tampa-2027-08-22",
       "promotion": "pfl",
       "date": "2027-08-22",
@@ -128,6 +145,13 @@
     }
   ],
   "discrepancies": [
+    {
+      "type": "date_mismatch",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
+      "verdict_event_id": "1976",
+      "local_date": "2026-12-31",
+      "verdict_date": "2026-12-30"
+    },
     {
       "type": "local_bout_not_found_on_verdict",
       "event_id": "rizin-presents-rizin-6-2026-12-31",
@@ -304,17 +328,10 @@
       "verdict_prelim_count": 8
     },
     {
-      "type": "bout_count_mismatch",
-      "event_id": "ufc-fight-night-2027-01-23-fight-card",
-      "verdict_event_id": "2001",
-      "local_fight_count": 12,
-      "verdict_fight_count": 13
-    },
-    {
       "type": "section_count_mismatch",
       "event_id": "ufc-fight-night-2027-01-23-fight-card",
       "verdict_event_id": "2001",
-      "local_main_count": 12,
+      "local_main_count": 13,
       "verdict_main_count": 6,
       "local_prelim_count": 0,
       "verdict_prelim_count": 7

@@ -1,7 +1,197 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T22:12:36.972Z",
+  "generated_at": "2026-12-29T20:16:36.380Z",
   "changes": [
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-02-27-fight-card|event_added|1",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "event_added",
+      "event_id": "ufc-fight-night-2027-02-27-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Fiziev vs Ribovics",
+      "event_date": "2027-02-27",
+      "summary": "UFC Fight Night Fiziev vs Ribovics added to Upcoming Events.",
+      "details": {
+        "bout_count": 1,
+        "venue": "Venue TBA",
+        "date": "2027-02-27"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|2",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Neil Magny vs Daniil Donchenko moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 3,
+        "to_order": 4,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|3",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Azamat Bekoev vs Eric McConico moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 4,
+        "to_order": 5,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|4",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Yadier del Valle vs Ezra Elliot moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 5,
+        "to_order": 6,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|5",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Damian Piwowarczyk vs Felipe Franco moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 6,
+        "to_order": 7,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|6",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Trent Miller vs Nick Klein moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 7,
+        "to_order": 8,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|7",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Ramon Taveras vs Roman Puga moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 8,
+        "to_order": 9,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|8",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Jamall Emmers vs Ramiro Jimenez moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 9,
+        "to_order": 10,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|9",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Anna Melisano vs Marina Spasić moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 10,
+        "to_order": 11,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|10",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Ty Miller vs Christopher Alvidrez moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 11,
+        "to_order": 12,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_moved|11",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_moved",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Smilla Sundell vs Melissa Mullins moved on Brady vs Bonfim.",
+      "details": {
+        "from_order": 12,
+        "to_order": 13,
+        "from_section": "Main Card",
+        "to_section": "Main Card"
+      }
+    },
+    {
+      "id": "2026-12-29T20:16:36.380Z|ufc-fight-night-2027-01-23-fight-card|bout_added|12",
+      "at": "2026-12-29T20:16:36.380Z",
+      "type": "bout_added",
+      "event_id": "ufc-fight-night-2027-01-23-fight-card",
+      "promotion": "UFC Fight Night",
+      "event_title": "Brady vs Bonfim",
+      "event_date": "2027-01-23",
+      "summary": "Curtis Blaydes vs Tyrell Fortune added to Brady vs Bonfim.",
+      "details": {
+        "order": 3,
+        "section": "Main Card",
+        "weight_class": "Heavyweight Bout"
+      }
+    },
     {
       "id": "2026-12-26T22:12:36.972Z|pfl-tampa-2027-08-22|location_changed|1",
       "at": "2026-12-26T22:12:36.972Z",
@@ -4538,195 +4728,6 @@
         "to_order": 12,
         "from_section": "Early Prelims",
         "to_section": "Early Prelims"
-      }
-    },
-    {
-      "id": "2026-11-06T00:11:40.991Z|ufc-334-2026-11-14-fight-card|bout_moved|3",
-      "at": "2026-11-06T00:11:40.991Z",
-      "type": "bout_moved",
-      "event_id": "ufc-334-2026-11-14-fight-card",
-      "promotion": "UFC 334",
-      "event_title": "Gane vs Hokit",
-      "event_date": "2026-11-14",
-      "summary": "Evan Elder vs Samuel Sanches moved on Gane vs Hokit.",
-      "details": {
-        "from_order": 14,
-        "to_order": 13,
-        "from_section": "Early Prelims",
-        "to_section": "Early Prelims"
-      }
-    },
-    {
-      "id": "2026-11-06T00:11:40.991Z|ufc-334-2026-11-14-fight-card|bout_removed|4",
-      "at": "2026-11-06T00:11:40.991Z",
-      "type": "bout_removed",
-      "event_id": "ufc-334-2026-11-14-fight-card",
-      "promotion": "UFC 334",
-      "event_title": "Gane vs Hokit",
-      "event_date": "2026-11-14",
-      "summary": "Nazim Sadykhov vs Jefferson Nascimento removed from Gane vs Hokit.",
-      "details": {
-        "order": 12,
-        "section": "Early Prelims",
-        "weight_class": "Lightweight Bout"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-2026-11-14-polymarket-ufc-334|bout_moved|1",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_moved",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Macy Chiasson vs Bia Mesquita moved on Polymarket UFC 334.",
-      "details": {
-        "from_order": 10,
-        "to_order": 11,
-        "from_section": "Early Prelims",
-        "to_section": "Early Prelims"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-2026-11-14-polymarket-ufc-334|bout_moved|2",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_moved",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Adrian Yanez vs Juan Diaz moved on Polymarket UFC 334.",
-      "details": {
-        "from_order": 11,
-        "to_order": 13,
-        "from_section": "Early Prelims",
-        "to_section": "Early Prelims"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-2026-11-14-polymarket-ufc-334|bout_added|3",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_added",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Jared Gordon vs Melquizael Costa added to Polymarket UFC 334.",
-      "details": {
-        "order": 10,
-        "section": "Early Prelims",
-        "weight_class": "Lightweight Bout"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-2026-11-14-polymarket-ufc-334|bout_added|4",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_added",
-      "event_id": "ufc-2026-11-14-polymarket-ufc-334",
-      "promotion": "UFC",
-      "event_title": "Polymarket UFC 334",
-      "event_date": "2026-11-14",
-      "summary": "Evan Elder vs Samuel Sanches added to Polymarket UFC 334.",
-      "details": {
-        "order": 14,
-        "section": "Early Prelims",
-        "weight_class": "Lightweight Bout"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-fight-night-2026-11-21-fight-card|bout_moved|5",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Asu Almabayev vs Kyoji Horiguchi moved on Procházka vs Stirling.",
-      "details": {
-        "from_order": 8,
-        "to_order": 4,
-        "from_section": "Main Card",
-        "to_section": "Main Card"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-fight-night-2026-11-21-fight-card|bout_moved|6",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Jared Cannonier vs Ikram Aliskerov moved on Procházka vs Stirling.",
-      "details": {
-        "from_order": 4,
-        "to_order": 5,
-        "from_section": "Main Card",
-        "to_section": "Main Card"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-fight-night-2026-11-21-fight-card|bout_moved|7",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Aleksandre Topuria vs Santiago Luna moved on Procházka vs Stirling.",
-      "details": {
-        "from_order": 7,
-        "to_order": 6,
-        "from_section": "Main Card",
-        "to_section": "Prelims"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-fight-night-2026-11-21-fight-card|bout_moved|8",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Shamil Gaziev vs Tallison Teixeira moved on Procházka vs Stirling.",
-      "details": {
-        "from_order": 5,
-        "to_order": 7,
-        "from_section": "Main Card",
-        "to_section": "Prelims"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-fight-night-2026-11-21-fight-card|bout_moved|9",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Amir Albazi vs Alessandro Costa moved on Procházka vs Stirling.",
-      "details": {
-        "from_order": 9,
-        "to_order": 8,
-        "from_section": "Main Card",
-        "to_section": "Prelims"
-      }
-    },
-    {
-      "id": "2026-11-05T19:06:26.274Z|ufc-fight-night-2026-11-21-fight-card|bout_moved|10",
-      "at": "2026-11-05T19:06:26.274Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-11-21-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Procházka vs Stirling",
-      "event_date": "2026-11-21",
-      "summary": "Jake Matthews vs Tahir Abdullayev moved on Procházka vs Stirling.",
-      "details": {
-        "from_order": 6,
-        "to_order": 9,
-        "from_section": "Main Card",
-        "to_section": "Prelims"
       }
     }
   ]

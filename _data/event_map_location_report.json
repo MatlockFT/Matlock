@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
   "source_totals": {
-    "major": 8,
+    "major": 9,
     "regional": 91
   },
   "map_totals": {
     "mapped": 92,
-    "quarantined": 7
+    "quarantined": 8
   },
   "source_precision": {
     "venue": 0,
     "source-coordinates": 0,
     "city": 91,
     "structured": 1,
-    "unresolved": 7
+    "unresolved": 8
   },
   "mapped_precision": {
     "city": 91,
     "structured": 1
   },
-  "unresolved_count": 7,
+  "unresolved_count": 8,
   "unresolved": [
     {
       "id": "rizin-presents-rizin-6-2026-12-31",
@@ -74,6 +74,14 @@
       "title": "Strickland vs Imavov",
       "date": "2027-02-20",
       "promotion": "UFC 337",
+      "venue": "Venue TBA",
+      "dataset": "major"
+    },
+    {
+      "id": "ufc-fight-night-2027-02-27-fight-card",
+      "title": "Fiziev vs Ribovics",
+      "date": "2027-02-27",
+      "promotion": "UFC Fight Night",
       "venue": "Venue TBA",
       "dataset": "major"
     }
@@ -152,6 +160,17 @@
       "title": "Strickland vs Imavov",
       "date": "2027-02-20",
       "promotion": "UFC 337",
+      "venue": "Venue TBA",
+      "location": "",
+      "country": "",
+      "kind": "major",
+      "reason": "unresolved-us-location"
+    },
+    {
+      "id": "ufc-fight-night-2027-02-27-fight-card",
+      "title": "Fiziev vs Ribovics",
+      "date": "2027-02-27",
+      "promotion": "UFC Fight Night",
       "venue": "Venue TBA",
       "location": "",
       "country": "",

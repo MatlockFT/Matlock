@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T12:22:22.476Z",
+  "generated_at": "2026-12-29T20:15:26.072Z",
   "events": [
     {
       "id": "rizin-presents-rizin-6-2026-12-31",
@@ -824,6 +824,29 @@
             {
               "order": 3,
               "label": "",
+              "weight_class": "Heavyweight Bout",
+              "fighters": [
+                {
+                  "name": "Curtis Blaydes",
+                  "initials": "CB",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-04/BLAYDES_CURTIS_L_04-11.png?itok=Qv7hfvDn",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Tyrell Fortune",
+                  "initials": "TF",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/FORTUNE_TYRELL_R_07-25.png?itok=h-o_jKcL",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "label": "",
               "weight_class": "Welterweight Bout",
               "fighters": [
                 {
@@ -845,7 +868,7 @@
               ]
             },
             {
-              "order": 4,
+              "order": 5,
               "label": "",
               "weight_class": "Middleweight Bout",
               "fighters": [
@@ -868,7 +891,7 @@
               ]
             },
             {
-              "order": 5,
+              "order": 6,
               "label": "",
               "weight_class": "Featherweight Bout",
               "fighters": [
@@ -891,7 +914,7 @@
               ]
             },
             {
-              "order": 6,
+              "order": 7,
               "label": "",
               "weight_class": "Light Heavyweight Bout",
               "fighters": [
@@ -914,7 +937,7 @@
               ]
             },
             {
-              "order": 7,
+              "order": 8,
               "label": "",
               "weight_class": "Middleweight Bout",
               "fighters": [
@@ -937,7 +960,7 @@
               ]
             },
             {
-              "order": 8,
+              "order": 9,
               "label": "",
               "weight_class": "Featherweight Bout",
               "fighters": [
@@ -960,7 +983,7 @@
               ]
             },
             {
-              "order": 9,
+              "order": 10,
               "label": "",
               "weight_class": "Featherweight Bout",
               "fighters": [
@@ -983,7 +1006,7 @@
               ]
             },
             {
-              "order": 10,
+              "order": 11,
               "label": "",
               "weight_class": "Women's Strawweight Bout",
               "fighters": [
@@ -1006,7 +1029,7 @@
               ]
             },
             {
-              "order": 11,
+              "order": 12,
               "label": "",
               "weight_class": "Welterweight Bout",
               "fighters": [
@@ -1029,7 +1052,7 @@
               ]
             },
             {
-              "order": 12,
+              "order": 13,
               "label": "",
               "weight_class": "Women's Bantamweight Bout",
               "fighters": [
@@ -1977,6 +2000,52 @@
                   "name": "Richie Miranda",
                   "initials": "RM",
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-08/MIRANDA_RICHIE_R_08-08.png?itok=pQretnvg",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ufc-fight-night-2027-02-27-fight-card",
+      "promotion_key": "ufc",
+      "promotion": "UFC Fight Night",
+      "title": "Fiziev vs Ribovics",
+      "date": "2027-02-27",
+      "date_label": "Saturday · February 27, 2027",
+      "starts_at": "",
+      "expires_at": "",
+      "venue": "Venue TBA",
+      "broadcast": "Paramount+ · UFC Fight Pass",
+      "official_url": "https://www.ufc.com/event/ufc-fight-night-february-27-2027",
+      "updated_label": "December 29, 2026",
+      "sections": [
+        {
+          "kind": "main",
+          "title": "Main Card",
+          "time": "8:00 PM ET",
+          "bouts": [
+            {
+              "order": 1,
+              "label": "Main Event",
+              "weight_class": "Lightweight Bout",
+              "fighters": [
+                {
+                  "name": "Rafael Fiziev",
+                  "initials": "RF",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-06/FIZIEV_RAFAEL_L_06-27.png?itok=9yGMUIvE",
+                  "image_source": "ufc",
+                  "image_framing": "safe",
+                  "moneyline": ""
+                },
+                {
+                  "name": "Esteban Ribovics",
+                  "initials": "ER",
+                  "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2024-09/RIBOVICS_ESTEBAN_L_05-11.png?itok=sQBu-_E0",
                   "image_source": "ufc",
                   "image_framing": "safe",
                   "moneyline": ""
