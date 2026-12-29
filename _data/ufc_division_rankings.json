@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "latestResultDate": "2026-12-19",
   "rankedCount": 1557,
   "divisions": [
@@ -1628,22 +1628,22 @@
           "memberId": "master-FTR-3364"
         },
         {
-          "name": "Benardo Sopaj",
-          "id": "benardo-sopaj",
-          "record": "2-1-0",
-          "promotion": "UFC",
-          "lastBout": "2026-05-16",
-          "rank": 61,
-          "memberId": "master-FTR-0563"
-        },
-        {
           "name": "Colby Thicknesse",
           "id": "colby-thicknesse",
           "record": "3-1-0",
           "promotion": "UFC",
           "lastBout": "2026-10-24",
-          "rank": 62,
+          "rank": 61,
           "memberId": "master-JUDGEFTR-9174e6f51ac85bfa60d0"
+        },
+        {
+          "name": "Benardo Sopaj",
+          "id": "benardo-sopaj",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-16",
+          "rank": 62,
+          "memberId": "master-FTR-0563"
         },
         {
           "name": "Ryuya Fukuda",
@@ -2065,20 +2065,20 @@
           "rank": 110
         },
         {
-          "name": "Elvis Silva",
-          "id": "mma-oktagon-877",
-          "record": "1-1-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2025-12-28",
-          "rank": 111
-        },
-        {
           "name": "Hyuma Yasui",
           "id": "mma-hyumayasui",
           "record": "0-1-0",
           "promotion": "RIZIN",
           "lastBout": "2025-11-03",
           "status": "Provisional",
+          "rank": 111
+        },
+        {
+          "name": "Elvis Silva",
+          "id": "mma-oktagon-877",
+          "record": "1-1-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2025-12-28",
           "rank": 112
         },
         {
@@ -12283,20 +12283,20 @@
           "memberId": "master-FTR-0709"
         },
         {
+          "name": "Daniel Škvor",
+          "id": "mma-oktagon-243",
+          "record": "9-5-0",
+          "promotion": "OKTAGON",
+          "lastBout": "2026-10-17",
+          "rank": 36
+        },
+        {
           "name": "Robert Lau",
           "id": "mma-oktagon-1038",
           "record": "1-0-0",
           "promotion": "OKTAGON",
           "lastBout": "2026-09-12",
           "status": "Provisional",
-          "rank": 36
-        },
-        {
-          "name": "Daniel Škvor",
-          "id": "mma-oktagon-243",
-          "record": "9-5-0",
-          "promotion": "OKTAGON",
-          "lastBout": "2026-10-17",
           "rank": 37
         },
         {
@@ -17015,22 +17015,22 @@
           "memberId": "master-FTR-0528"
         },
         {
-          "name": "Benardo Sopaj",
-          "id": "benardo-sopaj",
-          "record": "2-1-0",
-          "promotion": "UFC",
-          "lastBout": "2026-05-16",
-          "rank": 34,
-          "memberId": "master-FTR-0563"
-        },
-        {
           "name": "Colby Thicknesse",
           "id": "colby-thicknesse",
           "record": "3-1-0",
           "promotion": "UFC",
           "lastBout": "2026-10-24",
-          "rank": 35,
+          "rank": 34,
           "memberId": "master-JUDGEFTR-9174e6f51ac85bfa60d0"
+        },
+        {
+          "name": "Benardo Sopaj",
+          "id": "benardo-sopaj",
+          "record": "2-1-0",
+          "promotion": "UFC",
+          "lastBout": "2026-05-16",
+          "rank": 35,
+          "memberId": "master-FTR-0563"
         },
         {
           "name": "Adrian Yanez",
@@ -23506,11 +23506,11 @@
       "holdReasons": {},
       "originalUnranked": 113
     },
-    "generation": 147,
-    "sourceSha256": "f493ec767948d9770619aab0d945078490528a59ebf0dbd30296e5020417011b",
-    "sourceModifiedAt": "2026-12-17T06:53:10.007Z",
-    "rosterBlob": "3f7ce4ed636c4aecca44bf0b7306314e467552ea",
-    "resultsBlob": "2fc681900c5ecc469cc4f15c869e6e79bd4b04a0",
+    "generation": 166,
+    "sourceSha256": "6e9b97cd20a145abae363c92929eaad8065c0232419f635c1aeceb22e0a68b96",
+    "sourceModifiedAt": "2026-12-29T06:40:05.697Z",
+    "rosterBlob": "f54df227f2b5c6cacb170e7626df80a2c65b2d60",
+    "resultsBlob": "e1edeb46bc366191ff18feca7764ca8493d5a11d",
     "titleholdersBlob": "c6ddd9532693b31c06a20eb92af38b8ab6c0c03e"
   }
 }
