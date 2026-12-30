@@ -8,11 +8,11 @@
     },
     "roster": {
       "url": "https://github.com/MatlockFT/Matlock/releases/download/ufc-roster-data/ufc-roster-state.json",
-      "checkedAt": "2026-12-29T18:53:18.407Z"
+      "checkedAt": "2026-12-30T00:18:45.417Z"
     },
     "bookings": {
       "url": "https://www.ufc.com/events",
-      "checkedAt": "2026-12-29T18:53:54.874Z",
+      "checkedAt": "2026-12-30T00:19:19.234Z",
       "curatedOverrides": 0
     },
     "history": {
@@ -73115,9 +73115,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Brady vs Bonfim",
         "date": "2027-01-23",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
+        "opponent": "Tyrell Fortune",
+        "opponentId": "tyrell-fortune"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -103668,9 +103670,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Fiziev vs Ribovics",
         "date": "2027-02-27",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-27-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-27-2027",
+        "opponent": "Rafael Fiziev",
+        "opponentId": "rafael-fiziev"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -270728,9 +270732,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Fiziev vs Ribovics",
         "date": "2027-02-27",
-        "source": "https://www.ufc.com/event/ufc-fight-night-february-27-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-february-27-2027",
+        "opponent": "Esteban Ribovics",
+        "opponentId": "esteban-ribovics"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
@@ -325489,9 +325495,11 @@
         "officialThrough": "2026-12-05"
       },
       "booking": {
-        "event": "UFC Fight Night",
+        "event": "Brady vs Bonfim",
         "date": "2027-01-23",
-        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027"
+        "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
+        "opponent": "Curtis Blaydes",
+        "opponentId": "curtis-blaydes"
       },
       "rosterEligibility": {
         "reason": "ufc-active-roster",
