@@ -20,7 +20,7 @@ preserve_line_breaks: true
 hide_picks_summary: true
 members_only: false
 created_at: 2026-12-11
-last_modified_at: "2026-12-30T01:41:19.345Z"
+last_modified_at: "2026-12-30T01:41:23.789Z"
 published_at: "2026-12-12T06:21:29.411Z"
 permalink: /2026/12/11/super-rizin-6-breakdown-predictions.html
 image:
