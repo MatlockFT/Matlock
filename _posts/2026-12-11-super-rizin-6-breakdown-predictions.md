@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "SUPER RIZIN.6: Shaidulloev vs. Akimoto"
-description: "My picks for all 18 fights at SUPER RIZIN.6, including Shaidulloev vs. Akimoto and Shinya Aoki's farewell against Taisei Sakuraba in Nagoya."
+description: "My picks and official results for all 18 fights at SUPER RIZIN.6, including Shaidulloev vs. Akimoto and Shinya Aoki's farewell against Taisei Sakuraba."
 date: "2026-12-12T06:21:29.411Z"
 category: Breakdown
 author: Matlock
@@ -15,12 +15,12 @@ show_toc: true
 published: true
 pinned: true
 listing_visibility: normal
-spoiler_warning: false
+spoiler_warning: true
+spoiler_message: "Open My Picks for all 18 results. I graded each pick by winner and excluded the no contest."
 preserve_line_breaks: true
-hide_picks_summary: true
 members_only: false
 created_at: 2026-12-11
-last_modified_at: "2026-12-30T01:41:23.789Z"
+last_modified_at: "2026-12-31T15:43:49.231Z"
 published_at: "2026-12-12T06:21:29.411Z"
 permalink: /2026/12/11/super-rizin-6-breakdown-predictions.html
 image:
@@ -61,7 +61,7 @@ Which do you suppose he'll do if he drops the champion?
 
 I'd make Shaidulloev get up and walk through that jab again. I'm afraid Akimoto will go in to finish him. Let Shaidulloev catch that leg and the next hard punch is liable to be his, with Akimoto flat on his back. That's how I see it ending in the second.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Razhabali%20Shaidulloev%22%2C%22method%22%3A%22TKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Razhabali%20Shaidulloev%22%2C%22method%22%3A%22TKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Razhabali%20Shaidulloev%20%C2%B7%20Submission%20(rear-naked%20choke)%20%C2%B7%20R3%2C%202%3A23%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Razhabali Shaidulloev</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
@@ -85,7 +85,7 @@ I can make a pretty good case for Sabatello boxing here. He's got three and a ha
 
 This is the toughest of the three title fights for me to pick. I figure Danny can hang on to a single about as long as anybody. But the closer he crowds Tilenov against the ropes, the less that reach is worth to him. I like Tilenov to slip around behind Danny when he stays bent over the leg and catch him with a knee when he straightens up. I'll take the challenger by a hair.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Yrysbek%20Tilenov%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Yrysbek%20Tilenov%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Danny%20Sabatello%20%C2%B7%20Unanimous%20decision%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Yrysbek Tilenov</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -107,7 +107,7 @@ There's a time to shoot on YA-MAN. Yutaka Saito found it in September, immediate
 
 Suzuki once suplexed Kyohei Hagiwara just before the bell and got him to tap to a choke in the next round. One good try at that ought to take some of the enthusiasm out of YA-MAN's rushes. The next time Suzuki dips his knees, I like him to come up throwing the right hand.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Chihiro%20Suzuki%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Chihiro%20Suzuki%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Chihiro%20Suzuki%20%C2%B7%20Unanimous%20decision%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Chihiro Suzuki</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
@@ -133,7 +133,7 @@ Taisei explained the difference between his grappling and Aoki's better than I c
 
 Eleven years and two days after that towel came in, Shinya gets to call it quits on his own say-so. I'll take him to get No. 50 on the way out.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Shinya%20Aoki%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%221%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Shinya%20Aoki%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%221%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Shinya%20Aoki%20%C2%B7%20Unanimous%20decision%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Shinya Aoki</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Submission</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>1</span></div></div></aside>
 </section>
 
@@ -153,7 +153,7 @@ Funny thing about that knee. [Sakai was waiting for it](https://jp.rizinff.com/_
 
 Sudario spent enough years in sumo to know what to do with a heavyweight standing on one foot. I'd like his chances if he could pin Edokpolo's hips against a corner and keep his own head tucked up under the chin. Let the big kid get both hands on the back of his neck, though, and all that work getting inside will have been done for Edokpolo's benefit. I think he gets Sudario with the knee in the second.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22King%20Edokpolo%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22King%20Edokpolo%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Tsuyoshi%20Sudario%20%C2%B7%20TKO%20(ground%20punches)%20%C2%B7%20R1%2C%204%3A14%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>King Edokpolo</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
@@ -173,7 +173,7 @@ Oshima went 15 minutes at this weight with [Seika Izawa](https://members.mmamatl
 
 But suppose Kuziutina lands chest to chest with her, the way she did with RENA. Oshima needs both hands to go to work on a knee. Kuziutina only needs the one to give her something else to think about. I like Kuziutina over the distance.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Natasha%20Kuziutina%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Natasha%20Kuziutina%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Natasha%20Kuziutina%20%C2%B7%20Unanimous%20decision%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Natasha Kuziutina</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -195,7 +195,7 @@ I'd let him throw Kleber, provided he can land clear of the legs. When [Jinnosuk
 
 I can see Yasui spending the first round on top and winning it. I can also see him coming out for the second with the idea that it's safe to punch from there. I'll take Koike by armbar.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Kleber%20Koike%20Erbst%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Kleber%20Koike%20Erbst%22%2C%22method%22%3A%22Submission%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Kleber%20Koike%20Erbst%20%C2%B7%20TKO%20(ground%20punches)%20%C2%B7%20R3%2C%204%3A38%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Kleber Koike Erbst</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Submission</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
@@ -217,7 +217,7 @@ Aoi got in on a single in the first round and did some business punching from th
 
 Mitsui hardly has to draw that hook back. That's the punch I'd worry about on the way in. But once Karamov gets his hands locked, Mitsui's going to need both of his to pry them apart. I figure the kid spends too much of the afternoon doing just that.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Vugar%20Karamov%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Vugar%20Karamov%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22No%20contest%20after%20three%20rounds.%20Karamov%20missed%20weight.%22%2C%22outcome%22%3A%22void%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Vugar Karamov</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -239,7 +239,7 @@ Suda had come out on top twice in a little over three minutes. At 3:15 the refer
 
 Torres had Shinryu's back in the third round and tried for a choke and an armbar himself. I hope he can curb that ambition here. He can hit the kid to the body, shorten up the next punch and get out before Iamazato gets underneath it. If he stuffs the first throw the way Suda did, I'd like to see him back out and make Enzo get up. I'll take Torres to box his way to a decision.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Jose%20Torres%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Jose%20Torres%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Enzo%20Massami%20Iamazato%20%C2%B7%20TKO%20(punches)%20%C2%B7%20R1%2C%200%3A42%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Jose Torres</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -259,7 +259,7 @@ I learned more about Jo from [Seiya Ameyama](https://jp.rizinff.com/_ct/17838633
 
 Hiroya can catch that kick and make Jo wrestle. What I can't see him doing is leading with the right hand for 15 minutes without running into that short left hook. I'd be surprised if Jo stopped him. Hiramoto by a close decision.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Jo%20Hiramoto%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Jo%20Hiramoto%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Hiroya%20%C2%B7%20Submission%20(rear-naked%20choke)%20%C2%B7%20R3%2C%201%3A14%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Jo Hiramoto</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -279,7 +279,7 @@ I expect Kawabata to get the first throw. What I'm curious about is how he gets 
 
 Kawabata will come in more upright than Miura did. If he reaches for a grip with both hands instead of punching his way in, I'd put the knee in his belly. I like Tomizawa in the second.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Daichi%20Tomizawa%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Daichi%20Tomizawa%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%222%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Don%27t%20Mind%20Kawabata%20%C2%B7%20Unanimous%20decision%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Daichi Tomizawa</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>2</span></div></div></aside>
 </section>
 
@@ -299,7 +299,7 @@ You could hardly blame Erson for wanting to get behind Muramoto. That's where he
 
 I'd sooner see Yamamoto put Muramoto on his back and tie up a wrist. If he keeps hauling him up around the waist every time Muramoto turns away, he's giving the champion another look at that leg. I figure Erson lets go a little sooner than he'd like to, and Muramoto puts that right hand to work often enough to win the decision.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Yutaro%20Muramoto%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Yutaro%20Muramoto%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Yutaro%20Muramoto%20%C2%B7%20TKO%20(punches)%20%C2%B7%20R2%2C%201%3A09%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Yutaro Muramoto</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -319,7 +319,7 @@ It's the second shot I want to see Shinotsuka stop. In the third round Lee got u
 
 Hiroya slipped Shinotsuka's straight left, put him down and pinned an arm under his leg. It took Shinotsuka's corner 2:11 to see enough. I think Hinotori traps him there early and punches him out.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Hinotori%22%2C%22method%22%3A%22TKO%22%2C%22round%22%3A%221%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Hinotori%22%2C%22method%22%3A%22TKO%22%2C%22round%22%3A%221%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Hinotori%20%C2%B7%20Unanimous%20decision%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Hinotori</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>1</span></div></div></aside>
 </section>
 
@@ -339,7 +339,7 @@ Ashizawa dropped Umeno with a left hook in the third, so I wouldn't be a bit sur
 
 But when the first minute's up here, Ihara's got four more to go before anybody brings him a stool. If he has to spend them getting Umeno's hands off the back of his neck, I'll take Umeno to win the decision.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Genji%20Umeno%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Genji%20Umeno%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Ryotaro%20Ihara%20%C2%B7%20Unanimous%20decision%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Genji Umeno</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -363,7 +363,7 @@ Kaneko's two years younger at 16 and all of six inches taller. That's a long arm
 
 I like Kaneko on the cards. The winner earns a spot in RIZIN, the right to a developmental contract and [up to ¥3 million toward training and competition](https://delightworks.co.jp/news/20260404-9603).
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Sora%20Kaneko%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Sora%20Kaneko%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Sora%20Kaneko%20%C2%B7%20Unanimous%20decision%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Sora Kaneko</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -383,7 +383,7 @@ Against Thiatou Bambilor, Kindaichi put out his right hand to measure the distan
 
 I've just picked a guy who hasn't won a pro MMA fight in five years to win a decision over a guy who's never been to one. Thank God it's only two rounds.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Kosuke%20Kindaichi%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Kosuke%20Kindaichi%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Masashi%20Inada%20%C2%B7%20TKO%20(ground%20punches)%20%C2%B7%20R1%2C%200%3A44%22%2C%22outcome%22%3A%22incorrect%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Kosuke Kindaichi</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -403,7 +403,7 @@ Arihito had better insist Yamaniha get up. Even sitting down the Brazilian's a n
 
 I like Yamaniha to keep him busy defending for most of ten minutes. Arihito could use that third round.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Alan%20Yamaniha%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Alan%20Yamaniha%22%2C%22method%22%3A%22Decision%22%2C%22round%22%3A%22%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Alan%20Yamaniha%20%C2%B7%20Submission%20(rear-naked%20choke)%20%C2%B7%20R2%2C%201%3A08%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Alan Yamaniha</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>Decision</span></div></div></aside>
 </section>
 
@@ -423,6 +423,6 @@ Kobayashi can eat up most of a round if he gets in deep enough to run Hamaguchi 
 
 One last prediction. If you tune in five minutes late Wednesday night, you'll see the finish of this one on the replay.
 
-<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Souru%20Hamaguchi%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%221%22%2C%22note%22%3A%22%22%7D">
+<section class="article-html-visual" data-writer-block="pick" data-writer-config="%7B%22version%22%3A6%2C%22fighter%22%3A%22Souru%20Hamaguchi%22%2C%22method%22%3A%22KO%2FTKO%22%2C%22round%22%3A%221%22%2C%22note%22%3A%22%22%2C%22officialResult%22%3A%22Souru%20Hamaguchi%20%C2%B7%20Unanimous%20decision%22%2C%22outcome%22%3A%22correct%22%7D">
 <aside class="codec-comparison codec-pick" data-article-pick-card aria-label="Matlock&#39;s Pick"><div class="codec-title">Matlock&#39;s Pick</div><div class="codec-pick-main"><strong class="codec-pick-fighter" data-article-pick-fighter>Souru Hamaguchi</strong><div class="codec-pick-detail" data-article-pick-detail><span data-article-pick-method>KO/TKO</span><span class="codec-pick-separator" aria-hidden="true">·</span><span data-article-pick-round>1</span></div></div></aside>
 </section>

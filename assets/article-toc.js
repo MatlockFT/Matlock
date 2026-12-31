@@ -347,7 +347,7 @@
 
                     const kicker = document.createElement('span');
                     kicker.className = 'article-picks-kicker';
-                    kicker.textContent = gradedEntries.length < entries.length ? 'Live Results' : 'Post-Fight Results';
+                    kicker.textContent = gradedEntries.length + voidCount < entries.length ? 'Live Results' : 'Post-Fight Results';
 
                     const score = document.createElement('span');
                     score.className = 'article-picks-score';
