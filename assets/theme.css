@@ -16,11 +16,9 @@
     --theme-text-soft: #d0d0d0;
     --theme-muted: #929292;
 
-    --theme-accent: #a3233c;
-    --theme-accent-soft: #b32b45;
-    --theme-accent-rgb: 163, 35, 60;
-    --theme-pine: #246047;
-    --theme-pine-wash: #edf3ed;
+    --theme-accent: #007452;
+    --theme-accent-soft: #087954;
+    --theme-accent-rgb: 0, 116, 82;
     --theme-success: #3ddd78;
 
     --theme-content-width: 1240px;
@@ -48,9 +46,11 @@
 }
 
 html[data-theme="dark"] {
-    --theme-accent: #f48d9d;
-    --theme-accent-soft: #f8b2bd;
-    --theme-accent-rgb: 244, 141, 157;
-    --theme-pine: #9bd6b5;
-    --theme-pine-wash: #202c25;
+    --theme-accent: #63efac;
+    --theme-accent-soft: #9af6cb;
+    --theme-accent-rgb: 99, 239, 172;
+}
+
+html[data-theme] body[data-editorial-shell] .site-header .site-navigation {
+    border-bottom-color: var(--theme-accent) !important;
 }

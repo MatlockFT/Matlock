@@ -36,7 +36,7 @@
     }
 
     function defaultTheme() {
-        return "dark";
+        return "light";
     }
 
     function dispatchDisplayChange() {
