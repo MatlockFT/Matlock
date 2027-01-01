@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T08:36:34.968Z",
+  "generated_at": "2027-01-01T12:59:55.000Z",
   "changes": [
+    {
+      "id": "2027-01-01T12:59:55.000Z|rizin-presents-rizin-6-2026-12-31|event_removed|1",
+      "at": "2027-01-01T12:59:55.000Z",
+      "type": "event_removed",
+      "event_id": "rizin-presents-rizin-6-2026-12-31",
+      "promotion": "RIZIN",
+      "event_title": "『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
+      "event_date": "2026-12-31",
+      "summary": "RIZIN 『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット removed from Upcoming Events.",
+      "details": {
+        "bout_count": 19,
+        "venue": "バンテリンドーム ナゴヤ",
+        "date": "2026-12-31"
+      }
+    },
     {
       "id": "2026-12-30T08:36:34.968Z|ufc-fight-night-2027-01-16-fight-card|broadcast_changed|1",
       "at": "2026-12-30T08:36:34.968Z",
@@ -4488,22 +4503,6 @@
         "to_order": 7,
         "from_section": "Main Card",
         "to_section": "Main Card"
-      }
-    },
-    {
-      "id": "2026-11-30T23:22:12.466Z|ufc-fight-night-2026-12-05-fight-card|bout_moved|5",
-      "at": "2026-11-30T23:22:12.466Z",
-      "type": "bout_moved",
-      "event_id": "ufc-fight-night-2026-12-05-fight-card",
-      "promotion": "UFC Fight Night",
-      "event_title": "Adesanya vs Magomedov",
-      "event_date": "2026-12-05",
-      "summary": "Uran Satybaldiev vs Ivan Gnizditskiy moved on Adesanya vs Magomedov.",
-      "details": {
-        "from_order": 9,
-        "to_order": 8,
-        "from_section": "Prelims",
-        "to_section": "Prelims"
       }
     }
   ]

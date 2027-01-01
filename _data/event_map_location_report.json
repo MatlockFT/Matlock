@@ -1,34 +1,26 @@
 {
   "schema_version": 1,
   "source_totals": {
-    "major": 9,
+    "major": 8,
     "regional": 91
   },
   "map_totals": {
     "mapped": 92,
-    "quarantined": 8
+    "quarantined": 7
   },
   "source_precision": {
     "venue": 0,
     "source-coordinates": 0,
     "city": 91,
     "structured": 1,
-    "unresolved": 8
+    "unresolved": 7
   },
   "mapped_precision": {
     "city": 91,
     "structured": 1
   },
-  "unresolved_count": 8,
+  "unresolved_count": 7,
   "unresolved": [
-    {
-      "id": "rizin-presents-rizin-6-2026-12-31",
-      "title": "『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
-      "date": "2026-12-31",
-      "promotion": "RIZIN",
-      "venue": "バンテリンドーム ナゴヤ",
-      "dataset": "major"
-    },
     {
       "id": "ufc-fight-night-2027-01-16-fight-card",
       "title": "Rodriguez vs Garcia",
@@ -89,17 +81,6 @@
   "suspicious_count": 0,
   "suspicious": [],
   "quarantined": [
-    {
-      "id": "rizin-presents-rizin-6-2026-12-31",
-      "title": "『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
-      "date": "2026-12-31",
-      "promotion": "RIZIN",
-      "venue": "バンテリンドーム ナゴヤ",
-      "location": "",
-      "country": "",
-      "kind": "major",
-      "reason": "unresolved-us-location"
-    },
     {
       "id": "ufc-fight-night-2027-01-16-fight-card",
       "title": "Rodriguez vs Garcia",

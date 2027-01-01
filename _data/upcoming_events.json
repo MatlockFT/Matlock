@@ -1,428 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T04:08:25.543Z",
+  "generated_at": "2027-01-01T12:58:50.391Z",
   "events": [
-    {
-      "id": "rizin-presents-rizin-6-2026-12-31",
-      "promotion_key": "rizin",
-      "promotion": "RIZIN",
-      "title": "『株式会社トップ presents 超RIZIN.6 師走の尾張名古屋下剋上祭り』大会概要／チケット",
-      "date": "2026-12-31",
-      "date_label": "Thursday · December 31, 2026",
-      "venue": "バンテリンドーム ナゴヤ",
-      "broadcast": "RIZIN 100 CLUB · RIZIN LIVE · ABEMA · Sky PerfecTV",
-      "official_url": "https://jp.rizinff.com/_ct/17870447",
-      "updated_label": "December 19, 2026",
-      "sections": [
-        {
-          "kind": "main",
-          "title": "Fight Card",
-          "time": "Time TBA",
-          "bouts": [
-            {
-              "order": 1,
-              "label": "Main Event",
-              "weight_class": "66.0 kg",
-              "fighters": [
-                {
-                  "name": "RIZINフェザー級タイトルマッチ／ラジャブアリ・シェイドゥラエフ",
-                  "initials": "R",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Kyoma Akimoto",
-                  "initials": "KA",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2024/11/26/bb96e1680f7327e2037610e6c49739ca9d373c15_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 2,
-              "label": "",
-              "weight_class": "71.0 kg",
-              "fighters": [
-                {
-                  "name": "RIZINライト級タイトルマッチ／ルイス・グスタボ",
-                  "initials": "R",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Mikuru Asakura",
-                  "initials": "MA",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2023/05/24/5bd5a5ff98d12967709d9a95387d60a2342e7235_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 3,
-              "label": "",
-              "weight_class": "71.0 kg",
-              "fighters": [
-                {
-                  "name": "Shinya Aoki",
-                  "initials": "SA",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2017/02/28/51550c31f4ed8dbc7e8483a50beaeb8ebe92e6eb.png",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                },
-                {
-                  "name": "Taisei Sakuraba",
-                  "initials": "TS",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2024/11/20/8a1df27a23a086198b13653ce9785715c078e59f_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 4,
-              "label": "",
-              "weight_class": "61.0 kg",
-              "fighters": [
-                {
-                  "name": "RIZINバンタム級タイトルマッチ／ダニー・サバテロ",
-                  "initials": "R",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Yrysbek Tilenov",
-                  "initials": "YT",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/05/22/0f051b289ff96d691828042b4304acf2b601f716_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 5,
-              "label": "",
-              "weight_class": "66.0 kg",
-              "fighters": [
-                {
-                  "name": "Chihiro Suzuki",
-                  "initials": "CS",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2022/11/25/ba61c6729a25fe51e373a18bd300a9ac0ebe7324_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                },
-                {
-                  "name": "YA-MAN",
-                  "initials": "Y",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2023/12/17/8b4e138e0ef8c56a2816da9c35e679ee3c1d59b8_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 6,
-              "label": "",
-              "weight_class": "49.0 kg",
-              "fighters": [
-                {
-                  "name": "RIZIN女子スーパーアトム級タイトルマッチ／大島沙緒里",
-                  "initials": "R",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Natasha Kuziutina",
-                  "initials": "NK",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/02/12/f9dd2dc7a4135ed124bd8c861114913eb048d480_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 7,
-              "label": "",
-              "weight_class": "120.0 kg",
-              "fighters": [
-                {
-                  "name": "RIZIN ヘビー級GP JAPANトーナメント決勝／スダリオ剛",
-                  "initials": "RヘJ",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "King Edokpolo",
-                  "initials": "KE",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2024/11/16/5fcbb7810e5e392bd0ffd3f8d166d6ef170a59c4_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 8,
-              "label": "",
-              "weight_class": "66.0 kg",
-              "fighters": [
-                {
-                  "name": "下剋上マッチ／ヴガール・ケラモフ",
-                  "initials": "下",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Shunki Mitsui",
-                  "initials": "SM",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/12/15/7e923ab0a078d5d6185fe3207de895fb8c745a03_xlarge.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 9,
-              "label": "",
-              "weight_class": "66.0 kg",
-              "fighters": [
-                {
-                  "name": "下剋上マッチ2／クレベル・コイケ",
-                  "initials": "下",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Hyuma Yasui",
-                  "initials": "HY",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2024/12/22/e333fb4619cc37f102781d4c42a895bbbe67e345_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 10,
-              "label": "",
-              "weight_class": "57.0 kg",
-              "fighters": [
-                {
-                  "name": "下剋上マッチ1／ホセ・トーレス",
-                  "initials": "下",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Enzo Massami Iamazato",
-                  "initials": "EMI",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2025/11/20/8d915892b245e2a84a9e1f21a22b90df0582952a_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 11,
-              "label": "",
-              "weight_class": "57.0 kg",
-              "fighters": [
-                {
-                  "name": "Hiroya",
-                  "initials": "H",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2023/08/25/21b58294c11796f09157f569cae0d381d0ecedca_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                },
-                {
-                  "name": "Joe Hiramoto",
-                  "initials": "JH",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2023/12/10/550b01bc5c7e3f052428a05eccd634d8c1ff2865_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 12,
-              "label": "",
-              "weight_class": "57.0 kg",
-              "fighters": [
-                {
-                  "name": "Hinotori",
-                  "initials": "H",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/02/27/0132527d3d1ff01f2e9a692baa9dad195214dd6f_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                },
-                {
-                  "name": "Tatsuki Shinotsuka",
-                  "initials": "TS",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2023/12/10/e1a476cc6b24e9acea0c90b6c4a14b790546bc98_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 13,
-              "label": "",
-              "weight_class": "57.0 kg",
-              "fighters": [
-                {
-                  "name": "Yutaro Muramoto",
-                  "initials": "YM",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2021/07/21/7c4b38be31447f370b7928aef722d13ead82c855_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                },
-                {
-                  "name": "Erson Yamamoto",
-                  "initials": "EY",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2023/05/24/91d229d471b6f05bdef33f2147961eb76966b451_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 14,
-              "label": "",
-              "weight_class": "59.0 kg",
-              "fighters": [
-                {
-                  "name": "Daichi Tomizawa",
-                  "initials": "DT",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2023/12/10/3121ad371cceecd3d370ba30867e86519a043e37_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                },
-                {
-                  "name": "Don't mind Kawabata",
-                  "initials": "DMK",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/07/20/9b1b654132d103aa669e54561f642cef7d7333f4_xlarge.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 15,
-              "label": "",
-              "weight_class": "61.0 kg",
-              "fighters": [
-                {
-                  "name": "Genji Umeno",
-                  "initials": "GU",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2022/03/02/f2b1ac95eb4a5e991249ebfde91b4e5f92219153_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                },
-                {
-                  "name": "Ryotaro Ihara",
-                  "initials": "RI",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/12/15/176064189403d19f9fa977ee8c23cb52b358f82a_xlarge.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 16,
-              "label": "",
-              "weight_class": "61.0 kg",
-              "fighters": [
-                {
-                  "name": "狼煙三番勝負 其の参／アラン“ヒロ”ヤマニハ",
-                  "initials": "狼其",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Arihito Yamamoto",
-                  "initials": "AY",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/11/21/77e94e0d49efe5ab212492ed32a7c272bbcdce2e_xlarge.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 17,
-              "label": "",
-              "weight_class": "57.0 kg",
-              "fighters": [
-                {
-                  "name": "狼煙三番勝負 其の弍／濱口奏琉",
-                  "initials": "狼其",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Daisuke Kobayashi",
-                  "initials": "DK",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2025/07/31/ea1818d1a4f1c0efc60a70286b3c7daf2f83c196_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 18,
-              "label": "",
-              "weight_class": "120.0 kg",
-              "fighters": [
-                {
-                  "name": "狼煙三番勝負 其の壱／稲田将",
-                  "initials": "狼其",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Kosuke Kindaichi",
-                  "initials": "KK",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2025/07/31/257678689662685e2420dcd407b762b4a70751b2_large.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            },
-            {
-              "order": 19,
-              "label": "",
-              "weight_class": "61.0 kg",
-              "fighters": [
-                {
-                  "name": "DELiGHTWORKS presents RIZIN甲子園 2026 決勝戦／松尾クリスチャンアキラ",
-                  "initials": "DPR",
-                  "image": "",
-                  "image_source": "",
-                  "image_framing": ""
-                },
-                {
-                  "name": "Sora Kaneko",
-                  "initials": "SK",
-                  "image": "https://d1uzk9o9cg136f.cloudfront.net/f/portal/16777301/rc/2026/11/02/0809d0466533508f98515f07b31b5603e4f570ad_xlarge.jpg",
-                  "image_source": "rizin",
-                  "image_framing": "safe"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "source_card_url": "https://jp.rizinff.com/_ct/17874052"
-    },
     {
       "id": "ufc-fight-night-2027-01-16-fight-card",
       "promotion_key": "ufc",
@@ -435,7 +14,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-      "updated_label": "December 31, 2026",
+      "updated_label": "January 1, 2027",
       "sections": [
         {
           "kind": "main",
@@ -766,7 +345,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
-      "updated_label": "December 31, 2026",
+      "updated_label": "January 1, 2027",
       "sections": [
         {
           "kind": "main",
@@ -1090,7 +669,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-336",
-      "updated_label": "December 31, 2026",
+      "updated_label": "January 1, 2027",
       "sections": [
         {
           "kind": "main",
@@ -1133,7 +712,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-01/5/PRATES_CARLOS_L_08-17.png?itok=_Hqd6Xfd",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "-196"
+                  "moneyline": "-184"
                 },
                 {
                   "name": "Michael Morales",
@@ -1141,7 +720,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-01/5/MORALES_MICHAEL_L_08-24.png?itok=CCXil9g6",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "+152"
+                  "moneyline": "+142"
                 }
               ],
               "odds_source": "BestFightOdds",
@@ -1324,7 +903,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
-      "updated_label": "December 31, 2026",
+      "updated_label": "January 1, 2027",
       "sections": [
         {
           "kind": "main",
@@ -1342,7 +921,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-01/SALKILLD_QUILLAN_L_01-31.png?itok=FT1z9B_U",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "-280"
+                  "moneyline": "-350"
                 },
                 {
                   "name": "Benoît Saint Denis",
@@ -1350,7 +929,7 @@
                   "image": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-07/SAINT_DENIS_BENOIT_L_07-11.png?itok=vdOsXo4G",
                   "image_source": "ufc",
                   "image_framing": "safe",
-                  "moneyline": "+210"
+                  "moneyline": "+255"
                 }
               ],
               "odds_source": "BestFightOdds",
@@ -1535,7 +1114,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
-      "updated_label": "December 31, 2026",
+      "updated_label": "January 1, 2027",
       "sections": [
         {
           "kind": "main",
@@ -1742,7 +1321,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-337",
-      "updated_label": "December 31, 2026",
+      "updated_label": "January 1, 2027",
       "sections": [
         {
           "kind": "main",
@@ -2022,7 +1601,7 @@
       "venue": "Venue TBA",
       "broadcast": "Paramount+ · UFC Fight Pass",
       "official_url": "https://www.ufc.com/event/ufc-fight-night-february-27-2027",
-      "updated_label": "December 31, 2026",
+      "updated_label": "January 1, 2027",
       "sections": [
         {
           "kind": "main",
@@ -2066,7 +1645,7 @@
       "venue": "Benchmark International Arena, Tampa, FL",
       "broadcast": "ESPN",
       "official_url": "https://pflmma.com/event/pfl-tampa",
-      "updated_label": "December 31, 2026",
+      "updated_label": "January 1, 2027",
       "sections": [
         {
           "kind": "main",
