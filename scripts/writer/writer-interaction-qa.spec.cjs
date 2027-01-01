@@ -181,6 +181,8 @@ for(const visual of [false,true]){
      else await expect(preview).toBeVisible();
     }
     const frame=page.locator('[data-preview-frame]');
+    await expect(frame).toHaveAttribute('data-preview-theme','dark');
+    await expect(page.locator('[data-preview-theme-toggle]')).toHaveCount(0);
     // Both preview-size controls are exposed at desktop and phone widths.
     // Exercise the actual buttons and ensure the selected state agrees
     // with the preview frame without changing the article.
@@ -198,11 +200,6 @@ for(const visual of [false,true]){
     await expect(frame).not.toHaveAttribute('aria-pressed',/true|false/);
     await expect(page.locator('button[data-preview-size="desktop"]')).toHaveAttribute('aria-pressed','true');
     expect(await page.evaluate(()=>localStorage.getItem('mma-writer-preview-size'))).toBe('desktop');
-    const theme=await frame.getAttribute('data-preview-theme');
-    await page.locator('[data-preview-theme-toggle]').click();
-    await expect(frame).not.toHaveAttribute('data-preview-theme',theme);
-    await page.locator('[data-preview-theme-toggle]').click();
-    await expect(frame).toHaveAttribute('data-preview-theme',theme);
     if(visual){
      const editor=page.locator('[data-writer-crepe-root]'),theme=await editor.getAttribute('data-crepe-theme');
      await page.locator('[data-writer-crepe-theme-toggle]').click();

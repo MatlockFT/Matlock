@@ -231,15 +231,10 @@ test('Writer production workflow survives long-form editing, rich blocks, restor
   await expect(more.locator('[data-writer-mode-more-panel]')).toBeVisible();
   await more.locator('summary').click();
 
+  await expect(page.locator('[data-preview-theme-toggle]')).toHaveCount(0);
   const previewFrame = page.locator('[data-preview-frame]');
   await expect(previewFrame).toHaveAttribute('data-preview-theme', 'dark');
-  await page.click('[data-preview-theme-toggle]');
-  await expect(previewFrame).toHaveAttribute('data-preview-theme', 'light');
-  await page.click('[data-preview-theme-toggle]');
-  await expect(previewFrame).toHaveAttribute('data-preview-theme', 'dark');
   expect(await previewFrame.evaluate(el => getComputedStyle(el).getPropertyValue('--v3-paper').trim())).toBe('#0b0b0b');
-  await page.click('[data-preview-theme-toggle]');
-  await expect(previewFrame).toHaveAttribute('data-preview-theme', 'light');
 
   const date = await page.locator('[data-field="date"]').inputValue();
   const filename = `${date}-writer-production-smoke.md`;

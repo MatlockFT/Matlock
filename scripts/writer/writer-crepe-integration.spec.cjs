@@ -386,7 +386,7 @@ test('visual editor theme defaults dark and toggles independently of article pre
  const root=page.locator('[data-writer-crepe-root]');
  const theme=page.locator('[data-writer-crepe-theme-toggle]');
  const preview=page.locator('[data-preview-frame]');
- const initialPreview=await preview.getAttribute('data-preview-theme');
+ await expect(preview).toHaveAttribute('data-preview-theme','dark');
  const configs=await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig));
  await expect(root).toHaveAttribute('data-crepe-theme','dark');
  await expect(theme).toHaveText('Editor: Dark');
@@ -396,10 +396,7 @@ test('visual editor theme defaults dark and toggles independently of article pre
  await expect(root).toHaveAttribute('data-crepe-theme','light');
  await expect(theme).toHaveText('Editor: Light');
  await expect(root).toHaveCSS('background-color','rgb(255, 255, 255)');
- await expect(preview).toHaveAttribute('data-preview-theme',initialPreview);
- await page.locator('[data-preview-theme-toggle]').click();
- await expect(root).toHaveAttribute('data-crepe-theme','light');
- expect(await preview.getAttribute('data-preview-theme')).not.toBe(initialPreview);
+ await expect(preview).toHaveAttribute('data-preview-theme','dark');
  expect(await page.locator('#writer-body').inputValue()).toBe(before);
  expect(await root.locator('section[data-writer-block]').evaluateAll(nodes=>nodes.map(n=>n.dataset.writerConfig))).toEqual(configs);
  await page.locator('[data-writer-crepe-toggle]').click();

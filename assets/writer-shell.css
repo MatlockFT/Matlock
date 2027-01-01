@@ -931,13 +931,6 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
 /* Current-site article preview. The Writer remains black; the preview itself
    uses the same editorial variables and post CSS as the published site. */
 .writer-shell .writer-preview-frame{
-  --v3-paper:#fbfaf7;
-  --v3-paper-deep:#f1efe9;
-  --v3-ink:#111111;
-  --v3-muted:#6e6b66;
-  --v3-rule:#b8b5af;
-  --v3-rule-dark:#242424;
-  --v3-red:#a7191f;
   --v3-serif:Georgia,"Times New Roman",Times,serif;
   --v3-sans:Arial,Helvetica,sans-serif;
   --v3-mono:"Courier New",Courier,monospace;
@@ -1069,7 +1062,7 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
   --v3-muted:#aaa69e;
   --v3-rule:#3b3935;
   --v3-rule-dark:#cfcbc2;
-  --v3-red:#e05258;
+  --v3-red:#63efac;
   background:var(--v3-paper);
   color:var(--v3-ink);
 }
@@ -1825,15 +1818,6 @@ body.writer-wordtools-fullscreen .writer-app.writer-wordtools-fullscreen-app{
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-
-/* Keep article colors independent from the dark Writer chrome. */
-.writer-shell .writer-preview-frame[data-preview-theme="light"] .post-page-v3{
-  --v3-ink:#171717;
-  --v3-muted:#555;
-  --v3-red:#9b3b08;
-}
-.writer-shell .writer-preview-frame[data-preview-theme="light"] .post-body :is(h2,h3,h4,h5,h6){color:#171717}
-.writer-shell .writer-preview-frame[data-preview-theme="light"] .post-body a{color:#9b3b08}
 
 /* Phone navigation gets its own rows instead of competing with the title. */
 @media(max-width:700px){

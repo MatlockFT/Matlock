@@ -706,11 +706,6 @@ Object.values(fields).forEach(el => {
     app.querySelectorAll('button[data-preview-size]').forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));
   }));
 
-  setPreviewTheme(readPreviewTheme());
-  previewThemeToggle?.addEventListener('click', () => {
-    setPreviewTheme(previewFrame.dataset.previewTheme === 'dark' ? 'light' : 'dark', { persist: true });
-  });
-
   app.querySelectorAll('[data-library-filter]').forEach(button => button.addEventListener('click', () => {
     libraryFilter = button.dataset.libraryFilter;
     app.querySelectorAll('[data-library-filter]').forEach(btn => btn.setAttribute('aria-pressed', String(btn === button)));

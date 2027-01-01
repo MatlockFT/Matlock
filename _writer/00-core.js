@@ -12,7 +12,6 @@
   const editorView = app.querySelector('[data-editor-view]');
   const workspace = app.querySelector('[data-workspace]');
   const previewFrame = app.querySelector('[data-preview-frame]');
-  const previewThemeToggle = app.querySelector('[data-preview-theme-toggle]');
   const previewContent = app.querySelector('[data-preview-content]');
   const saveDraftButton = app.querySelector('[data-save-draft]');
   const publishButton = app.querySelector('[data-publish]');
@@ -153,31 +152,6 @@
     const text = el.querySelector('span') || el;
     text.textContent = message;
     el.dataset.state = state;
-  }
-
-  function readPreviewTheme() {
-    try {
-      return localStorage.getItem('matlock-v3-theme') === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  }
-
-  function setPreviewTheme(theme, { persist = false } = {}) {
-    const next = theme === 'dark' ? 'dark' : 'light';
-    previewFrame.dataset.previewTheme = next;
-
-    if (previewThemeToggle) {
-      const dark = next === 'dark';
-      previewThemeToggle.textContent = dark ? 'Preview: Dark' : 'Preview: Light';
-      previewThemeToggle.setAttribute('aria-pressed', String(dark));
-      previewThemeToggle.setAttribute('aria-label', dark ? 'Use light preview' : 'Use dark preview');
-      previewThemeToggle.title = dark ? 'Switch preview to light mode' : 'Switch preview to dark mode';
-    }
-
-    if (persist) {
-      try { localStorage.setItem('matlock-v3-theme', next); } catch {}
-    }
   }
 
   function escapeHtml(value) {
