@@ -683,16 +683,8 @@ test.describe('Mobile site shell', () => {
       const banner = page.locator('.site-header > .logo-banner').first();
 
       await expect(brand).toBeVisible();
+      await expect(brand.locator('img')).toHaveCount(0);
       await expect(brand.locator('.mobile-brand-wordmark')).toHaveText('MATLOCK');
-      const harvestIcon = brand.locator('.mobile-brand-harvest-icon');
-      await expect(harvestIcon).toBeVisible();
-      await expect(harvestIcon).toHaveAttribute('src', /\/assets\/icons\/candy-cane-seasonal\.svg(?:\?v=\d+)?$/);
-      const mobileOrnament = await page.evaluate(() => {
-        const letters = document.querySelector('.mobile-brand-wordmark')?.getBoundingClientRect();
-        const icon = document.querySelector('.mobile-brand-harvest-icon')?.getBoundingClientRect();
-        return { iconLeft: icon?.left ?? -1, wordmarkRight: letters?.right ?? 9999 };
-      });
-      expect(mobileOrnament.iconLeft).toBeGreaterThanOrEqual(mobileOrnament.wordmarkRight - 9);
       await expect(toggle).toBeVisible();
       await expect(banner).toBeHidden();
 
@@ -742,9 +734,8 @@ test.describe('V3 site rollout', () => {
       await page.goto(targetUrl(route), { waitUntil: 'domcontentloaded', timeout: 45000 });
       await expect(page.locator(ready).first()).toBeVisible({ timeout: 30000 });
       await expect(page.locator('.v3-wordmark')).toBeVisible();
-      await expect(page.locator('.site-theme-toggle')).toBeVisible();
+      await expect(page.locator('.site-theme-toggle, [data-theme-toggle]')).toHaveCount(0);
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-      await expect(page.locator('.site-theme-toggle')).toHaveAttribute('aria-pressed', 'true');
       const robots = await page.locator('meta[name="robots"]').getAttribute('content');
       expect(robots || '').not.toContain('noindex');
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -775,7 +766,7 @@ test.describe('V3 site rollout', () => {
     await page.goto(targetUrl(href), { waitUntil: 'domcontentloaded', timeout: 45000 });
     await expect(page.locator('.post-page-v3[data-editorial-v3]')).toBeVisible({ timeout: 30000 });
     await expect(page.locator('.v3-wordmark')).toBeVisible();
-    await expect(page.locator('.site-theme-toggle')).toBeVisible();
+    await expect(page.locator('.site-theme-toggle, [data-theme-toggle]')).toHaveCount(0);
     await expect(page.locator('.post-reading-layout')).toBeVisible();
     await expect(page.locator('.post-rail')).toBeVisible();
     await expect(page.locator('.post-rail-article')).toHaveCount(3);
@@ -792,11 +783,8 @@ test.describe('V3 site rollout', () => {
     expect(articleGeometry.bodyWidth).toBeLessThanOrEqual(765);
     expect(articleGeometry.railLeft - articleGeometry.bodyRight).toBeGreaterThanOrEqual(24);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.locator('.site-theme-toggle').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.locator('html')).not.toHaveClass(/v3-theme-transitioning/, { timeout: 1200 });
     const articleHeadingColor = await page.locator('.post-header h1').evaluate(node => getComputedStyle(node).color);
-    expect(articleHeadingColor).toBe('rgb(17, 17, 17)');
+    expect(articleHeadingColor).toBe('rgb(241, 238, 231)');
     await page.waitForFunction(() => {
       const list = document.querySelector('[data-post-news-list]');
       return list?.getAttribute('aria-busy') === 'false';
@@ -805,19 +793,17 @@ test.describe('V3 site rollout', () => {
   });
 });
 
-test.describe('Theme preference persistence', () => {
+test.describe('Dark-only public site', () => {
   test.use({ viewport: { width: 1365, height: 900 }, isMobile: false, hasTouch: false, colorScheme: 'light' });
 
-  test('defaults dark even on light systems and remembers explicit choices across pages', async ({ page }) => {
-    await page.goto(targetUrl('/'), { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('.site-theme-toggle')).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('.site-theme-toggle').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await page.goto(targetUrl('/breakdowns/'), { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.locator('.site-theme-toggle')).toHaveAttribute('aria-pressed', 'false');
-    await page.locator('.site-theme-toggle').click();
+  test('ignores legacy light preferences across pages and reloads', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('matlock-v3-theme', 'light'));
+    for (const path of ['/', '/breakdowns/']) {
+      await page.goto(targetUrl(path), { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+      await expect(page.locator('.site-theme-control, [data-theme-toggle]')).toHaveCount(0);
+    }
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
@@ -836,12 +822,8 @@ test.describe('Homepage editorial shell', () => {
     await expect(page.locator('.site-logo')).toHaveCount(0);
     await expect(page.locator('.v3-trending')).toBeVisible();
     await expect(page.locator('.site-live-strip-inner')).toBeVisible({ timeout: 10000 });
-    await expect(page.locator('.site-theme-toggle')).toBeVisible();
+    await expect(page.locator('.site-theme-toggle, [data-theme-toggle]')).toHaveCount(0);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('.site-theme-toggle')).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('.site-theme-toggle').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.locator('html')).not.toHaveClass(/v3-theme-transitioning/, { timeout: 1200 });
     await expect(page.locator('[data-readability-toggle]')).toHaveCount(0);
     await expect(page.locator('[data-motion-toggle]')).toHaveCount(0);
     await page.evaluate(() => document.fonts?.ready).catch(() => {});
@@ -895,49 +877,16 @@ test.describe('Homepage editorial shell', () => {
 
     expect(geometry.navWidth).toBeGreaterThanOrEqual(geometry.viewport - 4);
     expect(geometry.tickerWidth).toBeGreaterThanOrEqual(geometry.viewport - 4);
-    expect(geometry.eventColor).toBe('rgb(17, 17, 17)');
-    expect(geometry.countdownColor).toBe(geometry.countdownLive ? 'rgb(163, 35, 60)' : 'rgb(17, 17, 17)');
+    expect(geometry.eventColor).toBe('rgb(241, 238, 231)');
+    expect(geometry.countdownColor).toBe(geometry.countdownLive ? 'rgb(99, 239, 172)' : 'rgb(241, 238, 231)');
     expect(geometry.trendingScrollHeight).toBeLessThanOrEqual(geometry.trendingHeight + 2);
     expect(geometry.leadTitleAlign).toBe('left');
     expect(geometry.leadDeckAlign).toBe('left');
     expect(geometry.wordmarkFont).toContain('Edition Matlock');
-    const seasonalAccent = await page.evaluate(() => {
-      const heading = document.querySelector('.v3-section-head h2');
-      const trendingLabel = document.querySelector('.v3-trending > strong');
-      const harvest = document.querySelector('.desktop-brand-harvest');
-      const harvestImage = document.querySelector('.desktop-brand-harvest-icon');
-      const harvestStyle = harvest ? getComputedStyle(harvest) : null;
-      return {
-        headingColor: heading ? getComputedStyle(heading).color : null,
-        trendingColor: trendingLabel ? getComputedStyle(trendingLabel).color : null,
-        harvestSource: harvestImage?.getAttribute('src') || null,
-        harvestBottom: harvestStyle?.bottom || null,
-        harvestWidth: harvestStyle ? parseFloat(harvestStyle.width) : 0
-      };
-    });
-    expect(seasonalAccent.headingColor).toBe('rgb(17, 17, 17)');
-    expect(seasonalAccent.trendingColor).toBe('rgb(163, 35, 60)');
-    expect(seasonalAccent.harvestSource).toContain('/assets/icons/candy-cane-seasonal.svg');
-    expect(seasonalAccent.harvestBottom).not.toBe('auto');
-    expect(seasonalAccent.harvestWidth).toBeGreaterThanOrEqual(48);
 
-    // The seasonal illustration sits to the RIGHT of MATLOCK, not dangling below.
-    const masthead = await page.evaluate(() => {
-      const wordmark = document.querySelector('.logo-banner .v3-wordmark')?.getBoundingClientRect();
-      const ornament = document.querySelector('.logo-banner .desktop-brand-harvest-icon')?.getBoundingClientRect();
-      return {
-        left: ornament?.left ?? -1,
-        top: ornament?.top ?? -1,
-        rightOfWordmark: wordmark?.right ?? 9999,
-        wordmarkBottom: wordmark?.bottom ?? -1
-      };
-    });
-    expect(masthead.left, 'ornament should overlap the end of MATLOCK slightly')
-      .toBeGreaterThanOrEqual(masthead.rightOfWordmark - 32); // tolerate 2px font/layout rounding while still enforcing slight overlap
-    expect(masthead.left, 'ornament should not float detached from MATLOCK')
-      .toBeLessThan(masthead.rightOfWordmark - 3);
-    expect(masthead.top, 'ornament must NOT hang below the wordmark')
-      .toBeLessThan(masthead.wordmarkBottom);
+    await expect(page.locator('.logo-banner img')).toHaveCount(0);
+    await expect(page.locator('.v3-section-head h2').first()).toHaveCSS('color', 'rgb(241, 238, 231)');
+    await expect(page.locator('.v3-trending > strong')).toHaveCSS('color', 'rgb(99, 239, 172)');
 
     // The public navigation is intentionally limited to the six current destinations.
     await expect(page.locator('.navigation-list a > span:first-child')).toHaveText([
@@ -974,20 +923,6 @@ test.describe('Homepage editorial shell', () => {
     await expect(page.locator('body')).not.toContainText('Independent MMA coverage');
     await expect(page.locator('body')).not.toContainText('Austin, Texas');
     await expect(page.locator('body')).not.toContainText('NO HYPE. JUST FIGHTS.');
-
-    const toggleSize = await page.locator('.site-theme-toggle').evaluate(node => {
-      const rect = node.getBoundingClientRect();
-      const label = node.querySelector('.site-theme-toggle-label');
-      return {
-        width: Math.round(rect.width),
-        height: Math.round(rect.height),
-        labelDisplay: label ? getComputedStyle(label).display : null
-      };
-    });
-    expect(toggleSize.width).toBeLessThanOrEqual(42);
-    expect(toggleSize.height).toBeLessThanOrEqual(24);
-    expect(toggleSize.labelDisplay).toBe('none');
-
 
     const historyImage = page.locator('.v3-history-feature-image img');
     if (await historyImage.count()) {
@@ -1029,19 +964,10 @@ test.describe('Homepage editorial shell', () => {
     );
     expect(shellPosition).toBe('fixed');
 
-    const initialTheme = await page.locator('html').getAttribute('data-theme');
-    expect(initialTheme).toBe('light');
-    await page.locator('.site-theme-toggle').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('.site-theme-toggle')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('html')).toHaveClass(/v3-theme-transitioning/);
-    await expect(page.locator('html')).not.toHaveClass(/v3-theme-transitioning/, { timeout: 1200 });
     const darkTrendingColor = await page.locator('[data-v3-trending] a').first().evaluate(node =>
       getComputedStyle(node).color
     );
     expect(darkTrendingColor).toBe('rgb(231, 228, 222)');
-    await page.locator('.site-theme-toggle').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
     const tickerBottom = await page.locator('.site-live-strip').evaluate(node =>
       Math.round(node.getBoundingClientRect().bottom)
@@ -1059,13 +985,6 @@ test.describe('Homepage editorial shell', () => {
       Math.round(node.getBoundingClientRect().top)
     );
     expect(drawerTop - tickerBottom).toBeGreaterThanOrEqual(10);
-
-    await page.locator('.site-theme-toggle').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('html')).not.toHaveClass(/v3-theme-transitioning/, { timeout: 1200 });
-
-    await page.locator('.site-event-primary').click();
-    await expect(page.locator('.site-event-drawer')).toBeVisible();
 
     const eventRow = page.locator('.site-event-drawer .site-event-row').first();
     await eventRow.hover();

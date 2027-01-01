@@ -3,13 +3,6 @@
    not by Boston Globe branding or proprietary assets. */
 
 body:has([data-globe-home]) {
-    --v3-paper: #fbfaf7;
-    --v3-paper-deep: #f1efe9;
-    --v3-ink: #111111;
-    --v3-muted: #6e6b66;
-    --v3-rule: #b8b5af;
-    --v3-rule-dark: #242424;
-    --v3-red: #a7191f;
     --v3-serif: Georgia, "Times New Roman", Times, serif;
     --v3-sans: Arial, Helvetica, sans-serif;
     --v3-mono: "Courier New", Courier, monospace;
@@ -1144,7 +1137,7 @@ body:has([data-globe-home]) .site-event-drawer {
    V3 ALIGNMENT / RHYTHM CLEANUP
    ========================================================= */
 
-/* Force light-skin ticker contrast after the later site-tail.css rules. */
+/* Set ticker contrast after the later site-tail.css rules. */
 html body:has([data-globe-home]) .site-event-primary,
 html body:has([data-globe-home]) .site-event-primary-name,
 html body:has([data-globe-home]) .site-event-primary-countdown,
@@ -2012,7 +2005,6 @@ body:has([data-globe-home]) .site-live-strip {
     text-transform: uppercase;
 }
 
-/* V3 dark mode. Light remains the page default. */
 html[data-theme="dark"] body:has([data-globe-home]) {
     --v3-paper: #0b0b0b;
     --v3-paper-deep: #131313;
@@ -2020,7 +2012,7 @@ html[data-theme="dark"] body:has([data-globe-home]) {
     --v3-muted: #aaa69e;
     --v3-rule: #3b3935;
     --v3-rule-dark: #cfcbc2;
-    --v3-red: #e05258;
+    --v3-red: var(--theme-accent);
     background: var(--v3-paper);
     color: var(--v3-ink);
 }
@@ -2076,23 +2068,6 @@ html[data-theme="dark"] .v3-verdict-card + .v3-verdict-card,
 html[data-theme="dark"] .v3-footer-top,
 html[data-theme="dark"] .v3-footer-bottom {
     border-color: #3b3935;
-}
-
-body:has([data-globe-home]) .site-theme-control {
-    border-left-color: #c5c1ba;
-}
-
-body:has([data-globe-home]) .site-theme-toggle {
-    color: var(--v3-ink);
-}
-
-body:has([data-globe-home]) .site-theme-toggle-track {
-    border-color: #9f9b94;
-    background: transparent;
-}
-
-body:has([data-globe-home]) .site-theme-toggle-knob {
-    background: var(--v3-red);
 }
 
 @media (max-width: 900px) {

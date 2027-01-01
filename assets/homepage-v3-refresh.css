@@ -6,21 +6,6 @@
     font-display: swap;
 }
 
-/* Homepage V3 refinement: keep this layer narrow and reversible. */
-html[data-theme="light"] body:has([data-globe-home]) {
-    --v3-paper: #ffffff;
-    --v3-paper-deep: #f3f3f3;
-}
-
-html[data-theme="light"] body:has([data-globe-home]) .site-live-strip {
-    background: #ffffff !important;
-}
-
-html[data-theme="light"] body:has([data-globe-home]) .site-event-row:hover,
-html[data-theme="light"] body:has([data-globe-home]) .site-event-row:focus-visible {
-    background: #f3f3f3;
-}
-
 /* Edition remains masthead-only. */
 .v3-wordmark {
     font-size: clamp(4.55rem, 8.6vw, 8.4rem);
@@ -283,75 +268,8 @@ body:has([data-globe-home]) .logo-banner {
     line-height: .74;
 }
 
-/* Clean switch only — no gray DARK button. */
 body:has([data-globe-home]) .navigation-panel {
     grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr) !important;
-}
-
-body:has([data-globe-home]) .site-theme-control {
-    grid-column: 3 !important;
-    justify-self: end !important;
-    display: flex !important;
-    align-items: center;
-    margin: 0;
-    padding: 0 .7rem 0 .5rem !important;
-    border: 0 !important;
-}
-
-body:has([data-globe-home]) .site-theme-toggle {
-    position: relative;
-    display: inline-flex;
-    width: 38px;
-    min-width: 38px;
-    height: 22px;
-    min-height: 22px;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    padding: 0;
-    border: 0 !important;
-    border-radius: 999px;
-    background: transparent !important;
-    color: transparent;
-    box-shadow: none !important;
-    cursor: pointer;
-}
-
-body:has([data-globe-home]) .site-theme-toggle-label {
-    display: none !important;
-}
-
-body:has([data-globe-home]) .site-theme-toggle-track {
-    position: relative;
-    display: block;
-    width: 36px;
-    height: 20px;
-    border: 1px solid #9b9b9b;
-    border-radius: 999px;
-    background: #ededed;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,.08);
-    transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-body:has([data-globe-home]) .site-theme-toggle-knob {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #171717;
-    transition: transform 150ms ease, background-color 150ms ease;
-}
-
-html[data-theme="dark"] body:has([data-globe-home]) .site-theme-toggle-track {
-    border-color: #696969;
-    background: #2b2b2b;
-}
-
-html[data-theme="dark"] body:has([data-globe-home]) .site-theme-toggle-knob {
-    background: #ffffff;
-    transform: translateX(16px);
 }
 
 /* Make the live strip readable enough to function as persistent chrome. */
@@ -672,20 +590,6 @@ body:has([data-globe-home]) .site-news-item-source {
         left: 0;
     }
 
-    body:has([data-globe-home]) .site-theme-control {
-        position: static;
-        align-self: flex-end;
-        flex: 0 0 auto;
-        padding: 0 !important;
-    }
-
-    body:has([data-globe-home]) .site-theme-toggle {
-        width: 44px;
-        min-width: 44px;
-        height: 44px;
-        min-height: 44px;
-    }
-
     body:has([data-globe-home]) .navigation-panel {
         background: var(--v3-paper) !important;
         color: var(--v3-ink) !important;
@@ -816,69 +720,6 @@ html[data-theme="dark"] body:has([data-globe-home]) .v3-trending-separator {
 
 html[data-theme="dark"] body:has([data-globe-home]) .v3-trending {
     border-color: #45423e;
-}
-
-/* Theme changes should read as a soft fade, not a hard flash. */
-html.v3-theme-transitioning body:has([data-globe-home]),
-html.v3-theme-transitioning body:has([data-globe-home]) .site-main,
-html.v3-theme-transitioning body:has([data-globe-home]) .site-header,
-html.v3-theme-transitioning body:has([data-globe-home]) .logo-banner,
-html.v3-theme-transitioning body:has([data-globe-home]) .v3-sticky-shell,
-html.v3-theme-transitioning body:has([data-globe-home]) .site-navigation,
-html.v3-theme-transitioning body:has([data-globe-home]) .site-live-strip,
-html.v3-theme-transitioning body:has([data-globe-home]) .site-event-stack,
-html.v3-theme-transitioning body:has([data-globe-home]) .site-event-primary,
-html.v3-theme-transitioning body:has([data-globe-home]) .site-event-drawer,
-html.v3-theme-transitioning body:has([data-globe-home]) .v3-home,
-html.v3-theme-transitioning body:has([data-globe-home]) .v3-footer,
-html.v3-theme-transitioning body:has([data-globe-home]) .v3-trending,
-html.v3-theme-transitioning body:has([data-globe-home]) .v3-pick-row,
-html.v3-theme-transitioning body:has([data-globe-home]) .v3-verdict-stats {
-    transition:
-        background-color 360ms ease,
-        color 360ms ease,
-        border-color 360ms ease,
-        box-shadow 360ms ease;
-}
-
-html.v3-theme-transitioning body:has([data-globe-home]) :is(
-    a,
-    p,
-    strong,
-    time,
-    h1,
-    h2,
-    h3,
-    .v3-trending-links a,
-    .v3-trending-separator,
-    .site-event-primary-name,
-    .site-event-primary-countdown,
-    .site-news-item,
-    .site-news-item > span,
-    .site-news-item-source
-) {
-    transition: color 360ms ease;
-}
-
-/* Keep the switch motion crisp while the rest of the palette eases. */
-html.v3-theme-transitioning body:has([data-globe-home]) .site-theme-toggle-track {
-    transition: background-color 260ms ease, border-color 260ms ease;
-}
-
-html.v3-theme-transitioning body:has([data-globe-home]) .site-theme-toggle-knob {
-    transition: transform 260ms ease, background-color 260ms ease;
-}
-
-/* =========================================================
-   SEASONAL ACCENT COLOR
-   The theme controls small editorial accents; display type stays ink.
-   ========================================================= */
-body:has([data-globe-home]) {
-    --v3-red: var(--theme-accent);
-}
-
-html[data-theme="dark"] body:has([data-globe-home]) {
-    --v3-red: var(--theme-accent);
 }
 
 /* Homepage latest-news numbering removal */

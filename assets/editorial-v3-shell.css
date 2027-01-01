@@ -14,13 +14,6 @@
 }
 
 body[data-editorial-shell]:not(:has(.v3-home)) {
-    --v3-paper: #fbfaf7;
-    --v3-paper-deep: #f1efe9;
-    --v3-ink: #111111;
-    --v3-muted: #6e6b66;
-    --v3-rule: #b8b5af;
-    --v3-rule-dark: #242424;
-    --v3-red: #a7191f;
     --v3-serif: Georgia, "Times New Roman", Times, serif;
     --v3-sans: Arial, Helvetica, sans-serif;
     --v3-mono: "Courier New", Courier, monospace;
@@ -493,7 +486,7 @@ html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) {
     --v3-muted: #aaa69e;
     --v3-rule: #3b3935;
     --v3-rule-dark: #cfcbc2;
-    --v3-red: #e05258;
+    --v3-red: var(--theme-accent);
     background: var(--v3-paper);
     color: var(--v3-ink);
 
@@ -539,37 +532,6 @@ html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) .v3-more-
     color: #c0bbb2;
 }
 
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-control {
-    border-left-color: #c5c1ba;
-}
-
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle {
-    color: var(--v3-ink);
-}
-
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle-track {
-    border-color: #9f9b94;
-    background: transparent;
-}
-
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle-knob {
-    background: var(--v3-red);
-}
-
-html[data-theme="light"] body[data-editorial-shell]:not(:has(.v3-home)) {
-    --v3-paper: #ffffff;
-    --v3-paper-deep: #f3f3f3;
-}
-
-html[data-theme="light"] body[data-editorial-shell]:not(:has(.v3-home)) .site-live-strip {
-    background: #ffffff !important;
-}
-
-html[data-theme="light"] body[data-editorial-shell]:not(:has(.v3-home)) .site-event-row:hover,
-html[data-theme="light"] body[data-editorial-shell]:not(:has(.v3-home)) .site-event-row:focus-visible {
-    background: #f3f3f3;
-}
-
 body[data-editorial-shell]:not(:has(.v3-home)) .site-header > .site-navigation {
     position: fixed !important;
     top: 41px !important;
@@ -610,72 +572,6 @@ body[data-editorial-shell]:not(:has(.v3-home)) .navigation-panel {
     grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr) !important;
 }
 
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-control {
-    grid-column: 3 !important;
-    justify-self: end !important;
-    display: flex !important;
-    align-items: center;
-    margin: 0;
-    padding: 0 .7rem 0 .5rem !important;
-    border: 0 !important;
-}
-
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle {
-    position: relative;
-    display: inline-flex;
-    width: 38px;
-    min-width: 38px;
-    height: 22px;
-    min-height: 22px;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    padding: 0;
-    border: 0 !important;
-    border-radius: 999px;
-    background: transparent !important;
-    color: transparent;
-    box-shadow: none !important;
-    cursor: pointer;
-}
-
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle-label {
-    display: none !important;
-}
-
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle-track {
-    position: relative;
-    display: block;
-    width: 36px;
-    height: 20px;
-    border: 1px solid #9b9b9b;
-    border-radius: 999px;
-    background: #ededed;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,.08);
-    transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle-knob {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #171717;
-    transition: transform 150ms ease, background-color 150ms ease;
-}
-
-html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle-track {
-    border-color: #696969;
-    background: #2b2b2b;
-}
-
-html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle-knob {
-    background: #ffffff;
-    transform: translateX(16px);
-}
-
 body[data-editorial-shell]:not(:has(.v3-home)) .site-live-strip-inner {
     min-height: 40px !important;
 }
@@ -698,20 +594,6 @@ body[data-editorial-shell]:not(:has(.v3-home)) .site-news-item-source {
 }
 
 @media (max-width: 850px) {
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-control {
-        position: static;
-        align-self: flex-end;
-        flex: 0 0 auto;
-        padding: 0 !important;
-    }
-
-body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle {
-        width: 44px;
-        min-width: 44px;
-        height: 44px;
-        min-height: 44px;
-    }
-
 body[data-editorial-shell]:not(:has(.v3-home)) .navigation-panel {
         background: var(--v3-paper) !important;
         color: var(--v3-ink) !important;
@@ -768,63 +650,6 @@ html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) .v3-trend
 
 html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) .v3-trending {
     border-color: #45423e;
-}
-
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)),
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site-main,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site-header,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .logo-banner,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .v3-sticky-shell,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site-navigation,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site-live-strip,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site-event-stack,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site-event-primary,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site-event-drawer,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .v3-home,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .v3-footer,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .v3-trending,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .v3-pick-row,
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .v3-verdict-stats {
-    transition:
-        background-color 360ms ease,
-        color 360ms ease,
-        border-color 360ms ease,
-        box-shadow 360ms ease;
-}
-
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) :is(
-    a,
-    p,
-    strong,
-    time,
-    h1,
-    h2,
-    h3,
-    .v3-trending-links a,
-    .v3-trending-separator,
-    .site-event-primary-name,
-    .site-event-primary-countdown,
-    .site-news-item,
-    .site-news-item > span,
-    .site-news-item-source
-) {
-    transition: color 360ms ease;
-}
-
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle-track {
-    transition: background-color 260ms ease, border-color 260ms ease;
-}
-
-html.v3-theme-transitioning body[data-editorial-shell]:not(:has(.v3-home)) .site-theme-toggle-knob {
-    transition: transform 260ms ease, background-color 260ms ease;
-}
-
-body[data-editorial-shell]:not(:has(.v3-home)) {
-    --v3-red: var(--theme-accent);
-}
-
-html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) {
-    --v3-red: var(--theme-accent);
 }
 
 html[data-theme="dark"] body[data-editorial-shell]:not(:has(.v3-home)) .site-event-drawer .site-event-row:is(:hover, :focus-visible) {

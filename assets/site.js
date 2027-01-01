@@ -5,11 +5,8 @@
     const navigationPanel = document.getElementById("navigation-panel");
     const navigationClose = document.querySelector("[data-navigation-close]");
     const navigationBackdrop = document.querySelector("[data-navigation-backdrop]");
-    const themeToggle = document.querySelector("[data-theme-toggle]");
-    const themeLabel = document.querySelector("[data-theme-label]");
     const mobileNavigation = window.matchMedia("(max-width: 850px)");
     const immersiveNavigation = Boolean(document.querySelector("[data-home-flow]"));
-    const v3ThemePage = document.body.hasAttribute("data-editorial-shell") || Boolean(document.querySelector("[data-globe-home]"));
     const panelNavigationActive = () => mobileNavigation.matches || immersiveNavigation;
     const systemReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pageRegions = [
@@ -19,72 +16,16 @@
     ].filter(Boolean);
     let lockedScrollPosition = 0;
 
-    function readPreference(key) {
-        try {
-            return localStorage.getItem(key);
-        } catch {
-            return null;
-        }
-    }
-
-    function writePreference(key, value) {
-        try {
-            localStorage.setItem(key, value);
-        } catch {
-            // Preferences still work for the current page when storage is unavailable.
-        }
-    }
-
-    function defaultTheme() {
-        return "light";
-    }
-
     function dispatchDisplayChange() {
         window.dispatchEvent(new CustomEvent("matlock:preferences", {
             detail: {
-                theme: root.dataset.theme || defaultTheme(),
+                theme: "dark",
                 reducedMotion: systemReducedMotion.matches
             }
         }));
     }
 
-    function syncThemeState(theme) {
-        const nextTheme = theme === "light" ? "light" : "dark";
-        root.dataset.theme = nextTheme;
-        root.classList.toggle("dark-mode", nextTheme === "dark");
-        root.classList.toggle("light-mode", nextTheme === "light");
-
-        if (themeToggle) {
-            const dark = nextTheme === "dark";
-            themeToggle.setAttribute("aria-pressed", String(dark));
-            themeToggle.setAttribute(
-                "aria-label",
-                dark ? "Turn off dark mode" : "Turn on dark mode"
-            );
-        }
-
-        if (themeLabel) themeLabel.textContent = "Dark";
-
-        const themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.setAttribute("content", nextTheme === "dark" ? "#080808" : "#ffffff");
-        dispatchDisplayChange();
-    }
-
-    if (v3ThemePage) {
-        const storedTheme = readPreference("matlock-v3-theme");
-        syncThemeState(storedTheme === "light" || storedTheme === "dark" ? storedTheme : defaultTheme());
-
-        themeToggle?.addEventListener("click", () => {
-            const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-            writePreference("matlock-v3-theme", nextTheme);
-            syncThemeState(nextTheme);
-        });
-    } else {
-        root.dataset.theme = "dark";
-        root.classList.add("dark-mode");
-        root.classList.remove("light-mode");
-    }
-
+    dispatchDisplayChange();
     root.classList.toggle("reduce-motion", systemReducedMotion.matches);
     systemReducedMotion.addEventListener?.("change", event => {
         root.classList.toggle("reduce-motion", event.matches);

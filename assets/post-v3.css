@@ -3501,11 +3501,6 @@ html[data-theme="dark"] .post-page-v3 .post-rail-thumb{
   display:none!important;
 }
 .post-page-v3 .fight-section-ambient>h2:first-child{margin-top:.2rem}
-html[data-theme="light"] .post-page-v3 .fight-section-ambient{
-  filter:
-    drop-shadow(0 16px 26px rgba(var(--fight-glow-rgb),.11))
-    drop-shadow(0 0 24px rgba(var(--fight-glow-rgb),.075));
-}
 @media(min-width:1041px){
   .post-page-v3 .article-toc-inline{display:none!important}
   .post-page-v3.post-page-has-toc .post-rail{

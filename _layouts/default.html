@@ -4,7 +4,7 @@
 {% unless page.noindex or page.listing_visibility == "direct-only" or page.members_only %}
     {% assign include_in_site_search = true %}
 {% endunless %}
-<html lang="{{ page.lang | default: site.lang | default: 'en-US' }}">
+<html data-theme="dark" class="dark-mode" lang="{{ page.lang | default: site.lang | default: 'en-US' }}">
 <head>
     <meta charset="UTF-8">
 
@@ -37,47 +37,13 @@
         {% endif %}
     {% endif %}
 
-    {% if use_editorial_shell %}
-        <meta name="theme-color" content="#ffffff">
-        <meta name="color-scheme" content="light dark">
-        <script>
-            (() => {
-                const root = document.documentElement;
-                let theme = "light";
-
-                try {
-                    const storedTheme = localStorage.getItem("matlock-v3-theme");
-                    if (storedTheme === "light" || storedTheme === "dark") theme = storedTheme;
-                } catch {
-                    // Keep the V3 default when storage is unavailable.
-                }
-
-                document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#080808" : "#ffffff");
-                root.dataset.theme = theme;
-                root.classList.toggle("dark-mode", theme === "dark");
-                root.classList.toggle("light-mode", theme === "light");
-
-                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                    root.classList.add("reduce-motion");
-                }
-            })();
-        </script>
-    {% else %}
-        <meta name="theme-color" content="#080808">
-        <meta name="color-scheme" content="dark">
-        <script>
-            (() => {
-                const root = document.documentElement;
-                root.dataset.theme = "dark";
-                root.classList.add("dark-mode");
-                root.classList.remove("light-mode");
-
-                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                    root.classList.add("reduce-motion");
-                }
-            })();
-        </script>
-    {% endif %}
+    <meta name="theme-color" content="#080808">
+    <meta name="color-scheme" content="dark">
+    <script>
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("reduce-motion");
+        }
+    </script>
 
     {% for origin in page.page_preconnects %}
         <link rel="preconnect" href="{{ origin }}" crossorigin>
@@ -354,22 +320,6 @@
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
                             </button>
                         </form>
-                    {% if use_editorial_shell %}
-                        <div class="site-theme-control">
-                            <button
-                                class="site-theme-toggle"
-                                type="button"
-                                data-theme-toggle
-                                aria-pressed="false"
-                                aria-label="Turn on dark mode"
-                            >
-                                <span class="site-theme-toggle-track" aria-hidden="true">
-                                    <span class="site-theme-toggle-knob"></span>
-                                </span>
-                                <span class="site-theme-toggle-label" data-theme-label>Dark</span>
-                            </button>
-                        </div>
-                    {% endif %}
                     </div>
                 </div>
             </div>

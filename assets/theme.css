@@ -6,6 +6,7 @@
  * rewriting page components.
  */
 :root {
+    color-scheme: dark;
     --theme-background: #080808;
     --theme-surface: #121212;
     --theme-surface-raised: #191919;
@@ -16,9 +17,9 @@
     --theme-text-soft: #d0d0d0;
     --theme-muted: #929292;
 
-    --theme-accent: #007452;
-    --theme-accent-soft: #087954;
-    --theme-accent-rgb: 0, 116, 82;
+    --theme-accent: #63efac;
+    --theme-accent-soft: #9af6cb;
+    --theme-accent-rgb: 99, 239, 172;
     --theme-success: #3ddd78;
 
     --theme-content-width: 1240px;
@@ -43,12 +44,6 @@
     --theme-shadow-card: 0 15px 38px rgba(0, 0, 0, 0.28);
     --theme-nav-blur: 14px;
     --theme-accent-wash: rgba(var(--theme-accent-rgb), .1);
-}
-
-html[data-theme="dark"] {
-    --theme-accent: #63efac;
-    --theme-accent-soft: #9af6cb;
-    --theme-accent-rgb: 99, 239, 172;
 }
 
 html[data-theme] body[data-editorial-shell] .site-header .site-navigation {
